@@ -1,8 +1,178 @@
 {
 "fps": 25,
+"tipp": [
+{
+"text": "ALEXANDER FLEMING",
+"ebene": "Tipp ALEXANDER FLEMING",
+"tasten_f": [
+9,
+11,
+13,
+15,
+17,
+19,
+21,
+23,
+25,
+30,
+32,
+34,
+36,
+38,
+40,
+42
+],
+"fehlend_f": []
+},
+{
+"text": "ST MARY'S HOSPITAL",
+"ebene": "Tipp ST MARY'S HOSPITAL",
+"tasten_f": [
+119,
+121,
+125,
+128,
+130,
+132,
+134,
+136,
+140,
+142,
+144,
+146,
+148,
+150,
+153,
+155
+],
+"fehlend_f": []
+},
+{
+"text": "STAPHYLOKOKKEN",
+"ebene": "Tipp STAPHYLOKOKKEN",
+"tasten_f": [
+290,
+292,
+294,
+296,
+298,
+300,
+303,
+305,
+307,
+309,
+311,
+313,
+315,
+317
+],
+"fehlend_f": []
+},
+{
+"text": "?",
+"ebene": "Zahl ?",
+"tasten_f": [
+455
+],
+"fehlend_f": []
+},
+{
+"text": "1929",
+"ebene": "Zahl 1929",
+"tasten_f": [
+511,
+513,
+515,
+517
+],
+"fehlend_f": []
+},
+{
+"text": "AUFSATZ 1929",
+"ebene": "Tipp AUFSATZ 1929",
+"tasten_f": [
+596,
+598,
+600,
+603,
+605,
+607,
+609,
+613,
+615,
+617,
+619
+],
+"fehlend_f": []
+},
+{
+"text": "1940",
+"ebene": "Zahl 1940",
+"tasten_f": [
+700,
+703,
+705,
+707
+],
+"fehlend_f": []
+},
+{
+"text": "STOCKHOLM",
+"ebene": "Tipp STOCKHOLM",
+"tasten_f": [
+886,
+888,
+890,
+892,
+894,
+896,
+898,
+900,
+903
+],
+"fehlend_f": []
+},
+{
+"text": "In der Bio",
+"ebene": "Text In der Bio",
+"tasten_f": [
+1040,
+1042,
+1046,
+1048,
+1050,
+1055,
+1057,
+1059
+],
+"fehlend_f": []
+}
+],
 "hinweis": "f/t = sichtbares Ereignis (Sync-Punkt), start = Einsatz der Datei (J-Cut/Vorlauf), db = Pegel relativ, bis_f = letzter Frame der Szene (Ton endet davor).",
 "gain_in_sfx_wav_db": -6.6,
 "events": [
+{
+"f": 5,
+"kind": "sfx",
+"id": "Papierstreifen klatscht hin: Etikett Flaeche ALEXANDER FLEMING",
+"t": 0.2,
+"start": 0.2,
+"db": -13.0,
+"src": "real:paper_1.mp3",
+"event_f_sicht": 5,
+"bis_f": 105
+},
+{
+"f": 9,
+"kind": "sfx",
+"id": "Tastatur (16 Anschlaege): Tipp ALEXANDER FLEMING",
+"t": 0.36,
+"start": 0.36,
+"db": -7.0,
+"src": "enno:typing.wav",
+"event_f_sicht": 9,
+"bis_f": 105
+},
 {
 "f": 25,
 "kind": "sfx",
@@ -12,473 +182,1267 @@
 "db": -6,
 "src": "real:pencil_1.mp3",
 "event_f_sicht": 25,
-"bis_f": 87
+"bis_f": 105
 },
 {
-"f": 90,
+"f": 86,
 "kind": "sfx",
-"id": "tiefer Whoosh, J-Cut 3 Frames: Schnitt auf london",
-"t": 3.6,
-"start": 3.48,
-"db": -8,
-"src": "real:whoosh_1.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
-"event_f_sicht": 90,
-"bis_f": null
+"id": "Sticker ploppt: Grafik Medaille",
+"t": 3.44,
+"start": 3.44,
+"db": -9.0,
+"src": "enno:pop_real.wav",
+"event_f_sicht": 86,
+"bis_f": 105
 },
 {
 "f": 109,
 "kind": "sfx",
-"id": "Tap je Einsatz (chip): Etikett Flaeche 03.09.1928",
+"id": "tiefer Whoosh, J-Cut 3 Frames: Schnitt auf london",
 "t": 4.36,
-"start": 4.36,
+"start": 4.24,
+"db": -8.0,
+"src": "real:whoosh_1.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
+"event_f_sicht": 109,
+"bis_f": null
+},
+{
+"f": 111,
+"kind": "sfx",
+"id": "Tap je Einsatz (nadel): Nadel St Marys",
+"t": 4.44,
+"start": 4.44,
 "db": -7,
 "src": "real:tap_1.mp3",
-"event_f_sicht": 109,
-"bis_f": 126
+"event_f_sicht": 111,
+"bis_f": 174
 },
 {
-"f": 130,
+"f": 113,
+"kind": "sfx",
+"id": "Papierstreifen klatscht hin: Etikett Flaeche ST MARY'S HOSPITAL",
+"t": 4.52,
+"start": 4.52,
+"db": -13.0,
+"src": "real:paper_2.mp3",
+"event_f_sicht": 113,
+"bis_f": 174
+},
+{
+"f": 119,
+"kind": "sfx",
+"id": "Tastatur (16 Anschlaege): Tipp ST MARY'S HOSPITAL",
+"t": 4.76,
+"start": 4.76,
+"db": -7.0,
+"src": "enno:typing.wav",
+"event_f_sicht": 119,
+"bis_f": 174
+},
+{
+"f": 178,
 "kind": "sfx",
 "id": "tiefer Whoosh, J-Cut 3 Frames: Schnitt auf labor",
-"t": 5.2,
-"start": 5.08,
-"db": -8,
+"t": 7.12,
+"start": 7.0,
+"db": -8.0,
 "src": "real:whoosh_2.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
-"event_f_sicht": 130,
+"event_f_sicht": 178,
 "bis_f": null
 },
 {
-"f": 134,
+"f": 182,
 "kind": "sfx",
 "id": "Bleistift (kreis): Kreis Fleming",
-"t": 5.36,
-"start": 5.36,
+"t": 7.28,
+"start": 7.28,
 "db": -6,
 "src": "real:pencil_2.mp3",
-"event_f_sicht": 134,
-"bis_f": 253
+"event_f_sicht": 182,
+"bis_f": 322
 },
 {
-"f": 257,
+"f": 213,
+"kind": "sfx",
+"id": "Bleistift (pfeil): Pfeil zurueck",
+"t": 8.52,
+"start": 8.52,
+"db": -12,
+"src": "real:pencil_3.mp3",
+"event_f_sicht": 213,
+"bis_f": 322
+},
+{
+"f": 259,
+"kind": "sfx",
+"id": "Filzstift-Hervorhebung (callout): FIX Callout Schalen",
+"t": 10.36,
+"start": 10.36,
+"db": -10,
+"src": "real:marker_1.mp3",
+"event_f_sicht": 259,
+"bis_f": 322
+},
+{
+"f": 284,
+"kind": "sfx",
+"id": "Papierstreifen klatscht hin: Etikett Flaeche STAPHYLOKOKKEN",
+"t": 11.36,
+"start": 11.36,
+"db": -13.0,
+"src": "real:paper_3.mp3",
+"event_f_sicht": 284,
+"bis_f": 322
+},
+{
+"f": 290,
+"kind": "sfx",
+"id": "Tastatur (14 Anschlaege): Tipp STAPHYLOKOKKEN",
+"t": 11.6,
+"start": 11.6,
+"db": -7.0,
+"src": "enno:typing.wav",
+"event_f_sicht": 290,
+"bis_f": 322
+},
+{
+"f": 325,
 "kind": "sfx",
 "id": "tiefer Whoosh, J-Cut 3 Frames: Schnitt auf schale",
-"t": 10.28,
-"start": 10.16,
-"db": -8,
+"t": 13.0,
+"start": 12.88,
+"db": -8.0,
 "src": "real:whoosh_3.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
-"event_f_sicht": 257,
+"event_f_sicht": 325,
 "bis_f": null
 },
 {
-"f": 286,
+"f": 355,
 "kind": "sfx",
-"id": "Filzstift-Hervorhebung (callout): FIX Callout Schimmel",
-"t": 11.44,
-"start": 11.44,
-"db": -4,
-"src": "real:marker_1.mp3",
-"event_f_sicht": 286,
-"bis_f": 350
+"id": "Bleistift (kreis): Kreis Schimmel",
+"t": 14.2,
+"start": 14.2,
+"db": -12,
+"src": "real:pencil_4.mp3",
+"event_f_sicht": 355,
+"bis_f": 440
 },
 {
-"f": 353,
+"f": 384,
 "kind": "sfx",
-"id": "tiefer Whoosh, J-Cut 3 Frames: Schnitt auf neugierig",
-"t": 14.12,
-"start": 14.0,
-"db": -8,
-"src": "real:whoosh_4.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
-"event_f_sicht": 353,
-"bis_f": null
+"id": "Tap je Einsatz (ringe): Ring o-schale.png",
+"t": 15.36,
+"start": 15.36,
+"db": -7,
+"src": "real:tap_1.mp3",
+"event_f_sicht": 384,
+"bis_f": 440
 },
 {
-"f": 357,
+"f": 421,
 "kind": "sfx",
-"id": "dumpfer Schlag (Slam): Etikett Flaeche ?",
-"t": 14.28,
-"start": 14.238,
-"db": -5,
-"src": "real:impact_1.mp3",
-"event_f_sicht": 357,
-"bis_f": 423
-},
-{
-"f": 425,
-"kind": "sfx",
-"id": "tiefer Whoosh, J-Cut 3 Frames: Schnitt auf folge",
-"t": 17.0,
-"start": 16.88,
-"db": -8,
-"src": "real:whoosh_1.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
-"event_f_sicht": 425,
-"bis_f": null
+"id": "Bleistift (pfeil): Pfeil weg",
+"t": 16.84,
+"start": 16.84,
+"db": -12,
+"src": "real:pencil_1.mp3",
+"event_f_sicht": 421,
+"bis_f": 440
 },
 {
 "f": 444,
 "kind": "sfx",
-"id": "Mausklick: Folgen -> Gefolgt",
+"id": "tiefer Whoosh, J-Cut 3 Frames: Schnitt auf neugierig",
 "t": 17.76,
-"start": 17.76,
+"start": 17.64,
+"db": -8.0,
+"src": "real:whoosh_4.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
+"event_f_sicht": 444,
+"bis_f": null
+},
+{
+"f": 446,
+"kind": "sfx",
+"id": "Sticker ploppt (Pop): Freisteller f-fleming.png",
+"t": 17.84,
+"start": 17.84,
+"db": -6,
+"src": "enno:pop_real.wav",
+"event_f_sicht": 446,
+"bis_f": 530
+},
+{
+"f": 455,
+"kind": "sfx",
+"id": "Tastatur (1 Anschlaege): Zahl ?",
+"t": 18.2,
+"start": 18.2,
+"db": -7.0,
+"src": "enno:typing.wav",
+"event_f_sicht": 455,
+"bis_f": 530
+},
+{
+"f": 478,
+"kind": "sfx",
+"id": "Bleistift (kreis): Kreis Stoff",
+"t": 19.12,
+"start": 19.12,
+"db": -12,
+"src": "real:pencil_2.mp3",
+"event_f_sicht": 478,
+"bis_f": 530
+},
+{
+"f": 505,
+"kind": "sfx",
+"id": "Papierstreifen klatscht hin: Etikett Flaeche Zahl 1929",
+"t": 20.2,
+"start": 20.2,
+"db": -13.0,
+"src": "real:paper_4.mp3",
+"event_f_sicht": 505,
+"bis_f": 530
+},
+{
+"f": 511,
+"kind": "sfx",
+"id": "Tastatur (4 Anschlaege): Zahl 1929",
+"t": 20.44,
+"start": 20.44,
+"db": -7.0,
+"src": "enno:typing.wav",
+"event_f_sicht": 511,
+"bis_f": 530
+},
+{
+"f": 534,
+"kind": "sfx",
+"id": "tiefer Whoosh, J-Cut 3 Frames: Schnitt auf folge",
+"t": 21.36,
+"start": 21.24,
+"db": -8.0,
+"src": "real:whoosh_1.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
+"event_f_sicht": 534,
+"bis_f": null
+},
+{
+"f": 557,
+"kind": "sfx",
+"id": "Mausklick: Folgen -> Gefolgt",
+"t": 22.28,
+"start": 22.28,
 "db": -3,
 "src": "enno:click_real.wav",
-"event_f_sicht": 444,
-"bis_f": 453
+"event_f_sicht": 557,
+"bis_f": 571
 },
 {
-"f": 457,
+"f": 575,
 "kind": "sfx",
 "id": "tiefer Whoosh, J-Cut 3 Frames: Schnitt auf kaum",
-"t": 18.28,
-"start": 18.16,
-"db": -8,
+"t": 23.0,
+"start": 22.88,
+"db": -8.0,
 "src": "real:whoosh_2.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
-"event_f_sicht": 457,
+"event_f_sicht": 575,
 "bis_f": null
 },
 {
-"f": 463,
+"f": 578,
 "kind": "sfx",
 "id": "Filzstift-Hervorhebung (callout): FIX Callout Fleming",
-"t": 18.52,
-"start": 18.52,
+"t": 23.12,
+"start": 23.12,
 "db": -4,
 "src": "real:marker_2.mp3",
-"event_f_sicht": 463,
-"bis_f": 558
+"event_f_sicht": 578,
+"bis_f": 685
 },
 {
-"f": 561,
+"f": 592,
+"kind": "sfx",
+"id": "Papierstreifen klatscht hin: Etikett Flaeche AUFSATZ 1929",
+"t": 23.68,
+"start": 23.68,
+"db": -13.0,
+"src": "real:paper_5.mp3",
+"event_f_sicht": 592,
+"bis_f": 685
+},
+{
+"f": 596,
+"kind": "sfx",
+"id": "Tastatur (11 Anschlaege): Tipp AUFSATZ 1929",
+"t": 23.84,
+"start": 23.84,
+"db": -7.0,
+"src": "enno:typing.wav",
+"event_f_sicht": 596,
+"bis_f": 685
+},
+{
+"f": 623,
+"kind": "sfx",
+"id": "Filzstift-Hervorhebung (marker): Textmarker Tipp AUFSATZ 1929",
+"t": 24.92,
+"start": 24.92,
+"db": -10,
+"src": "real:marker_3.mp3",
+"event_f_sicht": 623,
+"bis_f": 685
+},
+{
+"f": 661,
+"kind": "sfx",
+"id": "Sticker ploppt: Abzug p-kultur.jpg",
+"t": 26.44,
+"start": 26.44,
+"db": -9.0,
+"src": "enno:pop_real.wav",
+"event_f_sicht": 661,
+"bis_f": 685
+},
+{
+"f": 671,
+"kind": "sfx",
+"id": "Bleistift-Strich (kreuz): Kreuz Mengen",
+"t": 26.84,
+"start": 26.84,
+"db": -11,
+"src": "real:pencil_3.mp3",
+"event_f_sicht": 671,
+"bis_f": 685
+},
+{
+"f": 688,
 "kind": "sfx",
 "id": "tiefer Whoosh, J-Cut 3 Frames: Schnitt auf oxford",
-"t": 22.44,
-"start": 22.32,
-"db": -8,
+"t": 27.52,
+"start": 27.4,
+"db": -8.0,
 "src": "real:whoosh_3.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
-"event_f_sicht": 561,
+"event_f_sicht": 688,
 "bis_f": null
 },
 {
-"f": 573,
+"f": 692,
+"kind": "sfx",
+"id": "Kamera-Ausloeser auf dem Blitz: Freisteller o-oxford.png",
+"t": 27.68,
+"start": 27.261,
+"db": -11,
+"src": "real:shutter_1.mp3",
+"event_f_sicht": 692,
+"bis_f": 773
+},
+{
+"f": 694,
+"kind": "sfx",
+"id": "Papierstreifen klatscht hin: Etikett Flaeche Zahl 1940",
+"t": 27.76,
+"start": 27.76,
+"db": -13.0,
+"src": "real:paper_6.mp3",
+"event_f_sicht": 694,
+"bis_f": 773
+},
+{
+"f": 700,
+"kind": "sfx",
+"id": "Tastatur (4 Anschlaege): Zahl 1940",
+"t": 28.0,
+"start": 28.0,
+"db": -7.0,
+"src": "enno:typing.wav",
+"event_f_sicht": 700,
+"bis_f": 773
+},
+{
+"f": 738,
 "kind": "sfx",
 "id": "Bleistift (kreis): Kreis Florey",
-"t": 22.92,
-"start": 22.92,
-"db": -6,
-"src": "real:pencil_3.mp3",
-"event_f_sicht": 573,
-"bis_f": 621
-},
-{
-"f": 625,
-"kind": "sfx",
-"id": "tiefer Whoosh, J-Cut 3 Frames: Schnitt auf krieg",
-"t": 25.0,
-"start": 24.88,
-"db": -8,
-"src": "real:whoosh_4.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
-"event_f_sicht": 625,
-"bis_f": null
-},
-{
-"f": 646,
-"kind": "sfx",
-"id": "Bleistift (pfeil): Pfeil rettet",
-"t": 25.84,
-"start": 25.84,
+"t": 29.52,
+"start": 29.52,
 "db": -6,
 "src": "real:pencil_4.mp3",
-"event_f_sicht": 646,
-"bis_f": 695
+"event_f_sicht": 738,
+"bis_f": 773
 },
 {
-"f": 698,
+"f": 775,
 "kind": "sfx",
-"id": "tiefer Whoosh, J-Cut 3 Frames: Schnitt auf nobel",
-"t": 27.92,
-"start": 27.8,
-"db": -8,
-"src": "real:whoosh_1.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
-"event_f_sicht": 698,
+"id": "tiefer Whoosh, J-Cut 3 Frames: Schnitt auf krieg",
+"t": 31.0,
+"start": 30.88,
+"db": -8.0,
+"src": "real:whoosh_4.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
+"event_f_sicht": 775,
 "bis_f": null
 },
 {
-"f": 707,
+"f": 786,
 "kind": "sfx",
-"id": "Bleistift (kreis): Kreis Fleming",
-"t": 28.28,
-"start": 28.28,
+"id": "Sticker ploppt: Freisteller o-flaeschchen.png",
+"t": 31.44,
+"start": 31.44,
+"db": -9.0,
+"src": "enno:pop_real.wav",
+"event_f_sicht": 786,
+"bis_f": 872
+},
+{
+"f": 800,
+"kind": "sfx",
+"id": "Bleistift (pfeil): Pfeil rettet",
+"t": 32.0,
+"start": 32.0,
 "db": -6,
 "src": "real:pencil_1.mp3",
-"event_f_sicht": 707,
-"bis_f": 786
+"event_f_sicht": 800,
+"bis_f": 872
 },
 {
-"f": 790,
+"f": 853,
 "kind": "sfx",
-"id": "tiefer Whoosh, J-Cut 3 Frames: Schnitt auf frage",
-"t": 31.6,
-"start": 31.48,
-"db": -8,
-"src": "real:whoosh_2.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
-"event_f_sicht": 790,
+"id": "Bleistift (kreis): Kreis Soldat",
+"t": 34.12,
+"start": 34.12,
+"db": -12,
+"src": "real:pencil_2.mp3",
+"event_f_sicht": 853,
+"bis_f": 872
+},
+{
+"f": 875,
+"kind": "sfx",
+"id": "tiefer Whoosh, J-Cut 3 Frames: Schnitt auf nobel",
+"t": 35.0,
+"start": 34.88,
+"db": -8.0,
+"src": "real:whoosh_1.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
+"event_f_sicht": 875,
 "bis_f": null
 },
 {
-"f": 794,
+"f": 880,
 "kind": "sfx",
-"id": "dumpfer Schlag (Slam): Etikett Flaeche ?",
-"t": 31.76,
-"start": 31.713,
-"db": -5,
-"src": "real:impact_1.mp3",
-"event_f_sicht": 794,
-"bis_f": 830
+"id": "Papierstreifen klatscht hin: Etikett Flaeche STOCKHOLM",
+"t": 35.2,
+"start": 35.2,
+"db": -13.0,
+"src": "real:paper_1.mp3",
+"event_f_sicht": 880,
+"bis_f": 991
 },
 {
-"f": 834,
+"f": 886,
+"kind": "sfx",
+"id": "Tastatur (9 Anschlaege): Tipp STOCKHOLM",
+"t": 35.44,
+"start": 35.44,
+"db": -7.0,
+"src": "enno:typing.wav",
+"event_f_sicht": 886,
+"bis_f": 991
+},
+{
+"f": 928,
+"kind": "sfx",
+"id": "Sticker ploppt (Pop): Grafik Medaille",
+"t": 37.12,
+"start": 37.12,
+"db": -6,
+"src": "enno:pop_real.wav",
+"event_f_sicht": 928,
+"bis_f": 991
+},
+{
+"f": 950,
+"kind": "sfx",
+"id": "Sticker ploppt (Pop): Grafik Medaille",
+"t": 38.0,
+"start": 38.0,
+"db": -6,
+"src": "enno:pop_real.wav",
+"event_f_sicht": 950,
+"bis_f": 991
+},
+{
+"f": 955,
+"kind": "sfx",
+"id": "Sticker ploppt (Pop): Grafik Medaille",
+"t": 38.2,
+"start": 38.2,
+"db": -6,
+"src": "enno:pop_real.wav",
+"event_f_sicht": 955,
+"bis_f": 991
+},
+{
+"f": 975,
+"kind": "sfx",
+"id": "Bleistift-Strich (haken): Haken Florey",
+"t": 39.0,
+"start": 39.0,
+"db": -11,
+"src": "real:pencil_3.mp3",
+"event_f_sicht": 975,
+"bis_f": 991
+},
+{
+"f": 994,
 "kind": "sfx",
 "id": "tiefer Whoosh, J-Cut 3 Frames: Schnitt auf outro",
-"t": 33.36,
-"start": 33.24,
-"db": -8,
-"src": "real:whoosh_3.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
-"event_f_sicht": 834,
+"t": 39.76,
+"start": 39.64,
+"db": -8.0,
+"src": "real:whoosh_2.mp3 (Rate 0.8, Tiefpass 2.5 kHz)",
+"event_f_sicht": 994,
 "bis_f": null
 },
 {
-"f": 836,
+"f": 996,
 "kind": "sfx",
 "id": "Tap je Einsatz (logo): Abzug logo.png",
-"t": 33.44,
-"start": 33.44,
+"t": 39.84,
+"start": 39.84,
 "db": -7,
 "src": "real:tap_1.mp3",
-"event_f_sicht": 836,
-"bis_f": 952
+"event_f_sicht": 996,
+"bis_f": 1114
+},
+{
+"f": 1003,
+"kind": "sfx",
+"id": "Bleistift (kreis): Kreis Logo",
+"t": 40.12,
+"start": 40.12,
+"db": -12,
+"src": "real:pencil_4.mp3",
+"event_f_sicht": 1003,
+"bis_f": 1114
+},
+{
+"f": 1028,
+"kind": "sfx",
+"id": "Mausklick: Folgen -> Gefolgt",
+"t": 41.12,
+"start": 41.12,
+"db": -9,
+"src": "enno:click_real.wav",
+"event_f_sicht": 1028,
+"bis_f": 1114
+},
+{
+"f": 1040,
+"kind": "sfx",
+"id": "Tastatur (8 Anschlaege): Text In der Bio",
+"t": 41.6,
+"start": 41.6,
+"db": -7.0,
+"src": "enno:typing.wav",
+"event_f_sicht": 1040,
+"bis_f": 1114
 }
 ],
 "alle_anschlaege": [
+{
+"t": 0.2,
+"db": -13.0,
+"src": "real:paper_1.mp3"
+},
+{
+"t": 0.36,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 0.44,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 0.52,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 0.6,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 0.68,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 0.76,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 0.84,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 0.92,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 1.0,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 1.2,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 1.28,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 1.36,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 1.44,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 1.52,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 1.6,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 1.68,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
 {
 "t": 1.0,
 "db": -6,
 "src": "real:pencil_1.mp3"
 },
 {
-"t": 3.6,
-"db": -8,
-"src": "real:whoosh_1.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
+"t": 3.44,
+"db": -9.0,
+"src": "enno:pop_real.wav"
 },
 {
 "t": 4.36,
+"db": -8.0,
+"src": "real:whoosh_1.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
+},
+{
+"t": 4.44,
 "db": -7,
 "src": "real:tap_1.mp3"
 },
 {
+"t": 4.52,
+"db": -13.0,
+"src": "real:paper_2.mp3"
+},
+{
+"t": 4.76,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 4.84,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 5.0,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 5.12,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
 "t": 5.2,
-"db": -8,
-"src": "real:whoosh_2.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 5.28,
+"db": -9.0,
+"src": "enno:typing.wav"
 },
 {
 "t": 5.36,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 5.44,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 5.6,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 5.68,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 5.76,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 5.84,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 5.92,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 6.0,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 6.12,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 6.2,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 7.12,
+"db": -8.0,
+"src": "real:whoosh_2.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
+},
+{
+"t": 7.28,
 "db": -6,
 "src": "real:pencil_2.mp3"
 },
 {
-"t": 10.28,
-"db": -8,
-"src": "real:whoosh_3.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
+"t": 8.52,
+"db": -12,
+"src": "real:pencil_3.mp3"
 },
 {
-"t": 11.44,
-"db": -4,
+"t": 10.36,
+"db": -10,
 "src": "real:marker_1.mp3"
 },
 {
-"t": 14.12,
-"db": -8,
-"src": "real:whoosh_4.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
+"t": 11.36,
+"db": -13.0,
+"src": "real:paper_3.mp3"
 },
 {
-"t": 14.28,
-"db": -5,
-"src": "real:impact_1.mp3"
+"t": 11.6,
+"db": -7.0,
+"src": "enno:typing.wav"
 },
 {
-"t": 17.0,
-"db": -8,
-"src": "real:whoosh_1.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
+"t": 11.68,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 11.76,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 11.84,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 11.92,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 12.0,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 12.12,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 12.2,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 12.28,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 12.36,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 12.44,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 12.52,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 12.6,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 12.68,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 13.0,
+"db": -8.0,
+"src": "real:whoosh_3.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
+},
+{
+"t": 14.2,
+"db": -12,
+"src": "real:pencil_4.mp3"
+},
+{
+"t": 15.36,
+"db": -7,
+"src": "real:tap_1.mp3"
+},
+{
+"t": 15.52,
+"db": -9,
+"src": "real:tap_2.mp3"
+},
+{
+"t": 16.84,
+"db": -12,
+"src": "real:pencil_1.mp3"
 },
 {
 "t": 17.76,
+"db": -8.0,
+"src": "real:whoosh_4.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
+},
+{
+"t": 17.84,
+"db": -6,
+"src": "enno:pop_real.wav"
+},
+{
+"t": 18.2,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 19.12,
+"db": -12,
+"src": "real:pencil_2.mp3"
+},
+{
+"t": 20.2,
+"db": -13.0,
+"src": "real:paper_4.mp3"
+},
+{
+"t": 20.44,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 20.52,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 20.6,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 20.68,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 21.36,
+"db": -8.0,
+"src": "real:whoosh_1.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
+},
+{
+"t": 22.28,
 "db": -3,
 "src": "enno:click_real.wav"
 },
 {
-"t": 18.28,
-"db": -8,
+"t": 23.0,
+"db": -8.0,
 "src": "real:whoosh_2.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
 },
 {
-"t": 18.52,
+"t": 23.12,
 "db": -4,
 "src": "real:marker_2.mp3"
 },
 {
-"t": 22.44,
-"db": -8,
-"src": "real:whoosh_3.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
+"t": 23.68,
+"db": -13.0,
+"src": "real:paper_5.mp3"
 },
 {
-"t": 22.92,
-"db": -6,
+"t": 23.84,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 23.92,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 24.0,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 24.12,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 24.2,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 24.28,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 24.36,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 24.52,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 24.6,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 24.68,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 24.76,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 24.92,
+"db": -10,
+"src": "real:marker_3.mp3"
+},
+{
+"t": 26.44,
+"db": -9.0,
+"src": "enno:pop_real.wav"
+},
+{
+"t": 26.84,
+"db": -11,
 "src": "real:pencil_3.mp3"
 },
 {
-"t": 25.0,
-"db": -8,
-"src": "real:whoosh_4.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
+"t": 27.52,
+"db": -8.0,
+"src": "real:whoosh_3.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
 },
 {
-"t": 25.84,
+"t": 27.68,
+"db": -11,
+"src": "real:shutter_1.mp3"
+},
+{
+"t": 27.76,
+"db": -13.0,
+"src": "real:paper_6.mp3"
+},
+{
+"t": 28.0,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 28.12,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 28.2,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 28.28,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 29.52,
 "db": -6,
 "src": "real:pencil_4.mp3"
 },
 {
-"t": 27.92,
-"db": -8,
-"src": "real:whoosh_1.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
+"t": 31.0,
+"db": -8.0,
+"src": "real:whoosh_4.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
 },
 {
-"t": 28.28,
+"t": 31.44,
+"db": -9.0,
+"src": "enno:pop_real.wav"
+},
+{
+"t": 32.0,
 "db": -6,
 "src": "real:pencil_1.mp3"
 },
 {
-"t": 31.6,
-"db": -8,
+"t": 34.12,
+"db": -12,
+"src": "real:pencil_2.mp3"
+},
+{
+"t": 35.0,
+"db": -8.0,
+"src": "real:whoosh_1.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
+},
+{
+"t": 35.2,
+"db": -13.0,
+"src": "real:paper_1.mp3"
+},
+{
+"t": 35.44,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 35.52,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 35.6,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 35.68,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 35.76,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 35.84,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 35.92,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 36.0,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 36.12,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 37.12,
+"db": -6,
+"src": "enno:pop_real.wav"
+},
+{
+"t": 38.0,
+"db": -6,
+"src": "enno:pop_real.wav"
+},
+{
+"t": 38.2,
+"db": -6,
+"src": "enno:pop_real.wav"
+},
+{
+"t": 39.0,
+"db": -11,
+"src": "real:pencil_3.mp3"
+},
+{
+"t": 39.76,
+"db": -8.0,
 "src": "real:whoosh_2.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
 },
 {
-"t": 31.76,
-"db": -5,
-"src": "real:impact_1.mp3"
-},
-{
-"t": 33.36,
-"db": -8,
-"src": "real:whoosh_3.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
-},
-{
-"t": 33.44,
+"t": 39.84,
 "db": -7,
 "src": "real:tap_1.mp3"
+},
+{
+"t": 40.12,
+"db": -12,
+"src": "real:pencil_4.mp3"
+},
+{
+"t": 41.12,
+"db": -9,
+"src": "enno:click_real.wav"
+},
+{
+"t": 41.6,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 41.68,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 41.84,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 41.92,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 42.0,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 42.2,
+"db": -9.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 42.28,
+"db": -7.0,
+"src": "enno:typing.wav"
+},
+{
+"t": 42.36,
+"db": -9.0,
+"src": "enno:typing.wav"
 }
 ],
 "stumm": [
 {
 "f": 0,
 "ereignis": "hook: Kamera",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
+"grund": "Dauerbewegung/Text: kein eigener Ton"
 },
 {
-"f": 13,
-"ereignis": "hook: Etikett Flaeche ALEXANDER FLEMING",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
+"f": 5,
+"ereignis": "hook: Tipp ALEXANDER FLEMING",
+"grund": "Dauerbewegung/Text: kein eigener Ton"
 },
 {
-"f": 94,
-"ereignis": "london: Nadel St Marys",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
+"f": 113,
+"ereignis": "london: Tipp ST MARY'S HOSPITAL",
+"grund": "Dauerbewegung/Text: kein eigener Ton"
 },
 {
-"f": 165,
-"ereignis": "labor: Pfeil zurueck",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
+"f": 284,
+"ereignis": "labor: Tipp STAPHYLOKOKKEN",
+"grund": "Dauerbewegung/Text: kein eigener Ton"
 },
 {
-"f": 207,
-"ereignis": "labor: FIX Callout Schalen",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
+"f": 453,
+"ereignis": "neugierig: Zahl ?",
+"grund": "Dauerbewegung/Text: kein eigener Ton"
 },
 {
-"f": 238,
-"ereignis": "labor: Etikett Flaeche STAPHYLOKOKKEN",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
-},
-{
-"f": 261,
-"ereignis": "schale: Kreis Schale",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
-},
-{
-"f": 303,
-"ereignis": "schale: Ring p-schale.jpg",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
-},
-{
-"f": 330,
-"ereignis": "schale: Pfeil weg",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
-},
-{
-"f": 382,
-"ereignis": "neugierig: FIX Callout Stoff",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
-},
-{
-"f": 407,
-"ereignis": "neugierig: Odometer 1929",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
-},
-{
-"f": 425,
+"f": 534,
 "ereignis": "folge: Abzug p-flaschen.jpg",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
+"grund": "Dauerbewegung/Text: kein eigener Ton"
 },
 {
-"f": 480,
-"ereignis": "kaum: Etikett Flaeche AUFSATZ 1929",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
+"f": 592,
+"ereignis": "kaum: Tipp AUFSATZ 1929",
+"grund": "Dauerbewegung/Text: kein eigener Ton"
 },
 {
-"f": 544,
-"ereignis": "kaum: Kreuz Mengen",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
-},
-{
-"f": 561,
+"f": 688,
 "ereignis": "oxford: Kamera",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
+"grund": "Dauerbewegung/Text: kein eigener Ton"
 },
 {
-"f": 638,
-"ereignis": "krieg: Etikett Flaeche 1944",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
+"f": 694,
+"ereignis": "oxford: Zahl 1940",
+"grund": "Dauerbewegung/Text: kein eigener Ton"
 },
 {
-"f": 680,
-"ereignis": "krieg: Kreis Soldat",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
-},
-{
-"f": 769,
-"ereignis": "nobel: Haken Florey",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
-},
-{
-"f": 807,
-"ereignis": "frage: Bahn Wurf",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
-},
-{
-"f": 840,
-"ereignis": "outro: Kreis Logo",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
-},
-{
-"f": 871,
-"ereignis": "outro: FIX Folgen-Knopf",
-"grund": "nicht das wichtigste Ereignis der Szene: stumm"
+"f": 880,
+"ereignis": "nobel: Tipp STOCKHOLM",
+"grund": "Dauerbewegung/Text: kein eigener Ton"
 }
 ]
 }

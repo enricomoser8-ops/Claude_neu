@@ -3,7 +3,8 @@
 // (Szenen-x 470 + ABZ_DX 70 = 540), Bildquelle senkrecht links (credits), Untertitel von uns im Master (main_penicillin.jsx).
 // Je Szene >= 2 verschiedene Vox-Geraete nacheinander, jedes als Kind des Bildes an einem echten Bildpunkt (data/bilder.json, Bildpixel),
 // genau 1 Hauptgeraet, nie dasselbe Hauptgeraet zweimal hintereinander. NUR EIN FOKUS zur Zeit (Kreis/Lupe endet, bevor der naechste kommt).
-// Chips nur mit NEUER Info (Datum, Zahl, Name), nie das, was gerade gesprochen wird. Querformat-Abzuege 740 breit (rechte Rotzone ab x 930 frei).
+// 28.11. (enno): Text nur mit NEUER Info und nur im Vox-Stil (vTipp Schreibmaschine auf Papierstreifen, vZahl Serifenzahl, Zeitungsausschnitt +
+// Textmarker), jeder Buchstabe mit Tastenanschlag; Vordergrund = ausgeschnittene Sticker-Objekte (o-*.png) statt Rechteck-Fotos, wo es passt. Querformat-Abzuege 740 breit (rechte Rotzone ab x 930 frei).
 // k = Zeiten der Schluesselwoerter ab Szenenanfang.
 var B = {};
 // spaetester Start, damit eine Animation (dauer) noch >= 9 Frames vor dem Schnitt fertig steht
@@ -46,68 +47,73 @@ function aWind(c, A, t0, haupt) {
   return out;
 }
 
-// ---------- 1 Hook: Fleming mit der Petrischale, Kreis um die Schale, Name, Medaille ploppt auf "Nobelpreis" ----------
+// Kamera-Blitz auf einem Sticker (folgt der Alpha-Kante): Exposure auf dem Objekt selbst, 2 Frames hoch, 6 Frames zurueck
+function aBlitzFx(A, t0, haupt) {
+  var e = addFx(A.l, "ADBE Exposure2", "Blitz"); if (!e) return null;
+  var x = findP(e, ["Exposure"]); if (x) keys(x, [t0, t0 + f2s(2), t0 + f2s(8)], [0, 2.4, 0], 40);
+  return voxTag(A.l, "blitz", haupt);
+}
+function S(A, s) { return aQ(A, s); }   // Szenenpunkt (x wie abz: 470 = Mitte, ABZ_DX kommt dazu) -> Bildpixel von A
+
+// ---------- 1 Hook: Fleming als Sticker mit der Petrischale, Name getippt, Kreis um die Schale, Medaille ploppt auf "Nobelpreis" ----------
 B.hook = function (c, k) {
   schichten(c, "hook");
-  var A = abz(c, "p-fleming.jpg", 470, 680, 560, -2, 0.0, "drop", { dy: 120, dur: 0.28 });
+  var A = objekt(c, "o-fleming.png", 470, 690, 620, -2, 0.0, "drop", { dy: 120, dur: 0.28 });
   focusHunt(c, 0.02, true);
-  aChip(c, A, "ALEXANDER FLEMING", px(A, 0.50, 0.06), bis(c, k.forscher + 0.10, f2s(9)), INK, "#FFFFFF", 40);
-  ende(aKreis(c, A, "Schale", A.P("schale"), 190, 150, bis(c, k.labor - 0.04, f2s(9)), YEL, 9, true), k.nobel - 0.10);
-  var M = kindBild(c, A, "f-medaille.png", [680, 640], 170, 8);
-  if (M) popIn(M.l, bis(c, k.nobel - 0.06, f2s(9)), 10);
-  credits(c, ["p-fleming.jpg"]);
+  vTipp(c, A, "ALEXANDER FLEMING", px(A, 0.50, 0.97), bis(c, k.forscher + 0.10, 17 / 12), { cps: 12, size: 50, rot: -2 });
+  ende(aKreis(c, A, "Schale", A.P("schale"), 150, 130, bis(c, k.labor - 0.04, f2s(9)), YEL, 9, true), k.nobel - 0.10);
+  var M = kindObjekt(c, A, "f-medaille.png", [740, 560], 190, 8, bis(c, k.nobel - 0.06, f2s(9))); if (M) M.l.name = "Grafik Medaille";   // Vektorgrafik, kein Foto (FOTO zaehlt nur Fotos)
+  if (M) glanz(M.l, Math.min(k.nobel + 0.30, c.duration - 0.9), 0.55, M.iw, M.ih);
+  credits(c, ["o-fleming.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.nobel - 0.02, 1.05); voxTag(cam, "punch");
   voxSauce(c, "archiv");
 };
-// ---------- 2 London, September 1928: St Mary's Hospital, Nadel auf das Haus, genaues Datum (Punch) ----------
+// ---------- 2 London, September 1928: St Mary's Hospital, Nadel auf das Haus, Name des Krankenhauses getippt ----------
 B.london = function (c, k) {
   schichten(c, "london");
-  var A = abz(c, "p-hospital.jpg", 470, 700, 690, 2, 0.0, "slide", { von: "rechts" });
+  var A = abz(c, "p-hospital.jpg", 470, 690, 760, 2, 0.0, "slide", { von: "rechts" });
   aNadel(c, A, "St Marys", A.P("haus"), 0.12, LRED);
-  // Chip "ST MARY'S HOSPITAL" gestrichen (enno 26.11.: ultra schnelle Stimme, Szene nur ~1,5 s)
-  aChip(c, A, "ST MARY'S HOSPITAL", px(A, 0.66, 0.90), bis(c, k.jahr - 0.04, f2s(9)), "#7A1E16", "#FFFFFF", 46, null, null, true);
+  vTipp(c, A, "ST MARY'S HOSPITAL", px(A, 0.52, 1.04), bis(c, 0.34, 18 / 12), { cps: 12, size: 50, rot: 2, haupt: true });
   credits(c, ["p-hospital.jpg"]);
   var cam = kamera(c, 103); punchAt(cam, k.jahr - 0.02, 1.04);
   voxSauce(c, "archiv");
 };
-// ---------- 3 Fleming kommt aus dem Urlaub zurueck, auf dem Tisch stehen noch Glasschalen: Kreis um Fleming, Pfeil "zurueck", Callout auf die Schalen, Bakterienname ----------
+// ---------- 3 Fleming kommt aus dem Urlaub zurueck, auf dem Tisch stehen noch Glasschalen: Kreis um Fleming, Pfeil "zurueck", Callout auf die Schalen, Bakterienname getippt ----------
 B.labor = function (c, k) {
   schichten(c, "labor", { ut: 52 });
-  var A = abz(c, "p-labor.jpg", 470, 690, 660, -2, 0.0, "pop", { prot: 4 });
+  var A = abz(c, "p-labor.jpg", 470, 680, 640, -2, 0.0, "pop", { prot: 4 });
   ende(aKreis(c, A, "Fleming", A.P("fleming"), 110, 130, bis(c, Math.min(k.fleming - 0.04, 0.20), f2s(9)), MARK, 9, true), k.urlaub - 0.06);
   var tu = A.P("tuer"), fl = A.P("fleming");
   var pf = aPfeil(c, A, "zurueck", [tu[0] - 50, tu[1] + 150], [fl[0] - 42, fl[1] + 70], 0.30, bis(c, k.urlaub - 0.02, f2s(12)), f2s(12), YEL, 10);   // gelb: liegt auf dem Foto (dunkle Tuer), nicht auf dem weissen Grund
   ende(pf, k.tisch - 0.06);
-  var t0 = bis(c, k.tisch - 0.04, 1.6), t1 = Math.min(k.schalen + 0.20, t0 + 1.6);
-  aCalloutF(c, A, "Schalen", A.P("schalen"), 150, 110, t0, 58, "#0E0D0C");
-  aChip(c, A, "STAPHYLOKOKKEN", px(A, 0.30, 0.90), bis(c, k.bakterien - 0.04, f2s(9)), INK, "#FFFFFF", 40);
+  aCalloutF(c, A, "Schalen", A.P("schalen"), 150, 110, bis(c, k.tisch - 0.04, 1.6), 58, "#0E0D0C");
+  vTipp(c, A, "STAPHYLOKOKKEN", px(A, 0.34, 1.02), bis(c, k.bakterien - 0.25, 14 / 12), { cps: 12, size: 50, rot: -2 });
   credits(c, ["p-labor.jpg"]);
   kamera(c, 103);
   voxSauce(c, "archiv");
 };
-// ---------- 4 Auf einer Schale waechst Schimmel, rundherum sind die Bakterien weg: Kreis um die Schale, Callout auf den Schimmel, Ringe, Pfeil auf die leere Zone ----------
+// ---------- 4 Auf einer Schale waechst Schimmel, rundherum sind die Bakterien weg: Schale als Sticker, Kreis um den Schimmel, leuchtende Ringe, Pfeil auf die leere Zone ----------
 B.schale = function (c, k) {
   schichten(c, "schale", { ut: 52 });
-  var A = abz(c, "p-schale.jpg", 470, 690, 580, 2, 0.0, "pop", { prot: -4 });
+  var A = objekt(c, "o-schale.png", 470, 700, 760, 2, 0.0, "pop", { prot: -6 });
   var m = A.P("schimmel");
-  ende(aKreis(c, A, "Schale", m, 300, 290, bis(c, Math.min(k.schale - 0.04, 0.14), f2s(9)), YEL, 9), k.pilz - 0.06);   // frueh, damit der Kreis vor dem Callout sauber steht und endet (ultra schnelle Stimme)
-  aCalloutF(c, A, "Schimmel", m, 70, 70, bis(c, k.pilz - 0.06, 0), 58, "#0E0D0C", true);
-  for (var i = 0; i < 2; i++) aRing(c, A, m, bis(c, k.rund - 0.04, 0.6) + i * 0.20, CREAM, 360, 0.55);   // hell: die Schale ist dunkel
-  var b = A.P("bakterien"), z = A.P("zone");
-  aPfeil(c, A, "weg", [b[0], b[1] + 120], [z[0] - 10, z[1] + 30], -0.35, bis(c, k.verschw - 0.10, f2s(14)), f2s(10), YEL, 10);   // gelb: auf der dunklen Schale
-  credits(c, ["p-schale.jpg"]);
+  ende(aKreis(c, A, "Schimmel", m, 78, 74, bis(c, k.pilz - 0.06, f2s(9)), YEL, 9), k.rund - 0.08);
+  for (var i = 0; i < 2; i++) { var r = aRing(c, A, m, bis(c, k.rund - 0.04, 0.6) + i * 0.20, CREAM, 420, 0.55); leuchten(r, CREAM, 26); if (i === 0) voxTag(r, "ringe", true); }   // hell auf der dunklen Zone, eingebauter Glow
+  var z = A.P("zone");
+  aPfeil(c, A, "weg", [70, 500], [z[0] - 30, z[1] + 40], -0.30, bis(c, k.verschw - 0.10, f2s(14)), f2s(10), YEL, 10);
+  credits(c, ["o-schale.png"]);
   var cam = kamera(c, 104); punchAt(cam, k.verschw - 0.02, 1.04);
   voxSauce(c, "archiv");
 };
-// ---------- 5 Fleming wird neugierig, nennt den Stoff Penicillin: der Schimmel gross, Fleming-Portrait ploppt, Fragezeichen, Jahr der Benennung ----------
+// ---------- 5 Fleming wird neugierig, nennt den Stoff Penicillin: Schimmel als Sticker, Fleming ploppt mit rotem "?", Kreis auf den Schimmel, 1929 als Serifenzahl ----------
 B.neugierig = function (c, k) {
   schichten(c, "neugierig");
-  var A = abz(c, "p-stern.jpg", 470, 760, 500, -2, 0.0, "slide", { von: "links" });
-  var F = kindBild(c, A, "f-fleming.png", [270, 430], 260, -5);
-  if (F) { popIn(F.l, 0.10, -6); ende(aChip(c, F, "?", [F.iw * 0.92, F.ih * 0.24], bis(c, Math.min(k.neugierig - 0.02, 0.16), f2s(5)), LRED, "#FFFFFF", 90, "slam", "slam", true), k.stoff - 0.06); }
-  aCalloutF(c, A, "Stoff", A.P("mitte"), 130, 130, bis(c, k.stoff - 0.04, 0), 50, "#0E0D0C");
-  aOdo(c, A, "1929", px(A, 0.70, 0.86), 72, bis(c, k.penicillin - 0.10, 0.45), 0.45, CREAM, "#151515");
-  credits(c, ["p-stern.jpg", "f-fleming.png"]);
+  var A = objekt(c, "o-pilz.png", 470, 790, 690, -2, 0.0, "slide", { von: "links" });
+  var F = kindObjekt(c, A, "f-fleming.png", [300, 470], 250, -5, 0.08);
+  vZahl(c, A, "?", S(A, [505, 440]), 160, bis(c, Math.min(k.neugierig - 0.02, 0.40), 0.1), { ohne: true, farbe: LRED, font: F_SERIF_B, cps: 25, rot: 8 });
+  ende(aKreis(c, A, "Stoff", A.P("mitte"), 230, 200, bis(c, k.stoff - 0.04, f2s(9)), YEL, 9), k.penicillin - 0.14);
+  vZahl(c, A, "1929", px(A, 0.70, 0.99), 120, bis(c, k.penicillin - 0.10, 0.4), { cps: 10, haupt: true });
+  credits(c, ["o-pilz.png", "f-fleming.png"]);
   kamera(c, 103);
   voxSauce(c, "archiv");
 };
@@ -120,76 +126,68 @@ B.folge = function (c, k) {
   kamera(c, 102);
   voxSauce(c, "grafik");
 };
-// ---------- 7 Kaum jemand interessiert sich, Fleming kann keine grossen Mengen herstellen: Fleming am Schreibtisch, Callout, Kulturflaschen ploppen, rotes Kreuz ----------
+// ---------- 7 Kaum jemand interessiert sich, Fleming kann keine grossen Mengen herstellen: Fleming am Schreibtisch, Callout, Zeitungsausschnitt "Aufsatz 1929" + Textmarker, Kulturflaschen ploppen, rotes Kreuz ----------
 B.kaum = function (c, k) {
   schichten(c, "kaum");
-  var A = abz(c, "p-portrait.jpg", 470, 720, 480, 2, 0.0, "pop", { prot: 4 });
+  var A = abz(c, "p-portrait.jpg", 470, 700, 500, 2, 0.0, "pop", { prot: 4 });
   aCalloutF(c, A, "Fleming", A.P("gesicht"), 120, 140, bis(c, k.kaum - 0.06, 0), 58, "#0E0D0C", true);
-  aChip(c, A, "AUFSATZ 1929", px(A, 0.50, 0.94), bis(c, k.interessiert + 0.10, f2s(9)), INK, "#FFFFFF", 40);
-  var K = kindBild(c, A, "p-kultur.jpg", [620, 960], 250, 6);
-  if (K) { popIn(K.l, bis(c, k.mengen - 0.30, f2s(9)), 8); aKreuz(c, K, "Mengen", [K.iw * 0.12, K.ih * 0.12, K.iw * 0.88, K.ih * 0.88], bis(c, k.herstellen - 0.02, f2s(9)), LRED); }
+  var T = vTipp(c, A, "AUFSATZ 1929", px(A, 0.50, 0.95), bis(c, k.interessiert + 0.06, 12 / 12), { cps: 12, size: 54, rot: -3, zeitung: true });
+  vMarker(c, T, Math.min(T.t.inPoint + f2s(3) + 12 / 12 + 0.12, k.mengen - 0.9), YEL);
+  var K = kindBild(c, A, "p-kultur.jpg", [700, 640], 240, 6);
+  if (K) { popIn(K.l, bis(c, k.mengen - 0.30, f2s(9)), 8); voxTag(K.l, "sticker"); aKreuz(c, K, "Mengen", [K.iw * 0.12, K.ih * 0.12, K.iw * 0.88, K.ih * 0.88], bis(c, k.herstellen - 0.02, f2s(9)), LRED); }
   credits(c, ["p-portrait.jpg", "p-kultur.jpg"]);
   kamera(c, 103);
   voxSauce(c, "archiv");
 };
-// ---------- 8 Zwoelf Jahre spaeter (1940) schaffen es zwei Forscher in Oxford: Gruppenfoto, Kreis Florey -> Kreis Chain ----------
+// ---------- 8 Zwoelf Jahre spaeter (1940) schaffen es zwei Forscher in Oxford: Gruppe als Sticker (Blitz), 1940 als Serifenzahl, Kreis Florey -> Kreis Chain ----------
 B.oxford = function (c, k) {
   schichten(c, "oxford", { ut: 52 });
-  var A = abz(c, "p-oxford.jpg", 470, 700, 600, -2, 0.0, "slide", { von: "rechts" });
+  var A = objekt(c, "o-oxford.png", 470, 720, 660, -2, 0.0, "pop", { prot: 0 });
+  aBlitzFx(A, 0.10);
+  vZahl(c, A, "1940", S(A, [700, 390]), 120, bis(c, k.zwoelf - 0.04, 0.4), { cps: 10, rot: 4 });
   var fl = A.P("florey"), ch = A.P("chain");
-  ende(aKreis(c, A, "Florey", fl, 110, 130, bis(c, k.jahre - 0.04, f2s(9)), MARK, 9, true), k.oxford - 0.04);   // schon auf "Jahre", sonst bleibt bei schneller Stimme keine Zeit vor Chain
-  aKreis(c, A, "Chain", ch, 110, 130, bis(c, k.oxford - 0.02, f2s(9)), MARK, 9);
-  // Namens-Chips Florey/Chain gestrichen (Szene nur ~2,5 s, sonst 4 Geraete in 2,5 s)
-  credits(c, ["p-oxford.jpg"]);
+  ende(aKreis(c, A, "Florey", fl, 70, 82, bis(c, k.forscher - 0.40, f2s(9)), MARK, 9, true), k.oxford - 0.04);
+  aKreis(c, A, "Chain", ch, 70, 82, bis(c, k.oxford - 0.02, f2s(9)), MARK, 9);
+  credits(c, ["o-oxford.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.forscher - 0.02, 1.04); voxTag(cam, "punch");
   voxSauce(c, "archiv");
 };
-// ---------- 9 Im Zweiten Weltkrieg rettet Penicillin verwundete Soldaten: echtes Kriegsplakat, Jahr, Bogen-Pfeil vom Wort Penicillin zum Verwundeten, Kreis ----------
+// ---------- 9 Im Zweiten Weltkrieg rettet Penicillin verwundete Soldaten: echtes Kriegsplakat, Penicillin-Flaeschchen ploppt (KI-Sticker), Bogen-Pfeil zum Verwundeten, Kreis ----------
 B.krieg = function (c, k) {
   schichten(c, "krieg");
-  var A = abz(c, "p-plakat.jpg", 470, 700, 520, -2, 0.0, "drop", { dy: 110, dur: 0.28 });
-  aChip(c, A, "1944", px(A, 0.86, 0.05), bis(c, k.weltkrieg - 0.04, f2s(9)), "#7A1E16", "#FFFFFF", 46);
-  var pe = A.P("penicillin"), so = A.P("soldat");
-  var pf = aPfeil(c, A, "rettet", [pe[0] - 120, pe[1] - 40], [so[0] + 40, so[1] + 70], 0.45, bis(c, k.rettet - 0.04, f2s(14)), f2s(14), INK, 10, true);
+  var A = abz(c, "p-plakat.jpg", 470, 690, 540, -2, 0.0, "drop", { dy: 110, dur: 0.28 });
+  var V = kindObjekt(c, A, "o-flaeschchen.png", [735, 870], 150, 7, bis(c, k.weltkrieg - 0.10, f2s(9)));
+  var so = A.P("soldat");
+  var pf = aPfeil(c, A, "rettet", S(A, [705, 745]), [so[0] + 50, so[1] + 60], 0.40, bis(c, k.rettet - 0.04, f2s(14)), f2s(14), YEL, 10, true);
   var kr = aKreis(c, A, "Soldat", so, 150, 110, bis(c, k.soldaten - 0.04, f2s(9)), YEL, 9);
   if (pf && kr) ende(pf, Math.max(pf.inPoint + 0.9, kr.inPoint - 0.04));
-  credits(c, ["p-plakat.jpg"]);
+  credits(c, ["p-plakat.jpg", "o-flaeschchen.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.soldaten - 0.02, 1.04);
   voxSauce(c, "archiv");
 };
-// ---------- 10 1945 Nobelpreis fuer Fleming, zusammen mit den beiden aus Oxford: Fleming gross mit Kreis, dann Florey und Chain ploppen dazu, gruene Haken, Punch ----------
+// ---------- 10 1945 Nobelpreis fuer Fleming, zusammen mit den beiden aus Oxford: Fleming-Sticker, "Stockholm" getippt, Medaille ploppt mit Glanz, Florey und Chain ploppen, gruene Haken ----------
 B.nobel = function (c, k) {
   schichten(c, "nobel", { ut: 52 });
-  var F = abz(c, "f-fleming.png", 470, 640, 360, 0, 0.0, "pop", { prot: -4 });
-  ende(aKreis(c, F, "Fleming", F.P("gesicht"), 300, 330, bis(c, Math.min(k.fleming - 0.04, 0.30), f2s(9)), MARK, 9, true), k.nobel - 0.06);
-  // Chip "STOCKHOLM" und Ringe gestrichen (ultra schnelle Stimme: Nobelpreis und "zusammen" liegen nur 0,4 s auseinander)
-  var Fl = kindBild(c, F, "f-florey.png", [230, 870], 200, -6), Ch = kindBild(c, F, "f-chain.png", [700, 870], 200, 6);
+  var F = objekt(c, "o-fleming.png", 470, 620, 520, 2, 0.0, "pop", { prot: -4 });
+  vTipp(c, F, "STOCKHOLM", px(F, 0.50, 0.99), bis(c, 0.30, 9 / 12), { cps: 12, size: 50, rot: 2 });
+  var M = kindObjekt(c, F, "f-medaille.png", [745, 560], 210, 8, bis(c, k.nobel - 0.06, f2s(9)), true); if (M) M.l.name = "Grafik Medaille";
+  if (M) glanz(M.l, Math.min(k.nobel + 0.30, k.zusammen - 0.30), 0.55, M.iw, M.ih);
   var tz = bis(c, k.zusammen - 0.04, f2s(9));
-  if (Fl) popIn(Fl.l, tz, -8); if (Ch) popIn(Ch.l, tz + 0.15, 8);
+  var Fl = kindObjekt(c, F, "f-florey.png", [270, 1110], 170, -6, tz), Ch = kindObjekt(c, F, "f-chain.png", [670, 1110], 170, 6, tz + 0.15);
   var th = bis(c, k.oxford - 0.04, f2s(6) + 0.2);
   if (Fl) aHaken(c, Fl, "Florey", Fl.P("gesicht"), 1.0, th, GRUEN); if (Ch) aHaken(c, Ch, "Chain", Ch.P("gesicht"), 1.0, th + 0.2, GRUEN);
-  credits(c, ["f-fleming.png", "f-florey.png"]);
+  credits(c, ["o-fleming.png", "f-florey.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.nobel - 0.02, 1.04);
   voxSauce(c, "archiv");
 };
-// ---------- 11 Haettest du die Schale weggeworfen? Die Schale, Fragezeichen, gestrichelte Wurfbahn nach unten ----------
-B.frage = function (c, k) {
-  schichten(c, "frage");
-  var A = abz(c, "p-schale.jpg", 470, 680, 560, -4, 0.0, "pop", { prot: 6 });
-  ende(aChip(c, A, "?", px(A, 0.86, 0.12), bis(c, Math.min(k.schale - 0.10, 0.20), f2s(5)), LRED, "#FFFFFF", 100, "slam", "slam", true), k.weg - 0.06);
-  var m = A.P("schimmel");
-  var tw = bis(c, k.weg - 0.20, 0.7); aBahn(c, A, "Wurf", [m[0] + 60, m[1] - 40], [A.iw * 0.92, A.ih * 0.92], -0.35, tw, tw + 0.6, YEL, 9);   // gelb: startet auf der dunklen Schale
-  credits(c, ["p-schale.jpg"]);
-  kamera(c, 103);
-  voxSauce(c, "archiv");
-};
-// ---------- 12 Schluss: Logo gross im Bleistiftkreis (930, Abstand), Folgen-Knopf mittig, "In der Bio" mit Schatten ----------
+// ---------- 11 Schluss: Logo gross im Bleistiftkreis (930, Abstand), Folgen-Knopf mittig, "In der Bio" getippt mit Schatten ----------
 B.outro = function (c, k) {
   schichten(c, "outro", { ut: 52 });
   var L = abz(c, "logo.png", 470, 600, 380, 0, 0.08, "pop", { fahrt: 103 }); voxTag(L.l, "logo", true);
   aKreis(c, L, "Logo", L.P("mitte"), 930, 930, 0.30, HELL ? INK : CREAM, 7);
   followBtn(c, 540, 1000, k.allgemein - 0.06, k.allgemein + 0.80, 1.2);
-  var bio = txt(c, "In der Bio", F_SERIF_BI, 84, HELL ? INK : CREAM, [540, 1200]); bio.name = "Text In der Bio"; if (!HELL) schatten(bio); popIn(bio, k.bio - 0.06);
+  var bio = txt(c, "In der Bio", F_SERIF_BI, 84, HELL ? INK : CREAM, [540, 1200]); bio.name = "Text In der Bio"; if (!HELL) schatten(bio);
+  tippAusdruck(bio, k.bio - 0.30, 12);
   credits(c, ["logo.png"]);
   camRig(c, 540, 900, { punchIn: false, s0: 100, s1: 102, punchOut: false });
   voxSauce(c, "grafik");

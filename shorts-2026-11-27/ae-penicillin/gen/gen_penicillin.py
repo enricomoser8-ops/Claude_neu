@@ -32,7 +32,7 @@ f = find
 C = findC
 J1928 = ['neunzehnhundertachtundzwanzig', '1928', '1928.']; J1945 = ['Neunzehnhundertfünfundvierzig', 'neunzehnhundertfünfundvierzig', '1945']
 i_london = C('London'); i_alex = C('Alexander'); i_auf = C('Auf'); i_auf2 = C('Auf', i_auf + 1); i_und = C('Und', i_auf2); i_fl = C('Fleming', i_und)
-i_folge = C('Folge'); i_doch = C(['Doch', 'doch']); i_erst = C('Erst'); i_im = C('Im', i_erst); i_nob = C(J1945, i_im); i_frage = C('Hättest'); i_du = C('Du', i_frage)
+i_folge = C('Folge'); i_doch = C(['Doch', 'doch']); i_erst = C('Erst'); i_im = C('Im', i_erst); i_nob = C(J1945, i_im); i_du = C('Du', i_nob)
 sc('hook', 0, forscher=f('Forscher'), labor=f('Labor'), nobel=f('Nobelpreis'))
 sc('london', i_london, sept=f('September'), jahr=f(J1928))
 sc('labor', i_alex, fleming=f('Fleming', i_alex), urlaub=f('Urlaub'), zurueck=f('zurück'), tisch=f('Tisch'), schalen=f('Glasschalen'), bakterien=f('Bakterien'))
@@ -43,7 +43,6 @@ sc('kaum', i_doch, kaum=f('kaum'), interessiert=f('interessiert'), mengen=f('Men
 sc('oxford', i_erst, zwoelf=f(['zwölf', '12'], i_erst), jahre=f('Jahre', i_erst), forscher=f('Forscher', i_erst), oxford=f('Oxford', i_erst))
 sc('krieg', i_im, weltkrieg=f('Weltkrieg'), rettet=f('rettet'), soldaten=f('Soldaten'))
 sc('nobel', i_nob, fleming=f('Fleming', i_nob), nobel=f('Nobelpreis', i_nob), zusammen=f('zusammen', i_nob), oxford=f('Oxford', i_nob))
-sc('frage', i_frage, schale=f('Schale', i_frage), weg=f('weggeworfen'))
 sc('outro', i_du, allgemein=f('Allgemeinwissen'), bio=f('Bio'), folgen=f('Folgen', f('Bio')))
 SIDS = [x[0] for x in S]
 
@@ -74,7 +73,7 @@ MODE['outro'] = 'schwarz'   # Schluss wie bei Apollo dunkel (Logo-Kreis + "In de
 THEMEN = {'hook': ['labor', 'schale', 'portrait'], 'london': ['hospital', 'fleming'], 'labor': ['schale', 'stern', 'portrait'],
           'schale': ['pilz', 'stern', 'labor'], 'neugierig': ['schale', 'pilz', 'fleming'], 'folge': ['flaschen', 'kultur', 'schale'],
           'kaum': ['labor', 'stern', 'pilz'], 'oxford': ['gruppe', 'flaschen', 'kultur'], 'krieg': ['flaschen', 'kultur', 'oxford'],
-          'nobel': ['fleming', 'oxford', 'portrait'], 'frage': ['labor', 'stern', 'pilz'], 'outro': ['schale', 'fleming', 'plakat']}
+          'nobel': ['fleming', 'oxford', 'portrait'], 'outro': ['schale', 'fleming', 'plakat']}
 TINT = {'schwarz': ('#111111', '#615E59'), 'weiss': ('#A9A6A0', '#F4F1EA')}
 LAGEN = [   # (x, y, Breite, Drehung) in Bildschirm-Koordinaten; bewusst ueber den Rand angeschnitten
     [(250, 330, 1050, -14), (840, 1080, 1000, 11), (330, 1700, 1100, -5)],

@@ -1,0 +1,50 @@
+[
+ {
+  "art": "replace",
+  "skript": "Labor nicht",
+  "gesprochen": "Labornlicht",
+  "zeit": 1.02
+ },
+ {
+  "art": "replace",
+  "skript": "neunzehnhundertachtundzwanzig.",
+  "gesprochen": "1928.",
+  "zeit": 5.24
+ },
+ {
+  "art": "replace",
+  "skript": "Fleming",
+  "gesprochen": "Flemming",
+  "zeit": 7.38
+ },
+ {
+  "art": "replace",
+  "skript": "Fleming",
+  "gesprochen": "Flemming",
+  "zeit": 17.74
+ },
+ {
+  "art": "replace",
+  "skript": "Fleming",
+  "gesprochen": "Flemming",
+  "zeit": 25.08
+ },
+ {
+  "art": "replace",
+  "skript": "Neunzehnhundertfünfundvierzig",
+  "gesprochen": "1945",
+  "zeit": 35.04
+ },
+ {
+  "art": "replace",
+  "skript": "Fleming",
+  "gesprochen": "Flemming",
+  "zeit": 36.48
+ },
+ {
+  "art": "delete",
+  "skript": "Hättest du die Schale einfach weggeworfen?",
+  "gesprochen": "",
+  "zeit": 39.8
+ }
+]

@@ -119,3 +119,11 @@ python3 ton/mix_penicillin.py          # NUR mit echter Stimme -> audio/penicill
   1. `node gen/aemock.js --render out/anz.json 1.0,4.6,...`
   2. `python3 gen/vorschau_render.py out/anz.json out/v 0.5`
 - Kontaktbogen: `out/vorschau_v1.jpg` (Platzhalterzeiten)
+
+## Runde 28.11. (enno: Text im Vox-Stil, Tastatur-SFX, Sticker-Objekte, Plugins)
+- Szene `frage` gestrichen (Satz faellt weg), 11 Szenen, 44,64 s.
+- Sticker: `python3 -I gen/freistellen_penicillin.py` (rembg) -> `archiv/o-*.png` + Bildpunkte in `data/bilder.json` + `archiv/credits.json`. NACH `gen/bilder_penicillin.py` laufen lassen (das schreibt bilder.json neu).
+  o-fleming, o-schale, o-pilz, o-oxford = echte Fotos (Wellcome/LOC); o-flaeschchen = KI-Bild (ElevenLabs seedream-5.5, 98 Credits).
+- Text: `vTipp` / `vZahl` / `vMarker` in `jsx/penicillin_lib.jsx`; Kommentar `TIPP:<t0>:<cps>` -> `ton/events_penicillin.js` setzt je sichtbarem Buchstaben einen Anschlag (ennos typing.wav).
+- Ablauf: `python3 gen/gen_penicillin.py && python3 gen/gen_penicillin.py --cloud && node ton/events_penicillin.js && python3 -I ton/sfx_penicillin.py && python3 ton/music_penicillin.py && python3 ton/mix_penicillin.py && node gen/aemock.js` (aemock zuletzt: TIPPTON prueft die Anschlaege in ton/sfx_events.json).
+- Vorschau: `out/vorschau_v2.jpg`.

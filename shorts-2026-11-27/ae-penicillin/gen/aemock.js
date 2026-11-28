@@ -75,6 +75,9 @@ const FXP = {
 };
 // Hinweis: In AE heisst "Stretch Map to Fit" beim Compound Blur "If Layer Sizes Differ" (Checkbox "Stretch Map to Fit")
 FXP['ADBE Compound Blur'].push('Stretch Map to Fit');
+// 28.11. (enno: Plugins nutzen): Glanz auf der Medaille, Leuchten am Schimmelring (Namen wie AE 2023, Englisch)
+FXP['CC Light Sweep'] = ['Center', 'Direction', 'Shape', 'Width', 'Sweep Intensity', 'Edge Intensity', 'Edge Thickness', 'Light Color', 'Light Reception'];
+FXP['ADBE Glo2'] = ['Glow Based On', 'Glow Threshold', 'Glow Radius', 'Glow Intensity', 'Composite Original', 'Glow Operation', 'Glow Colors', 'Color Looping', 'Color Loops', 'Color Phase', 'A & B Midpoint', 'Color A', 'Color B', 'Glow Dimensions'];
 
 // ---------- Bildgroessen + Alpha-Rahmen (sichtbarer Bereich der Freisteller) ----------
 let IMG = {};
@@ -196,6 +199,7 @@ function charW(ch, font) {
   else if (/[a-zäöüß]/.test(ch)) w = /[mw]/.test(ch) ? 0.82 : (/[iljtf]/.test(ch) ? 0.32 : 0.53);
   else w = 0.6;
   if (bold) w *= 1.05;
+  if (/Courier/.test(font)) w = 0.6;   // 28.11.: Courier ist Monospace (600/1000 em je Zeichen, auch fett)
   return w;
 }
 function textBox(doc, n) {
@@ -657,9 +661,34 @@ out.TEXT = [];
   if (master) for (const L of master.layers) if (L.kind === 'text' && !frei(L)) out.TEXT.push('TEXT Master: zusaetzliche Textebene "' + L.name + '"');
   if (process.argv.includes('--text')) tab.forEach(t => console.log('  ' + t));
 }
+// ---------- TIPPTON (28.11., enno: "wenn Text kommt, immer mit dem Tastatur-Soundeffekt"): jeder Text in einer Szene (ohne Untertitel,
+// Bildquelle, Folgen-Knopf) wird getippt (Kommentar TIPP:<t0>:<cps>) und JEDER sichtbare Buchstabe hat in ton/sfx_events.json einen
+// Tastenanschlag (enno:typing.wav) auf genau seinem sichtbaren Frame (Master: Posterize 12). Ohne sfx_events.json: Hinweis statt Pruefung.
+out.TIPPTON = [];
+{
+  const SFXJ = path.join(ROOT, 'ton', 'sfx_events.json');
+  let hits = null; try { hits = JSON.parse(fs.readFileSync(SFXJ, 'utf8')).alle_anschlaege.filter(a => /typing/.test(a.src)).map(a => Math.round(a.t * F)); } catch (e) {}
+  const fS = (t) => Math.ceil(Math.ceil(t * 12 - 1e-6) * F / 12 - 1e-6);
+  let nT = 0, nA = 0;
+  for (const sc of scenes) {
+    const nm = sc.c.name.replace(/^penicillin \d+ /, '');
+    for (const L of sc.c.layers) {
+      if (L.kind !== 'text' || !L.enabled || /^(FIX |UT )/.test(L.name)) continue;
+      nT++;
+      const m = /(^|;)TIPP:([-\d.]+):([\d.]+)/.exec(L.comment || '');
+      if (!m) { out.TIPPTON.push('TIPPTON ' + nm + ': Text "' + L._doc().text + '" wird nicht getippt (kein TIPP-Kommentar)'); continue; }
+      if (!/\(time - [-\d.]+\) \* [\d.]+/.test(L._tdoc.expression || '')) { out.TIPPTON.push('TIPPTON ' + nm + ': "' + L.name + '" hat TIPP, aber keinen Tipp-Ausdruck'); continue; }
+      if (!hits) continue;
+      const t0 = +m[2], cps = +m[3], s = String(L._doc().text); let prev = -1, fehl = [];
+      for (let i = 1; i <= s.length; i++) { if (s[i - 1] === ' ') continue; const f = fS(sc.start + t0 + i / cps - 1e-4); if (f === prev) continue; prev = f; nA++; if (!hits.some(h => Math.abs(h - f) <= 0)) fehl.push(s[i - 1] + '@' + f); }
+      if (fehl.length) out.TIPPTON.push('TIPPTON ' + nm + ': "' + s + '" ' + fehl.length + ' Buchstaben ohne Tastenanschlag (' + fehl.slice(0, 6).join(', ') + ')');
+    }
+  }
+  global.__TIPP = hits ? nT + ' Texte, ' + nA + ' Anschlaege geprueft' : nT + ' Texte (ton/sfx_events.json fehlt: Anschlaege ungeprueft)';
+}
 for (const c of COMPS) if (Math.abs(c.frameRate - 25) > 1e-6) out.FPS.push('FPS ' + c.name + ': ' + c.frameRate + ' statt 25');
-const nGeo = out.SAFE.length + out.PFEIL.length + out.VIELFALT.length + out.TEXT.length + out.FOTO.length + out.VOX.length + out.GRUND.length + out.STIL.length + out.LEISTUNG.length + out.STRICH.length + out.LEISTE.length + out.FARBE.length + out.FPS.length + out.BLASS.length + out.SCHWENK.length + out.KLEIN.length + out.UTNAH.length + out.UNSCHAERFE.length + out.HOCHSKALIERT.length + out.RAND.length + out.LEER.length + out.LOGO.length + out.UT.length + out.KOLLISION.length;
-console.log('Geometrie (' + scenes.length + ' Szenen): ' + out.SAFE.length + ' SAFE | ' + out.PFEIL.length + ' PFEIL (' + global.__NPFEIL + ' Pfeile geprueft) | VIELFALT ' + (out.VIELFALT.length ? out.VIELFALT.length + ' Probleme' : 'ok (' + global.__ARTEN.length + ' Geraetearten: ' + global.__ARTEN.join(', ') + ')') + ' | ' + out.TEXT.length + ' TEXT | ' + out.FOTO.length + ' FOTO | ' + out.VOX.length + ' VOX | ' + out.GRUND.length + ' GRUND | ' + out.STIL.length + ' STIL | ' + out.LEISTUNG.length + ' LEISTUNG | ' + out.STRICH.length + ' STRICH | ' + out.LEISTE.length + ' LEISTE | ' + out.FARBE.length + ' FARBE | ' + out.FPS.length + ' FPS | ' + out.RAND.length + ' RAND | ' + out.LEER.length + ' LEER | ' + out.KLEIN.length + ' KLEIN | ' + out.LOGO.length + ' LOGO | ' + out.UT.length + ' UT | ' + out.UTNAH.length + ' UTNAH | ' + out.SCHWENK.length + ' SCHWENK | ' + out.BLASS.length + ' BLASS | ' + out.KOLLISION.length + ' KOLLISION | ' + out.UNSCHAERFE.length + ' UNSCHAERFE | ' + out.HOCHSKALIERT.length + ' HOCHSKALIERT');
+const nGeo = out.TIPPTON.length + out.SAFE.length + out.PFEIL.length + out.VIELFALT.length + out.TEXT.length + out.FOTO.length + out.VOX.length + out.GRUND.length + out.STIL.length + out.LEISTUNG.length + out.STRICH.length + out.LEISTE.length + out.FARBE.length + out.FPS.length + out.BLASS.length + out.SCHWENK.length + out.KLEIN.length + out.UTNAH.length + out.UNSCHAERFE.length + out.HOCHSKALIERT.length + out.RAND.length + out.LEER.length + out.LOGO.length + out.UT.length + out.KOLLISION.length;
+console.log('Geometrie (' + scenes.length + ' Szenen): ' + out.TIPPTON.length + ' TIPPTON (' + global.__TIPP + ') | ' + out.SAFE.length + ' SAFE | ' + out.PFEIL.length + ' PFEIL (' + global.__NPFEIL + ' Pfeile geprueft) | VIELFALT ' + (out.VIELFALT.length ? out.VIELFALT.length + ' Probleme' : 'ok (' + global.__ARTEN.length + ' Geraetearten: ' + global.__ARTEN.join(', ') + ')') + ' | ' + out.TEXT.length + ' TEXT | ' + out.FOTO.length + ' FOTO | ' + out.VOX.length + ' VOX | ' + out.GRUND.length + ' GRUND | ' + out.STIL.length + ' STIL | ' + out.LEISTUNG.length + ' LEISTUNG | ' + out.STRICH.length + ' STRICH | ' + out.LEISTE.length + ' LEISTE | ' + out.FARBE.length + ' FARBE | ' + out.FPS.length + ' FPS | ' + out.RAND.length + ' RAND | ' + out.LEER.length + ' LEER | ' + out.KLEIN.length + ' KLEIN | ' + out.LOGO.length + ' LOGO | ' + out.UT.length + ' UT | ' + out.UTNAH.length + ' UTNAH | ' + out.SCHWENK.length + ' SCHWENK | ' + out.BLASS.length + ' BLASS | ' + out.KOLLISION.length + ' KOLLISION | ' + out.UNSCHAERFE.length + ' UNSCHAERFE | ' + out.HOCHSKALIERT.length + ' HOCHSKALIERT');
 for (const k in out) out[k].forEach(s => console.log('  ' + s));
 if (process.argv.includes('--dump')) {   // --dump <szene> <sekunde Master>: alle Ebenen-Rahmen zu dieser Zeit
   const i = process.argv.indexOf('--dump'), sid = process.argv[i + 1], tt = parseFloat(process.argv[i + 2]);

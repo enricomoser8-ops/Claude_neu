@@ -5,7 +5,7 @@ var __r = (function () {
 // erzeugt von gen/gen_penicillin.py, nicht von Hand aendern. Lauf ueber die Bridge: node edit-tools\ae.mjs <diese Datei> 900000
 var BASE = "C:/Users/Enrico/Claude/Podcast-Shorts/tage/2026-11-27/ae-penicillin/";
 var FPS = 25, W = 1080, H = 1920;
-var D = {"title":"Short 27.11. Penicillin (penicillin)","key":"penicillin","end":38.16,"scenes":[{"id":"hook","start":0.0,"end":3.56,"dur":3.56,"k":{"forscher":0.325,"labor":1.032,"nobel":3.246}},{"id":"london","start":3.56,"end":5.12,"dur":1.56,"k":{"sept":0.372,"jahr":0.762}},{"id":"labor","start":5.12,"end":10.2,"dur":5.08,"k":{"fleming":0.534,"urlaub":1.446,"zurueck":1.743,"tisch":3.157,"schalen":4.162,"bakterien":4.756}},{"id":"schale","start":10.2,"end":14.08,"dur":3.88,"k":{"schale":0.568,"pilz":1.275,"rund":1.869,"verschw":3.581}},{"id":"neugierig","start":14.08,"end":17.0,"dur":2.92,"k":{"neugierig":0.592,"stoff":1.187,"penicillin":2.509}},{"id":"folge","start":17.0,"end":18.2,"dur":1.2,"k":{"schlauer":0.573}},{"id":"kaum","start":18.2,"end":22.4,"dur":4.2,"k":{"kaum":0.285,"interessiert":0.787,"mengen":3.595,"herstellen":3.892}},{"id":"oxford","start":22.4,"end":24.92,"dur":2.52,"k":{"zwoelf":0.286,"jahre":0.491,"forscher":1.793,"oxford":2.295}},{"id":"krieg","start":24.92,"end":27.88,"dur":2.96,"k":{"weltkrieg":0.574,"rettet":0.872,"soldaten":2.634}},{"id":"nobel","start":27.88,"end":31.52,"dur":3.64,"k":{"fleming":1.211,"nobel":1.714,"zusammen":2.103,"oxford":3.405}},{"id":"frage","start":31.52,"end":33.28,"dur":1.76,"k":{"schale":0.769,"weg":1.363}},{"id":"outro","start":33.28,"end":38.16,"dur":4.88,"k":{"allgemein":0.7,"bio":2.073,"folgen":3.077}}],"words":[{"w":"Ein","s":0.12,"e2":0.325},{"w":"Forscher","s":0.325,"e2":0.622},{"w":"räumt","s":0.622,"e2":0.827},{"w":"sein","s":0.827,"e2":1.032},{"w":"Labor","s":1.032,"e2":1.329},{"w":"nicht","s":1.329,"e2":1.534},{"w":"auf","s":1.534,"e2":1.739},{"w":"Und","s":1.739,"e2":1.944},{"w":"bekommt","s":1.944,"e2":2.241},{"w":"dafür","s":2.241,"e2":2.539},{"w":"am","s":2.539,"e2":2.744},{"w":"Ende","s":2.744,"e2":3.041},{"w":"den","s":3.041,"e2":3.246},{"w":"Nobelpreis","s":3.246,"e2":3.635},{"w":"London","s":3.635,"e2":3.932},{"w":"September","s":3.932,"e2":4.322},{"w":"neunzehnhundertachtundzwanzig","s":4.322,"e2":5.172},{"w":"Alexander","s":5.172,"e2":5.654},{"w":"Fleming","s":5.654,"e2":5.951},{"w":"kommt","s":5.951,"e2":6.156},{"w":"aus","s":6.156,"e2":6.361},{"w":"dem","s":6.361,"e2":6.566},{"w":"Urlaub","s":6.566,"e2":6.863},{"w":"zurück","s":6.863,"e2":7.16},{"w":"in","s":7.16,"e2":7.365},{"w":"sein","s":7.365,"e2":7.57},{"w":"Labor","s":7.57,"e2":7.868},{"w":"Auf","s":7.868,"e2":8.073},{"w":"dem","s":8.073,"e2":8.277},{"w":"Tisch","s":8.277,"e2":8.482},{"w":"stehen","s":8.482,"e2":8.78},{"w":"noch","s":8.78,"e2":8.985},{"w":"alte","s":8.985,"e2":9.282},{"w":"Glasschalen","s":9.282,"e2":9.671},{"w":"mit","s":9.671,"e2":9.876},{"w":"Bakterien","s":9.876,"e2":10.266},{"w":"Auf","s":10.266,"e2":10.471},{"w":"einer","s":10.471,"e2":10.768},{"w":"Schale","s":10.768,"e2":11.065},{"w":"wächst","s":11.065,"e2":11.27},{"w":"ein","s":11.27,"e2":11.475},{"w":"Schimmelpilz","s":11.475,"e2":11.864},{"w":"Und","s":11.864,"e2":12.069},{"w":"rund","s":12.069,"e2":12.274},{"w":"um","s":12.274,"e2":12.479},{"w":"den","s":12.479,"e2":12.684},{"w":"Schimmel","s":12.684,"e2":12.981},{"w":"sind","s":12.981,"e2":13.186},{"w":"die","s":13.186,"e2":13.391},{"w":"Bakterien","s":13.391,"e2":13.781},{"w":"verschwunden","s":13.781,"e2":14.17},{"w":"Fleming","s":14.17,"e2":14.467},{"w":"wird","s":14.467,"e2":14.672},{"w":"neugierig","s":14.672,"e2":15.062},{"w":"Den","s":15.062,"e2":15.267},{"w":"Stoff","s":15.267,"e2":15.472},{"w":"aus","s":15.472,"e2":15.677},{"w":"dem","s":15.677,"e2":15.882},{"w":"Schimmel","s":15.882,"e2":16.179},{"w":"nennt","s":16.179,"e2":16.384},{"w":"er","s":16.384,"e2":16.589},{"w":"Penicillin","s":16.589,"e2":17.07},{"w":"Folge","s":17.07,"e2":17.368},{"w":"um","s":17.368,"e2":17.573},{"w":"schlauer","s":17.573,"e2":17.777},{"w":"zu","s":17.777,"e2":17.982},{"w":"werden","s":17.982,"e2":18.28},{"w":"Doch","s":18.28,"e2":18.485},{"w":"kaum","s":18.485,"e2":18.69},{"w":"jemand","s":18.69,"e2":18.987},{"w":"interessiert","s":18.987,"e2":19.468},{"w":"sich","s":19.468,"e2":19.673},{"w":"dafür","s":19.673,"e2":19.971},{"w":"Denn","s":19.971,"e2":20.176},{"w":"Fleming","s":20.176,"e2":20.473},{"w":"kann","s":20.473,"e2":20.678},{"w":"den","s":20.678,"e2":20.883},{"w":"Stoff","s":20.883,"e2":21.088},{"w":"nicht","s":21.088,"e2":21.293},{"w":"in","s":21.293,"e2":21.498},{"w":"großen","s":21.498,"e2":21.795},{"w":"Mengen","s":21.795,"e2":22.092},{"w":"herstellen","s":22.092,"e2":22.481},{"w":"Erst","s":22.481,"e2":22.686},{"w":"zwölf","s":22.686,"e2":22.891},{"w":"Jahre","s":22.891,"e2":23.189},{"w":"später","s":23.189,"e2":23.486},{"w":"schaffen","s":23.486,"e2":23.783},{"w":"das","s":23.783,"e2":23.988},{"w":"zwei","s":23.988,"e2":24.193},{"w":"Forscher","s":24.193,"e2":24.49},{"w":"in","s":24.49,"e2":24.695},{"w":"Oxford","s":24.695,"e2":24.992},{"w":"Im","s":24.992,"e2":25.197},{"w":"Zweiten","s":25.197,"e2":25.494},{"w":"Weltkrieg","s":25.494,"e2":25.792},{"w":"rettet","s":25.792,"e2":26.089},{"w":"Penicillin","s":26.089,"e2":26.57},{"w":"dann","s":26.57,"e2":26.775},{"w":"viele","s":26.775,"e2":27.073},{"w":"verwundete","s":27.073,"e2":27.554},{"w":"Soldaten","s":27.554,"e2":27.944},{"w":"Neunzehnhundertfünfundvierzig","s":27.944,"e2":28.794},{"w":"bekommt","s":28.794,"e2":29.091},{"w":"Fleming","s":29.091,"e2":29.389},{"w":"den","s":29.389,"e2":29.594},{"w":"Nobelpreis","s":29.594,"e2":29.983},{"w":"zusammen","s":29.983,"e2":30.372},{"w":"mit","s":30.372,"e2":30.577},{"w":"den","s":30.577,"e2":30.782},{"w":"beiden","s":30.782,"e2":31.08},{"w":"aus","s":31.08,"e2":31.285},{"w":"Oxford","s":31.285,"e2":31.582},{"w":"Hättest","s":31.582,"e2":31.879},{"w":"du","s":31.879,"e2":32.084},{"w":"die","s":32.084,"e2":32.289},{"w":"Schale","s":32.289,"e2":32.586},{"w":"einfach","s":32.586,"e2":32.883},{"w":"weggeworfen","s":32.883,"e2":33.365},{"w":"Du","s":33.365,"e2":33.57},{"w":"willst","s":33.57,"e2":33.775},{"w":"dein","s":33.775,"e2":33.98},{"w":"Allgemeinwissen","s":33.98,"e2":34.554},{"w":"verbessern","s":34.554,"e2":34.943},{"w":"In","s":34.943,"e2":35.148},{"w":"der","s":35.148,"e2":35.353},{"w":"Bio","s":35.353,"e2":35.558},{"w":"findest","s":35.558,"e2":35.855},{"w":"du","s":35.855,"e2":36.06},{"w":"ganze","s":36.06,"e2":36.357},{"w":"Folgen","s":36.357,"e2":36.655},{"w":"von","s":36.655,"e2":36.859},{"w":"uns","s":36.859,"e2":37.244}],"schicht":{"hook":{"mode":"schwarz","tint":["#111111","#615E59"],"grund":"archiv/b-schwarz.jpg","grunge":"archiv/t-grunge-hell.jpg","ebenen":[{"rel":"archiv/g-labor.png","x":250,"y":330,"w":1050,"rot":-14,"dx":-29.7,"dy":-40.0,"drot":0.48,"op":100},{"rel":"archiv/g-schale.png","x":840,"y":1080,"w":1000,"rot":11,"dx":75.5,"dy":-20.9,"drot":-0.73,"op":94},{"rel":"archiv/g-portrait.png","x":330,"y":1700,"w":966,"rot":-5,"dx":97.9,"dy":42.6,"drot":0.78,"op":88}]},"london":{"mode":"schwarz","tint":["#111111","#615E59"],"grund":"archiv/b-schwarz.jpg","grunge":"archiv/t-grunge-hell.jpg","ebenen":[{"rel":"archiv/g-hospital.png","x":820,"y":300,"w":1100,"rot":9,"dx":-10.9,"dy":18.9,"drot":-0.31,"op":100},{"rel":"archiv/g-fleming.png","x":220,"y":980,"w":1000,"rot":-16,"dx":13.6,"dy":-31.5,"drot":-0.76,"op":94}]},"labor":{"mode":"weiss","tint":["#A9A6A0","#F4F1EA"],"grund":"archiv/b-weiss.jpg","grunge":"archiv/t-grunge-dunkel.jpg","ebenen":[{"rel":"archiv/g-schale.png","x":380,"y":420,"w":1060,"rot":6,"dx":60.0,"dy":-38.2,"drot":-0.02,"op":100},{"rel":"archiv/g-stern.png","x":880,"y":1250,"w":950,"rot":-18,"dx":100.7,"dy":48.4,"drot":1.0,"op":94},{"rel":"archiv/g-portrait.png","x":120,"y":1650,"w":966,"rot":12,"dx":-136.7,"dy":-67.5,"drot":-1.01,"op":88}]},"schale":{"mode":"weiss","tint":["#A9A6A0","#F4F1EA"],"grund":"archiv/b-weiss.jpg","grunge":"archiv/t-grunge-dunkel.jpg","ebenen":[{"rel":"archiv/g-pilz.png","x":250,"y":330,"w":1050,"rot":-14,"dx":28.7,"dy":-46.1,"drot":0.66,"op":100},{"rel":"archiv/g-stern.png","x":840,"y":1080,"w":1000,"rot":11,"dx":-5.3,"dy":-85.2,"drot":0.38,"op":94},{"rel":"archiv/g-labor.png","x":330,"y":1700,"w":1060,"rot":-5,"dx":116.3,"dy":-5.4,"drot":-1.17,"op":88}]},"neugierig":{"mode":"schwarz","tint":["#111111","#615E59"],"grund":"archiv/b-schwarz.jpg","grunge":"archiv/t-grunge-hell.jpg","ebenen":[{"rel":"archiv/g-schale.png","x":820,"y":300,"w":1060,"rot":9,"dx":40.4,"dy":-6.5,"drot":0.34,"op":100},{"rel":"archiv/g-pilz.png","x":220,"y":980,"w":1000,"rot":-16,"dx":-1.2,"dy":64.2,"drot":0.27,"op":94},{"rel":"archiv/g-fleming.png","x":700,"y":1680,"w":1150,"rot":6,"dx":-45.9,"dy":74.6,"drot":0.36,"op":88}]},"folge":{"mode":"schwarz","tint":["#111111","#615E59"],"grund":"archiv/b-schwarz.jpg","grunge":"archiv/t-grunge-hell.jpg","ebenen":[{"rel":"archiv/g-flaschen.png","x":380,"y":420,"w":1150,"rot":6,"dx":-4.8,"dy":-16.1,"drot":0.06,"op":100},{"rel":"archiv/g-kultur.png","x":880,"y":1250,"w":950,"rot":-18,"dx":21.5,"dy":15.3,"drot":-0.26,"op":94},{"rel":"archiv/g-schale.png","x":120,"y":1650,"w":1000,"rot":12,"dx":-11.6,"dy":34.1,"drot":0.6,"op":88}]},"kaum":{"mode":"weiss","tint":["#A9A6A0","#F4F1EA"],"grund":"archiv/b-weiss.jpg","grunge":"archiv/t-grunge-dunkel.jpg","ebenen":[{"rel":"archiv/g-labor.png","x":250,"y":330,"w":1050,"rot":-14,"dx":53.4,"dy":-24.6,"drot":0.66,"op":100},{"rel":"archiv/g-stern.png","x":840,"y":1080,"w":1000,"rot":11,"dx":-90.7,"dy":-17.6,"drot":-0.79,"op":94},{"rel":"archiv/g-pilz.png","x":330,"y":1700,"w":1100,"rot":-5,"dx":-33.2,"dy":-121.5,"drot":-0.56,"op":88}]},"oxford":{"mode":"weiss","tint":["#A9A6A0","#F4F1EA"],"grund":"archiv/b-weiss.jpg","grunge":"archiv/t-grunge-dunkel.jpg","ebenen":[{"rel":"archiv/g-gruppe.png","x":820,"y":300,"w":1100,"rot":9,"dx":35.3,"dy":-0.6,"drot":-0.79,"op":100},{"rel":"archiv/g-flaschen.png","x":220,"y":980,"w":1000,"rot":-16,"dx":54.3,"dy":-11.0,"drot":-1.16,"op":94},{"rel":"archiv/g-kultur.png","x":700,"y":1680,"w":1060,"rot":6,"dx":14.0,"dy":-74.3,"drot":-0.37,"op":88}]},"krieg":{"mode":"schwarz","tint":["#111111","#615E59"],"grund":"archiv/b-schwarz.jpg","grunge":"archiv/t-grunge-hell.jpg","ebenen":[{"rel":"archiv/g-flaschen.png","x":380,"y":420,"w":1150,"rot":6,"dx":-37.0,"dy":-18.6,"drot":-0.2,"op":100},{"rel":"archiv/g-kultur.png","x":880,"y":1250,"w":950,"rot":-18,"dx":-23.2,"dy":60.9,"drot":-0.15,"op":94},{"rel":"archiv/g-oxford.png","x":120,"y":1650,"w":1000,"rot":12,"dx":35.7,"dy":-81.3,"drot":-0.35,"op":88}]},"nobel":{"mode":"schwarz","tint":["#111111","#615E59"],"grund":"archiv/b-schwarz.jpg","grunge":"archiv/t-grunge-hell.jpg","ebenen":[{"rel":"archiv/g-fleming.png","x":250,"y":330,"w":1050,"rot":-14,"dx":-32.7,"dy":39.1,"drot":0.68,"op":100},{"rel":"archiv/g-oxford.png","x":840,"y":1080,"w":1000,"rot":11,"dx":35.1,"dy":72.0,"drot":-0.34,"op":94},{"rel":"archiv/g-portrait.png","x":330,"y":1700,"w":966,"rot":-5,"dx":-108.6,"dy":-11.3,"drot":0.04,"op":88}]},"frage":{"mode":"weiss","tint":["#A9A6A0","#F4F1EA"],"grund":"archiv/b-weiss.jpg","grunge":"archiv/t-grunge-dunkel.jpg","ebenen":[{"rel":"archiv/g-labor.png","x":820,"y":300,"w":1060,"rot":9,"dx":11.9,"dy":21.6,"drot":0.63,"op":100},{"rel":"archiv/g-stern.png","x":220,"y":980,"w":1000,"rot":-16,"dx":-38.6,"dy":2.6,"drot":-0.98,"op":94},{"rel":"archiv/g-pilz.png","x":700,"y":1680,"w":1150,"rot":6,"dx":-27.8,"dy":44.9,"drot":-1.06,"op":88}]},"outro":{"mode":"schwarz","tint":["#111111","#615E59"],"grund":"archiv/b-schwarz.jpg","grunge":"archiv/t-grunge-hell.jpg","ebenen":[{"rel":"archiv/g-schale.png","x":380,"y":420,"w":1060,"rot":6,"dx":-37.9,"dy":56.8,"drot":-0.93,"op":100},{"rel":"archiv/g-fleming.png","x":880,"y":1250,"w":950,"rot":-18,"dx":-2.9,"dy":107.3,"drot":0.13,"op":94},{"rel":"archiv/g-plakat.png","x":120,"y":1650,"w":1000,"rot":12,"dx":-54.3,"dy":-136.0,"drot":-0.48,"op":88}]}},"bilder":{"p-fleming.jpg":{"size":[856,1029],"pts":{"gesicht":[329.6,255.5],"schale":[239.4,773.5],"auge":[305.0,244.7],"fliege":[362.4,471.3]}},"p-labor.jpg":{"size":[676,468],"pts":{"fleming":[210.0,147.6],"hand":[331.6,294.5],"schalen":[299.6,221.0],"schalen2":[414.8,173.5],"tisch":[453.2,363.6],"tuer":[82.0,234.0]}},"p-schale.jpg":{"size":[636,475],"pts":{"schimmel":[332.3,226.5],"zone":[233.2,224.3],"bakterien":[112.6,228.7],"rand":[44.1,237.5],"oben":[331.0,61.9]}},"p-stern.jpg":{"size":[516,423],"pts":{"mitte":[246.6,211.5],"zacke":[372.3,172.8]}},"p-hospital.jpg":{"size":[856,446],"pts":{"haus":[264.0,302.7],"turm":[493.6,188.8],"eingang":[239.4,371.1],"kutsche":[723.2,416.6]}},"p-portrait.jpg":{"size":[536,675],"pts":{"gesicht":[203.0,145.8],"hand":[218.0,497.2],"tisch":[418.0,465.3]}},"p-oxford.jpg":{"size":[856,870],"pts":{"florey":[231.2,172.1],"chain":[534.6,199.3],"mitte":[387.0,425.9]}},"p-plakat.jpg":{"size":[736,1157],"pts":{"soldat":[275.9,485.1],"helfer":[414.1,345.0],"penicillin":[395.6,882.1],"titel":[395.6,134.8]}},"p-flaschen.jpg":{"size":[856,690],"pts":{"links":[257.2,276.9],"rechts":[615.9,276.9],"reihe":[428.0,563.0]}},"p-kultur.jpg":{"size":[636,478],"pts":{"mitte":[318.0,239.0]}},"f-fleming.png":{"size":[569,568],"pts":{"mitte":[284.5,284.0],"gesicht":[292.6,252.8]},"alpha":[11,11,558,557]},"f-florey.png":{"size":[401,488],"pts":{"mitte":[200.5,244.0],"gesicht":[200.7,203.1]},"alpha":[11,11,390,477]},"f-chain.png":{"size":[372,488],"pts":{"mitte":[186.0,244.0],"gesicht":[186.2,219.8]},"alpha":[11,11,361,477]},"f-medaille.png":{"size":[342,460],"pts":{"mitte":[171.0,305.2],"band":[171.0,119.8]},"alpha":[33,9,309,444]},"logo.png":{"size":[1254,1254],"pts":{"mitte":[627.0,627.0]}},"g-fleming.png":{"size":[1528,1844]},"g-labor.png":{"size":[1128,770]},"g-schale.png":{"size":[1128,769]},"g-stern.png":{"size":[1128,772]},"g-hospital.png":{"size":[1528,777]},"g-oxford.png":{"size":[1528,1554]},"g-flaschen.png":{"size":[1528,1225]},"g-kultur.png":{"size":[1128,838]},"g-pilz.png":{"size":[1528,1153]},"g-portrait.png":{"size":[1028,1305]},"g-gruppe.png":{"size":[1528,1791]},"g-plakat.png":{"size":[1128,1789]},"b-schwarz.jpg":{"size":[1300,2300]},"b-weiss.jpg":{"size":[1300,2300]},"t-grunge-hell.jpg":{"size":[1080,1920]},"t-grunge-dunkel.jpg":{"size":[1080,1920]}},"alpha":{"f-fleming.png":[11,11,558,557],"f-florey.png":[11,11,390,477],"f-chain.png":[11,11,361,477],"f-medaille.png":[33,9,309,444]},"ki":{},"credits":{"p-fleming.jpg":"Foto: Wellcome Collection, CC BY 4.0","g-fleming.png":"Foto: Wellcome Collection, CC BY 4.0","f-fleming.png":"Foto: Wellcome Collection, CC BY 4.0","p-labor.jpg":"Foto: Library of Congress","g-labor.png":"Foto: Library of Congress","p-schale.jpg":"Foto: Library of Congress","g-schale.png":"Foto: Library of Congress","p-stern.jpg":"Foto: Library of Congress","g-stern.png":"Foto: Library of Congress","p-kultur.jpg":"Foto: Library of Congress","g-kultur.png":"Foto: Library of Congress","p-flaschen.jpg":"Foto: Library of Congress","g-flaschen.png":"Foto: Library of Congress","p-portrait.jpg":"Foto: Library of Congress","g-portrait.png":"Foto: Library of Congress","p-plakat.jpg":"Plakat: Library of Congress","g-plakat.png":"Plakat: Library of Congress","p-oxford.jpg":"Foto: Wellcome Collection, CC BY 4.0","g-oxford.png":"Foto: Wellcome Collection, CC BY 4.0","f-florey.png":"Foto: Wellcome Collection, CC BY 4.0","f-chain.png":"Foto: Wellcome Collection, CC BY 4.0","p-hospital.jpg":"Bild: Wellcome Collection, gemeinfrei","g-hospital.png":"Bild: Wellcome Collection, gemeinfrei","g-pilz.png":"Bild: Wellcome Collection, CC BY 4.0","g-gruppe.png":"Foto: Wellcome Collection, gemeinfrei","f-medaille.png":"","logo.png":"","logo-ecke.png":""},"audio":["audio/penicillin_mix.wav"]};
+var D = {"title":"Short 27.11. Penicillin (penicillin)","key":"penicillin","end":44.64,"scenes":[{"id":"hook","start":0.0,"end":4.28,"dur":4.28,"k":{"forscher":0.14,"labor":1.02,"nobel":3.46}},{"id":"london","start":4.28,"end":7.04,"dur":2.76,"k":{"sept":0.68,"jahr":0.96}},{"id":"labor","start":7.04,"end":12.96,"dur":5.92,"k":{"fleming":0.34,"urlaub":1.48,"zurueck":1.8,"tisch":3.3,"schalen":4.3,"bakterien":5.18}},{"id":"schale","start":12.96,"end":17.68,"dur":4.72,"k":{"schale":0.4,"pilz":1.22,"rund":2.38,"verschw":4.04}},{"id":"neugierig","start":17.68,"end":21.28,"dur":3.6,"k":{"neugierig":0.56,"stoff":1.38,"penicillin":2.68}},{"id":"folge","start":21.28,"end":22.92,"dur":1.64,"k":{"schlauer":0.64}},{"id":"kaum","start":22.92,"end":27.48,"dur":4.56,"k":{"kaum":0.18,"interessiert":0.76,"mengen":3.78,"herstellen":4.14}},{"id":"oxford","start":27.48,"end":31.0,"dur":3.52,"k":{"zwoelf":0.4,"jahre":0.9,"forscher":2.36,"oxford":2.96}},{"id":"krieg","start":31.0,"end":34.96,"dur":3.96,"k":{"weltkrieg":0.5,"rettet":1.04,"soldaten":3.06}},{"id":"nobel","start":34.96,"end":39.72,"dur":4.76,"k":{"fleming":1.52,"nobel":2.16,"zusammen":3.08,"oxford":4.2}},{"id":"outro","start":39.72,"end":44.64,"dur":4.92,"k":{"allgemein":0.54,"bio":2.0,"folgen":3.0}}],"words":[{"w":"Ein","s":0,"e2":0.14},{"w":"Forscher","s":0.14,"e2":0.6},{"w":"räumt","s":0.6,"e2":0.88},{"w":"sein","s":0.88,"e2":1.02},{"w":"Labor","s":1.02,"e2":1.31},{"w":"nicht","s":1.31,"e2":1.6},{"w":"auf","s":1.6,"e2":1.9},{"w":"Und","s":1.9,"e2":2.26},{"w":"bekommt","s":2.26,"e2":2.54},{"w":"dafür","s":2.54,"e2":2.88},{"w":"am","s":2.88,"e2":3.06},{"w":"Ende","s":3.06,"e2":3.3},{"w":"den","s":3.3,"e2":3.46},{"w":"Nobelpreis","s":3.46,"e2":4.34},{"w":"London","s":4.34,"e2":4.96},{"w":"September","s":4.96,"e2":5.24},{"w":"1928","s":5.24,"e2":6.78},{"w":"Alexander","s":7.12,"e2":7.38},{"w":"Fleming","s":7.38,"e2":7.92},{"w":"kommt","s":7.92,"e2":8.16},{"w":"aus","s":8.16,"e2":8.36},{"w":"dem","s":8.36,"e2":8.52},{"w":"Urlaub","s":8.52,"e2":8.84},{"w":"zurück","s":8.84,"e2":9.18},{"w":"in","s":9.18,"e2":9.4},{"w":"sein","s":9.4,"e2":9.56},{"w":"Labor","s":9.56,"e2":10.12},{"w":"Auf","s":10.12,"e2":10.2},{"w":"dem","s":10.2,"e2":10.34},{"w":"Tisch","s":10.34,"e2":10.62},{"w":"stehen","s":10.62,"e2":10.88},{"w":"noch","s":10.88,"e2":11.06},{"w":"alte","s":11.06,"e2":11.34},{"w":"Glasschalen","s":11.34,"e2":12.06},{"w":"mit","s":12.06,"e2":12.22},{"w":"Bakterien","s":12.22,"e2":13.02},{"w":"Auf","s":13.02,"e2":13.12},{"w":"einer","s":13.12,"e2":13.36},{"w":"Schale","s":13.36,"e2":13.76},{"w":"wächst","s":13.76,"e2":14.0},{"w":"ein","s":14.0,"e2":14.18},{"w":"Schimmelpilz","s":14.18,"e2":15.24},{"w":"Und","s":15.24,"e2":15.34},{"w":"rund","s":15.34,"e2":15.52},{"w":"um","s":15.52,"e2":15.68},{"w":"den","s":15.68,"e2":15.8},{"w":"Schimmel","s":15.8,"e2":16.18},{"w":"sind","s":16.18,"e2":16.34},{"w":"die","s":16.34,"e2":16.48},{"w":"Bakterien","s":16.48,"e2":17.0},{"w":"verschwunden","s":17.0,"e2":17.74},{"w":"Fleming","s":17.74,"e2":18.08},{"w":"wird","s":18.08,"e2":18.24},{"w":"neugierig","s":18.24,"e2":18.98},{"w":"Den","s":18.98,"e2":19.06},{"w":"Stoff","s":19.06,"e2":19.3},{"w":"aus","s":19.3,"e2":19.48},{"w":"dem","s":19.48,"e2":19.62},{"w":"Schimmel","s":19.62,"e2":20.02},{"w":"nennt","s":20.02,"e2":20.26},{"w":"er","s":20.26,"e2":20.36},{"w":"Penicillin","s":20.36,"e2":21.36},{"w":"Folge","s":21.36,"e2":21.86},{"w":"um","s":21.86,"e2":21.92},{"w":"schlauer","s":21.92,"e2":22.26},{"w":"zu","s":22.26,"e2":22.48},{"w":"werden","s":22.48,"e2":22.98},{"w":"Doch","s":22.98,"e2":23.1},{"w":"kaum","s":23.1,"e2":23.38},{"w":"jemand","s":23.38,"e2":23.68},{"w":"interessiert","s":23.68,"e2":24.24},{"w":"sich","s":24.24,"e2":24.42},{"w":"dafür","s":24.42,"e2":24.98},{"w":"Denn","s":24.98,"e2":25.08},{"w":"Fleming","s":25.08,"e2":25.48},{"w":"kann","s":25.48,"e2":25.66},{"w":"den","s":25.66,"e2":25.78},{"w":"Stoff","s":25.78,"e2":26.06},{"w":"nicht","s":26.06,"e2":26.3},{"w":"in","s":26.3,"e2":26.46},{"w":"großen","s":26.46,"e2":26.7},{"w":"Mengen","s":26.7,"e2":27.06},{"w":"herstellen","s":27.06,"e2":27.54},{"w":"Erst","s":27.54,"e2":27.88},{"w":"zwölf","s":27.88,"e2":28.38},{"w":"Jahre","s":28.38,"e2":28.52},{"w":"später","s":28.52,"e2":28.96},{"w":"schaffen","s":28.96,"e2":29.3},{"w":"das","s":29.3,"e2":29.52},{"w":"zwei","s":29.52,"e2":29.84},{"w":"Forscher","s":29.84,"e2":30.32},{"w":"in","s":30.32,"e2":30.44},{"w":"Oxford","s":30.44,"e2":31.06},{"w":"Im","s":31.06,"e2":31.14},{"w":"Zweiten","s":31.14,"e2":31.5},{"w":"Weltkrieg","s":31.5,"e2":32.04},{"w":"rettet","s":32.04,"e2":32.28},{"w":"Penicillin","s":32.28,"e2":32.92},{"w":"dann","s":32.92,"e2":33.08},{"w":"viele","s":33.08,"e2":33.44},{"w":"verwundete","s":33.44,"e2":34.06},{"w":"Soldaten","s":34.06,"e2":34.74},{"w":"1945","s":35.04,"e2":35.62},{"w":"bekommt","s":35.62,"e2":36.48},{"w":"Fleming","s":36.48,"e2":36.96},{"w":"den","s":36.96,"e2":37.12},{"w":"Nobelpreis","s":37.12,"e2":38.04},{"w":"zusammen","s":38.04,"e2":38.36},{"w":"mit","s":38.36,"e2":38.6},{"w":"den","s":38.6,"e2":38.7},{"w":"beiden","s":38.7,"e2":38.94},{"w":"aus","s":38.94,"e2":39.16},{"w":"Oxford","s":39.16,"e2":39.8},{"w":"Du","s":39.8,"e2":39.88},{"w":"willst","s":39.88,"e2":40.06},{"w":"dein","s":40.06,"e2":40.26},{"w":"Allgemeinwissen","s":40.26,"e2":40.9},{"w":"verbessern","s":40.9,"e2":41.54},{"w":"In","s":41.54,"e2":41.62},{"w":"der","s":41.62,"e2":41.72},{"w":"Bio","s":41.72,"e2":41.96},{"w":"findest","s":41.96,"e2":42.36},{"w":"du","s":42.36,"e2":42.48},{"w":"ganze","s":42.48,"e2":42.72},{"w":"Folgen","s":42.72,"e2":43.22},{"w":"von","s":43.22,"e2":43.36},{"w":"uns","s":43.36,"e2":43.74}],"schicht":{"hook":{"mode":"schwarz","tint":["#111111","#615E59"],"grund":"archiv/b-schwarz.jpg","grunge":"archiv/t-grunge-hell.jpg","ebenen":[{"rel":"archiv/g-labor.png","x":250,"y":330,"w":1050,"rot":-14,"dx":-35.7,"dy":-48.1,"drot":0.48,"op":100},{"rel":"archiv/g-schale.png","x":840,"y":1080,"w":1000,"rot":11,"dx":90.7,"dy":-25.1,"drot":-0.73,"op":94},{"rel":"archiv/g-portrait.png","x":330,"y":1700,"w":966,"rot":-5,"dx":117.7,"dy":51.3,"drot":0.78,"op":88}]},"london":{"mode":"schwarz","tint":["#111111","#615E59"],"grund":"archiv/b-schwarz.jpg","grunge":"archiv/t-grunge-hell.jpg","ebenen":[{"rel":"archiv/g-hospital.png","x":820,"y":300,"w":1100,"rot":9,"dx":-19.3,"dy":33.5,"drot":-0.31,"op":100},{"rel":"archiv/g-fleming.png","x":220,"y":980,"w":1000,"rot":-16,"dx":24.1,"dy":-55.8,"drot":-0.76,"op":94}]},"labor":{"mode":"weiss","tint":["#A9A6A0","#F4F1EA"],"grund":"archiv/b-weiss.jpg","grunge":"archiv/t-grunge-dunkel.jpg","ebenen":[{"rel":"archiv/g-schale.png","x":380,"y":420,"w":1060,"rot":6,"dx":69.9,"dy":-44.6,"drot":-0.02,"op":100},{"rel":"archiv/g-stern.png","x":880,"y":1250,"w":950,"rot":-18,"dx":117.4,"dy":56.4,"drot":1.0,"op":94},{"rel":"archiv/g-portrait.png","x":120,"y":1650,"w":966,"rot":12,"dx":-159.3,"dy":-78.6,"drot":-1.01,"op":88}]},"schale":{"mode":"weiss","tint":["#A9A6A0","#F4F1EA"],"grund":"archiv/b-weiss.jpg","grunge":"archiv/t-grunge-dunkel.jpg","ebenen":[{"rel":"archiv/g-pilz.png","x":250,"y":330,"w":1050,"rot":-14,"dx":34.9,"dy":-56.1,"drot":0.66,"op":100},{"rel":"archiv/g-stern.png","x":840,"y":1080,"w":1000,"rot":11,"dx":-6.4,"dy":-103.6,"drot":0.38,"op":94},{"rel":"archiv/g-labor.png","x":330,"y":1700,"w":1060,"rot":-5,"dx":141.5,"dy":-6.5,"drot":-1.17,"op":88}]},"neugierig":{"mode":"schwarz","tint":["#111111","#615E59"],"grund":"archiv/b-schwarz.jpg","grunge":"archiv/t-grunge-hell.jpg","ebenen":[{"rel":"archiv/g-schale.png","x":820,"y":300,"w":1060,"rot":9,"dx":49.7,"dy":-8.1,"drot":0.34,"op":100},{"rel":"archiv/g-pilz.png","x":220,"y":980,"w":1000,"rot":-16,"dx":-1.5,"dy":79.2,"drot":0.27,"op":94},{"rel":"archiv/g-fleming.png","x":700,"y":1680,"w":1150,"rot":6,"dx":-56.6,"dy":92.0,"drot":0.36,"op":88}]},"folge":{"mode":"schwarz","tint":["#111111","#615E59"],"grund":"archiv/b-schwarz.jpg","grunge":"archiv/t-grunge-hell.jpg","ebenen":[{"rel":"archiv/g-flaschen.png","x":380,"y":420,"w":1150,"rot":6,"dx":-6.5,"dy":-22.0,"drot":0.06,"op":100},{"rel":"archiv/g-kultur.png","x":880,"y":1250,"w":950,"rot":-18,"dx":29.4,"dy":21.0,"drot":-0.26,"op":94},{"rel":"archiv/g-schale.png","x":120,"y":1650,"w":1000,"rot":12,"dx":-15.8,"dy":46.6,"drot":0.6,"op":88}]},"kaum":{"mode":"weiss","tint":["#A9A6A0","#F4F1EA"],"grund":"archiv/b-weiss.jpg","grunge":"archiv/t-grunge-dunkel.jpg","ebenen":[{"rel":"archiv/g-labor.png","x":250,"y":330,"w":1050,"rot":-14,"dx":58.0,"dy":-26.7,"drot":0.66,"op":100},{"rel":"archiv/g-stern.png","x":840,"y":1080,"w":1000,"rot":11,"dx":-98.5,"dy":-19.1,"drot":-0.79,"op":94},{"rel":"archiv/g-pilz.png","x":330,"y":1700,"w":1100,"rot":-5,"dx":-36.1,"dy":-132.0,"drot":-0.56,"op":88}]},"oxford":{"mode":"weiss","tint":["#A9A6A0","#F4F1EA"],"grund":"archiv/b-weiss.jpg","grunge":"archiv/t-grunge-dunkel.jpg","ebenen":[{"rel":"archiv/g-gruppe.png","x":820,"y":300,"w":1100,"rot":9,"dx":49.3,"dy":-0.8,"drot":-0.79,"op":100},{"rel":"archiv/g-flaschen.png","x":220,"y":980,"w":1000,"rot":-16,"dx":75.9,"dy":-15.4,"drot":-1.16,"op":94},{"rel":"archiv/g-kultur.png","x":700,"y":1680,"w":1060,"rot":6,"dx":19.6,"dy":-103.8,"drot":-0.37,"op":88}]},"krieg":{"mode":"schwarz","tint":["#111111","#615E59"],"grund":"archiv/b-schwarz.jpg","grunge":"archiv/t-grunge-hell.jpg","ebenen":[{"rel":"archiv/g-flaschen.png","x":380,"y":420,"w":1150,"rot":6,"dx":-49.5,"dy":-24.9,"drot":-0.2,"op":100},{"rel":"archiv/g-kultur.png","x":880,"y":1250,"w":950,"rot":-18,"dx":-31.0,"dy":81.4,"drot":-0.15,"op":94},{"rel":"archiv/g-oxford.png","x":120,"y":1650,"w":1000,"rot":12,"dx":47.7,"dy":-108.8,"drot":-0.35,"op":88}]},"nobel":{"mode":"schwarz","tint":["#111111","#615E59"],"grund":"archiv/b-schwarz.jpg","grunge":"archiv/t-grunge-hell.jpg","ebenen":[{"rel":"archiv/g-fleming.png","x":250,"y":330,"w":1050,"rot":-14,"dx":-42.8,"dy":51.1,"drot":0.68,"op":100},{"rel":"archiv/g-oxford.png","x":840,"y":1080,"w":1000,"rot":11,"dx":46.0,"dy":94.1,"drot":-0.34,"op":94},{"rel":"archiv/g-portrait.png","x":330,"y":1700,"w":966,"rot":-5,"dx":-142.0,"dy":-14.7,"drot":0.04,"op":88}]},"outro":{"mode":"schwarz","tint":["#111111","#615E59"],"grund":"archiv/b-schwarz.jpg","grunge":"archiv/t-grunge-hell.jpg","ebenen":[{"rel":"archiv/g-schale.png","x":820,"y":300,"w":1060,"rot":9,"dx":33.2,"dy":60.3,"drot":0.63,"op":100},{"rel":"archiv/g-fleming.png","x":220,"y":980,"w":1000,"rot":-16,"dx":-108.0,"dy":7.4,"drot":-0.98,"op":94},{"rel":"archiv/g-plakat.png","x":700,"y":1680,"w":1060,"rot":6,"dx":-77.8,"dy":125.4,"drot":-1.06,"op":88}]}},"bilder":{"p-fleming.jpg":{"size":[856,1029],"pts":{"gesicht":[329.6,255.5],"schale":[239.4,773.5],"auge":[305.0,244.7],"fliege":[362.4,471.3]}},"p-labor.jpg":{"size":[676,468],"pts":{"fleming":[210.0,147.6],"hand":[331.6,294.5],"schalen":[299.6,221.0],"schalen2":[414.8,173.5],"tisch":[453.2,363.6],"tuer":[82.0,234.0]}},"p-schale.jpg":{"size":[636,475],"pts":{"schimmel":[332.3,226.5],"zone":[233.2,224.3],"bakterien":[112.6,228.7],"rand":[44.1,237.5],"oben":[331.0,61.9]}},"p-stern.jpg":{"size":[516,423],"pts":{"mitte":[246.6,211.5],"zacke":[372.3,172.8]}},"p-hospital.jpg":{"size":[856,446],"pts":{"haus":[264.0,302.7],"turm":[493.6,188.8],"eingang":[239.4,371.1],"kutsche":[723.2,416.6]}},"p-portrait.jpg":{"size":[536,675],"pts":{"gesicht":[203.0,145.8],"hand":[218.0,497.2],"tisch":[418.0,465.3]}},"p-oxford.jpg":{"size":[856,870],"pts":{"florey":[231.2,172.1],"chain":[534.6,199.3],"mitte":[387.0,425.9]}},"p-plakat.jpg":{"size":[736,1157],"pts":{"soldat":[275.9,485.1],"helfer":[414.1,345.0],"penicillin":[395.6,882.1],"titel":[395.6,134.8]}},"p-flaschen.jpg":{"size":[856,690],"pts":{"links":[257.2,276.9],"rechts":[615.9,276.9],"reihe":[428.0,563.0]}},"p-kultur.jpg":{"size":[636,478],"pts":{"mitte":[318.0,239.0]}},"f-fleming.png":{"size":[569,568],"pts":{"mitte":[284.5,284.0],"gesicht":[292.6,252.8]},"alpha":[11,11,558,557]},"f-florey.png":{"size":[401,488],"pts":{"mitte":[200.5,244.0],"gesicht":[200.7,203.1]},"alpha":[11,11,390,477]},"f-chain.png":{"size":[372,488],"pts":{"mitte":[186.0,244.0],"gesicht":[186.2,219.8]},"alpha":[11,11,361,477]},"f-medaille.png":{"size":[342,460],"pts":{"mitte":[171.0,305.2],"band":[171.0,119.8]},"alpha":[33,9,309,444]},"logo.png":{"size":[1254,1254],"pts":{"mitte":[627.0,627.0]}},"g-fleming.png":{"size":[1528,1844]},"g-labor.png":{"size":[1128,770]},"g-schale.png":{"size":[1128,769]},"g-stern.png":{"size":[1128,772]},"g-hospital.png":{"size":[1528,777]},"g-oxford.png":{"size":[1528,1554]},"g-flaschen.png":{"size":[1528,1225]},"g-kultur.png":{"size":[1128,838]},"g-pilz.png":{"size":[1528,1153]},"g-portrait.png":{"size":[1028,1305]},"g-gruppe.png":{"size":[1528,1791]},"g-plakat.png":{"size":[1128,1789]},"b-schwarz.jpg":{"size":[1300,2300]},"b-weiss.jpg":{"size":[1300,2300]},"t-grunge-hell.jpg":{"size":[1080,1920]},"t-grunge-dunkel.jpg":{"size":[1080,1920]},"o-fleming.png":{"size":[720,936],"pts":{"gesicht":[250,225],"auge":[250,210],"schale":[225,640],"mitte":[360,470]},"alpha":[31,5,718,934]},"o-schale.png":{"size":[832,571],"pts":{"schimmel":[432,272],"zone":[320,272],"bakterien":[184,275],"rand":[107,280],"mitte":[416,285]},"alpha":[138,22,695,540]},"o-pilz.png":{"size":[792,546],"pts":{"mitte":[400,270],"zacke":[560,220]},"alpha":[77,26,694,544]},"o-oxford.png":{"size":[940,1036],"pts":{"florey":[253,188],"chain":[588,218],"mitte":[470,560]},"alpha":[2,99,928,977]},"o-flaeschchen.png":{"size":[406,728],"pts":{"mitte":[203,364],"kappe":[203,95],"pulver":[203,500]},"alpha":[56,44,348,716]}},"alpha":{"f-fleming.png":[11,11,558,557],"f-florey.png":[11,11,390,477],"f-chain.png":[11,11,361,477],"f-medaille.png":[33,9,309,444],"o-fleming.png":[31,5,718,934],"o-schale.png":[138,22,695,540],"o-pilz.png":[77,26,694,544],"o-oxford.png":[2,99,928,977],"o-flaeschchen.png":[56,44,348,716]},"ki":{},"credits":{"p-fleming.jpg":"Foto: Wellcome Collection, CC BY 4.0","g-fleming.png":"Foto: Wellcome Collection, CC BY 4.0","f-fleming.png":"Foto: Wellcome Collection, CC BY 4.0","p-labor.jpg":"Foto: Library of Congress","g-labor.png":"Foto: Library of Congress","p-schale.jpg":"Foto: Library of Congress","g-schale.png":"Foto: Library of Congress","p-stern.jpg":"Foto: Library of Congress","g-stern.png":"Foto: Library of Congress","p-kultur.jpg":"Foto: Library of Congress","g-kultur.png":"Foto: Library of Congress","p-flaschen.jpg":"Foto: Library of Congress","g-flaschen.png":"Foto: Library of Congress","p-portrait.jpg":"Foto: Library of Congress","g-portrait.png":"Foto: Library of Congress","p-plakat.jpg":"Plakat: Library of Congress","g-plakat.png":"Plakat: Library of Congress","p-oxford.jpg":"Foto: Wellcome Collection, CC BY 4.0","g-oxford.png":"Foto: Wellcome Collection, CC BY 4.0","f-florey.png":"Foto: Wellcome Collection, CC BY 4.0","f-chain.png":"Foto: Wellcome Collection, CC BY 4.0","p-hospital.jpg":"Bild: Wellcome Collection, gemeinfrei","g-hospital.png":"Bild: Wellcome Collection, gemeinfrei","g-pilz.png":"Bild: Wellcome Collection, CC BY 4.0","g-gruppe.png":"Foto: Wellcome Collection, gemeinfrei","f-medaille.png":"","logo.png":"","logo-ecke.png":"","o-fleming.png":"Foto: Wellcome Collection, CC BY 4.0","o-schale.png":"Foto: Library of Congress","o-pilz.png":"Foto: Library of Congress","o-oxford.png":"Foto: Wellcome Collection, CC BY 4.0","o-flaeschchen.png":"KI-Bild (ElevenLabs)"},"audio":["audio/penicillin_mix.wav"]};
 // ===================== Vox-Bausteine (After Effects 2023, ES3) =====================
 // Werte aus podcast/stil-referenzen/vox-chrismoran/00-vox-handbuch.md (Chris Moran) + createdaley-Playlist.
 // Erwartet: D (Daten), BASE (Ordner mit tex/, archiv/, audio/), FPS, W, H.
@@ -1454,7 +1454,7 @@ var ABZ_DY = 0;   // Apollo 25.11.: alle Abzuege ein Stueck tiefer (Inhalt mitti
 function abz(c, file, x, y, w, rot, t0, mode, opt) {
   opt = opt || {}; y += ABZ_DY; if (typeof ABZ_DX !== 'undefined') x += ABZ_DX;
   var rel = "archiv/" + file, it = imp(rel); if (!it) return null;
-  var l = c.layers.add(it); l.name = (file.indexOf("f-") === 0 ? "Freisteller " : "Abzug ") + file;
+  var l = c.layers.add(it); l.name = (file.indexOf("f-") === 0 || file.indexOf("o-") === 0 ? "Freisteller " : "Abzug ") + file;
   var s = w / it.width;
   l.scale.setValue([s * 100, s * 100]); l.position.setValue([x, y]); l.rotation.setValue(rot || 0);
   var bc = addFx(l, "ADBE Brightness & Contrast 2", "Angleichen"); if (bc) { setP(bc, ["Contrast"], 6); setP(bc, ["Brightness"], 2); }
@@ -1630,7 +1630,7 @@ function aQ(A, s) { var dx = s[0] + ABZ_DX - A.x, dy = s[1] - A.y, r = -A.rot * 
 // Bild als Kind eines Abzugs (z. B. Mond am Erd-Freisteller): Mitte am Bildschirmpunkt s, Breite w (Bildschirm)
 function kindBild(c, A, file, s, w, rot) {
   var it = imp("archiv/" + file); if (!it) return null;
-  var l = c.layers.add(it); l.name = (file.indexOf("f-") === 0 ? "Freisteller " : "Abzug ") + file;
+  var l = c.layers.add(it); l.name = (file.indexOf("f-") === 0 || file.indexOf("o-") === 0 ? "Freisteller " : "Abzug ") + file;
   attach(l, A.l); l.moveBefore(A.l);
   var q = aQ(A, s), sc = w / it.width / A.s;
   l.anchorPoint.setValue([it.width / 2, it.height / 2]); l.position.setValue(q); l.scale.setValue([sc * 100, sc * 100]); l.rotation.setValue((rot || 0) - A.rot);
@@ -1873,12 +1873,150 @@ function schichten(c, sid, opt) {
   return out;
 }
 
+// ===================== 28.11. (enno): Text im Vox-Stil, ausgeschnittene Objekte, Plugins =====================
+// Text kommt NIE mehr als Pillen-Chip (aChip), sondern als Schreibmaschine auf gerissenem Papierstreifen (vTipp), als grosse
+// Serifenzahl auf einem gerissenen Papierschnipsel (vZahl) oder als Zeitungsausschnitt (vTipp mit opt.zeitung) + Textmarker (vMarker).
+// Jeder getippte Text traegt im Kommentar TIPP:<t0>:<cps> (Comp-Zeit der Szene): ton/events_penicillin.js setzt daraus je sichtbarem
+// Buchstaben einen Tastenanschlag (ennos typing.wav), aemock prueft TIPPTON (jeder Text hat seine Anschlaege in ton/sfx_events.json).
+var F_TYPE = "CourierNewPS-BoldMT", PAPIER_T = "#F3ECDD", ZEITUNG = "#E9E1CF";
+function rauh(i, n) { return ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1; }   // feste Zufallszahl 0..1 (kein Math.random: Build bleibt gleich)
+// gerissener Streifen w x h als Pfad: Laengsseiten leicht wellig, Schmalseiten gezackt (Riss); seed: andere Zacken je Streifen
+function rissPfad(w, h, seed) {
+  var P = [], i, n = 7, x0 = -w / 2, x1 = w / 2, y0 = -h / 2, y1 = h / 2, m = Math.max(5, Math.round(w / 90));
+  for (i = 0; i <= m; i++) P.push([x0 + (x1 - x0) * i / m, y0 + (rauh(i, seed) - 0.5) * h * 0.07]);
+  for (i = 1; i < n; i++) P.push([x1 + (rauh(i, seed + 3) - 0.3) * h * 0.20, y0 + (y1 - y0) * i / n]);
+  for (i = m; i >= 0; i--) P.push([x0 + (x1 - x0) * i / m, y1 + (rauh(i, seed + 5) - 0.5) * h * 0.07]);
+  for (i = n - 1; i > 0; i--) P.push([x0 - (rauh(i, seed + 7) - 0.3) * h * 0.20, y0 + (y1 - y0) * i / n]);
+  return line2(P, true);
+}
+// Papier lebt: Riss-Kante kocht (Roughen Edges, Seed 4x/s), leichtes Wellen (Turbulent Displace), Schatten
+function papierLeben(l, staerke) {
+  var r = addFx(l, "ADBE Roughen Edges", "Papierriss");
+  if (r) { setP(r, ["Border"], 5 * (staerke || 1)); setP(r, ["Edge Sharpness"], 1.2); setP(r, ["Scale"], 22); setP(r, ["Complexity"], 3); exprP(r, ["Random Seed"], "Math.floor(time*4)"); }
+  var td = addFx(l, "ADBE Turbulent Displace", "Papier Wellen");
+  if (td) { setP(td, ["Amount"], 4); setP(td, ["Size"], 60); exprP(td, ["Evolution"], "posterizeTime(4); time*120"); }
+  var ds = addFx(l, "ADBE Drop Shadow", "Papier Schatten");
+  if (ds) { setP(ds, ["Opacity"], 150); setP(ds, ["Distance"], 9); setP(ds, ["Softness"], 22); setP(ds, ["Direction"], 160); }
+  return l;
+}
+function tippAusdruck(l, t0, cps) {   // Buchstabe fuer Buchstabe (ohne Cursor: Schreibmaschine), Ende fuer checkAnims
+  var n = String(l.property("ADBE Text Properties").property("ADBE Text Document").value.text).length;
+  noteAnim(null, t0 + n / cps, l);
+  l.property("ADBE Text Properties").property("ADBE Text Document").expression =
+    "var s = value; var n = Math.max(0, Math.floor((time - " + t0.toFixed(3) + ") * " + cps + ")); n < s.length ? s.substr(0, n) : s;";
+  var alt = String(l.comment || "").replace(/;?TIPP:[^;]*/g, "");
+  l.comment = (alt ? alt + ";" : "") + "TIPP:" + t0.toFixed(3) + ":" + cps;
+  return t0 + n / cps;
+}
+// Schreibmaschine auf gerissenem Papierstreifen, angeheftet an Bildpunkt p von A (bleibt aufrecht, Bildschirmgroesse).
+// Der Streifen klatscht 3 Frames vor dem ersten Buchstaben hin (Skalierung 120 -> 100, 3 Frames), dann wird getippt.
+// opt: size, cps, rot, zeitung (Zeitungsausschnitt: Serifenschrift, vergilbt), papier, tinte, art, haupt
+function vTipp(c, A, s, p, t0, opt) {
+  opt = opt || {};
+  var size = opt.size || 44, cps = opt.cps || 12 /* 12/s = Posterize 12 im Master: jeder Buchstabe ein eigener sichtbarer Schritt + eigener Anschlag */, rot = opt.rot === undefined ? -2.5 : opt.rot;
+  var font = opt.font || (opt.zeitung ? F_SERIF_B : F_TYPE);
+  var t = txt(c, s, font, size, opt.tinte || INK, [0, 0], ParagraphJustification.CENTER_JUSTIFY, opt.zeitung ? 10 : 30);
+  t.name = "Tipp " + s;
+  var rc = t.sourceRectAtTime(0, false), w = rc.width + size * 1.3, h = size * 1.6;
+  var r = shape(c, "Etikett Flaeche " + s), g = grp(r, "Streifen");
+  addPath(g, rissPfad(w, h, s.length * 3 + Math.round(size))); fill(g, opt.papier || (opt.zeitung ? ZEITUNG : PAPIER_T));
+  papierLeben(r, opt.zeitung ? 1.3 : 1);
+  r.moveAfter(t);
+  attach(t, r); t.position.setValue([-(rc.left + rc.width / 2), -(rc.top + rc.height / 2)]);
+  var tinte = addFx(t, "ADBE Turbulent Displace", "Tinte"); if (tinte) { setP(tinte, ["Amount"], 6); setP(tinte, ["Size"], 2); }
+  anheften(A, r, p); t.moveBefore(r);
+  r.rotation.setValue(-A.rot + rot);
+  var s0 = 100 / A.s, tk = t0 - f2s(3);
+  keys(r.scale, [tk, tk + f2s(2), tk + f2s(3)], [[s0 * 1.2, s0 * 1.2], [s0 * 0.97, s0 * 0.97], [s0, s0]], [[10, 10], [60, 60], [80, 80]]);
+  r.inPoint = tk; t.inPoint = tk;
+  tippAusdruck(t, t0, cps);
+  voxTag(r, "streifen");   // Streifen-Klatscher: eigener (leiser) Papier-Ton
+  return { r: r, t: voxTag(t, opt.art || "tipp", opt.haupt), w: w, h: h, size: size };
+}
+// grosse Serifenzahl (Vox: cremefarbene Antiqua mit Schatten) auf dunklem gerissenem Schnipsel, Ziffer fuer Ziffer getippt
+// opt.ohne: ohne Schnipsel (z. B. rotes "?" neben dem Bild; muss dann neben dem Bild stehen, sonst KOLLISION)
+function vZahl(c, A, s, p, size, t0, opt) {
+  opt = opt || {};
+  var cps = opt.cps || 10, rot = opt.rot === undefined ? 3 : opt.rot, farbe = opt.farbe || CREAM;
+  var t = txt(c, s, opt.font || F_NUM, size, farbe, [0, 0], ParagraphJustification.CENTER_JUSTIFY, 0);
+  t.name = "Zahl " + s;
+  var rc = t.sourceRectAtTime(0, false), s0 = 100 / A.s, tk = t0 - f2s(3), r;
+  if (!opt.ohne) {
+    var w = rc.width + size * 0.7, h = size * 1.25;
+    r = shape(c, "Etikett Flaeche Zahl " + s); var g = grp(r, "Schnipsel");
+    addPath(g, rissPfad(w, h, 11 + s.length)); fill(g, opt.papier || "#1A1816");
+    papierLeben(r, 1.4);
+    r.moveAfter(t); attach(t, r); t.position.setValue([-(rc.left + rc.width / 2), -(rc.top + rc.height / 2)]);
+    anheften(A, r, p); t.moveBefore(r); r.rotation.setValue(-A.rot + rot);
+    keys(r.scale, [tk, tk + f2s(2), tk + f2s(3)], [[s0 * 1.25, s0 * 1.25], [s0 * 0.96, s0 * 0.96], [s0, s0]], [[10, 10], [60, 60], [80, 80]]);
+    r.inPoint = tk; t.inPoint = tk; voxTag(r, "streifen");
+  } else {
+    t.anchorPoint.setValue([rc.left + rc.width / 2, rc.top + rc.height / 2]);
+    anheften(A, t, p); t.rotation.setValue(-A.rot + rot); t.inPoint = t0;
+  }
+  schatten(t, 160);
+  var ed = addFx(t, "ADBE Turbulent Displace", "Zahl Kante"); if (ed) { setP(ed, ["Amount"], 8); setP(ed, ["Size"], 3); exprP(ed, ["Evolution"], "posterizeTime(4); time*360"); }
+  tippAusdruck(t, t0, cps);
+  return { r: r || t, t: voxTag(t, opt.art || "zahl", opt.haupt) };
+}
+// Textmarker-Strich ueber einen getippten Streifen (Multiply, Trim ohne starkes Easing, zwei Turbulent Displace wie im Handbuch)
+function vMarker(c, T, t0, color, haupt) {
+  var l = shape(c, "Textmarker " + T.t.name), g = grp(l, "Marker"), w = T.w * 0.92;
+  addPath(g, line2([[-w / 2, 4], [w / 2, -2]])); stroke(g, color || YEL, T.size * 1.05);
+  var tr = g.addProperty("ADBE Vector Filter - Trim");
+  keys(tr.property("ADBE Vector Trim End"), [t0, t0 + f2s(7)], [0, 100], 20);
+  attach(l, T.r); l.position.setValue([0, 0]); l.rotation.setValue(0); l.scale.setValue([100, 100]); l.moveBefore(T.r);
+  l.blendingMode = BlendingMode.MULTIPLY;
+  var td = addFx(l, "ADBE Turbulent Displace", "Marker fein"); if (td) { setP(td, ["Amount"], 18); setP(td, ["Size"], 2); }
+  var td2 = addFx(l, "ADBE Turbulent Displace", "Marker grob"); if (td2) { setP(td2, ["Amount"], 8); setP(td2, ["Size"], 60); }
+  l.inPoint = t0;
+  return voxTag(l, "marker", haupt);
+}
+// ---------- Sticker-Objekte (o-*.png: freigestellt, weisse Kontur eingebacken): Auftritt + Schweben ----------
+// mode wie abz (drop/slide/pop/slam); schweben: langsames Pendeln der Drehung + Heben ueber die ganze Szene (Fahrt, keine Animation im Sinne von checkAnims)
+function objekt(c, file, x, y, w, rot, t0, mode, opt) {
+  opt = opt || {};
+  var A = abz(c, file, x, y, w, rot, t0, mode, opt); if (!A) return null;
+  var ds = fxGet(A.l, "Abzug Schatten"); if (ds) { setP(ds, ["Opacity"], 170); setP(ds, ["Distance"], 20); setP(ds, ["Softness"], 30); }
+  if (A.n && opt.schweben !== false) {
+    NOANIM = true; var d = c.duration, s = opt.schweben || 1;
+    keys(A.n.rotation, [0, d * 0.5, d], [0, 1.6 * s, -0.8 * s], 40);
+    NOANIM = false;
+  }
+  return A;
+}
+// Sticker als Kind eines Bildes, ploppt mit Ueberschwingen auf (Skalierung 0 -> 112 -> 96 -> 100, 9 Frames) und schwebt
+function kindObjekt(c, A, file, s, w, rot, t0, haupt) {
+  var B = kindBild(c, A, file, s, w, rot); if (!B) return null;
+  var ds = fxGet(B.l, "Abzug Schatten"); if (ds) { setP(ds, ["Opacity"], 170); setP(ds, ["Distance"], 18); setP(ds, ["Softness"], 28); }
+  var sc = B.l.scale.value[0];
+  keys(B.l.scale, [t0, t0 + f2s(4), t0 + f2s(7), t0 + f2s(9)], [[0, 0], [sc * 1.12, sc * 1.12], [sc * 0.96, sc * 0.96], [sc, sc]], [[10, 10], [60, 60], [60, 60], [80, 80]]);
+  var r0 = B.l.rotation.value; keys(B.l.rotation, [t0, t0 + f2s(9)], [r0 - 14, r0], [[10, 10], [85, 85]]);
+  B.l.inPoint = t0;
+  voxTag(B.l, "sticker", haupt);
+  return B;
+}
+// CC Light Sweep (Glanz faehrt ueber die Medaille): Mitte wandert von links oben nach rechts unten
+function glanz(l, t0, dur, iw, ih) {
+  var e = addFx(l, "CC Light Sweep", "Glanz"); if (!e) return null;
+  setP(e, ["Direction"], -35); setP(e, ["Width"], Math.round(iw * 0.18)); setP(e, ["Sweep Intensity"], 70); setP(e, ["Edge Intensity"], 0);
+  var ce = findP(e, ["Center"]); if (ce) keys(ce, [t0, t0 + (dur || 0.6)], [[-iw * 0.3, -ih * 0.2], [iw * 1.3, ih * 1.2]], [[30, 30], [70, 70]]);
+  return e;
+}
+// Leuchten (eingebauter Glow; Saber/Deep Glow nicht: Deep Glow fror AE ein, Saber-Parameternamen ungeprueft)
+function leuchten(l, color, radius) {
+  var e = addFx(l, "ADBE Glo2", "Leuchten"); if (!e) return null;
+  setP(e, ["Glow Threshold"], 40); setP(e, ["Glow Radius"], radius || 30); setP(e, ["Glow Intensity"], 1.4);
+  return e;
+}
+
 // ===================== Szenen: Short 27.11.2026 "Nobelpreis fuer ein unordentliches Labor" (penicillin) =====================
 // Stil wie Apollo 13 Runde 2 (enno 25.11.): Tint-Collage-Hintergrund Schwarz/Weiss im Wechsel (schichten), davor echte Fotos MITTIG
 // (Szenen-x 470 + ABZ_DX 70 = 540), Bildquelle senkrecht links (credits), Untertitel von uns im Master (main_penicillin.jsx).
 // Je Szene >= 2 verschiedene Vox-Geraete nacheinander, jedes als Kind des Bildes an einem echten Bildpunkt (data/bilder.json, Bildpixel),
 // genau 1 Hauptgeraet, nie dasselbe Hauptgeraet zweimal hintereinander. NUR EIN FOKUS zur Zeit (Kreis/Lupe endet, bevor der naechste kommt).
-// Chips nur mit NEUER Info (Datum, Zahl, Name), nie das, was gerade gesprochen wird. Querformat-Abzuege 740 breit (rechte Rotzone ab x 930 frei).
+// 28.11. (enno): Text nur mit NEUER Info und nur im Vox-Stil (vTipp Schreibmaschine auf Papierstreifen, vZahl Serifenzahl, Zeitungsausschnitt +
+// Textmarker), jeder Buchstabe mit Tastenanschlag; Vordergrund = ausgeschnittene Sticker-Objekte (o-*.png) statt Rechteck-Fotos, wo es passt. Querformat-Abzuege 740 breit (rechte Rotzone ab x 930 frei).
 // k = Zeiten der Schluesselwoerter ab Szenenanfang.
 var B = {};
 // spaetester Start, damit eine Animation (dauer) noch >= 9 Frames vor dem Schnitt fertig steht
@@ -1921,68 +2059,73 @@ function aWind(c, A, t0, haupt) {
   return out;
 }
 
-// ---------- 1 Hook: Fleming mit der Petrischale, Kreis um die Schale, Name, Medaille ploppt auf "Nobelpreis" ----------
+// Kamera-Blitz auf einem Sticker (folgt der Alpha-Kante): Exposure auf dem Objekt selbst, 2 Frames hoch, 6 Frames zurueck
+function aBlitzFx(A, t0, haupt) {
+  var e = addFx(A.l, "ADBE Exposure2", "Blitz"); if (!e) return null;
+  var x = findP(e, ["Exposure"]); if (x) keys(x, [t0, t0 + f2s(2), t0 + f2s(8)], [0, 2.4, 0], 40);
+  return voxTag(A.l, "blitz", haupt);
+}
+function S(A, s) { return aQ(A, s); }   // Szenenpunkt (x wie abz: 470 = Mitte, ABZ_DX kommt dazu) -> Bildpixel von A
+
+// ---------- 1 Hook: Fleming als Sticker mit der Petrischale, Name getippt, Kreis um die Schale, Medaille ploppt auf "Nobelpreis" ----------
 B.hook = function (c, k) {
   schichten(c, "hook");
-  var A = abz(c, "p-fleming.jpg", 470, 680, 560, -2, 0.0, "drop", { dy: 120, dur: 0.28 });
+  var A = objekt(c, "o-fleming.png", 470, 690, 620, -2, 0.0, "drop", { dy: 120, dur: 0.28 });
   focusHunt(c, 0.02, true);
-  aChip(c, A, "ALEXANDER FLEMING", px(A, 0.50, 0.06), bis(c, k.forscher + 0.10, f2s(9)), INK, "#FFFFFF", 40);
-  ende(aKreis(c, A, "Schale", A.P("schale"), 190, 150, bis(c, k.labor - 0.04, f2s(9)), YEL, 9, true), k.nobel - 0.10);
-  var M = kindBild(c, A, "f-medaille.png", [680, 640], 170, 8);
-  if (M) popIn(M.l, bis(c, k.nobel - 0.06, f2s(9)), 10);
-  credits(c, ["p-fleming.jpg"]);
+  vTipp(c, A, "ALEXANDER FLEMING", px(A, 0.50, 0.97), bis(c, k.forscher + 0.10, 17 / 12), { cps: 12, size: 50, rot: -2 });
+  ende(aKreis(c, A, "Schale", A.P("schale"), 150, 130, bis(c, k.labor - 0.04, f2s(9)), YEL, 9, true), k.nobel - 0.10);
+  var M = kindObjekt(c, A, "f-medaille.png", [740, 560], 190, 8, bis(c, k.nobel - 0.06, f2s(9))); if (M) M.l.name = "Grafik Medaille";   // Vektorgrafik, kein Foto (FOTO zaehlt nur Fotos)
+  if (M) glanz(M.l, Math.min(k.nobel + 0.30, c.duration - 0.9), 0.55, M.iw, M.ih);
+  credits(c, ["o-fleming.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.nobel - 0.02, 1.05); voxTag(cam, "punch");
   voxSauce(c, "archiv");
 };
-// ---------- 2 London, September 1928: St Mary's Hospital, Nadel auf das Haus, genaues Datum (Punch) ----------
+// ---------- 2 London, September 1928: St Mary's Hospital, Nadel auf das Haus, Name des Krankenhauses getippt ----------
 B.london = function (c, k) {
   schichten(c, "london");
-  var A = abz(c, "p-hospital.jpg", 470, 700, 690, 2, 0.0, "slide", { von: "rechts" });
+  var A = abz(c, "p-hospital.jpg", 470, 690, 760, 2, 0.0, "slide", { von: "rechts" });
   aNadel(c, A, "St Marys", A.P("haus"), 0.12, LRED);
-  // Chip "ST MARY'S HOSPITAL" gestrichen (enno 26.11.: ultra schnelle Stimme, Szene nur ~1,5 s)
-  aChip(c, A, "ST MARY'S HOSPITAL", px(A, 0.66, 0.90), bis(c, k.jahr - 0.04, f2s(9)), "#7A1E16", "#FFFFFF", 46, null, null, true);
+  vTipp(c, A, "ST MARY'S HOSPITAL", px(A, 0.52, 1.04), bis(c, 0.34, 18 / 12), { cps: 12, size: 50, rot: 2, haupt: true });
   credits(c, ["p-hospital.jpg"]);
   var cam = kamera(c, 103); punchAt(cam, k.jahr - 0.02, 1.04);
   voxSauce(c, "archiv");
 };
-// ---------- 3 Fleming kommt aus dem Urlaub zurueck, auf dem Tisch stehen noch Glasschalen: Kreis um Fleming, Pfeil "zurueck", Callout auf die Schalen, Bakterienname ----------
+// ---------- 3 Fleming kommt aus dem Urlaub zurueck, auf dem Tisch stehen noch Glasschalen: Kreis um Fleming, Pfeil "zurueck", Callout auf die Schalen, Bakterienname getippt ----------
 B.labor = function (c, k) {
   schichten(c, "labor", { ut: 52 });
-  var A = abz(c, "p-labor.jpg", 470, 690, 660, -2, 0.0, "pop", { prot: 4 });
+  var A = abz(c, "p-labor.jpg", 470, 680, 640, -2, 0.0, "pop", { prot: 4 });
   ende(aKreis(c, A, "Fleming", A.P("fleming"), 110, 130, bis(c, Math.min(k.fleming - 0.04, 0.20), f2s(9)), MARK, 9, true), k.urlaub - 0.06);
   var tu = A.P("tuer"), fl = A.P("fleming");
   var pf = aPfeil(c, A, "zurueck", [tu[0] - 50, tu[1] + 150], [fl[0] - 42, fl[1] + 70], 0.30, bis(c, k.urlaub - 0.02, f2s(12)), f2s(12), YEL, 10);   // gelb: liegt auf dem Foto (dunkle Tuer), nicht auf dem weissen Grund
   ende(pf, k.tisch - 0.06);
-  var t0 = bis(c, k.tisch - 0.04, 1.6), t1 = Math.min(k.schalen + 0.20, t0 + 1.6);
-  aCalloutF(c, A, "Schalen", A.P("schalen"), 150, 110, t0, 58, "#0E0D0C");
-  aChip(c, A, "STAPHYLOKOKKEN", px(A, 0.30, 0.90), bis(c, k.bakterien - 0.04, f2s(9)), INK, "#FFFFFF", 40);
+  aCalloutF(c, A, "Schalen", A.P("schalen"), 150, 110, bis(c, k.tisch - 0.04, 1.6), 58, "#0E0D0C");
+  vTipp(c, A, "STAPHYLOKOKKEN", px(A, 0.34, 1.02), bis(c, k.bakterien - 0.25, 14 / 12), { cps: 12, size: 50, rot: -2 });
   credits(c, ["p-labor.jpg"]);
   kamera(c, 103);
   voxSauce(c, "archiv");
 };
-// ---------- 4 Auf einer Schale waechst Schimmel, rundherum sind die Bakterien weg: Kreis um die Schale, Callout auf den Schimmel, Ringe, Pfeil auf die leere Zone ----------
+// ---------- 4 Auf einer Schale waechst Schimmel, rundherum sind die Bakterien weg: Schale als Sticker, Kreis um den Schimmel, leuchtende Ringe, Pfeil auf die leere Zone ----------
 B.schale = function (c, k) {
   schichten(c, "schale", { ut: 52 });
-  var A = abz(c, "p-schale.jpg", 470, 690, 580, 2, 0.0, "pop", { prot: -4 });
+  var A = objekt(c, "o-schale.png", 470, 700, 760, 2, 0.0, "pop", { prot: -6 });
   var m = A.P("schimmel");
-  ende(aKreis(c, A, "Schale", m, 300, 290, bis(c, Math.min(k.schale - 0.04, 0.14), f2s(9)), YEL, 9), k.pilz - 0.06);   // frueh, damit der Kreis vor dem Callout sauber steht und endet (ultra schnelle Stimme)
-  aCalloutF(c, A, "Schimmel", m, 70, 70, bis(c, k.pilz - 0.06, 0), 58, "#0E0D0C", true);
-  for (var i = 0; i < 2; i++) aRing(c, A, m, bis(c, k.rund - 0.04, 0.6) + i * 0.20, CREAM, 360, 0.55);   // hell: die Schale ist dunkel
-  var b = A.P("bakterien"), z = A.P("zone");
-  aPfeil(c, A, "weg", [b[0], b[1] + 120], [z[0] - 10, z[1] + 30], -0.35, bis(c, k.verschw - 0.10, f2s(14)), f2s(10), YEL, 10);   // gelb: auf der dunklen Schale
-  credits(c, ["p-schale.jpg"]);
+  ende(aKreis(c, A, "Schimmel", m, 78, 74, bis(c, k.pilz - 0.06, f2s(9)), YEL, 9), k.rund - 0.08);
+  for (var i = 0; i < 2; i++) { var r = aRing(c, A, m, bis(c, k.rund - 0.04, 0.6) + i * 0.20, CREAM, 420, 0.55); leuchten(r, CREAM, 26); if (i === 0) voxTag(r, "ringe", true); }   // hell auf der dunklen Zone, eingebauter Glow
+  var z = A.P("zone");
+  aPfeil(c, A, "weg", [70, 500], [z[0] - 30, z[1] + 40], -0.30, bis(c, k.verschw - 0.10, f2s(14)), f2s(10), YEL, 10);
+  credits(c, ["o-schale.png"]);
   var cam = kamera(c, 104); punchAt(cam, k.verschw - 0.02, 1.04);
   voxSauce(c, "archiv");
 };
-// ---------- 5 Fleming wird neugierig, nennt den Stoff Penicillin: der Schimmel gross, Fleming-Portrait ploppt, Fragezeichen, Jahr der Benennung ----------
+// ---------- 5 Fleming wird neugierig, nennt den Stoff Penicillin: Schimmel als Sticker, Fleming ploppt mit rotem "?", Kreis auf den Schimmel, 1929 als Serifenzahl ----------
 B.neugierig = function (c, k) {
   schichten(c, "neugierig");
-  var A = abz(c, "p-stern.jpg", 470, 760, 500, -2, 0.0, "slide", { von: "links" });
-  var F = kindBild(c, A, "f-fleming.png", [270, 430], 260, -5);
-  if (F) { popIn(F.l, 0.10, -6); ende(aChip(c, F, "?", [F.iw * 0.92, F.ih * 0.24], bis(c, Math.min(k.neugierig - 0.02, 0.16), f2s(5)), LRED, "#FFFFFF", 90, "slam", "slam", true), k.stoff - 0.06); }
-  aCalloutF(c, A, "Stoff", A.P("mitte"), 130, 130, bis(c, k.stoff - 0.04, 0), 50, "#0E0D0C");
-  aOdo(c, A, "1929", px(A, 0.70, 0.86), 72, bis(c, k.penicillin - 0.10, 0.45), 0.45, CREAM, "#151515");
-  credits(c, ["p-stern.jpg", "f-fleming.png"]);
+  var A = objekt(c, "o-pilz.png", 470, 790, 690, -2, 0.0, "slide", { von: "links" });
+  var F = kindObjekt(c, A, "f-fleming.png", [300, 470], 250, -5, 0.08);
+  vZahl(c, A, "?", S(A, [505, 440]), 160, bis(c, Math.min(k.neugierig - 0.02, 0.40), 0.1), { ohne: true, farbe: LRED, font: F_SERIF_B, cps: 25, rot: 8 });
+  ende(aKreis(c, A, "Stoff", A.P("mitte"), 230, 200, bis(c, k.stoff - 0.04, f2s(9)), YEL, 9), k.penicillin - 0.14);
+  vZahl(c, A, "1929", px(A, 0.70, 0.99), 120, bis(c, k.penicillin - 0.10, 0.4), { cps: 10, haupt: true });
+  credits(c, ["o-pilz.png", "f-fleming.png"]);
   kamera(c, 103);
   voxSauce(c, "archiv");
 };
@@ -1995,76 +2138,68 @@ B.folge = function (c, k) {
   kamera(c, 102);
   voxSauce(c, "grafik");
 };
-// ---------- 7 Kaum jemand interessiert sich, Fleming kann keine grossen Mengen herstellen: Fleming am Schreibtisch, Callout, Kulturflaschen ploppen, rotes Kreuz ----------
+// ---------- 7 Kaum jemand interessiert sich, Fleming kann keine grossen Mengen herstellen: Fleming am Schreibtisch, Callout, Zeitungsausschnitt "Aufsatz 1929" + Textmarker, Kulturflaschen ploppen, rotes Kreuz ----------
 B.kaum = function (c, k) {
   schichten(c, "kaum");
-  var A = abz(c, "p-portrait.jpg", 470, 720, 480, 2, 0.0, "pop", { prot: 4 });
+  var A = abz(c, "p-portrait.jpg", 470, 700, 500, 2, 0.0, "pop", { prot: 4 });
   aCalloutF(c, A, "Fleming", A.P("gesicht"), 120, 140, bis(c, k.kaum - 0.06, 0), 58, "#0E0D0C", true);
-  aChip(c, A, "AUFSATZ 1929", px(A, 0.50, 0.94), bis(c, k.interessiert + 0.10, f2s(9)), INK, "#FFFFFF", 40);
-  var K = kindBild(c, A, "p-kultur.jpg", [620, 960], 250, 6);
-  if (K) { popIn(K.l, bis(c, k.mengen - 0.30, f2s(9)), 8); aKreuz(c, K, "Mengen", [K.iw * 0.12, K.ih * 0.12, K.iw * 0.88, K.ih * 0.88], bis(c, k.herstellen - 0.02, f2s(9)), LRED); }
+  var T = vTipp(c, A, "AUFSATZ 1929", px(A, 0.50, 0.95), bis(c, k.interessiert + 0.06, 12 / 12), { cps: 12, size: 54, rot: -3, zeitung: true });
+  vMarker(c, T, Math.min(T.t.inPoint + f2s(3) + 12 / 12 + 0.12, k.mengen - 0.9), YEL);
+  var K = kindBild(c, A, "p-kultur.jpg", [700, 640], 240, 6);
+  if (K) { popIn(K.l, bis(c, k.mengen - 0.30, f2s(9)), 8); voxTag(K.l, "sticker"); aKreuz(c, K, "Mengen", [K.iw * 0.12, K.ih * 0.12, K.iw * 0.88, K.ih * 0.88], bis(c, k.herstellen - 0.02, f2s(9)), LRED); }
   credits(c, ["p-portrait.jpg", "p-kultur.jpg"]);
   kamera(c, 103);
   voxSauce(c, "archiv");
 };
-// ---------- 8 Zwoelf Jahre spaeter (1940) schaffen es zwei Forscher in Oxford: Gruppenfoto, Kreis Florey -> Kreis Chain ----------
+// ---------- 8 Zwoelf Jahre spaeter (1940) schaffen es zwei Forscher in Oxford: Gruppe als Sticker (Blitz), 1940 als Serifenzahl, Kreis Florey -> Kreis Chain ----------
 B.oxford = function (c, k) {
   schichten(c, "oxford", { ut: 52 });
-  var A = abz(c, "p-oxford.jpg", 470, 700, 600, -2, 0.0, "slide", { von: "rechts" });
+  var A = objekt(c, "o-oxford.png", 470, 720, 660, -2, 0.0, "pop", { prot: 0 });
+  aBlitzFx(A, 0.10);
+  vZahl(c, A, "1940", S(A, [700, 390]), 120, bis(c, k.zwoelf - 0.04, 0.4), { cps: 10, rot: 4 });
   var fl = A.P("florey"), ch = A.P("chain");
-  ende(aKreis(c, A, "Florey", fl, 110, 130, bis(c, k.jahre - 0.04, f2s(9)), MARK, 9, true), k.oxford - 0.04);   // schon auf "Jahre", sonst bleibt bei schneller Stimme keine Zeit vor Chain
-  aKreis(c, A, "Chain", ch, 110, 130, bis(c, k.oxford - 0.02, f2s(9)), MARK, 9);
-  // Namens-Chips Florey/Chain gestrichen (Szene nur ~2,5 s, sonst 4 Geraete in 2,5 s)
-  credits(c, ["p-oxford.jpg"]);
+  ende(aKreis(c, A, "Florey", fl, 70, 82, bis(c, k.forscher - 0.40, f2s(9)), MARK, 9, true), k.oxford - 0.04);
+  aKreis(c, A, "Chain", ch, 70, 82, bis(c, k.oxford - 0.02, f2s(9)), MARK, 9);
+  credits(c, ["o-oxford.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.forscher - 0.02, 1.04); voxTag(cam, "punch");
   voxSauce(c, "archiv");
 };
-// ---------- 9 Im Zweiten Weltkrieg rettet Penicillin verwundete Soldaten: echtes Kriegsplakat, Jahr, Bogen-Pfeil vom Wort Penicillin zum Verwundeten, Kreis ----------
+// ---------- 9 Im Zweiten Weltkrieg rettet Penicillin verwundete Soldaten: echtes Kriegsplakat, Penicillin-Flaeschchen ploppt (KI-Sticker), Bogen-Pfeil zum Verwundeten, Kreis ----------
 B.krieg = function (c, k) {
   schichten(c, "krieg");
-  var A = abz(c, "p-plakat.jpg", 470, 700, 520, -2, 0.0, "drop", { dy: 110, dur: 0.28 });
-  aChip(c, A, "1944", px(A, 0.86, 0.05), bis(c, k.weltkrieg - 0.04, f2s(9)), "#7A1E16", "#FFFFFF", 46);
-  var pe = A.P("penicillin"), so = A.P("soldat");
-  var pf = aPfeil(c, A, "rettet", [pe[0] - 120, pe[1] - 40], [so[0] + 40, so[1] + 70], 0.45, bis(c, k.rettet - 0.04, f2s(14)), f2s(14), INK, 10, true);
+  var A = abz(c, "p-plakat.jpg", 470, 690, 540, -2, 0.0, "drop", { dy: 110, dur: 0.28 });
+  var V = kindObjekt(c, A, "o-flaeschchen.png", [735, 870], 150, 7, bis(c, k.weltkrieg - 0.10, f2s(9)));
+  var so = A.P("soldat");
+  var pf = aPfeil(c, A, "rettet", S(A, [705, 745]), [so[0] + 50, so[1] + 60], 0.40, bis(c, k.rettet - 0.04, f2s(14)), f2s(14), YEL, 10, true);
   var kr = aKreis(c, A, "Soldat", so, 150, 110, bis(c, k.soldaten - 0.04, f2s(9)), YEL, 9);
   if (pf && kr) ende(pf, Math.max(pf.inPoint + 0.9, kr.inPoint - 0.04));
-  credits(c, ["p-plakat.jpg"]);
+  credits(c, ["p-plakat.jpg", "o-flaeschchen.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.soldaten - 0.02, 1.04);
   voxSauce(c, "archiv");
 };
-// ---------- 10 1945 Nobelpreis fuer Fleming, zusammen mit den beiden aus Oxford: Fleming gross mit Kreis, dann Florey und Chain ploppen dazu, gruene Haken, Punch ----------
+// ---------- 10 1945 Nobelpreis fuer Fleming, zusammen mit den beiden aus Oxford: Fleming-Sticker, "Stockholm" getippt, Medaille ploppt mit Glanz, Florey und Chain ploppen, gruene Haken ----------
 B.nobel = function (c, k) {
   schichten(c, "nobel", { ut: 52 });
-  var F = abz(c, "f-fleming.png", 470, 640, 360, 0, 0.0, "pop", { prot: -4 });
-  ende(aKreis(c, F, "Fleming", F.P("gesicht"), 300, 330, bis(c, Math.min(k.fleming - 0.04, 0.30), f2s(9)), MARK, 9, true), k.nobel - 0.06);
-  // Chip "STOCKHOLM" und Ringe gestrichen (ultra schnelle Stimme: Nobelpreis und "zusammen" liegen nur 0,4 s auseinander)
-  var Fl = kindBild(c, F, "f-florey.png", [230, 870], 200, -6), Ch = kindBild(c, F, "f-chain.png", [700, 870], 200, 6);
+  var F = objekt(c, "o-fleming.png", 470, 620, 520, 2, 0.0, "pop", { prot: -4 });
+  vTipp(c, F, "STOCKHOLM", px(F, 0.50, 0.99), bis(c, 0.30, 9 / 12), { cps: 12, size: 50, rot: 2 });
+  var M = kindObjekt(c, F, "f-medaille.png", [745, 560], 210, 8, bis(c, k.nobel - 0.06, f2s(9)), true); if (M) M.l.name = "Grafik Medaille";
+  if (M) glanz(M.l, Math.min(k.nobel + 0.30, k.zusammen - 0.30), 0.55, M.iw, M.ih);
   var tz = bis(c, k.zusammen - 0.04, f2s(9));
-  if (Fl) popIn(Fl.l, tz, -8); if (Ch) popIn(Ch.l, tz + 0.15, 8);
+  var Fl = kindObjekt(c, F, "f-florey.png", [270, 1110], 170, -6, tz), Ch = kindObjekt(c, F, "f-chain.png", [670, 1110], 170, 6, tz + 0.15);
   var th = bis(c, k.oxford - 0.04, f2s(6) + 0.2);
   if (Fl) aHaken(c, Fl, "Florey", Fl.P("gesicht"), 1.0, th, GRUEN); if (Ch) aHaken(c, Ch, "Chain", Ch.P("gesicht"), 1.0, th + 0.2, GRUEN);
-  credits(c, ["f-fleming.png", "f-florey.png"]);
+  credits(c, ["o-fleming.png", "f-florey.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.nobel - 0.02, 1.04);
   voxSauce(c, "archiv");
 };
-// ---------- 11 Haettest du die Schale weggeworfen? Die Schale, Fragezeichen, gestrichelte Wurfbahn nach unten ----------
-B.frage = function (c, k) {
-  schichten(c, "frage");
-  var A = abz(c, "p-schale.jpg", 470, 680, 560, -4, 0.0, "pop", { prot: 6 });
-  ende(aChip(c, A, "?", px(A, 0.86, 0.12), bis(c, Math.min(k.schale - 0.10, 0.20), f2s(5)), LRED, "#FFFFFF", 100, "slam", "slam", true), k.weg - 0.06);
-  var m = A.P("schimmel");
-  var tw = bis(c, k.weg - 0.20, 0.7); aBahn(c, A, "Wurf", [m[0] + 60, m[1] - 40], [A.iw * 0.92, A.ih * 0.92], -0.35, tw, tw + 0.6, YEL, 9);   // gelb: startet auf der dunklen Schale
-  credits(c, ["p-schale.jpg"]);
-  kamera(c, 103);
-  voxSauce(c, "archiv");
-};
-// ---------- 12 Schluss: Logo gross im Bleistiftkreis (930, Abstand), Folgen-Knopf mittig, "In der Bio" mit Schatten ----------
+// ---------- 11 Schluss: Logo gross im Bleistiftkreis (930, Abstand), Folgen-Knopf mittig, "In der Bio" getippt mit Schatten ----------
 B.outro = function (c, k) {
   schichten(c, "outro", { ut: 52 });
   var L = abz(c, "logo.png", 470, 600, 380, 0, 0.08, "pop", { fahrt: 103 }); voxTag(L.l, "logo", true);
   aKreis(c, L, "Logo", L.P("mitte"), 930, 930, 0.30, HELL ? INK : CREAM, 7);
   followBtn(c, 540, 1000, k.allgemein - 0.06, k.allgemein + 0.80, 1.2);
-  var bio = txt(c, "In der Bio", F_SERIF_BI, 84, HELL ? INK : CREAM, [540, 1200]); bio.name = "Text In der Bio"; if (!HELL) schatten(bio); popIn(bio, k.bio - 0.06);
+  var bio = txt(c, "In der Bio", F_SERIF_BI, 84, HELL ? INK : CREAM, [540, 1200]); bio.name = "Text In der Bio"; if (!HELL) schatten(bio);
+  tippAusdruck(bio, k.bio - 0.30, 12);
   credits(c, ["logo.png"]);
   camRig(c, 540, 900, { punchIn: false, s0: 100, s1: 102, punchOut: false });
   voxSauce(c, "grafik");

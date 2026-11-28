@@ -80,7 +80,7 @@ def code_stroke(dur, seed, kind):
     return fade(np.vstack([y, y]), 0.015, 0.06)
 
 # ---------- Bibliothek je Rolle ----------
-ENNO_ROLLE = {'whoosh': ['swipe4', 'swipe3', 'whoosh_real', 'swipe7', 'swipe1'], 'whip': ['swipe1', 'whoosh_real', 'swipe6'],
+ENNO_ROLLE = {'whoosh': ['swipe4', 'swipe3', 'whoosh_real', 'swipe7', 'swipe1'], 'whip': ['swipe1', 'whoosh_real', 'swipe6'], 'typing': ['typing'],   # 28.11.: ennos Tastatur fuer jeden getippten Text
               'typewriter': ['typing'], 'click': ['click_real'], 'pop': ['pop_real']}
 BANK_ROLLE = {}   # Apollo: keine earshot-Bank, nur echte CC0-Aufnahmen + enno
 LIB, SRC = {}, {}
@@ -103,8 +103,10 @@ def take(role):   # naechste Variante; bei Wiederholung andere Rate -> nie zweim
     return x, src, r
 
 out = np.zeros((2, N)); PLACED = []
+DB_OFF = [0.0]
 def put(x, t, db, p=0.0, what='', ev=None, src='', sync=None):
     if x is None: return
+    db = db + DB_OFF[0]
     g = np.array([[np.cos((p + 1) * np.pi / 4)], [np.sin((p + 1) * np.pi / 4)]]) * np.sqrt(2)
     place(out, x * g, t, 10 ** (db / 20))
     s = sync if sync is not None else t
@@ -136,7 +138,8 @@ def stroke(role, f0, f1, db, p=0.0, what='', ev=None):
         x, src, r = code_stroke(dur, 100 + CNT[role], role), 'code:' + role, 1.0
         SRC[src] = SRC.get(src, 0) + 1
     else:
-        x = rate(best_segment(x, dur * r + 0.05, k=CNT[role] % 3), r)
+        x = rate(best_segment(x, dur * r + 0.35, k=CNT[role] % 3), r)
+        e = env50(x); i = int(np.argmax(e > 0.5 * e.max())); x = x[:, max(0, i - int(0.012 * SR)):]   # 28.11. (earshot): Strich beginnt mit Energie auf dem Sync-Frame, nicht mit leisem Anlauf
     x = norm(fade(x[:, :int(dur * SR)], 0.005, 0.05))
     put(x, F(f0), db, p, what, ev, src, F(f0))
 TR, KC = {}, {}
@@ -198,13 +201,27 @@ def low_whoosh(f_cut, db, what, ev, k):
 
 # ---------- Plan: Ereignis -> Ton ----------
 STUMM = []; pside = 0.2; k = 0
+TIPP_OUT = []
 for e in E:
     typ, f0, w = e['typ'], e['f_sicht'], e['what']; f1 = e.get('f1_sicht', f0); sc = e.get('scene')
     if typ == 'cut':
         low_whoosh(f0, -8, 'tiefer Whoosh, J-Cut 3 Frames: ' + w, f0, k); k += 1; continue
-    if not e.get('ton'):
+    if typ == 'tipp':   # 28.11. (enno): Tastenanschlag auf JEDEM sichtbaren Buchstaben (ennos typing.wav, jeder Anschlag ein anderer)
+        fe = e['f_ende']; fr = [f for f in e['tasten_f'] if f <= fe - 1]
+        in_scene(lambda fr=fr, w=w, f0=f0: keys('typing', fr, -7, 0.1 if len(TIPP_OUT) % 2 else -0.1, 'Tastatur (%d Anschlaege): %s' % (len(fr), w), f0), fe)
+        TIPP_OUT.append({'text': e['text'], 'ebene': w, 'tasten_f': fr, 'fehlend_f': [f for f in e['tasten_f'] if f > fe - 1]}); continue
+    if not e.get('ton') and not e.get('ton2'):
         STUMM.append((f0, sc + ': ' + w, e.get('grund', 'stumm'))); continue
     pside = -pside; fe = e['f_ende']; art, rolle = e['art'], e['rolle']
+    neben = not e.get('ton'); dn = -6 if neben else 0   # Nebenton 6 dB unter dem Hauptereignis
+    if neben and rolle in ('pop', 'paper'):
+        def go2(rolle=rolle, f0=f0, w=w, e=e, fe=fe, art=art):
+            hits = [int(round(t * FPS)) for t in e.get('hits_sicht', [f0 / FPS])]
+            for h in hits:
+                if h > fe - 2: continue
+                if rolle == 'pop': oneshot('pop', h, -9, pside, 'Sticker ploppt: ' + w, h, maxlen=0.3)
+                else: oneshot('paper', h, -13, pside, 'Papierstreifen klatscht hin: ' + w, h, maxlen=0.22)
+        in_scene(go2, fe); continue
     def go():
         if rolle == 'pencil':
             if art == 'kreuz' or art == 'haken':
@@ -237,13 +254,17 @@ for e in E:
             oneshot('shutter', f0, -5, 0.0, 'Kamera-Ausloeser auf dem Blitz: ' + w, f0, at='apex', maxlen=0.6)
         elif rolle == 'wind':
             oneshot('whoosh', f0, -7, -0.3, 'Windstoss (echter Whoosh) auf den Wind-Strichen: ' + w, f0, maxlen=0.9)
-    in_scene(go, fe)
+        elif rolle == 'pop':
+            hits = [int(round(t * FPS)) for t in e.get('hits_sicht', [f0 / FPS])]
+            for h in hits:
+                if h <= fe - 2: oneshot('pop', h, -6, pside, 'Sticker ploppt (Pop): ' + w, h, maxlen=0.3)
+    DB_OFF[0] = dn; in_scene(go, fe); DB_OFF[0] = 0.0
 
 o = hp(out, 30)
 pk = np.abs(o).max(); o = o / pk * 0.9   # Spitzen-normiert; mix_penicillin.py setzt den Pegel gegen die Stimme
 write_wav(os.path.join(HERE, 'sfx.wav'), o)
 main = [p for p in PLACED if p['what']]
-json.dump({'fps': FPS, 'hinweis': 'f/t = sichtbares Ereignis (Sync-Punkt), start = Einsatz der Datei (J-Cut/Vorlauf), db = Pegel relativ, bis_f = letzter Frame der Szene (Ton endet davor).',
+json.dump({'fps': FPS, 'tipp': TIPP_OUT, 'hinweis': 'f/t = sichtbares Ereignis (Sync-Punkt), start = Einsatz der Datei (J-Cut/Vorlauf), db = Pegel relativ, bis_f = letzter Frame der Szene (Ton endet davor).',
            'gain_in_sfx_wav_db': round(20 * np.log10(0.9 / pk), 2),
            'events': [{'f': p['f'], 'kind': 'sfx', 'id': p['what'], 't': p['t'], 'start': p['start'], 'db': p['db'], 'src': p['src'], 'event_f_sicht': p['ev'], 'bis_f': p.get('bis_f')} for p in main],
            'alle_anschlaege': [{'t': p['t'], 'db': p['db'], 'src': p['src']} for p in PLACED],
@@ -268,5 +289,6 @@ for src, n in sorted(SRC.items()):
     else:
         cred.append(dict(datei=None, einsaetze=n, art='Code-PLATZHALTER (Reibungsrauschen) bis echte Aufnahmen in ton/sfx_real/ liegen', titel=name, autor='sfx_penicillin.py', lizenz='eigen'))
 json.dump({'stand': 'automatisch von ton/sfx_penicillin.py', 'dateien': cred}, open(os.path.join(HERE, 'credits_sfx.json'), 'w'), indent=1, ensure_ascii=False)
+print('Tastatur: %d Texte, %d Anschlaege, %d ausserhalb der Szene' % (len(TIPP_OUT), sum(len(t['tasten_f']) for t in TIPP_OUT), sum(len(t['fehlend_f']) for t in TIPP_OUT)))
 print('sfx.wav: %d Anschlaege, %d benannte Ereignisse, %d stumm' % (len(PLACED), len(main), len(STUMM)))
 print('Quellen:', ', '.join('%s x%d' % kv for kv in sorted(SRC.items())))

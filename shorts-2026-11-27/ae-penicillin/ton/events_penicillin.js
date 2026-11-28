@@ -1,7 +1,8 @@
 // SFX-Ereignisliste des Shorts 27.11.2026 Penicillin (penicillin, Kopie aus wright 26.11.) nach Chris Moran -> ton/events_alle.json
 // Quelle: Trockenlauf der jsx im AE-Mock (gen/aemock.js), dann Keyframes/Ausdruecke/In-Punkte jeder Ebene mit Vox-Kennung (VOX:<art>|HAUPT).
 // Regeln (im JSON je Ereignis vermerkt, sfx_penicillin.py setzt sie um):
-//   - nur das WICHTIGSTE Ereignis je Szene bekommt einen Ton (das Hauptgeraet; ist es Dauerbewegung wie Parallax/Fokus, das naechste klare Ereignis)
+//   - 28.11.: jeder getippte Text (Kommentar TIPP) -> Tastenanschlag je sichtbarem Buchstaben; weitere klare Ereignisse -> leiser Nebenton (ton2)
+//   - nur das WICHTIGSTE Ereignis je Szene bekommt den Hauptton (das Hauptgeraet; ist es Dauerbewegung wie Parallax/Fokus, das naechste klare Ereignis)
 //   - Textmarker/Callout/Farbsweep -> Filzstift, Kreise/Formen/Pfeile/Haken/Kreuz -> Bleistift, Zaehler/Odometer/Stapel -> Ticks auf jedem sichtbaren Wechsel
 //   - Schnitt -> tiefer Whoosh als J-Cut (setzt 3 Frames vor dem Schnitt ein)
 //   - jeder Ton bleibt in seiner Szene (Ende = Szenenende - 2 Frames)
@@ -39,7 +40,9 @@ const steps12 = (t0, t1) => { const o = []; for (let q = Math.ceil(t0 * 12 - 1e-
 const ROLLE = { kreis: 'pencil', formen: 'pencil', pfeil: 'pencil', bahn: 'pencil', haken: 'pencil', kreuz: 'pencil', callout: 'marker', farbsweep: 'marker',
   zaehler: 'tick', stapel: 'tick', balken: 'tick', slam: 'impact', ringe: 'static', lupe: 'paper', punkte: 'tap', chip: 'tap', logo: 'tap', klick: 'click',
   parallax: null, fokus: null, punch: null,
-  marker: 'marker', strich: 'pencil', muenze: 'coin', blitz: 'shutter', wind: 'wind' };   // 27.11. (wright): neue Geraete
+  marker: 'marker', strich: 'pencil', muenze: 'coin', blitz: 'shutter', wind: 'wind',   // 27.11. (wright): neue Geraete
+  nadel: 'tap', sticker: 'pop', streifen: 'paper', tipp: null, zahl: null };   // 28.11. (enno): Sticker ploppen, Papierstreifen klatscht; Text = Tastenanschlaege (eigene Ereignisse 'tipp')
+ROLLE.ringe = 'tap';   // 28.11.: Ringe um den Schimmel = weiche Taps je Ring (kein Funkrauschen, das passte zu Apollo)
 const DAUER = new Set(['parallax', 'fokus', 'punch']);   // Dauerbewegung: kein eigener Ton
 
 const EV = [], SZ = [];
@@ -64,8 +67,16 @@ scenes.forEach((S, si) => {
       const tk = P.filter(p => /Trim End/.test(p.n)).flatMap(p => p.k.map(k => k.t)); if (tk.length) { t0 = Math.min(...tk); t1 = Math.max(...tk); }
     }
     if (art === 'callout') { t0 = L.inPoint; t1 = L.inPoint + 0.2; }
+    if (art === 'blitz') { const bk = P.filter(p => /Exposure/.test(p.n)).flatMap(p => p.k.map(k => k.t)).sort((a, b) => a - b); if (bk.length > 1) { t0 = bk[1]; t1 = bk[1]; } }   // 28.11.: Blitz auf dem Sticker (Exposure): Ton auf die hellste Stelle, nicht auf den Auftritt
     if (art === 'klick') { const cl = P.find(p => /Fill Color/.test(p.n)); if (cl) { t0 = cl.k[cl.k.length - 1].t; t1 = t0; } }
     dev.push({ art, haupt, name: L.name, t: r3(off + t0), t1: r3(off + t1), steps });
+  }
+  // 28.11. (enno): JEDER getippte Text -> ein Tastenanschlag je sichtbarem Buchstaben (Kommentar TIPP:<t0>:<cps>, Comp-Zeit der Szene)
+  for (const L of c.layers) {
+    const m = /(^|;)TIPP:([-\d.]+):([\d.]+)/.exec(L.comment || ''); if (!m || !L.enabled || L.kind !== 'text') continue;
+    const t0 = +m[2], cps = +m[3], txt = String(L._doc().text), fr = [], let_ = [];
+    for (let i = 1; i <= txt.length; i++) { if (txt[i - 1] === ' ') continue; const t = off + t0 + i / cps; if (t < off + L.inPoint - 1e-6) continue; const f = fSicht(t - 1e-4); if (!fr.length || f > fr[fr.length - 1]) { fr.push(f); let_.push(txt[i - 1]); } }
+    EV.push({ typ: 'tipp', scene: sid, what: L.name, text: txt, t: r3(off + t0 + 1 / cps), t0_comp: t0, cps, tasten_f: fr, tasten_t: fr.map(f => r3(f / FPS)), zeichen: let_.join(''), scene_end: r3(end) });
   }
   // gleiche Art mehrfach (Stapel-Kopien, Punkte, Ringe): zu einem Ereignis zusammenfassen, Anschlaege = Einsaetze
   const grp = {};
@@ -73,7 +84,8 @@ scenes.forEach((S, si) => {
   const G = Object.values(grp).sort((a, b) => a.t - b.t);
   let main = G.find(d => d.haupt), grund = 'Hauptgeraet der Szene';
   if (!main || DAUER.has(main.art) || !ROLLE[main.art]) { const alt = G.find(d => !DAUER.has(d.art) && ROLLE[d.art]); grund = 'Hauptgeraet ' + (main ? main.art : '-') + ' ist Dauerbewegung, naechstes klares Ereignis'; main = alt; }
-  for (const d of G) EV.push({ typ: 'geraet', scene: sid, art: d.art, haupt: d.haupt, ton: d === main, rolle: d === main ? ROLLE[d.art] : null, grund: d === main ? grund : 'nicht das wichtigste Ereignis der Szene: stumm',
+  // 28.11. (enno: "mehr Vox-Soundeffekte, die wirklich stimmen"): jedes weitere klare Ereignis mit eigener Rolle bekommt einen leiseren Nebenton (ton2)
+  for (const d of G) EV.push({ typ: 'geraet', scene: sid, art: d.art, haupt: d.haupt, ton: d === main, ton2: d !== main && !DAUER.has(d.art) && !!ROLLE[d.art], rolle: d === main ? ROLLE[d.art] : (ROLLE[d.art] || null), grund: d === main ? grund : (ROLLE[d.art] && !DAUER.has(d.art) ? 'Nebenton (leiser, 28.11.)' : 'Dauerbewegung/Text: kein eigener Ton'),
     what: d.name, t: d.t, t1: d.t1, hits: d.hits.map(r3), steps: d.steps, scene_end: r3(end) });
   SZ.push({ id: sid, start: r3(off), end: r3(end), ton: main ? main.art : null });
 });
@@ -88,5 +100,5 @@ EV.sort((a, b) => a.f_sicht - b.f_sicht);
 fs.writeFileSync(path.join(__dirname, 'events_alle.json'), JSON.stringify({ fps: FPS, end: master.duration, quelle: 'node ton/events_penicillin.js (aemock-Trockenlauf von ' + path.relative(ROOT, JSX) + ')',
   hinweis: 'ton=true: dieses Ereignis bekommt den einzigen Ton der Szene. f_sicht/t_sicht = erster sichtbarer Frame im Master (Posterize 12). f_ende = letzter Frame, den ein Ton der Szene erreichen darf.',
   szenen: SZ, events: EV }, null, 1));
-console.log('events_alle.json: ' + EV.length + ' Ereignisse, ' + EV.filter(e => e.ton).length + ' mit Ton, ' + EV.filter(e => e.typ === 'cut').length + ' Schnitte');
+console.log('events_alle.json: ' + EV.length + ' Ereignisse, ' + EV.filter(e => e.ton).length + ' mit Hauptton, ' + EV.filter(e => e.ton2).length + ' Nebentoene, ' + EV.filter(e => e.typ === 'tipp').length + ' getippte Texte (' + EV.filter(e => e.typ === 'tipp').reduce((a, e) => a + e.tasten_f.length, 0) + ' Anschlaege), ' + EV.filter(e => e.typ === 'cut').length + ' Schnitte');
 for (const s of SZ) console.log('  ' + s.id.padEnd(10) + ' ' + String(s.start).padStart(6) + ' s  Ton: ' + (s.ton || '-'));

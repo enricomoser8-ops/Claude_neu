@@ -31,7 +31,7 @@ var __r = (function () {
   out.push("", "PARAMETER:");
   try {
     var tc = app.project.items.addComp("_plugin_check_tmp", 100, 100, 1, 1, 25), sl = tc.layers.addSolid([1, 1, 1], "x", 100, 100, 1);
-    var probe = ["ADBE Exposure2", "VISINF Grain Implant", "ADBE Geometry2", "ADBE Roughen Edges", "ADBE Turbulent Displace", "ADBE Compound Blur", "CC Page Turn", "CC Burn Film", "CC Ball Action", "ADBE Box Blur2", "ADBE Linear Wipe", "ADBE Ramp", "ADBE Tint"];
+    var probe = ["ADBE Exposure2", "VISINF Grain Implant", "ADBE Geometry2", "ADBE Roughen Edges", "ADBE Turbulent Displace", "ADBE Compound Blur", "CC Page Turn", "CC Burn Film", "CC Ball Action", "ADBE Box Blur2", "ADBE Linear Wipe", "ADBE Ramp", "ADBE Tint", "CC Light Sweep", "ADBE Glo2", "VIDEOCOPILOT 3DSaber"];   // 28.11.: Glanz/Leuchten, Saber-Parameter fuer spaeter
     for (i = 0; i < app.effects.length; i++) if (/chromatic/i.test(app.effects[i].displayName)) probe.push(app.effects[i].matchName);
     for (i = 0; i < probe.length; i++) {
       try { var ef = sl.property("ADBE Effect Parade").addProperty(probe[i]), nm = [];

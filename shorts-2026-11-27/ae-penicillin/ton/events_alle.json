@@ -1,79 +1,73 @@
 {
  "fps": 25,
- "end": 38.16,
+ "end": 44.64,
  "quelle": "node ton/events_penicillin.js (aemock-Trockenlauf von jsx/build_penicillin_cloud.jsx)",
  "hinweis": "ton=true: dieses Ereignis bekommt den einzigen Ton der Szene. f_sicht/t_sicht = erster sichtbarer Frame im Master (Posterize 12). f_ende = letzter Frame, den ein Ton der Szene erreichen darf.",
  "szenen": [
   {
    "id": "hook",
    "start": 0,
-   "end": 3.56,
+   "end": 4.28,
    "ton": "kreis"
   },
   {
    "id": "london",
-   "start": 3.56,
-   "end": 5.12,
-   "ton": "chip"
+   "start": 4.28,
+   "end": 7.04,
+   "ton": "nadel"
   },
   {
    "id": "labor",
-   "start": 5.12,
-   "end": 10.2,
+   "start": 7.04,
+   "end": 12.96,
    "ton": "kreis"
   },
   {
    "id": "schale",
-   "start": 10.2,
-   "end": 14.08,
-   "ton": "callout"
+   "start": 12.96,
+   "end": 17.68,
+   "ton": "ringe"
   },
   {
    "id": "neugierig",
-   "start": 14.08,
-   "end": 17,
-   "ton": "slam"
+   "start": 17.68,
+   "end": 21.28,
+   "ton": "sticker"
   },
   {
    "id": "folge",
-   "start": 17,
-   "end": 18.2,
+   "start": 21.28,
+   "end": 22.92,
    "ton": "klick"
   },
   {
    "id": "kaum",
-   "start": 18.2,
-   "end": 22.4,
+   "start": 22.92,
+   "end": 27.48,
    "ton": "callout"
   },
   {
    "id": "oxford",
-   "start": 22.4,
-   "end": 24.92,
+   "start": 27.48,
+   "end": 31,
    "ton": "kreis"
   },
   {
    "id": "krieg",
-   "start": 24.92,
-   "end": 27.88,
+   "start": 31,
+   "end": 34.96,
    "ton": "pfeil"
   },
   {
    "id": "nobel",
-   "start": 27.88,
-   "end": 31.52,
-   "ton": "kreis"
-  },
-  {
-   "id": "frage",
-   "start": 31.52,
-   "end": 33.28,
-   "ton": "slam"
+   "start": 34.96,
+   "end": 39.72,
+   "ton": "sticker"
   },
   {
    "id": "outro",
-   "start": 33.28,
-   "end": 38.16,
+   "start": 39.72,
+   "end": 44.64,
    "ton": "logo"
   }
  ],
@@ -84,51 +78,131 @@
    "art": "punch",
    "haupt": false,
    "ton": false,
+   "ton2": false,
    "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
    "what": "Kamera",
    "t": 0,
-   "t1": 3.786,
+   "t1": 4.28,
    "hits": [
     0
    ],
    "steps": null,
-   "scene_end": 3.56,
+   "scene_end": 4.28,
    "f": 0,
    "f_sicht": 0,
    "t_sicht": 0,
-   "f1_sicht": 96,
-   "t1_sicht": 3.84,
+   "f1_sicht": 109,
+   "t1_sicht": 4.36,
    "hits_sicht": [
     0
    ],
-   "f_ende": 87
+   "f_ende": 105
   },
   {
    "typ": "geraet",
    "scene": "hook",
-   "art": "chip",
+   "art": "tipp",
    "haupt": false,
    "ton": false,
+   "ton2": false,
    "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
-   "what": "Etikett Flaeche ALEXANDER FLEMING",
-   "t": 0.425,
-   "t1": 0.785,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Tipp ALEXANDER FLEMING",
+   "t": 0.12,
+   "t1": 0.12,
    "hits": [
-    0.425
+    0.12
    ],
    "steps": null,
-   "scene_end": 3.56,
-   "f": 11,
-   "f_sicht": 13,
-   "t_sicht": 0.52,
-   "f1_sicht": 21,
-   "t1_sicht": 0.84,
+   "scene_end": 4.28,
+   "f": 3,
+   "f_sicht": 5,
+   "t_sicht": 0.2,
+   "f1_sicht": 5,
+   "t1_sicht": 0.2,
    "hits_sicht": [
-    0.52
+    0.2
    ],
-   "f_ende": 87
+   "f_ende": 105
+  },
+  {
+   "typ": "geraet",
+   "scene": "hook",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche ALEXANDER FLEMING",
+   "t": 0.12,
+   "t1": 0.24,
+   "hits": [
+    0.12
+   ],
+   "steps": null,
+   "scene_end": 4.28,
+   "f": 3,
+   "f_sicht": 5,
+   "t_sicht": 0.2,
+   "f1_sicht": 7,
+   "t1_sicht": 0.28,
+   "hits_sicht": [
+    0.2
+   ],
+   "f_ende": 105
+  },
+  {
+   "typ": "tipp",
+   "scene": "hook",
+   "what": "Tipp ALEXANDER FLEMING",
+   "text": "ALEXANDER FLEMING",
+   "t": 0.323,
+   "t0_comp": 0.24,
+   "cps": 12,
+   "tasten_f": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42
+   ],
+   "tasten_t": [
+    0.36,
+    0.44,
+    0.52,
+    0.6,
+    0.68,
+    0.76,
+    0.84,
+    0.92,
+    1,
+    1.2,
+    1.28,
+    1.36,
+    1.44,
+    1.52,
+    1.6,
+    1.68
+   ],
+   "zeichen": "ALEXANDERFLEMING",
+   "scene_end": 4.28,
+   "f": 8,
+   "f_sicht": 9,
+   "t_sicht": 0.36,
+   "f_ende": 105
   },
   {
    "typ": "geraet",
@@ -136,16 +210,17 @@
    "art": "kreis",
    "haupt": true,
    "ton": true,
+   "ton2": false,
    "rolle": "pencil",
    "grund": "Hauptgeraet der Szene",
    "what": "Kreis Schale",
-   "t": 0.992,
-   "t1": 1.352,
+   "t": 0.98,
+   "t1": 1.34,
    "hits": [
-    0.992
+    0.98
    ],
    "steps": null,
-   "scene_end": 3.56,
+   "scene_end": 4.28,
    "f": 25,
    "f_sicht": 25,
    "t_sicht": 1,
@@ -154,77 +229,184 @@
    "hits_sicht": [
     1
    ],
-   "f_ende": 87
+   "f_ende": 105
+  },
+  {
+   "typ": "geraet",
+   "scene": "hook",
+   "art": "sticker",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pop",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Grafik Medaille",
+   "t": 3.4,
+   "t1": 3.93,
+   "hits": [
+    3.4
+   ],
+   "steps": null,
+   "scene_end": 4.28,
+   "f": 85,
+   "f_sicht": 86,
+   "t_sicht": 3.44,
+   "f1_sicht": 100,
+   "t1_sicht": 4,
+   "hits_sicht": [
+    3.44
+   ],
+   "f_ende": 105
   },
   {
    "typ": "cut",
    "scene": "london",
-   "t": 3.56,
+   "t": 4.28,
    "what": "Schnitt auf london",
-   "f": 89,
-   "f_sicht": 90,
-   "t_sicht": 3.6
+   "f": 107,
+   "f_sicht": 109,
+   "t_sicht": 4.36
   },
   {
    "typ": "geraet",
    "scene": "london",
    "art": "nadel",
    "haupt": false,
-   "ton": false,
-   "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
+   "ton": true,
+   "ton2": false,
+   "rolle": "tap",
+   "grund": "Hauptgeraet tipp ist Dauerbewegung, naechstes klares Ereignis",
    "what": "Nadel St Marys",
-   "t": 3.68,
-   "t1": 4,
+   "t": 4.4,
+   "t1": 4.72,
    "hits": [
-    3.68
+    4.4
    ],
    "steps": null,
-   "scene_end": 5.12,
-   "f": 92,
-   "f_sicht": 94,
-   "t_sicht": 3.76,
-   "f1_sicht": 100,
-   "t1_sicht": 4,
+   "scene_end": 7.04,
+   "f": 110,
+   "f_sicht": 111,
+   "t_sicht": 4.44,
+   "f1_sicht": 119,
+   "t1_sicht": 4.76,
    "hits_sicht": [
-    3.76
+    4.44
    ],
-   "f_ende": 126
+   "f_ende": 174
   },
   {
    "typ": "geraet",
    "scene": "london",
-   "art": "chip",
+   "art": "tipp",
    "haupt": true,
-   "ton": true,
-   "rolle": "tap",
-   "grund": "Hauptgeraet der Szene",
-   "what": "Etikett Flaeche 03.09.1928",
-   "t": 4.282,
-   "t1": 4.642,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Tipp ST MARY'S HOSPITAL",
+   "t": 4.5,
+   "t1": 4.5,
    "hits": [
-    4.282
+    4.5
    ],
    "steps": null,
-   "scene_end": 5.12,
-   "f": 107,
-   "f_sicht": 109,
-   "t_sicht": 4.36,
+   "scene_end": 7.04,
+   "f": 113,
+   "f_sicht": 113,
+   "t_sicht": 4.52,
+   "f1_sicht": 113,
+   "t1_sicht": 4.52,
+   "hits_sicht": [
+    4.52
+   ],
+   "f_ende": 174
+  },
+  {
+   "typ": "geraet",
+   "scene": "london",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche ST MARY'S HOSPITAL",
+   "t": 4.5,
+   "t1": 4.62,
+   "hits": [
+    4.5
+   ],
+   "steps": null,
+   "scene_end": 7.04,
+   "f": 113,
+   "f_sicht": 113,
+   "t_sicht": 4.52,
    "f1_sicht": 117,
    "t1_sicht": 4.68,
    "hits_sicht": [
-    4.36
+    4.52
    ],
-   "f_ende": 126
+   "f_ende": 174
+  },
+  {
+   "typ": "tipp",
+   "scene": "london",
+   "what": "Tipp ST MARY'S HOSPITAL",
+   "text": "ST MARY'S HOSPITAL",
+   "t": 4.703,
+   "t0_comp": 0.34,
+   "cps": 12,
+   "tasten_f": [
+    119,
+    121,
+    125,
+    128,
+    130,
+    132,
+    134,
+    136,
+    140,
+    142,
+    144,
+    146,
+    148,
+    150,
+    153,
+    155
+   ],
+   "tasten_t": [
+    4.76,
+    4.84,
+    5,
+    5.12,
+    5.2,
+    5.28,
+    5.36,
+    5.44,
+    5.6,
+    5.68,
+    5.76,
+    5.84,
+    5.92,
+    6,
+    6.12,
+    6.2
+   ],
+   "zeichen": "STMARY'SHOSPITAL",
+   "scene_end": 7.04,
+   "f": 118,
+   "f_sicht": 119,
+   "t_sicht": 4.76,
+   "f_ende": 174
   },
   {
    "typ": "cut",
    "scene": "labor",
-   "t": 5.12,
+   "t": 7.04,
    "what": "Schnitt auf labor",
-   "f": 128,
-   "f_sicht": 130,
-   "t_sicht": 5.2
+   "f": 176,
+   "f_sicht": 178,
+   "t_sicht": 7.12
   },
   {
    "typ": "geraet",
@@ -232,25 +414,26 @@
    "art": "kreis",
    "haupt": true,
    "ton": true,
+   "ton2": false,
    "rolle": "pencil",
    "grund": "Hauptgeraet der Szene",
    "what": "Kreis Fleming",
-   "t": 5.32,
-   "t1": 5.68,
+   "t": 7.24,
+   "t1": 7.6,
    "hits": [
-    5.32
+    7.24
    ],
    "steps": null,
-   "scene_end": 10.2,
-   "f": 133,
-   "f_sicht": 134,
-   "t_sicht": 5.36,
-   "f1_sicht": 144,
-   "t1_sicht": 5.76,
+   "scene_end": 12.96,
+   "f": 181,
+   "f_sicht": 182,
+   "t_sicht": 7.28,
+   "f1_sicht": 192,
+   "t1_sicht": 7.68,
    "hits_sicht": [
-    5.36
+    7.28
    ],
-   "f_ende": 253
+   "f_ende": 322
   },
   {
    "typ": "geraet",
@@ -258,25 +441,26 @@
    "art": "pfeil",
    "haupt": false,
    "ton": false,
-   "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
    "what": "Pfeil zurueck",
-   "t": 6.546,
-   "t1": 7.106,
+   "t": 8.5,
+   "t1": 9.06,
    "hits": [
-    6.546
+    8.5
    ],
    "steps": null,
-   "scene_end": 10.2,
-   "f": 164,
-   "f_sicht": 165,
-   "t_sicht": 6.6,
-   "f1_sicht": 180,
-   "t1_sicht": 7.2,
+   "scene_end": 12.96,
+   "f": 213,
+   "f_sicht": 213,
+   "t_sicht": 8.52,
+   "f1_sicht": 228,
+   "t1_sicht": 9.12,
    "hits_sicht": [
-    6.6
+    8.52
    ],
-   "f_ende": 253
+   "f_ende": 322
   },
   {
    "typ": "geraet",
@@ -284,60 +468,136 @@
    "art": "callout",
    "haupt": false,
    "ton": false,
-   "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
+   "ton2": true,
+   "rolle": "marker",
+   "grund": "Nebenton (leiser, 28.11.)",
    "what": "FIX Callout Schalen",
-   "t": 8.237,
-   "t1": 8.437,
+   "t": 10.3,
+   "t1": 10.5,
    "hits": [
-    8.237
+    10.3
    ],
    "steps": null,
-   "scene_end": 10.2,
-   "f": 206,
-   "f_sicht": 207,
-   "t_sicht": 8.28,
-   "f1_sicht": 213,
-   "t1_sicht": 8.52,
+   "scene_end": 12.96,
+   "f": 258,
+   "f_sicht": 259,
+   "t_sicht": 10.36,
+   "f1_sicht": 263,
+   "t1_sicht": 10.52,
    "hits_sicht": [
-    8.28
+    10.36
    ],
-   "f_ende": 253
+   "f_ende": 322
   },
   {
    "typ": "geraet",
    "scene": "labor",
-   "art": "chip",
+   "art": "tipp",
    "haupt": false,
    "ton": false,
+   "ton2": false,
    "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
-   "what": "Etikett Flaeche STAPHYLOKOKKEN",
-   "t": 9.48,
-   "t1": 9.84,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Tipp STAPHYLOKOKKEN",
+   "t": 11.313,
+   "t1": 11.313,
    "hits": [
-    9.48
+    11.313
    ],
    "steps": null,
-   "scene_end": 10.2,
-   "f": 237,
-   "f_sicht": 238,
-   "t_sicht": 9.52,
-   "f1_sicht": 248,
-   "t1_sicht": 9.92,
+   "scene_end": 12.96,
+   "f": 283,
+   "f_sicht": 284,
+   "t_sicht": 11.36,
+   "f1_sicht": 284,
+   "t1_sicht": 11.36,
    "hits_sicht": [
-    9.52
+    11.36
    ],
-   "f_ende": 253
+   "f_ende": 322
+  },
+  {
+   "typ": "geraet",
+   "scene": "labor",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche STAPHYLOKOKKEN",
+   "t": 11.313,
+   "t1": 11.433,
+   "hits": [
+    11.313
+   ],
+   "steps": null,
+   "scene_end": 12.96,
+   "f": 283,
+   "f_sicht": 284,
+   "t_sicht": 11.36,
+   "f1_sicht": 288,
+   "t1_sicht": 11.52,
+   "hits_sicht": [
+    11.36
+   ],
+   "f_ende": 322
+  },
+  {
+   "typ": "tipp",
+   "scene": "labor",
+   "what": "Tipp STAPHYLOKOKKEN",
+   "text": "STAPHYLOKOKKEN",
+   "t": 11.516,
+   "t0_comp": 4.393,
+   "cps": 12,
+   "tasten_f": [
+    290,
+    292,
+    294,
+    296,
+    298,
+    300,
+    303,
+    305,
+    307,
+    309,
+    311,
+    313,
+    315,
+    317
+   ],
+   "tasten_t": [
+    11.6,
+    11.68,
+    11.76,
+    11.84,
+    11.92,
+    12,
+    12.12,
+    12.2,
+    12.28,
+    12.36,
+    12.44,
+    12.52,
+    12.6,
+    12.68
+   ],
+   "zeichen": "STAPHYLOKOKKEN",
+   "scene_end": 12.96,
+   "f": 288,
+   "f_sicht": 290,
+   "t_sicht": 11.6,
+   "f_ende": 322
   },
   {
    "typ": "cut",
    "scene": "schale",
-   "t": 10.2,
+   "t": 12.96,
    "what": "Schnitt auf schale",
-   "f": 255,
-   "f_sicht": 257,
-   "t_sicht": 10.28
+   "f": 324,
+   "f_sicht": 325,
+   "t_sicht": 13
   },
   {
    "typ": "geraet",
@@ -345,79 +605,55 @@
    "art": "kreis",
    "haupt": false,
    "ton": false,
-   "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
-   "what": "Kreis Schale",
-   "t": 10.34,
-   "t1": 10.7,
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Kreis Schimmel",
+   "t": 14.12,
+   "t1": 14.48,
    "hits": [
-    10.34
+    14.12
    ],
    "steps": null,
-   "scene_end": 14.08,
-   "f": 259,
-   "f_sicht": 261,
-   "t_sicht": 10.44,
-   "f1_sicht": 269,
-   "t1_sicht": 10.76,
+   "scene_end": 17.68,
+   "f": 353,
+   "f_sicht": 355,
+   "t_sicht": 14.2,
+   "f1_sicht": 363,
+   "t1_sicht": 14.52,
    "hits_sicht": [
-    10.44
+    14.2
    ],
-   "f_ende": 350
-  },
-  {
-   "typ": "geraet",
-   "scene": "schale",
-   "art": "callout",
-   "haupt": true,
-   "ton": true,
-   "rolle": "marker",
-   "grund": "Hauptgeraet der Szene",
-   "what": "FIX Callout Schimmel",
-   "t": 11.415,
-   "t1": 11.615,
-   "hits": [
-    11.415
-   ],
-   "steps": null,
-   "scene_end": 14.08,
-   "f": 285,
-   "f_sicht": 286,
-   "t_sicht": 11.44,
-   "f1_sicht": 292,
-   "t1_sicht": 11.68,
-   "hits_sicht": [
-    11.44
-   ],
-   "f_ende": 350
+   "f_ende": 440
   },
   {
    "typ": "geraet",
    "scene": "schale",
    "art": "ringe",
-   "haupt": false,
-   "ton": false,
-   "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
-   "what": "Ring p-schale.jpg",
-   "t": 12.029,
-   "t1": 12.779,
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "tap",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Ring o-schale.png",
+   "t": 15.3,
+   "t1": 16.05,
    "hits": [
-    12.029,
-    12.229
+    15.3,
+    15.5
    ],
    "steps": null,
-   "scene_end": 14.08,
-   "f": 301,
-   "f_sicht": 303,
-   "t_sicht": 12.12,
-   "f1_sicht": 321,
-   "t1_sicht": 12.84,
+   "scene_end": 17.68,
+   "f": 383,
+   "f_sicht": 384,
+   "t_sicht": 15.36,
+   "f1_sicht": 403,
+   "t1_sicht": 16.12,
    "hits_sicht": [
-    12.12,
-    12.28
+    15.36,
+    15.52
    ],
-   "f_ende": 350
+   "f_ende": 440
   },
   {
    "typ": "geraet",
@@ -425,134 +661,202 @@
    "art": "pfeil",
    "haupt": false,
    "ton": false,
-   "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
    "what": "Pfeil weg",
-   "t": 13.16,
-   "t1": 13.64,
+   "t": 16.76,
+   "t1": 17.24,
    "hits": [
-    13.16
+    16.76
    ],
    "steps": null,
-   "scene_end": 14.08,
-   "f": 329,
-   "f_sicht": 330,
-   "t_sicht": 13.2,
-   "f1_sicht": 342,
-   "t1_sicht": 13.68,
+   "scene_end": 17.68,
+   "f": 419,
+   "f_sicht": 421,
+   "t_sicht": 16.84,
+   "f1_sicht": 432,
+   "t1_sicht": 17.28,
    "hits_sicht": [
-    13.2
+    16.84
    ],
-   "f_ende": 350
+   "f_ende": 440
   },
   {
    "typ": "cut",
    "scene": "neugierig",
-   "t": 14.08,
+   "t": 17.68,
    "what": "Schnitt auf neugierig",
-   "f": 352,
-   "f_sicht": 353,
-   "t_sicht": 14.12
+   "f": 442,
+   "f_sicht": 444,
+   "t_sicht": 17.76
   },
   {
    "typ": "geraet",
    "scene": "neugierig",
-   "art": "slam",
-   "haupt": true,
+   "art": "sticker",
+   "haupt": false,
    "ton": true,
-   "rolle": "impact",
-   "grund": "Hauptgeraet der Szene",
-   "what": "Etikett Flaeche ?",
-   "t": 14.24,
-   "t1": 14.4,
+   "ton2": false,
+   "rolle": "pop",
+   "grund": "Hauptgeraet zahl ist Dauerbewegung, naechstes klares Ereignis",
+   "what": "Freisteller f-fleming.png",
+   "t": 17.76,
+   "t1": 18.12,
    "hits": [
-    14.24
+    17.76
    ],
    "steps": null,
-   "scene_end": 17,
-   "f": 356,
-   "f_sicht": 357,
-   "t_sicht": 14.28,
-   "f1_sicht": 361,
-   "t1_sicht": 14.44,
+   "scene_end": 21.28,
+   "f": 444,
+   "f_sicht": 446,
+   "t_sicht": 17.84,
+   "f1_sicht": 455,
+   "t1_sicht": 18.2,
    "hits_sicht": [
-    14.28
+    17.84
    ],
-   "f_ende": 423
+   "f_ende": 530
   },
   {
    "typ": "geraet",
    "scene": "neugierig",
-   "art": "callout",
-   "haupt": false,
+   "art": "zahl",
+   "haupt": true,
    "ton": false,
+   "ton2": false,
    "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
-   "what": "FIX Callout Stoff",
-   "t": 15.227,
-   "t1": 15.427,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Zahl ?",
+   "t": 18.08,
+   "t1": 20.14,
    "hits": [
-    15.227
+    18.08,
+    20.14
    ],
    "steps": null,
-   "scene_end": 17,
-   "f": 381,
-   "f_sicht": 382,
-   "t_sicht": 15.28,
-   "f1_sicht": 388,
-   "t1_sicht": 15.52,
+   "scene_end": 21.28,
+   "f": 452,
+   "f_sicht": 453,
+   "t_sicht": 18.12,
+   "f1_sicht": 505,
+   "t1_sicht": 20.2,
    "hits_sicht": [
-    15.28
+    18.12,
+    20.2
    ],
-   "f_ende": 423
+   "f_ende": 530
+  },
+  {
+   "typ": "tipp",
+   "scene": "neugierig",
+   "what": "Zahl ?",
+   "text": "?",
+   "t": 18.12,
+   "t0_comp": 0.4,
+   "cps": 25,
+   "tasten_f": [
+    455
+   ],
+   "tasten_t": [
+    18.2
+   ],
+   "zeichen": "?",
+   "scene_end": 21.28,
+   "f": 453,
+   "f_sicht": 455,
+   "t_sicht": 18.2,
+   "f_ende": 530
   },
   {
    "typ": "geraet",
    "scene": "neugierig",
-   "art": "zaehler",
+   "art": "kreis",
    "haupt": false,
    "ton": false,
-   "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
-   "what": "Odometer 1929",
-   "t": 16.19,
-   "t1": 16.64,
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Kreis Stoff",
+   "t": 19.02,
+   "t1": 19.38,
    "hits": [
-    16.19
+    19.02
    ],
-   "steps": [
-    16.28,
-    16.36,
-    16.44,
-    16.52,
-    16.6
-   ],
-   "scene_end": 17,
-   "f": 405,
-   "f_sicht": 407,
-   "t_sicht": 16.28,
-   "f1_sicht": 417,
-   "t1_sicht": 16.68,
+   "steps": null,
+   "scene_end": 21.28,
+   "f": 476,
+   "f_sicht": 478,
+   "t_sicht": 19.12,
+   "f1_sicht": 486,
+   "t1_sicht": 19.44,
    "hits_sicht": [
-    16.28
+    19.12
    ],
-   "steps_sicht": [
-    16.36,
-    16.44,
-    16.52,
-    16.6,
-    16.68
+   "f_ende": 530
+  },
+  {
+   "typ": "geraet",
+   "scene": "neugierig",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche Zahl 1929",
+   "t": 20.14,
+   "t1": 20.26,
+   "hits": [
+    20.14
    ],
-   "f_ende": 423
+   "steps": null,
+   "scene_end": 21.28,
+   "f": 504,
+   "f_sicht": 505,
+   "t_sicht": 20.2,
+   "f1_sicht": 509,
+   "t1_sicht": 20.36,
+   "hits_sicht": [
+    20.2
+   ],
+   "f_ende": 530
+  },
+  {
+   "typ": "tipp",
+   "scene": "neugierig",
+   "what": "Zahl 1929",
+   "text": "1929",
+   "t": 20.36,
+   "t0_comp": 2.58,
+   "cps": 10,
+   "tasten_f": [
+    511,
+    513,
+    515,
+    517
+   ],
+   "tasten_t": [
+    20.44,
+    20.52,
+    20.6,
+    20.68
+   ],
+   "zeichen": "1929",
+   "scene_end": 21.28,
+   "f": 509,
+   "f_sicht": 511,
+   "t_sicht": 20.44,
+   "f_ende": 530
   },
   {
    "typ": "cut",
    "scene": "folge",
-   "t": 17,
+   "t": 21.28,
    "what": "Schnitt auf folge",
-   "f": 425,
-   "f_sicht": 425,
-   "t_sicht": 17
+   "f": 532,
+   "f_sicht": 534,
+   "t_sicht": 21.36
   },
   {
    "typ": "geraet",
@@ -560,25 +864,26 @@
    "art": "parallax",
    "haupt": true,
    "ton": false,
+   "ton2": false,
    "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
    "what": "Abzug p-flaschen.jpg",
-   "t": 17,
-   "t1": 17,
+   "t": 21.28,
+   "t1": 21.28,
    "hits": [
-    17
+    21.28
    ],
    "steps": null,
-   "scene_end": 18.2,
-   "f": 425,
-   "f_sicht": 425,
-   "t_sicht": 17,
-   "f1_sicht": 425,
-   "t1_sicht": 17,
+   "scene_end": 22.92,
+   "f": 532,
+   "f_sicht": 534,
+   "t_sicht": 21.36,
+   "f1_sicht": 534,
+   "t1_sicht": 21.36,
    "hits_sicht": [
-    17
+    21.36
    ],
-   "f_ende": 453
+   "f_ende": 571
   },
   {
    "typ": "geraet",
@@ -586,34 +891,35 @@
    "art": "klick",
    "haupt": false,
    "ton": true,
+   "ton2": false,
    "rolle": "click",
    "grund": "Hauptgeraet parallax ist Dauerbewegung, naechstes klares Ereignis",
    "what": "FIX Folgen-Knopf",
-   "t": 17.72,
-   "t1": 17.72,
+   "t": 22.22,
+   "t1": 22.22,
    "hits": [
-    17.72
+    22.22
    ],
    "steps": null,
-   "scene_end": 18.2,
-   "f": 443,
-   "f_sicht": 444,
-   "t_sicht": 17.76,
-   "f1_sicht": 444,
-   "t1_sicht": 17.76,
+   "scene_end": 22.92,
+   "f": 556,
+   "f_sicht": 557,
+   "t_sicht": 22.28,
+   "f1_sicht": 557,
+   "t1_sicht": 22.28,
    "hits_sicht": [
-    17.76
+    22.28
    ],
-   "f_ende": 453
+   "f_ende": 571
   },
   {
    "typ": "cut",
    "scene": "kaum",
-   "t": 18.2,
+   "t": 22.92,
    "what": "Schnitt auf kaum",
-   "f": 455,
-   "f_sicht": 457,
-   "t_sicht": 18.28
+   "f": 573,
+   "f_sicht": 575,
+   "t_sicht": 23
   },
   {
    "typ": "geraet",
@@ -621,51 +927,175 @@
    "art": "callout",
    "haupt": true,
    "ton": true,
+   "ton2": false,
    "rolle": "marker",
    "grund": "Hauptgeraet der Szene",
    "what": "FIX Callout Fleming",
-   "t": 18.425,
-   "t1": 18.625,
+   "t": 23.04,
+   "t1": 23.24,
    "hits": [
-    18.425
+    23.04
    ],
    "steps": null,
-   "scene_end": 22.4,
-   "f": 461,
-   "f_sicht": 463,
-   "t_sicht": 18.52,
-   "f1_sicht": 467,
-   "t1_sicht": 18.68,
+   "scene_end": 27.48,
+   "f": 576,
+   "f_sicht": 578,
+   "t_sicht": 23.12,
+   "f1_sicht": 582,
+   "t1_sicht": 23.28,
    "hits_sicht": [
-    18.52
+    23.12
    ],
-   "f_ende": 558
+   "f_ende": 685
   },
   {
    "typ": "geraet",
    "scene": "kaum",
-   "art": "chip",
+   "art": "tipp",
    "haupt": false,
    "ton": false,
+   "ton2": false,
    "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
-   "what": "Etikett Flaeche AUFSATZ 1929",
-   "t": 19.087,
-   "t1": 19.447,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Tipp AUFSATZ 1929",
+   "t": 23.62,
+   "t1": 23.62,
    "hits": [
-    19.087
+    23.62
    ],
    "steps": null,
-   "scene_end": 22.4,
-   "f": 477,
-   "f_sicht": 480,
-   "t_sicht": 19.2,
-   "f1_sicht": 488,
-   "t1_sicht": 19.52,
+   "scene_end": 27.48,
+   "f": 591,
+   "f_sicht": 592,
+   "t_sicht": 23.68,
+   "f1_sicht": 592,
+   "t1_sicht": 23.68,
    "hits_sicht": [
-    19.2
+    23.68
    ],
-   "f_ende": 558
+   "f_ende": 685
+  },
+  {
+   "typ": "geraet",
+   "scene": "kaum",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche AUFSATZ 1929",
+   "t": 23.62,
+   "t1": 23.74,
+   "hits": [
+    23.62
+   ],
+   "steps": null,
+   "scene_end": 27.48,
+   "f": 591,
+   "f_sicht": 592,
+   "t_sicht": 23.68,
+   "f1_sicht": 594,
+   "t1_sicht": 23.76,
+   "hits_sicht": [
+    23.68
+   ],
+   "f_ende": 685
+  },
+  {
+   "typ": "tipp",
+   "scene": "kaum",
+   "what": "Tipp AUFSATZ 1929",
+   "text": "AUFSATZ 1929",
+   "t": 23.823,
+   "t0_comp": 0.82,
+   "cps": 12,
+   "tasten_f": [
+    596,
+    598,
+    600,
+    603,
+    605,
+    607,
+    609,
+    613,
+    615,
+    617,
+    619
+   ],
+   "tasten_t": [
+    23.84,
+    23.92,
+    24,
+    24.12,
+    24.2,
+    24.28,
+    24.36,
+    24.52,
+    24.6,
+    24.68,
+    24.76
+   ],
+   "zeichen": "AUFSATZ1929",
+   "scene_end": 27.48,
+   "f": 596,
+   "f_sicht": 596,
+   "t_sicht": 23.84,
+   "f_ende": 685
+  },
+  {
+   "typ": "geraet",
+   "scene": "kaum",
+   "art": "marker",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "marker",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Textmarker Tipp AUFSATZ 1929",
+   "t": 24.86,
+   "t1": 25.14,
+   "hits": [
+    24.86
+   ],
+   "steps": null,
+   "scene_end": 27.48,
+   "f": 622,
+   "f_sicht": 623,
+   "t_sicht": 24.92,
+   "f1_sicht": 630,
+   "t1_sicht": 25.2,
+   "hits_sicht": [
+    24.92
+   ],
+   "f_ende": 685
+  },
+  {
+   "typ": "geraet",
+   "scene": "kaum",
+   "art": "sticker",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pop",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Abzug p-kultur.jpg",
+   "t": 26.4,
+   "t1": 26.76,
+   "hits": [
+    26.4
+   ],
+   "steps": null,
+   "scene_end": 27.48,
+   "f": 660,
+   "f_sicht": 661,
+   "t_sicht": 26.44,
+   "f1_sicht": 671,
+   "t1_sicht": 26.84,
+   "hits_sicht": [
+    26.44
+   ],
+   "f_ende": 685
   },
   {
    "typ": "geraet",
@@ -673,34 +1103,35 @@
    "art": "kreuz",
    "haupt": false,
    "ton": false,
-   "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
    "what": "Kreuz Mengen",
-   "t": 21.68,
-   "t1": 21.96,
+   "t": 26.76,
+   "t1": 27.04,
    "hits": [
-    21.68
+    26.76
    ],
    "steps": null,
-   "scene_end": 22.4,
-   "f": 542,
-   "f_sicht": 544,
-   "t_sicht": 21.76,
-   "f1_sicht": 550,
-   "t1_sicht": 22,
+   "scene_end": 27.48,
+   "f": 669,
+   "f_sicht": 671,
+   "t_sicht": 26.84,
+   "f1_sicht": 678,
+   "t1_sicht": 27.12,
    "hits_sicht": [
-    21.76
+    26.84
    ],
-   "f_ende": 558
+   "f_ende": 685
   },
   {
    "typ": "cut",
    "scene": "oxford",
-   "t": 22.4,
+   "t": 27.48,
    "what": "Schnitt auf oxford",
-   "f": 560,
-   "f_sicht": 561,
-   "t_sicht": 22.44
+   "f": 687,
+   "f_sicht": 688,
+   "t_sicht": 27.52
   },
   {
    "typ": "geraet",
@@ -708,25 +1139,134 @@
    "art": "punch",
    "haupt": false,
    "ton": false,
+   "ton2": false,
    "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
    "what": "Kamera",
-   "t": 22.4,
-   "t1": 24.92,
+   "t": 27.48,
+   "t1": 31,
    "hits": [
-    22.4
+    27.48
    ],
    "steps": null,
-   "scene_end": 24.92,
-   "f": 560,
-   "f_sicht": 561,
-   "t_sicht": 22.44,
-   "f1_sicht": 625,
-   "t1_sicht": 25,
+   "scene_end": 31,
+   "f": 687,
+   "f_sicht": 688,
+   "t_sicht": 27.52,
+   "f1_sicht": 775,
+   "t1_sicht": 31,
    "hits_sicht": [
-    22.44
+    27.52
    ],
-   "f_ende": 621
+   "f_ende": 773
+  },
+  {
+   "typ": "geraet",
+   "scene": "oxford",
+   "art": "blitz",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "shutter",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Freisteller o-oxford.png",
+   "t": 27.66,
+   "t1": 27.66,
+   "hits": [
+    27.66
+   ],
+   "steps": null,
+   "scene_end": 31,
+   "f": 692,
+   "f_sicht": 692,
+   "t_sicht": 27.68,
+   "f1_sicht": 692,
+   "t1_sicht": 27.68,
+   "hits_sicht": [
+    27.68
+   ],
+   "f_ende": 773
+  },
+  {
+   "typ": "geraet",
+   "scene": "oxford",
+   "art": "zahl",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Zahl 1940",
+   "t": 27.72,
+   "t1": 27.72,
+   "hits": [
+    27.72
+   ],
+   "steps": null,
+   "scene_end": 31,
+   "f": 693,
+   "f_sicht": 694,
+   "t_sicht": 27.76,
+   "f1_sicht": 694,
+   "t1_sicht": 27.76,
+   "hits_sicht": [
+    27.76
+   ],
+   "f_ende": 773
+  },
+  {
+   "typ": "geraet",
+   "scene": "oxford",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche Zahl 1940",
+   "t": 27.72,
+   "t1": 27.84,
+   "hits": [
+    27.72
+   ],
+   "steps": null,
+   "scene_end": 31,
+   "f": 693,
+   "f_sicht": 694,
+   "t_sicht": 27.76,
+   "f1_sicht": 698,
+   "t1_sicht": 27.92,
+   "hits_sicht": [
+    27.76
+   ],
+   "f_ende": 773
+  },
+  {
+   "typ": "tipp",
+   "scene": "oxford",
+   "what": "Zahl 1940",
+   "text": "1940",
+   "t": 27.94,
+   "t0_comp": 0.36,
+   "cps": 10,
+   "tasten_f": [
+    700,
+    703,
+    705,
+    707
+   ],
+   "tasten_t": [
+    28,
+    28.12,
+    28.2,
+    28.28
+   ],
+   "zeichen": "1940",
+   "scene_end": 31,
+   "f": 699,
+   "f_sicht": 700,
+   "t_sicht": 28,
+   "f_ende": 773
   },
   {
    "typ": "geraet",
@@ -734,62 +1274,64 @@
    "art": "kreis",
    "haupt": true,
    "ton": true,
+   "ton2": false,
    "rolle": "pencil",
    "grund": "Hauptgeraet der Szene",
    "what": "Kreis Florey",
-   "t": 22.851,
-   "t1": 24.56,
+   "t": 29.44,
+   "t1": 30.64,
    "hits": [
-    22.851,
-    24.2
+    29.44,
+    30.28
    ],
    "steps": null,
-   "scene_end": 24.92,
-   "f": 571,
-   "f_sicht": 573,
-   "t_sicht": 22.92,
-   "f1_sicht": 615,
-   "t1_sicht": 24.6,
+   "scene_end": 31,
+   "f": 736,
+   "f_sicht": 738,
+   "t_sicht": 29.52,
+   "f1_sicht": 767,
+   "t1_sicht": 30.68,
    "hits_sicht": [
-    22.92,
-    24.28
+    29.52,
+    30.36
    ],
-   "f_ende": 621
+   "f_ende": 773
   },
   {
    "typ": "cut",
    "scene": "krieg",
-   "t": 24.92,
+   "t": 31,
    "what": "Schnitt auf krieg",
-   "f": 623,
-   "f_sicht": 625,
-   "t_sicht": 25
+   "f": 775,
+   "f_sicht": 775,
+   "t_sicht": 31
   },
   {
    "typ": "geraet",
    "scene": "krieg",
-   "art": "chip",
+   "art": "sticker",
    "haupt": false,
    "ton": false,
-   "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
-   "what": "Etikett Flaeche 1944",
-   "t": 25.454,
-   "t1": 25.814,
+   "ton2": true,
+   "rolle": "pop",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Freisteller o-flaeschchen.png",
+   "t": 31.4,
+   "t1": 31.76,
    "hits": [
-    25.454
+    31.4
    ],
    "steps": null,
-   "scene_end": 27.88,
-   "f": 636,
-   "f_sicht": 638,
-   "t_sicht": 25.52,
-   "f1_sicht": 646,
-   "t1_sicht": 25.84,
+   "scene_end": 34.96,
+   "f": 785,
+   "f_sicht": 786,
+   "t_sicht": 31.44,
+   "f1_sicht": 796,
+   "t1_sicht": 31.84,
    "hits_sicht": [
-    25.52
+    31.44
    ],
-   "f_ende": 695
+   "f_ende": 872
   },
   {
    "typ": "geraet",
@@ -797,25 +1339,26 @@
    "art": "pfeil",
    "haupt": true,
    "ton": true,
+   "ton2": false,
    "rolle": "pencil",
    "grund": "Hauptgeraet der Szene",
    "what": "Pfeil rettet",
-   "t": 25.752,
-   "t1": 26.392,
+   "t": 32,
+   "t1": 32.64,
    "hits": [
-    25.752
+    32
    ],
    "steps": null,
-   "scene_end": 27.88,
-   "f": 644,
-   "f_sicht": 646,
-   "t_sicht": 25.84,
-   "f1_sicht": 661,
-   "t1_sicht": 26.44,
+   "scene_end": 34.96,
+   "f": 800,
+   "f_sicht": 800,
+   "t_sicht": 32,
+   "f1_sicht": 817,
+   "t1_sicht": 32.68,
    "hits_sicht": [
-    25.84
+    32
    ],
-   "f_ende": 695
+   "f_ende": 872
   },
   {
    "typ": "geraet",
@@ -823,60 +1366,157 @@
    "art": "kreis",
    "haupt": false,
    "ton": false,
-   "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
    "what": "Kreis Soldat",
-   "t": 27.16,
-   "t1": 27.52,
+   "t": 34.02,
+   "t1": 34.38,
    "hits": [
-    27.16
+    34.02
    ],
    "steps": null,
-   "scene_end": 27.88,
-   "f": 679,
-   "f_sicht": 680,
-   "t_sicht": 27.2,
-   "f1_sicht": 690,
-   "t1_sicht": 27.6,
+   "scene_end": 34.96,
+   "f": 851,
+   "f_sicht": 853,
+   "t_sicht": 34.12,
+   "f1_sicht": 861,
+   "t1_sicht": 34.44,
    "hits_sicht": [
-    27.2
+    34.12
    ],
-   "f_ende": 695
+   "f_ende": 872
   },
   {
    "typ": "cut",
    "scene": "nobel",
-   "t": 27.88,
+   "t": 34.96,
    "what": "Schnitt auf nobel",
-   "f": 697,
-   "f_sicht": 698,
-   "t_sicht": 27.92
+   "f": 874,
+   "f_sicht": 875,
+   "t_sicht": 35
   },
   {
    "typ": "geraet",
    "scene": "nobel",
-   "art": "kreis",
-   "haupt": true,
-   "ton": true,
-   "rolle": "pencil",
-   "grund": "Hauptgeraet der Szene",
-   "what": "Kreis Fleming",
-   "t": 28.18,
-   "t1": 28.54,
+   "art": "tipp",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Tipp STOCKHOLM",
+   "t": 35.14,
+   "t1": 35.14,
    "hits": [
-    28.18
+    35.14
    ],
    "steps": null,
-   "scene_end": 31.52,
-   "f": 705,
-   "f_sicht": 707,
-   "t_sicht": 28.28,
-   "f1_sicht": 715,
-   "t1_sicht": 28.6,
+   "scene_end": 39.72,
+   "f": 879,
+   "f_sicht": 880,
+   "t_sicht": 35.2,
+   "f1_sicht": 880,
+   "t1_sicht": 35.2,
    "hits_sicht": [
-    28.28
+    35.2
    ],
-   "f_ende": 786
+   "f_ende": 991
+  },
+  {
+   "typ": "geraet",
+   "scene": "nobel",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche STOCKHOLM",
+   "t": 35.14,
+   "t1": 35.26,
+   "hits": [
+    35.14
+   ],
+   "steps": null,
+   "scene_end": 39.72,
+   "f": 879,
+   "f_sicht": 880,
+   "t_sicht": 35.2,
+   "f1_sicht": 884,
+   "t1_sicht": 35.36,
+   "hits_sicht": [
+    35.2
+   ],
+   "f_ende": 991
+  },
+  {
+   "typ": "tipp",
+   "scene": "nobel",
+   "what": "Tipp STOCKHOLM",
+   "text": "STOCKHOLM",
+   "t": 35.343,
+   "t0_comp": 0.3,
+   "cps": 12,
+   "tasten_f": [
+    886,
+    888,
+    890,
+    892,
+    894,
+    896,
+    898,
+    900,
+    903
+   ],
+   "tasten_t": [
+    35.44,
+    35.52,
+    35.6,
+    35.68,
+    35.76,
+    35.84,
+    35.92,
+    36,
+    36.12
+   ],
+   "zeichen": "STOCKHOLM",
+   "scene_end": 39.72,
+   "f": 884,
+   "f_sicht": 886,
+   "t_sicht": 35.44,
+   "f_ende": 991
+  },
+  {
+   "typ": "geraet",
+   "scene": "nobel",
+   "art": "sticker",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "pop",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Grafik Medaille",
+   "t": 37.06,
+   "t1": 38.51,
+   "hits": [
+    37.06,
+    38,
+    38.15
+   ],
+   "steps": null,
+   "scene_end": 39.72,
+   "f": 927,
+   "f_sicht": 928,
+   "t_sicht": 37.12,
+   "f1_sicht": 965,
+   "t1_sicht": 38.6,
+   "hits_sicht": [
+    37.12,
+    38,
+    38.2
+   ],
+   "f_ende": 991
   },
   {
    "typ": "geraet",
@@ -884,97 +1524,37 @@
    "art": "haken",
    "haupt": false,
    "ton": false,
-   "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
    "what": "Haken Florey",
-   "t": 30.72,
-   "t1": 31.16,
+   "t": 38.92,
+   "t1": 39.36,
    "hits": [
-    30.72,
-    30.92
+    38.92,
+    39.12
    ],
    "steps": null,
-   "scene_end": 31.52,
-   "f": 768,
-   "f_sicht": 769,
-   "t_sicht": 30.76,
-   "f1_sicht": 780,
-   "t1_sicht": 31.2,
+   "scene_end": 39.72,
+   "f": 973,
+   "f_sicht": 975,
+   "t_sicht": 39,
+   "f1_sicht": 986,
+   "t1_sicht": 39.44,
    "hits_sicht": [
-    30.76,
-    31
+    39,
+    39.2
    ],
-   "f_ende": 786
-  },
-  {
-   "typ": "cut",
-   "scene": "frage",
-   "t": 31.52,
-   "what": "Schnitt auf frage",
-   "f": 788,
-   "f_sicht": 790,
-   "t_sicht": 31.6
-  },
-  {
-   "typ": "geraet",
-   "scene": "frage",
-   "art": "slam",
-   "haupt": true,
-   "ton": true,
-   "rolle": "impact",
-   "grund": "Hauptgeraet der Szene",
-   "what": "Etikett Flaeche ?",
-   "t": 31.72,
-   "t1": 31.88,
-   "hits": [
-    31.72
-   ],
-   "steps": null,
-   "scene_end": 33.28,
-   "f": 793,
-   "f_sicht": 794,
-   "t_sicht": 31.76,
-   "f1_sicht": 798,
-   "t1_sicht": 31.92,
-   "hits_sicht": [
-    31.76
-   ],
-   "f_ende": 830
-  },
-  {
-   "typ": "geraet",
-   "scene": "frage",
-   "art": "bahn",
-   "haupt": false,
-   "ton": false,
-   "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
-   "what": "Bahn Wurf",
-   "t": 32.22,
-   "t1": 32.9,
-   "hits": [
-    32.22
-   ],
-   "steps": null,
-   "scene_end": 33.28,
-   "f": 806,
-   "f_sicht": 807,
-   "t_sicht": 32.28,
-   "f1_sicht": 823,
-   "t1_sicht": 32.92,
-   "hits_sicht": [
-    32.28
-   ],
-   "f_ende": 830
+   "f_ende": 991
   },
   {
    "typ": "cut",
    "scene": "outro",
-   "t": 33.28,
+   "t": 39.72,
    "what": "Schnitt auf outro",
-   "f": 832,
-   "f_sicht": 834,
-   "t_sicht": 33.36
+   "f": 993,
+   "f_sicht": 994,
+   "t_sicht": 39.76
   },
   {
    "typ": "geraet",
@@ -982,25 +1562,26 @@
    "art": "logo",
    "haupt": true,
    "ton": true,
+   "ton2": false,
    "rolle": "tap",
    "grund": "Hauptgeraet der Szene",
    "what": "Abzug logo.png",
-   "t": 33.36,
-   "t1": 33.72,
+   "t": 39.8,
+   "t1": 40.16,
    "hits": [
-    33.36
+    39.8
    ],
    "steps": null,
-   "scene_end": 38.16,
-   "f": 834,
-   "f_sicht": 836,
-   "t_sicht": 33.44,
-   "f1_sicht": 844,
-   "t1_sicht": 33.76,
+   "scene_end": 44.64,
+   "f": 995,
+   "f_sicht": 996,
+   "t_sicht": 39.84,
+   "f1_sicht": 1005,
+   "t1_sicht": 40.2,
    "hits_sicht": [
-    33.44
+    39.84
    ],
-   "f_ende": 952
+   "f_ende": 1114
   },
   {
    "typ": "geraet",
@@ -1008,25 +1589,26 @@
    "art": "kreis",
    "haupt": false,
    "ton": false,
-   "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
    "what": "Kreis Logo",
-   "t": 33.58,
-   "t1": 33.94,
+   "t": 40.02,
+   "t1": 40.38,
    "hits": [
-    33.58
+    40.02
    ],
    "steps": null,
-   "scene_end": 38.16,
-   "f": 840,
-   "f_sicht": 840,
-   "t_sicht": 33.6,
-   "f1_sicht": 850,
-   "t1_sicht": 34,
+   "scene_end": 44.64,
+   "f": 1001,
+   "f_sicht": 1003,
+   "t_sicht": 40.12,
+   "f1_sicht": 1011,
+   "t1_sicht": 40.44,
    "hits_sicht": [
-    33.6
+    40.12
    ],
-   "f_ende": 952
+   "f_ende": 1114
   },
   {
    "typ": "geraet",
@@ -1034,25 +1616,61 @@
    "art": "klick",
    "haupt": false,
    "ton": false,
-   "rolle": null,
-   "grund": "nicht das wichtigste Ereignis der Szene: stumm",
+   "ton2": true,
+   "rolle": "click",
+   "grund": "Nebenton (leiser, 28.11.)",
    "what": "FIX Folgen-Knopf",
-   "t": 34.78,
-   "t1": 34.78,
+   "t": 41.06,
+   "t1": 41.06,
    "hits": [
-    34.78
+    41.06
    ],
    "steps": null,
-   "scene_end": 38.16,
-   "f": 870,
-   "f_sicht": 871,
-   "t_sicht": 34.84,
-   "f1_sicht": 871,
-   "t1_sicht": 34.84,
+   "scene_end": 44.64,
+   "f": 1027,
+   "f_sicht": 1028,
+   "t_sicht": 41.12,
+   "f1_sicht": 1028,
+   "t1_sicht": 41.12,
    "hits_sicht": [
-    34.84
+    41.12
    ],
-   "f_ende": 952
+   "f_ende": 1114
+  },
+  {
+   "typ": "tipp",
+   "scene": "outro",
+   "what": "Text In der Bio",
+   "text": "In der Bio",
+   "t": 41.503,
+   "t0_comp": 1.7,
+   "cps": 12,
+   "tasten_f": [
+    1040,
+    1042,
+    1046,
+    1048,
+    1050,
+    1055,
+    1057,
+    1059
+   ],
+   "tasten_t": [
+    41.6,
+    41.68,
+    41.84,
+    41.92,
+    42,
+    42.2,
+    42.28,
+    42.36
+   ],
+   "zeichen": "InderBio",
+   "scene_end": 44.64,
+   "f": 1038,
+   "f_sicht": 1040,
+   "t_sicht": 41.6,
+   "f_ende": 1114
   }
  ]
 }

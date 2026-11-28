@@ -15,7 +15,7 @@
 #   neugierig .. folge:    + Glockenspiel-Funken (Fleming wird neugierig)
 #   kaum .. oxford:        leise: nur Gitarre (leiser, ohne Shaker), keine Floete (niemand interessiert sich)
 #   krieg .. nobel:        voll, Floete Motiv 2 hoeher, Besen, Funken beim Nobelpreis
-#   frage:                 duenn: nur Gitarre
+#   (frage gestrichen 28.11.)
 #   outro:                 Gitarre + Floete, Schluss G-Dur auf "folgen"
 # KUERZBAR: --laenge S (Zonen proportional gestaucht, Schluss-Akkord bei "folgen" bzw. spaetestens 2,6 s vor dem Ende).
 # EQ-Senke 1,9 kHz (-5 dB, Q 0.8) fuer die Stimme.
@@ -36,7 +36,7 @@ BPM = float(os.environ.get('BPM', '92')); PADG = float(os.environ.get('PADG', '0
 Q = 60 / BPM; E8 = Q / 2; BAR = 4 * Q; F = I.m2f; R = rng(27)
 T = lambda t: t * SK
 Z = [(T(SC['neugierig']['start']), 'funken'), (T(SC['kaum']['start']), 'leise'), (T(SC['krieg']['start']), 'voll'),
-     (T(SC['frage']['start']), 'duenn'), (T(SC['outro']['start']), 'grund')]
+     (T(SC['outro']['start']), 'grund')]   # 28.11.: Szene frage gestrichen (Satz faellt weg), voll bis zum Schluss
 T_NOB = T(SC['nobel']['k']['nobel'])
 T_END = min(T(SC['outro']['k']['folgen']) + 0.1, DUR - 2.6)
 music = np.zeros((2, N)); room = np.zeros((2, N))
@@ -94,7 +94,7 @@ def melodie(t0m, t1m, mels, g):
         k += 1
 melodie(BAR, Z[1][0], [MOT, MOT, MOT2, MOT], 0.42)
 melodie(Z[2][0], Z[3][0], [MOT2, MOT], 0.42)
-melodie(Z[4][0], T_END, [MOT, MOT2], 0.38)
+melodie(Z[3][0], T_END, [MOT, MOT2], 0.38)   # 28.11.: Z ohne frage (4 Zonen)
 for i, mm in enumerate((43, 50, 55, 59, 62, 67, 71)):   # G-Dur-Aufloesung (gestrummt)
     put(gtr(mm + 12, 0.34, dur=2.4, b=0.4), T_END + 0.035 * i, 0.8, p=-0.3 + 0.1 * i, wet=0.35, final=True)
 put(I.fife(F(83), 1.6, 0.30, R), T_END + 0.05, 0.40, wet=0.5, final=True)

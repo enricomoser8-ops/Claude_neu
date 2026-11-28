@@ -69,7 +69,7 @@ var ABZ_DY = 0;   // Apollo 25.11.: alle Abzuege ein Stueck tiefer (Inhalt mitti
 function abz(c, file, x, y, w, rot, t0, mode, opt) {
   opt = opt || {}; y += ABZ_DY; if (typeof ABZ_DX !== 'undefined') x += ABZ_DX;
   var rel = "archiv/" + file, it = imp(rel); if (!it) return null;
-  var l = c.layers.add(it); l.name = (file.indexOf("f-") === 0 ? "Freisteller " : "Abzug ") + file;
+  var l = c.layers.add(it); l.name = (file.indexOf("f-") === 0 || file.indexOf("o-") === 0 ? "Freisteller " : "Abzug ") + file;
   var s = w / it.width;
   l.scale.setValue([s * 100, s * 100]); l.position.setValue([x, y]); l.rotation.setValue(rot || 0);
   var bc = addFx(l, "ADBE Brightness & Contrast 2", "Angleichen"); if (bc) { setP(bc, ["Contrast"], 6); setP(bc, ["Brightness"], 2); }

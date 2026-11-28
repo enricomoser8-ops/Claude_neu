@@ -194,5 +194,40 @@
   "quelle": "",
   "motiv": "",
   "geprueft": "angesehen 26.11.2026"
+ },
+ "o-fleming.png": {
+  "kurz": "Foto: Wellcome Collection, CC BY 4.0",
+  "lizenz": "Wellcome Collection L0000655, CC BY 4.0 (Namensnennung)",
+  "quelle": "https://wellcomecollection.org/works?query=L0000655",
+  "motiv": "Sir Alexander Fleming mit Petrischale (freigestellt mit rembg, weisse Kontur)",
+  "geprueft": "angesehen 26.11.2026"
+ },
+ "o-schale.png": {
+  "kurz": "Foto: Library of Congress",
+  "lizenz": "Library of Congress, Prints & Photographs: Pressefoto der 1940er (Portrait of America / International News Photos), Rights status not evaluated, keine bekannten Einschraenkungen angegeben (LC-USZ62-93693)",
+  "quelle": "https://www.loc.gov/pictures/item/93510138/",
+  "motiv": "Kulturschale: Penicillin-Schimmel in der Mitte, bakterienfreier Ring (1940er) (freigestellt mit rembg, weisse Kontur)",
+  "geprueft": "angesehen 26.11.2026"
+ },
+ "o-pilz.png": {
+  "kurz": "Foto: Library of Congress",
+  "lizenz": "Library of Congress, Prints & Photographs: Pressefoto der 1940er (Portrait of America / International News Photos), Rights status not evaluated, keine bekannten Einschraenkungen angegeben (LC-USZ62-92563)",
+  "quelle": "https://www.loc.gov/pictures/item/95519957/",
+  "motiv": "Schimmelkolonie Penicillium (1940er) (freigestellt mit rembg, weisse Kontur)",
+  "geprueft": "angesehen 26.11.2026"
+ },
+ "o-oxford.png": {
+  "kurz": "Foto: Wellcome Collection, CC BY 4.0",
+  "lizenz": "Wellcome Collection L0012312, CC BY 4.0 (Namensnennung); hinten v. l.: Waksman, Florey, Trefouel, Chain, Gratia; Oxford",
+  "quelle": "https://wellcomecollection.org/works?query=L0012312",
+  "motiv": "Fruehe Penicillin-Forscher in Oxford, 1940er (freigestellt mit rembg, weisse Kontur)",
+  "geprueft": "angesehen 26.11.2026"
+ },
+ "o-flaeschchen.png": {
+  "kurz": "KI-Bild (ElevenLabs)",
+  "lizenz": "KI-Bild (ElevenLabs, Modell bytedance-seedream-5.5, 28.11.2026, 98 Credits), freigestellt mit rembg; kein echtes Foto eines Penicillin-Flaeschchens frei verfuegbar",
+  "quelle": "ElevenLabs Creative (Flow YHwSwudrwfnnMUbiEmeT)",
+  "motiv": "Penicillin-Flaeschchen (Pulver, Gummistopfen), symbolisch",
+  "geprueft": "angesehen 28.11.2026"
  }
 }

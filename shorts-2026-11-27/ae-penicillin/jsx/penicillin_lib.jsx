@@ -27,7 +27,7 @@ function aQ(A, s) { var dx = s[0] + ABZ_DX - A.x, dy = s[1] - A.y, r = -A.rot * 
 // Bild als Kind eines Abzugs (z. B. Mond am Erd-Freisteller): Mitte am Bildschirmpunkt s, Breite w (Bildschirm)
 function kindBild(c, A, file, s, w, rot) {
   var it = imp("archiv/" + file); if (!it) return null;
-  var l = c.layers.add(it); l.name = (file.indexOf("f-") === 0 ? "Freisteller " : "Abzug ") + file;
+  var l = c.layers.add(it); l.name = (file.indexOf("f-") === 0 || file.indexOf("o-") === 0 ? "Freisteller " : "Abzug ") + file;
   attach(l, A.l); l.moveBefore(A.l);
   var q = aQ(A, s), sc = w / it.width / A.s;
   l.anchorPoint.setValue([it.width / 2, it.height / 2]); l.position.setValue(q); l.scale.setValue([sc * 100, sc * 100]); l.rotation.setValue((rot || 0) - A.rot);
@@ -268,4 +268,141 @@ function schichten(c, sid, opt) {
   NOANIM = false;
   if (!HELL) subShade(c, opt.ut || 42);
   return out;
+}
+
+// ===================== 28.11. (enno): Text im Vox-Stil, ausgeschnittene Objekte, Plugins =====================
+// Text kommt NIE mehr als Pillen-Chip (aChip), sondern als Schreibmaschine auf gerissenem Papierstreifen (vTipp), als grosse
+// Serifenzahl auf einem gerissenen Papierschnipsel (vZahl) oder als Zeitungsausschnitt (vTipp mit opt.zeitung) + Textmarker (vMarker).
+// Jeder getippte Text traegt im Kommentar TIPP:<t0>:<cps> (Comp-Zeit der Szene): ton/events_penicillin.js setzt daraus je sichtbarem
+// Buchstaben einen Tastenanschlag (ennos typing.wav), aemock prueft TIPPTON (jeder Text hat seine Anschlaege in ton/sfx_events.json).
+var F_TYPE = "CourierNewPS-BoldMT", PAPIER_T = "#F3ECDD", ZEITUNG = "#E9E1CF";
+function rauh(i, n) { return ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1; }   // feste Zufallszahl 0..1 (kein Math.random: Build bleibt gleich)
+// gerissener Streifen w x h als Pfad: Laengsseiten leicht wellig, Schmalseiten gezackt (Riss); seed: andere Zacken je Streifen
+function rissPfad(w, h, seed) {
+  var P = [], i, n = 7, x0 = -w / 2, x1 = w / 2, y0 = -h / 2, y1 = h / 2, m = Math.max(5, Math.round(w / 90));
+  for (i = 0; i <= m; i++) P.push([x0 + (x1 - x0) * i / m, y0 + (rauh(i, seed) - 0.5) * h * 0.07]);
+  for (i = 1; i < n; i++) P.push([x1 + (rauh(i, seed + 3) - 0.3) * h * 0.20, y0 + (y1 - y0) * i / n]);
+  for (i = m; i >= 0; i--) P.push([x0 + (x1 - x0) * i / m, y1 + (rauh(i, seed + 5) - 0.5) * h * 0.07]);
+  for (i = n - 1; i > 0; i--) P.push([x0 - (rauh(i, seed + 7) - 0.3) * h * 0.20, y0 + (y1 - y0) * i / n]);
+  return line2(P, true);
+}
+// Papier lebt: Riss-Kante kocht (Roughen Edges, Seed 4x/s), leichtes Wellen (Turbulent Displace), Schatten
+function papierLeben(l, staerke) {
+  var r = addFx(l, "ADBE Roughen Edges", "Papierriss");
+  if (r) { setP(r, ["Border"], 5 * (staerke || 1)); setP(r, ["Edge Sharpness"], 1.2); setP(r, ["Scale"], 22); setP(r, ["Complexity"], 3); exprP(r, ["Random Seed"], "Math.floor(time*4)"); }
+  var td = addFx(l, "ADBE Turbulent Displace", "Papier Wellen");
+  if (td) { setP(td, ["Amount"], 4); setP(td, ["Size"], 60); exprP(td, ["Evolution"], "posterizeTime(4); time*120"); }
+  var ds = addFx(l, "ADBE Drop Shadow", "Papier Schatten");
+  if (ds) { setP(ds, ["Opacity"], 150); setP(ds, ["Distance"], 9); setP(ds, ["Softness"], 22); setP(ds, ["Direction"], 160); }
+  return l;
+}
+function tippAusdruck(l, t0, cps) {   // Buchstabe fuer Buchstabe (ohne Cursor: Schreibmaschine), Ende fuer checkAnims
+  var n = String(l.property("ADBE Text Properties").property("ADBE Text Document").value.text).length;
+  noteAnim(null, t0 + n / cps, l);
+  l.property("ADBE Text Properties").property("ADBE Text Document").expression =
+    "var s = value; var n = Math.max(0, Math.floor((time - " + t0.toFixed(3) + ") * " + cps + ")); n < s.length ? s.substr(0, n) : s;";
+  var alt = String(l.comment || "").replace(/;?TIPP:[^;]*/g, "");
+  l.comment = (alt ? alt + ";" : "") + "TIPP:" + t0.toFixed(3) + ":" + cps;
+  return t0 + n / cps;
+}
+// Schreibmaschine auf gerissenem Papierstreifen, angeheftet an Bildpunkt p von A (bleibt aufrecht, Bildschirmgroesse).
+// Der Streifen klatscht 3 Frames vor dem ersten Buchstaben hin (Skalierung 120 -> 100, 3 Frames), dann wird getippt.
+// opt: size, cps, rot, zeitung (Zeitungsausschnitt: Serifenschrift, vergilbt), papier, tinte, art, haupt
+function vTipp(c, A, s, p, t0, opt) {
+  opt = opt || {};
+  var size = opt.size || 44, cps = opt.cps || 12 /* 12/s = Posterize 12 im Master: jeder Buchstabe ein eigener sichtbarer Schritt + eigener Anschlag */, rot = opt.rot === undefined ? -2.5 : opt.rot;
+  var font = opt.font || (opt.zeitung ? F_SERIF_B : F_TYPE);
+  var t = txt(c, s, font, size, opt.tinte || INK, [0, 0], ParagraphJustification.CENTER_JUSTIFY, opt.zeitung ? 10 : 30);
+  t.name = "Tipp " + s;
+  var rc = t.sourceRectAtTime(0, false), w = rc.width + size * 1.3, h = size * 1.6;
+  var r = shape(c, "Etikett Flaeche " + s), g = grp(r, "Streifen");
+  addPath(g, rissPfad(w, h, s.length * 3 + Math.round(size))); fill(g, opt.papier || (opt.zeitung ? ZEITUNG : PAPIER_T));
+  papierLeben(r, opt.zeitung ? 1.3 : 1);
+  r.moveAfter(t);
+  attach(t, r); t.position.setValue([-(rc.left + rc.width / 2), -(rc.top + rc.height / 2)]);
+  var tinte = addFx(t, "ADBE Turbulent Displace", "Tinte"); if (tinte) { setP(tinte, ["Amount"], 6); setP(tinte, ["Size"], 2); }
+  anheften(A, r, p); t.moveBefore(r);
+  r.rotation.setValue(-A.rot + rot);
+  var s0 = 100 / A.s, tk = t0 - f2s(3);
+  keys(r.scale, [tk, tk + f2s(2), tk + f2s(3)], [[s0 * 1.2, s0 * 1.2], [s0 * 0.97, s0 * 0.97], [s0, s0]], [[10, 10], [60, 60], [80, 80]]);
+  r.inPoint = tk; t.inPoint = tk;
+  tippAusdruck(t, t0, cps);
+  voxTag(r, "streifen");   // Streifen-Klatscher: eigener (leiser) Papier-Ton
+  return { r: r, t: voxTag(t, opt.art || "tipp", opt.haupt), w: w, h: h, size: size };
+}
+// grosse Serifenzahl (Vox: cremefarbene Antiqua mit Schatten) auf dunklem gerissenem Schnipsel, Ziffer fuer Ziffer getippt
+// opt.ohne: ohne Schnipsel (z. B. rotes "?" neben dem Bild; muss dann neben dem Bild stehen, sonst KOLLISION)
+function vZahl(c, A, s, p, size, t0, opt) {
+  opt = opt || {};
+  var cps = opt.cps || 10, rot = opt.rot === undefined ? 3 : opt.rot, farbe = opt.farbe || CREAM;
+  var t = txt(c, s, opt.font || F_NUM, size, farbe, [0, 0], ParagraphJustification.CENTER_JUSTIFY, 0);
+  t.name = "Zahl " + s;
+  var rc = t.sourceRectAtTime(0, false), s0 = 100 / A.s, tk = t0 - f2s(3), r;
+  if (!opt.ohne) {
+    var w = rc.width + size * 0.7, h = size * 1.25;
+    r = shape(c, "Etikett Flaeche Zahl " + s); var g = grp(r, "Schnipsel");
+    addPath(g, rissPfad(w, h, 11 + s.length)); fill(g, opt.papier || "#1A1816");
+    papierLeben(r, 1.4);
+    r.moveAfter(t); attach(t, r); t.position.setValue([-(rc.left + rc.width / 2), -(rc.top + rc.height / 2)]);
+    anheften(A, r, p); t.moveBefore(r); r.rotation.setValue(-A.rot + rot);
+    keys(r.scale, [tk, tk + f2s(2), tk + f2s(3)], [[s0 * 1.25, s0 * 1.25], [s0 * 0.96, s0 * 0.96], [s0, s0]], [[10, 10], [60, 60], [80, 80]]);
+    r.inPoint = tk; t.inPoint = tk; voxTag(r, "streifen");
+  } else {
+    t.anchorPoint.setValue([rc.left + rc.width / 2, rc.top + rc.height / 2]);
+    anheften(A, t, p); t.rotation.setValue(-A.rot + rot); t.inPoint = t0;
+  }
+  schatten(t, 160);
+  var ed = addFx(t, "ADBE Turbulent Displace", "Zahl Kante"); if (ed) { setP(ed, ["Amount"], 8); setP(ed, ["Size"], 3); exprP(ed, ["Evolution"], "posterizeTime(4); time*360"); }
+  tippAusdruck(t, t0, cps);
+  return { r: r || t, t: voxTag(t, opt.art || "zahl", opt.haupt) };
+}
+// Textmarker-Strich ueber einen getippten Streifen (Multiply, Trim ohne starkes Easing, zwei Turbulent Displace wie im Handbuch)
+function vMarker(c, T, t0, color, haupt) {
+  var l = shape(c, "Textmarker " + T.t.name), g = grp(l, "Marker"), w = T.w * 0.92;
+  addPath(g, line2([[-w / 2, 4], [w / 2, -2]])); stroke(g, color || YEL, T.size * 1.05);
+  var tr = g.addProperty("ADBE Vector Filter - Trim");
+  keys(tr.property("ADBE Vector Trim End"), [t0, t0 + f2s(7)], [0, 100], 20);
+  attach(l, T.r); l.position.setValue([0, 0]); l.rotation.setValue(0); l.scale.setValue([100, 100]); l.moveBefore(T.r);
+  l.blendingMode = BlendingMode.MULTIPLY;
+  var td = addFx(l, "ADBE Turbulent Displace", "Marker fein"); if (td) { setP(td, ["Amount"], 18); setP(td, ["Size"], 2); }
+  var td2 = addFx(l, "ADBE Turbulent Displace", "Marker grob"); if (td2) { setP(td2, ["Amount"], 8); setP(td2, ["Size"], 60); }
+  l.inPoint = t0;
+  return voxTag(l, "marker", haupt);
+}
+// ---------- Sticker-Objekte (o-*.png: freigestellt, weisse Kontur eingebacken): Auftritt + Schweben ----------
+// mode wie abz (drop/slide/pop/slam); schweben: langsames Pendeln der Drehung + Heben ueber die ganze Szene (Fahrt, keine Animation im Sinne von checkAnims)
+function objekt(c, file, x, y, w, rot, t0, mode, opt) {
+  opt = opt || {};
+  var A = abz(c, file, x, y, w, rot, t0, mode, opt); if (!A) return null;
+  var ds = fxGet(A.l, "Abzug Schatten"); if (ds) { setP(ds, ["Opacity"], 170); setP(ds, ["Distance"], 20); setP(ds, ["Softness"], 30); }
+  if (A.n && opt.schweben !== false) {
+    NOANIM = true; var d = c.duration, s = opt.schweben || 1;
+    keys(A.n.rotation, [0, d * 0.5, d], [0, 1.6 * s, -0.8 * s], 40);
+    NOANIM = false;
+  }
+  return A;
+}
+// Sticker als Kind eines Bildes, ploppt mit Ueberschwingen auf (Skalierung 0 -> 112 -> 96 -> 100, 9 Frames) und schwebt
+function kindObjekt(c, A, file, s, w, rot, t0, haupt) {
+  var B = kindBild(c, A, file, s, w, rot); if (!B) return null;
+  var ds = fxGet(B.l, "Abzug Schatten"); if (ds) { setP(ds, ["Opacity"], 170); setP(ds, ["Distance"], 18); setP(ds, ["Softness"], 28); }
+  var sc = B.l.scale.value[0];
+  keys(B.l.scale, [t0, t0 + f2s(4), t0 + f2s(7), t0 + f2s(9)], [[0, 0], [sc * 1.12, sc * 1.12], [sc * 0.96, sc * 0.96], [sc, sc]], [[10, 10], [60, 60], [60, 60], [80, 80]]);
+  var r0 = B.l.rotation.value; keys(B.l.rotation, [t0, t0 + f2s(9)], [r0 - 14, r0], [[10, 10], [85, 85]]);
+  B.l.inPoint = t0;
+  voxTag(B.l, "sticker", haupt);
+  return B;
+}
+// CC Light Sweep (Glanz faehrt ueber die Medaille): Mitte wandert von links oben nach rechts unten
+function glanz(l, t0, dur, iw, ih) {
+  var e = addFx(l, "CC Light Sweep", "Glanz"); if (!e) return null;
+  setP(e, ["Direction"], -35); setP(e, ["Width"], Math.round(iw * 0.18)); setP(e, ["Sweep Intensity"], 70); setP(e, ["Edge Intensity"], 0);
+  var ce = findP(e, ["Center"]); if (ce) keys(ce, [t0, t0 + (dur || 0.6)], [[-iw * 0.3, -ih * 0.2], [iw * 1.3, ih * 1.2]], [[30, 30], [70, 70]]);
+  return e;
+}
+// Leuchten (eingebauter Glow; Saber/Deep Glow nicht: Deep Glow fror AE ein, Saber-Parameternamen ungeprueft)
+function leuchten(l, color, radius) {
+  var e = addFx(l, "ADBE Glo2", "Leuchten"); if (!e) return null;
+  setP(e, ["Glow Threshold"], 40); setP(e, ["Glow Radius"], radius || 30); setP(e, ["Glow Intensity"], 1.4);
+  return e;
 }
