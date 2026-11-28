@@ -89,7 +89,7 @@ function aCalloutF(c, A, name, p, rx, ry, t0, op, color, haupt) {
   zKind(A.l, l); l.moveBefore(A.l);
   var m = l.property("ADBE Mask Parade").addProperty("ADBE Mask Atom");
   m.property("ADBE Mask Shape").setValue(mkShape(ellP(p[0], p[1], rx, ry))); m.inverted = true;
-  m.property("ADBE Mask Feather").setValue([70 / A.s, 70 / A.s]);
+  var fe = Math.min(70 / A.s, 0.35 * Math.min(rx, ry)); m.property("ADBE Mask Feather").setValue([fe, fe]);   /* PC 28.11.: Feder <= 0,35 x Radius, sonst ist das Loch unsichtbar */
   l.opacity.setValue(op || 55); l.inPoint = t0;
   return voxTag(l, "callout", haupt);
 }
@@ -296,13 +296,13 @@ function papierLeben(l, staerke) {
   if (ds) { setP(ds, ["Opacity"], 150); setP(ds, ["Distance"], 9); setP(ds, ["Softness"], 22); setP(ds, ["Direction"], 160); }
   return l;
 }
-function tippAusdruck(l, t0, cps) {   // Buchstabe fuer Buchstabe (ohne Cursor: Schreibmaschine), Ende fuer checkAnims
+function tippAusdruck(l, t0, cps, stumm) {   // stumm: ohne Tastenanschlag (PC 28.11.: einzelnes "?" neben dem Bild)   // Buchstabe fuer Buchstabe (ohne Cursor: Schreibmaschine), Ende fuer checkAnims
   var n = String(l.property("ADBE Text Properties").property("ADBE Text Document").value.text).length;
   noteAnim(null, t0 + n / cps, l);
   l.property("ADBE Text Properties").property("ADBE Text Document").expression =
     "var s = value; var n = Math.max(0, Math.floor((time - " + t0.toFixed(3) + ") * " + cps + ")); n < s.length ? s.substr(0, n) : s;";
   var alt = String(l.comment || "").replace(/;?TIPP:[^;]*/g, "");
-  l.comment = (alt ? alt + ";" : "") + "TIPP:" + t0.toFixed(3) + ":" + cps;
+  l.comment = (alt ? alt + ";" : "") + (stumm ? "TIPPSTUMM" : "TIPP:" + t0.toFixed(3) + ":" + cps);
   return t0 + n / cps;
 }
 // Schreibmaschine auf gerissenem Papierstreifen, angeheftet an Bildpunkt p von A (bleibt aufrecht, Bildschirmgroesse).
@@ -314,7 +314,7 @@ function vTipp(c, A, s, p, t0, opt) {
   var font = opt.font || (opt.zeitung ? F_SERIF_B : F_TYPE);
   var t = txt(c, s, font, size, opt.tinte || INK, [0, 0], ParagraphJustification.CENTER_JUSTIFY, opt.zeitung ? 10 : 30);
   t.name = "Tipp " + s;
-  var rc = t.sourceRectAtTime(0, false), w = rc.width + size * 1.3, h = size * 1.6;
+  var rc = t.sourceRectAtTime(0, false), w = rc.width + size * 2.0, h = size * 1.6;   /* PC 28.11.: Streifen breiter (Riss frisst die Raender) */
   var r = shape(c, "Etikett Flaeche " + s), g = grp(r, "Streifen");
   addPath(g, rissPfad(w, h, s.length * 3 + Math.round(size))); fill(g, opt.papier || (opt.zeitung ? ZEITUNG : PAPIER_T));
   papierLeben(r, opt.zeitung ? 1.3 : 1);
@@ -353,7 +353,7 @@ function vZahl(c, A, s, p, size, t0, opt) {
   }
   schatten(t, 160);
   var ed = addFx(t, "ADBE Turbulent Displace", "Zahl Kante"); if (ed) { setP(ed, ["Amount"], 8); setP(ed, ["Size"], 3); exprP(ed, ["Evolution"], "posterizeTime(4); time*360"); }
-  tippAusdruck(t, t0, cps);
+  tippAusdruck(t, t0, cps, opt.ohne && s.length === 1);
   return { r: r || t, t: voxTag(t, opt.art || "zahl", opt.haupt) };
 }
 // Textmarker-Strich ueber einen getippten Streifen (Multiply, Trim ohne starkes Easing, zwei Turbulent Displace wie im Handbuch)

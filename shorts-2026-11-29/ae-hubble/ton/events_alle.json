@@ -1,0 +1,1498 @@
+{
+ "fps": 25,
+ "end": 36.76,
+ "quelle": "node ton/events_hubble.js (aemock-Trockenlauf von jsx/build_hubble_cloud.jsx)",
+ "hinweis": "ton=true: dieses Ereignis bekommt den einzigen Ton der Szene. f_sicht/t_sicht = erster sichtbarer Frame im Master (Posterize 12). f_ende = letzter Frame, den ein Ton der Szene erreichen darf.",
+ "szenen": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 2.16,
+   "ton": "sticker"
+  },
+  {
+   "id": "start",
+   "start": 2.16,
+   "end": 4.8,
+   "ton": "pfeil"
+  },
+  {
+   "id": "luft",
+   "start": 4.8,
+   "end": 8.44,
+   "ton": "wind"
+  },
+  {
+   "id": "unscharf",
+   "start": 8.44,
+   "end": 10.04,
+   "ton": "stapel"
+  },
+  {
+   "id": "spiegel",
+   "start": 10.04,
+   "end": 12.64,
+   "ton": "kreis"
+  },
+  {
+   "id": "haar",
+   "start": 12.64,
+   "end": 17.08,
+   "ton": "mass"
+  },
+  {
+   "id": "folge",
+   "start": 17.08,
+   "end": 18.28,
+   "ton": "klick"
+  },
+  {
+   "id": "brille",
+   "start": 18.28,
+   "end": 22.4,
+   "ton": "brille"
+  },
+  {
+   "id": "mission",
+   "start": 22.4,
+   "end": 25.12,
+   "ton": "punkte"
+  },
+  {
+   "id": "eva",
+   "start": 25.12,
+   "end": 27.4,
+   "ton": "striche"
+  },
+  {
+   "id": "scharf",
+   "start": 27.4,
+   "end": 29,
+   "ton": "wisch"
+  },
+  {
+   "id": "heute",
+   "start": 29,
+   "end": 31.88,
+   "ton": "blitz"
+  },
+  {
+   "id": "outro",
+   "start": 31.88,
+   "end": 36.76,
+   "ton": "logo"
+  }
+ ],
+ "events": [
+  {
+   "typ": "geraet",
+   "scene": "hook",
+   "art": "punch",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Kamera",
+   "t": 0,
+   "t1": 2.16,
+   "hits": [
+    0
+   ],
+   "steps": null,
+   "scene_end": 2.16,
+   "f": 0,
+   "f_sicht": 0,
+   "t_sicht": 0,
+   "f1_sicht": 55,
+   "t1_sicht": 2.2,
+   "hits_sicht": [
+    0
+   ],
+   "f_ende": 52
+  },
+  {
+   "typ": "geraet",
+   "scene": "hook",
+   "art": "kreis",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Kreis Teleskop",
+   "t": 0.378,
+   "t1": 0.738,
+   "hits": [
+    0.378
+   ],
+   "steps": null,
+   "scene_end": 2.16,
+   "f": 9,
+   "f_sicht": 11,
+   "t_sicht": 0.44,
+   "f1_sicht": 19,
+   "t1_sicht": 0.76,
+   "hits_sicht": [
+    0.44
+   ],
+   "f_ende": 52
+  },
+  {
+   "typ": "geraet",
+   "scene": "hook",
+   "art": "sticker",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "pop",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Grafik Sehtafel",
+   "t": 1.44,
+   "t1": 1.8,
+   "hits": [
+    1.44
+   ],
+   "steps": null,
+   "scene_end": 2.16,
+   "f": 36,
+   "f_sicht": 38,
+   "t_sicht": 1.52,
+   "f1_sicht": 46,
+   "t1_sicht": 1.84,
+   "hits_sicht": [
+    1.52
+   ],
+   "f_ende": 52
+  },
+  {
+   "typ": "cut",
+   "scene": "start",
+   "t": 2.16,
+   "what": "Schnitt auf start",
+   "f": 54,
+   "f_sicht": 55,
+   "t_sicht": 2.2
+  },
+  {
+   "typ": "geraet",
+   "scene": "start",
+   "art": "tipp",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Tipp 24.04.1990",
+   "t": 2.465,
+   "t1": 2.465,
+   "hits": [
+    2.465
+   ],
+   "steps": null,
+   "scene_end": 4.8,
+   "f": 62,
+   "f_sicht": 63,
+   "t_sicht": 2.52,
+   "f1_sicht": 63,
+   "t1_sicht": 2.52,
+   "hits_sicht": [
+    2.52
+   ],
+   "f_ende": 118
+  },
+  {
+   "typ": "geraet",
+   "scene": "start",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche 24.04.1990",
+   "t": 2.465,
+   "t1": 2.585,
+   "hits": [
+    2.465
+   ],
+   "steps": null,
+   "scene_end": 4.8,
+   "f": 62,
+   "f_sicht": 63,
+   "t_sicht": 2.52,
+   "f1_sicht": 67,
+   "t1_sicht": 2.68,
+   "hits_sicht": [
+    2.52
+   ],
+   "f_ende": 118
+  },
+  {
+   "typ": "tipp",
+   "scene": "start",
+   "what": "Tipp 24.04.1990",
+   "text": "24.04.1990",
+   "t": 2.668,
+   "t0_comp": 0.425,
+   "cps": 12,
+   "tasten_f": [
+    69,
+    71,
+    73,
+    75,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88
+   ],
+   "tasten_t": [
+    2.76,
+    2.84,
+    2.92,
+    3,
+    3.12,
+    3.2,
+    3.28,
+    3.36,
+    3.44,
+    3.52
+   ],
+   "zeichen": "24.04.1990",
+   "scene_end": 4.8,
+   "f": 67,
+   "f_sicht": 69,
+   "t_sicht": 2.76,
+   "f_ende": 118
+  },
+  {
+   "typ": "geraet",
+   "scene": "start",
+   "art": "sticker",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pop",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Freisteller o-hubble.png",
+   "t": 3.133,
+   "t1": 3.493,
+   "hits": [
+    3.133
+   ],
+   "steps": null,
+   "scene_end": 4.8,
+   "f": 78,
+   "f_sicht": 80,
+   "t_sicht": 3.2,
+   "f1_sicht": 88,
+   "t1_sicht": 3.52,
+   "hits_sicht": [
+    3.2
+   ],
+   "f_ende": 118
+  },
+  {
+   "typ": "geraet",
+   "scene": "start",
+   "art": "pfeil",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "pencil",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Pfeil in den Orbiter",
+   "t": 3.493,
+   "t1": 4.053,
+   "hits": [
+    3.493
+   ],
+   "steps": null,
+   "scene_end": 4.8,
+   "f": 87,
+   "f_sicht": 88,
+   "t_sicht": 3.52,
+   "f1_sicht": 103,
+   "t1_sicht": 4.12,
+   "hits_sicht": [
+    3.52
+   ],
+   "f_ende": 118
+  },
+  {
+   "typ": "cut",
+   "scene": "luft",
+   "t": 4.8,
+   "what": "Schnitt auf luft",
+   "f": 120,
+   "f_sicht": 121,
+   "t_sicht": 4.84
+  },
+  {
+   "typ": "geraet",
+   "scene": "luft",
+   "art": "wind",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "wind",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Strich Luft 1",
+   "t": 5.742,
+   "t1": 6.182,
+   "hits": [
+    5.742,
+    5.822,
+    5.902
+   ],
+   "steps": null,
+   "scene_end": 8.44,
+   "f": 144,
+   "f_sicht": 144,
+   "t_sicht": 5.76,
+   "f1_sicht": 157,
+   "t1_sicht": 6.28,
+   "hits_sicht": [
+    5.76,
+    5.84,
+    5.92
+   ],
+   "f_ende": 209
+  },
+  {
+   "typ": "geraet",
+   "scene": "luft",
+   "art": "sticker",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pop",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Freisteller o-hubble.png",
+   "t": 6.431,
+   "t1": 6.791,
+   "hits": [
+    6.431
+   ],
+   "steps": null,
+   "scene_end": 8.44,
+   "f": 161,
+   "f_sicht": 163,
+   "t_sicht": 6.52,
+   "f1_sicht": 171,
+   "t1_sicht": 6.84,
+   "hits_sicht": [
+    6.52
+   ],
+   "f_ende": 209
+  },
+  {
+   "typ": "geraet",
+   "scene": "luft",
+   "art": "ringe",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "tap",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Ring o-hubble.png",
+   "t": 7.068,
+   "t1": 7.798,
+   "hits": [
+    7.068,
+    7.248
+   ],
+   "steps": null,
+   "scene_end": 8.44,
+   "f": 177,
+   "f_sicht": 178,
+   "t_sicht": 7.12,
+   "f1_sicht": 196,
+   "t1_sicht": 7.84,
+   "hits_sicht": [
+    7.12,
+    7.28
+   ],
+   "f_ende": 209
+  },
+  {
+   "typ": "cut",
+   "scene": "unscharf",
+   "t": 8.44,
+   "what": "Schnitt auf unscharf",
+   "f": 211,
+   "f_sicht": 213,
+   "t_sicht": 8.52
+  },
+  {
+   "typ": "geraet",
+   "scene": "unscharf",
+   "art": "stapel",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "tick",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Stapel p-m100-alt.jpg 1",
+   "t": 8.816,
+   "t1": 9.514,
+   "hits": [
+    8.816,
+    9.154
+   ],
+   "steps": null,
+   "scene_end": 10.04,
+   "f": 220,
+   "f_sicht": 221,
+   "t_sicht": 8.84,
+   "f1_sicht": 240,
+   "t1_sicht": 9.6,
+   "hits_sicht": [
+    8.84,
+    9.2
+   ],
+   "f_ende": 249
+  },
+  {
+   "typ": "geraet",
+   "scene": "unscharf",
+   "art": "kreis",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Kreis Kern",
+   "t": 9.32,
+   "t1": 9.68,
+   "hits": [
+    9.32
+   ],
+   "steps": null,
+   "scene_end": 10.04,
+   "f": 233,
+   "f_sicht": 234,
+   "t_sicht": 9.36,
+   "f1_sicht": 244,
+   "t1_sicht": 9.76,
+   "hits_sicht": [
+    9.36
+   ],
+   "f_ende": 249
+  },
+  {
+   "typ": "cut",
+   "scene": "spiegel",
+   "t": 10.04,
+   "what": "Schnitt auf spiegel",
+   "f": 251,
+   "f_sicht": 253,
+   "t_sicht": 10.12
+  },
+  {
+   "typ": "geraet",
+   "scene": "spiegel",
+   "art": "slam",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "impact",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Freisteller o-spiegel.png",
+   "t": 10.04,
+   "t1": 11.716,
+   "hits": [
+    10.04
+   ],
+   "steps": null,
+   "scene_end": 12.64,
+   "f": 251,
+   "f_sicht": 253,
+   "t_sicht": 10.12,
+   "f1_sicht": 294,
+   "t1_sicht": 11.76,
+   "hits_sicht": [
+    10.12
+   ],
+   "f_ende": 314
+  },
+  {
+   "typ": "geraet",
+   "scene": "spiegel",
+   "art": "zahl",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Zahl 2,4 m",
+   "t": 10.956,
+   "t1": 10.956,
+   "hits": [
+    10.956
+   ],
+   "steps": null,
+   "scene_end": 12.64,
+   "f": 274,
+   "f_sicht": 275,
+   "t_sicht": 11,
+   "f1_sicht": 275,
+   "t1_sicht": 11,
+   "hits_sicht": [
+    11
+   ],
+   "f_ende": 314
+  },
+  {
+   "typ": "geraet",
+   "scene": "spiegel",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche Zahl 2,4 m",
+   "t": 10.956,
+   "t1": 11.076,
+   "hits": [
+    10.956
+   ],
+   "steps": null,
+   "scene_end": 12.64,
+   "f": 274,
+   "f_sicht": 275,
+   "t_sicht": 11,
+   "f1_sicht": 278,
+   "t1_sicht": 11.12,
+   "hits_sicht": [
+    11
+   ],
+   "f_ende": 314
+  },
+  {
+   "typ": "tipp",
+   "scene": "spiegel",
+   "what": "Zahl 2,4 m",
+   "text": "2,4 m",
+   "t": 11.176,
+   "t0_comp": 1.036,
+   "cps": 10,
+   "tasten_f": [
+    282,
+    284,
+    286,
+    290
+   ],
+   "tasten_t": [
+    11.28,
+    11.36,
+    11.44,
+    11.6
+   ],
+   "zeichen": "2,4m",
+   "scene_end": 12.64,
+   "f": 279,
+   "f_sicht": 282,
+   "t_sicht": 11.28,
+   "f_ende": 314
+  },
+  {
+   "typ": "geraet",
+   "scene": "spiegel",
+   "art": "kreis",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "pencil",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Kreis Rand",
+   "t": 11.877,
+   "t1": 12.237,
+   "hits": [
+    11.877
+   ],
+   "steps": null,
+   "scene_end": 12.64,
+   "f": 297,
+   "f_sicht": 298,
+   "t_sicht": 11.92,
+   "f1_sicht": 307,
+   "t1_sicht": 12.28,
+   "hits_sicht": [
+    11.92
+   ],
+   "f_ende": 314
+  },
+  {
+   "typ": "cut",
+   "scene": "haar",
+   "t": 12.64,
+   "what": "Schnitt auf haar",
+   "f": 316,
+   "f_sicht": 317,
+   "t_sicht": 12.68
+  },
+  {
+   "typ": "geraet",
+   "scene": "haar",
+   "art": "punch",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Kamera",
+   "t": 12.64,
+   "t1": 17.08,
+   "hits": [
+    12.64
+   ],
+   "steps": null,
+   "scene_end": 17.08,
+   "f": 316,
+   "f_sicht": 317,
+   "t_sicht": 12.68,
+   "f1_sicht": 428,
+   "t1_sicht": 17.12,
+   "hits_sicht": [
+    12.68
+   ],
+   "f_ende": 425
+  },
+  {
+   "typ": "geraet",
+   "scene": "haar",
+   "art": "mass",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "pencil",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Mass Haar",
+   "t": 13.368,
+   "t1": 13.688,
+   "hits": [
+    13.368
+   ],
+   "steps": null,
+   "scene_end": 17.08,
+   "f": 334,
+   "f_sicht": 336,
+   "t_sicht": 13.44,
+   "f1_sicht": 344,
+   "t1_sicht": 13.76,
+   "hits_sicht": [
+    13.44
+   ],
+   "f_ende": 425
+  },
+  {
+   "typ": "geraet",
+   "scene": "haar",
+   "art": "strich",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Strich Fuenfzigstel",
+   "t": 14.097,
+   "t1": 14.377,
+   "hits": [
+    14.097
+   ],
+   "steps": null,
+   "scene_end": 17.08,
+   "f": 352,
+   "f_sicht": 355,
+   "t_sicht": 14.2,
+   "f1_sicht": 361,
+   "t1_sicht": 14.44,
+   "hits_sicht": [
+    14.2
+   ],
+   "f_ende": 425
+  },
+  {
+   "typ": "geraet",
+   "scene": "haar",
+   "art": "tipp",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Tipp 2,2 µm",
+   "t": 14.685,
+   "t1": 14.685,
+   "hits": [
+    14.685
+   ],
+   "steps": null,
+   "scene_end": 17.08,
+   "f": 367,
+   "f_sicht": 369,
+   "t_sicht": 14.76,
+   "f1_sicht": 369,
+   "t1_sicht": 14.76,
+   "hits_sicht": [
+    14.76
+   ],
+   "f_ende": 425
+  },
+  {
+   "typ": "geraet",
+   "scene": "haar",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche 2,2 µm",
+   "t": 14.685,
+   "t1": 14.805,
+   "hits": [
+    14.685
+   ],
+   "steps": null,
+   "scene_end": 17.08,
+   "f": 367,
+   "f_sicht": 369,
+   "t_sicht": 14.76,
+   "f1_sicht": 371,
+   "t1_sicht": 14.84,
+   "hits_sicht": [
+    14.76
+   ],
+   "f_ende": 425
+  },
+  {
+   "typ": "tipp",
+   "scene": "haar",
+   "what": "Tipp 2,2 µm",
+   "text": "2,2 µm",
+   "t": 14.888,
+   "t0_comp": 2.165,
+   "cps": 12,
+   "tasten_f": [
+    373,
+    375,
+    378,
+    382,
+    384
+   ],
+   "tasten_t": [
+    14.92,
+    15,
+    15.12,
+    15.28,
+    15.36
+   ],
+   "zeichen": "2,2µm",
+   "scene_end": 17.08,
+   "f": 372,
+   "f_sicht": 373,
+   "t_sicht": 14.92,
+   "f_ende": 425
+  },
+  {
+   "typ": "cut",
+   "scene": "folge",
+   "t": 17.08,
+   "what": "Schnitt auf folge",
+   "f": 427,
+   "f_sicht": 428,
+   "t_sicht": 17.12
+  },
+  {
+   "typ": "geraet",
+   "scene": "folge",
+   "art": "parallax",
+   "haupt": true,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Abzug p-bucht.jpg",
+   "t": 17.08,
+   "t1": 17.08,
+   "hits": [
+    17.08
+   ],
+   "steps": null,
+   "scene_end": 18.28,
+   "f": 427,
+   "f_sicht": 428,
+   "t_sicht": 17.12,
+   "f1_sicht": 428,
+   "t1_sicht": 17.12,
+   "hits_sicht": [
+    17.12
+   ],
+   "f_ende": 455
+  },
+  {
+   "typ": "geraet",
+   "scene": "folge",
+   "art": "klick",
+   "haupt": false,
+   "ton": true,
+   "ton2": false,
+   "rolle": "click",
+   "grund": "Hauptgeraet parallax ist Dauerbewegung, naechstes klares Ereignis",
+   "what": "FIX Folgen-Knopf",
+   "t": 17.8,
+   "t1": 17.8,
+   "hits": [
+    17.8
+   ],
+   "steps": null,
+   "scene_end": 18.28,
+   "f": 445,
+   "f_sicht": 446,
+   "t_sicht": 17.84,
+   "f1_sicht": 446,
+   "t1_sicht": 17.84,
+   "hits_sicht": [
+    17.84
+   ],
+   "f_ende": 455
+  },
+  {
+   "typ": "cut",
+   "scene": "brille",
+   "t": 18.28,
+   "what": "Schnitt auf brille",
+   "f": 457,
+   "f_sicht": 459,
+   "t_sicht": 18.36
+  },
+  {
+   "typ": "geraet",
+   "scene": "brille",
+   "art": "sticker",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pop",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Freisteller o-spiegel.png klein",
+   "t": 18.515,
+   "t1": 18.875,
+   "hits": [
+    18.515
+   ],
+   "steps": null,
+   "scene_end": 22.4,
+   "f": 463,
+   "f_sicht": 465,
+   "t_sicht": 18.6,
+   "f1_sicht": 473,
+   "t1_sicht": 18.92,
+   "hits_sicht": [
+    18.6
+   ],
+   "f_ende": 558
+  },
+  {
+   "typ": "geraet",
+   "scene": "brille",
+   "art": "kreuz",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Kreuz Tausch",
+   "t": 19.841,
+   "t1": 20.121,
+   "hits": [
+    19.841
+   ],
+   "steps": null,
+   "scene_end": 22.4,
+   "f": 496,
+   "f_sicht": 498,
+   "t_sicht": 19.92,
+   "f1_sicht": 505,
+   "t1_sicht": 20.2,
+   "hits_sicht": [
+    19.92
+   ],
+   "f_ende": 558
+  },
+  {
+   "typ": "geraet",
+   "scene": "brille",
+   "art": "tipp",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Tipp COSTAR",
+   "t": 20.55,
+   "t1": 20.55,
+   "hits": [
+    20.55
+   ],
+   "steps": null,
+   "scene_end": 22.4,
+   "f": 514,
+   "f_sicht": 515,
+   "t_sicht": 20.6,
+   "f1_sicht": 515,
+   "t1_sicht": 20.6,
+   "hits_sicht": [
+    20.6
+   ],
+   "f_ende": 558
+  },
+  {
+   "typ": "geraet",
+   "scene": "brille",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche COSTAR",
+   "t": 20.55,
+   "t1": 20.67,
+   "hits": [
+    20.55
+   ],
+   "steps": null,
+   "scene_end": 22.4,
+   "f": 514,
+   "f_sicht": 515,
+   "t_sicht": 20.6,
+   "f1_sicht": 519,
+   "t1_sicht": 20.76,
+   "hits_sicht": [
+    20.6
+   ],
+   "f_ende": 558
+  },
+  {
+   "typ": "tipp",
+   "scene": "brille",
+   "what": "Tipp COSTAR",
+   "text": "COSTAR",
+   "t": 20.753,
+   "t0_comp": 2.39,
+   "cps": 12,
+   "tasten_f": [
+    521,
+    523,
+    525,
+    528,
+    530,
+    532
+   ],
+   "tasten_t": [
+    20.84,
+    20.92,
+    21,
+    21.12,
+    21.2,
+    21.28
+   ],
+   "zeichen": "COSTAR",
+   "scene_end": 22.4,
+   "f": 519,
+   "f_sicht": 521,
+   "t_sicht": 20.84,
+   "f_ende": 558
+  },
+  {
+   "typ": "geraet",
+   "scene": "brille",
+   "art": "brille",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "pencil",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Brille",
+   "t": 21.56,
+   "t1": 22.04,
+   "hits": [
+    21.56
+   ],
+   "steps": null,
+   "scene_end": 22.4,
+   "f": 539,
+   "f_sicht": 540,
+   "t_sicht": 21.6,
+   "f1_sicht": 553,
+   "t1_sicht": 22.12,
+   "hits_sicht": [
+    21.6
+   ],
+   "f_ende": 558
+  },
+  {
+   "typ": "cut",
+   "scene": "mission",
+   "t": 22.4,
+   "what": "Schnitt auf mission",
+   "f": 560,
+   "f_sicht": 561,
+   "t_sicht": 22.44
+  },
+  {
+   "typ": "geraet",
+   "scene": "mission",
+   "art": "tipp",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Tipp STS-61",
+   "t": 22.761,
+   "t1": 22.761,
+   "hits": [
+    22.761
+   ],
+   "steps": null,
+   "scene_end": 25.12,
+   "f": 569,
+   "f_sicht": 571,
+   "t_sicht": 22.84,
+   "f1_sicht": 571,
+   "t1_sicht": 22.84,
+   "hits_sicht": [
+    22.84
+   ],
+   "f_ende": 626
+  },
+  {
+   "typ": "geraet",
+   "scene": "mission",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche STS-61",
+   "t": 22.761,
+   "t1": 22.881,
+   "hits": [
+    22.761
+   ],
+   "steps": null,
+   "scene_end": 25.12,
+   "f": 569,
+   "f_sicht": 571,
+   "t_sicht": 22.84,
+   "f1_sicht": 573,
+   "t1_sicht": 22.92,
+   "hits_sicht": [
+    22.84
+   ],
+   "f_ende": 626
+  },
+  {
+   "typ": "tipp",
+   "scene": "mission",
+   "what": "Tipp STS-61",
+   "text": "STS-61",
+   "t": 22.964,
+   "t0_comp": 0.481,
+   "cps": 12,
+   "tasten_f": [
+    575,
+    578,
+    580,
+    582,
+    584,
+    586
+   ],
+   "tasten_t": [
+    23,
+    23.12,
+    23.2,
+    23.28,
+    23.36,
+    23.44
+   ],
+   "zeichen": "STS-61",
+   "scene_end": 25.12,
+   "f": 574,
+   "f_sicht": 575,
+   "t_sicht": 23,
+   "f_ende": 626
+  },
+  {
+   "typ": "geraet",
+   "scene": "mission",
+   "art": "punkte",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "tap",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Punkt Astronaut 1",
+   "t": 23.859,
+   "t1": 24.639,
+   "hits": [
+    23.859,
+    23.929,
+    23.999,
+    24.069,
+    24.139,
+    24.209,
+    24.279
+   ],
+   "steps": null,
+   "scene_end": 25.12,
+   "f": 596,
+   "f_sicht": 598,
+   "t_sicht": 23.92,
+   "f1_sicht": 617,
+   "t1_sicht": 24.68,
+   "hits_sicht": [
+    23.92,
+    24,
+    24,
+    24.12,
+    24.2,
+    24.28,
+    24.36
+   ],
+   "f_ende": 626
+  },
+  {
+   "typ": "cut",
+   "scene": "eva",
+   "t": 25.12,
+   "what": "Schnitt auf eva",
+   "f": 628,
+   "f_sicht": 630,
+   "t_sicht": 25.2
+  },
+  {
+   "typ": "geraet",
+   "scene": "eva",
+   "art": "striche",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "pencil",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Strichliste 1",
+   "t": 25.349,
+   "t1": 25.869,
+   "hits": [
+    25.349,
+    25.439,
+    25.529,
+    25.619,
+    25.709
+   ],
+   "steps": null,
+   "scene_end": 27.4,
+   "f": 634,
+   "f_sicht": 636,
+   "t_sicht": 25.44,
+   "f1_sicht": 648,
+   "t1_sicht": 25.92,
+   "hits_sicht": [
+    25.44,
+    25.52,
+    25.6,
+    25.68,
+    25.76
+   ],
+   "f_ende": 683
+  },
+  {
+   "typ": "geraet",
+   "scene": "eva",
+   "art": "kreis",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Kreis Hand",
+   "t": 26.68,
+   "t1": 27.04,
+   "hits": [
+    26.68
+   ],
+   "steps": null,
+   "scene_end": 27.4,
+   "f": 667,
+   "f_sicht": 669,
+   "t_sicht": 26.76,
+   "f1_sicht": 678,
+   "t1_sicht": 27.12,
+   "hits_sicht": [
+    26.76
+   ],
+   "f_ende": 683
+  },
+  {
+   "typ": "cut",
+   "scene": "scharf",
+   "t": 27.4,
+   "what": "Schnitt auf scharf",
+   "f": 685,
+   "f_sicht": 686,
+   "t_sicht": 27.44
+  },
+  {
+   "typ": "geraet",
+   "scene": "scharf",
+   "art": "wisch",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "wisch",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Wisch Kante",
+   "t": 28.084,
+   "t1": 28.534,
+   "hits": [
+    28.084
+   ],
+   "steps": null,
+   "scene_end": 29,
+   "f": 702,
+   "f_sicht": 705,
+   "t_sicht": 28.2,
+   "f1_sicht": 715,
+   "t1_sicht": 28.6,
+   "hits_sicht": [
+    28.2
+   ],
+   "f_ende": 723
+  },
+  {
+   "typ": "geraet",
+   "scene": "scharf",
+   "art": "haken",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Haken Scharf",
+   "t": 28.3,
+   "t1": 28.54,
+   "hits": [
+    28.3
+   ],
+   "steps": null,
+   "scene_end": 29,
+   "f": 708,
+   "f_sicht": 709,
+   "t_sicht": 28.36,
+   "f1_sicht": 715,
+   "t1_sicht": 28.6,
+   "hits_sicht": [
+    28.36
+   ],
+   "f_ende": 723
+  },
+  {
+   "typ": "cut",
+   "scene": "heute",
+   "t": 29,
+   "what": "Schnitt auf heute",
+   "f": 725,
+   "f_sicht": 725,
+   "t_sicht": 29
+  },
+  {
+   "typ": "geraet",
+   "scene": "heute",
+   "art": "blitz",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "shutter",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Blitz p-saeulen.jpg",
+   "t": 29.747,
+   "t1": 30.027,
+   "hits": [
+    29.747
+   ],
+   "steps": null,
+   "scene_end": 31.88,
+   "f": 744,
+   "f_sicht": 744,
+   "t_sicht": 29.76,
+   "f1_sicht": 753,
+   "t1_sicht": 30.12,
+   "hits_sicht": [
+    29.76
+   ],
+   "f_ende": 795
+  },
+  {
+   "typ": "geraet",
+   "scene": "heute",
+   "art": "sticker",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pop",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Abzug p-deepfield.jpg",
+   "t": 30.621,
+   "t1": 31.464,
+   "hits": [
+    30.621,
+    31.104
+   ],
+   "steps": null,
+   "scene_end": 31.88,
+   "f": 766,
+   "f_sicht": 767,
+   "t_sicht": 30.68,
+   "f1_sicht": 788,
+   "t1_sicht": 31.52,
+   "hits_sicht": [
+    30.68,
+    31.2
+   ],
+   "f_ende": 795
+  },
+  {
+   "typ": "cut",
+   "scene": "outro",
+   "t": 31.88,
+   "what": "Schnitt auf outro",
+   "f": 797,
+   "f_sicht": 798,
+   "t_sicht": 31.92
+  },
+  {
+   "typ": "geraet",
+   "scene": "outro",
+   "art": "logo",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "tap",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Abzug logo.png",
+   "t": 31.96,
+   "t1": 32.32,
+   "hits": [
+    31.96
+   ],
+   "steps": null,
+   "scene_end": 36.76,
+   "f": 799,
+   "f_sicht": 800,
+   "t_sicht": 32,
+   "f1_sicht": 809,
+   "t1_sicht": 32.36,
+   "hits_sicht": [
+    32
+   ],
+   "f_ende": 917
+  },
+  {
+   "typ": "geraet",
+   "scene": "outro",
+   "art": "kreis",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Kreis Logo",
+   "t": 32.18,
+   "t1": 32.54,
+   "hits": [
+    32.18
+   ],
+   "steps": null,
+   "scene_end": 36.76,
+   "f": 805,
+   "f_sicht": 807,
+   "t_sicht": 32.28,
+   "f1_sicht": 815,
+   "t1_sicht": 32.6,
+   "hits_sicht": [
+    32.28
+   ],
+   "f_ende": 917
+  },
+  {
+   "typ": "geraet",
+   "scene": "outro",
+   "art": "klick",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "click",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "FIX Folgen-Knopf",
+   "t": 33.382,
+   "t1": 33.382,
+   "hits": [
+    33.382
+   ],
+   "steps": null,
+   "scene_end": 36.76,
+   "f": 835,
+   "f_sicht": 836,
+   "t_sicht": 33.44,
+   "f1_sicht": 836,
+   "t1_sicht": 33.44,
+   "hits_sicht": [
+    33.44
+   ],
+   "f_ende": 917
+  },
+  {
+   "typ": "tipp",
+   "scene": "outro",
+   "what": "Text In der Bio",
+   "text": "In der Bio",
+   "t": 33.742,
+   "t0_comp": 1.779,
+   "cps": 12,
+   "tasten_f": [
+    844,
+    846,
+    850,
+    853,
+    855,
+    859,
+    861,
+    863
+   ],
+   "tasten_t": [
+    33.76,
+    33.84,
+    34,
+    34.12,
+    34.2,
+    34.36,
+    34.44,
+    34.52
+   ],
+   "zeichen": "InderBio",
+   "scene_end": 36.76,
+   "f": 844,
+   "f_sicht": 844,
+   "t_sicht": 33.76,
+   "f_ende": 917
+  }
+ ]
+}

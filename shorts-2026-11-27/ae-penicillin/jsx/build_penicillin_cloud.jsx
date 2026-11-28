@@ -1689,7 +1689,7 @@ function aCalloutF(c, A, name, p, rx, ry, t0, op, color, haupt) {
   zKind(A.l, l); l.moveBefore(A.l);
   var m = l.property("ADBE Mask Parade").addProperty("ADBE Mask Atom");
   m.property("ADBE Mask Shape").setValue(mkShape(ellP(p[0], p[1], rx, ry))); m.inverted = true;
-  m.property("ADBE Mask Feather").setValue([70 / A.s, 70 / A.s]);
+  var fe = Math.min(70 / A.s, 0.35 * Math.min(rx, ry)); m.property("ADBE Mask Feather").setValue([fe, fe]);   /* PC 28.11.: Feder <= 0,35 x Radius, sonst ist das Loch unsichtbar */
   l.opacity.setValue(op || 55); l.inPoint = t0;
   return voxTag(l, "callout", haupt);
 }
@@ -1896,13 +1896,13 @@ function papierLeben(l, staerke) {
   if (ds) { setP(ds, ["Opacity"], 150); setP(ds, ["Distance"], 9); setP(ds, ["Softness"], 22); setP(ds, ["Direction"], 160); }
   return l;
 }
-function tippAusdruck(l, t0, cps) {   // Buchstabe fuer Buchstabe (ohne Cursor: Schreibmaschine), Ende fuer checkAnims
+function tippAusdruck(l, t0, cps, stumm) {   // stumm: ohne Tastenanschlag (PC 28.11.: einzelnes "?" neben dem Bild)   // Buchstabe fuer Buchstabe (ohne Cursor: Schreibmaschine), Ende fuer checkAnims
   var n = String(l.property("ADBE Text Properties").property("ADBE Text Document").value.text).length;
   noteAnim(null, t0 + n / cps, l);
   l.property("ADBE Text Properties").property("ADBE Text Document").expression =
     "var s = value; var n = Math.max(0, Math.floor((time - " + t0.toFixed(3) + ") * " + cps + ")); n < s.length ? s.substr(0, n) : s;";
   var alt = String(l.comment || "").replace(/;?TIPP:[^;]*/g, "");
-  l.comment = (alt ? alt + ";" : "") + "TIPP:" + t0.toFixed(3) + ":" + cps;
+  l.comment = (alt ? alt + ";" : "") + (stumm ? "TIPPSTUMM" : "TIPP:" + t0.toFixed(3) + ":" + cps);
   return t0 + n / cps;
 }
 // Schreibmaschine auf gerissenem Papierstreifen, angeheftet an Bildpunkt p von A (bleibt aufrecht, Bildschirmgroesse).
@@ -1914,7 +1914,7 @@ function vTipp(c, A, s, p, t0, opt) {
   var font = opt.font || (opt.zeitung ? F_SERIF_B : F_TYPE);
   var t = txt(c, s, font, size, opt.tinte || INK, [0, 0], ParagraphJustification.CENTER_JUSTIFY, opt.zeitung ? 10 : 30);
   t.name = "Tipp " + s;
-  var rc = t.sourceRectAtTime(0, false), w = rc.width + size * 1.3, h = size * 1.6;
+  var rc = t.sourceRectAtTime(0, false), w = rc.width + size * 2.0, h = size * 1.6;   /* PC 28.11.: Streifen breiter (Riss frisst die Raender) */
   var r = shape(c, "Etikett Flaeche " + s), g = grp(r, "Streifen");
   addPath(g, rissPfad(w, h, s.length * 3 + Math.round(size))); fill(g, opt.papier || (opt.zeitung ? ZEITUNG : PAPIER_T));
   papierLeben(r, opt.zeitung ? 1.3 : 1);
@@ -1953,7 +1953,7 @@ function vZahl(c, A, s, p, size, t0, opt) {
   }
   schatten(t, 160);
   var ed = addFx(t, "ADBE Turbulent Displace", "Zahl Kante"); if (ed) { setP(ed, ["Amount"], 8); setP(ed, ["Size"], 3); exprP(ed, ["Evolution"], "posterizeTime(4); time*360"); }
-  tippAusdruck(t, t0, cps);
+  tippAusdruck(t, t0, cps, opt.ohne && s.length === 1);
   return { r: r || t, t: voxTag(t, opt.art || "zahl", opt.haupt) };
 }
 // Textmarker-Strich ueber einen getippten Streifen (Multiply, Trim ohne starkes Easing, zwei Turbulent Displace wie im Handbuch)
@@ -2014,6 +2014,7 @@ function leuchten(l, color, radius) {
 // genau 1 Hauptgeraet, nie dasselbe Hauptgeraet zweimal hintereinander. NUR EIN FOKUS zur Zeit (Kreis/Lupe endet, bevor der naechste kommt).
 // 28.11. (enno): Text nur mit NEUER Info und nur im Vox-Stil (vTipp Schreibmaschine auf Papierstreifen, vZahl Serifenzahl, Zeitungsausschnitt +
 // Textmarker), jeder Buchstabe mit Tastenanschlag; Vordergrund = ausgeschnittene Sticker-Objekte (o-*.png) statt Rechteck-Fotos, wo es passt. Querformat-Abzuege 740 breit (rechte Rotzone ab x 930 frei).
+// PC 28.11. (Render frei) eingearbeitet: Kreis erst nach dem Tippen, Pfeilziele aufs Gesicht/Objekt, Callout-Deckkraft 70, Outro-Knopf y 1050 / "In der Bio" y 1235.
 // k = Zeiten der Schluesselwoerter ab Szenenanfang.
 var B = {};
 // spaetester Start, damit eine Animation (dauer) noch >= 9 Frames vor dem Schnitt fertig steht
@@ -2069,8 +2070,8 @@ B.hook = function (c, k) {
   schichten(c, "hook");
   var A = objekt(c, "o-fleming.png", 470, 690, 620, -2, 0.0, "drop", { dy: 120, dur: 0.28 });
   focusHunt(c, 0.02, true);
-  vTipp(c, A, "ALEXANDER FLEMING", px(A, 0.50, 0.97), bis(c, k.forscher + 0.10, 17 / 12), { cps: 12, size: 50, rot: -2 });
-  ende(aKreis(c, A, "Schale", A.P("schale"), 150, 130, bis(c, k.labor - 0.04, f2s(9)), YEL, 9, true), k.nobel - 0.10);
+  vTipp(c, A, "ALEXANDER FLEMING", px(A, 0.50, 0.97), bis(c, k.forscher + 0.10, 17 / 12), { cps: 12, size: 44, rot: -2 });
+  ende(aKreis(c, A, "Schale", A.P("schale"), 150, 130, bis(c, Math.max(k.labor - 0.04, 0.24 + 17 / 12 + 0.06), f2s(9)), YEL, 9, true), k.nobel - 0.10);
   var M = kindObjekt(c, A, "f-medaille.png", [740, 560], 190, 8, bis(c, k.nobel - 0.06, f2s(9))); if (M) M.l.name = "Grafik Medaille";   // Vektorgrafik, kein Foto (FOTO zaehlt nur Fotos)
   if (M) glanz(M.l, Math.min(k.nobel + 0.30, c.duration - 0.9), 0.55, M.iw, M.ih);
   credits(c, ["o-fleming.png"]);
@@ -2093,10 +2094,10 @@ B.labor = function (c, k) {
   var A = abz(c, "p-labor.jpg", 470, 680, 640, -2, 0.0, "pop", { prot: 4 });
   ende(aKreis(c, A, "Fleming", A.P("fleming"), 110, 130, bis(c, Math.min(k.fleming - 0.04, 0.20), f2s(9)), MARK, 9, true), k.urlaub - 0.06);
   var tu = A.P("tuer"), fl = A.P("fleming");
-  var pf = aPfeil(c, A, "zurueck", [tu[0] - 50, tu[1] + 150], [fl[0] - 42, fl[1] + 70], 0.30, bis(c, k.urlaub - 0.02, f2s(12)), f2s(12), YEL, 10);   // gelb: liegt auf dem Foto (dunkle Tuer), nicht auf dem weissen Grund
+  var pf = aPfeil(c, A, "zurueck", [tu[0] - 50, tu[1] + 150], [fl[0] - 40, fl[1] + 18], 0.30, bis(c, k.urlaub - 0.02, f2s(12)), f2s(12), YEL, 10);   // gelb: liegt auf dem Foto (dunkle Tuer), nicht auf dem weissen Grund
   ende(pf, k.tisch - 0.06);
-  aCalloutF(c, A, "Schalen", A.P("schalen"), 150, 110, bis(c, k.tisch - 0.04, 1.6), 58, "#0E0D0C");
-  vTipp(c, A, "STAPHYLOKOKKEN", px(A, 0.34, 1.02), bis(c, k.bakterien - 0.25, 14 / 12), { cps: 12, size: 50, rot: -2 });
+  aCalloutF(c, A, "Schalen", A.P("schalen"), 150, 110, bis(c, k.tisch - 0.04, 1.6), 70, "#0E0D0C");
+  vTipp(c, A, "STAPHYLOKOKKEN", px(A, 0.50, 1.02), bis(c, k.bakterien - 0.25, 14 / 12), { cps: 12, size: 50, rot: -2 });
   credits(c, ["p-labor.jpg"]);
   kamera(c, 103);
   voxSauce(c, "archiv");
@@ -2139,7 +2140,7 @@ B.folge = function (c, k) {
 B.kaum = function (c, k) {
   schichten(c, "kaum");
   var A = abz(c, "p-portrait.jpg", 470, 700, 500, 2, 0.0, "pop", { prot: 4 });
-  aCalloutF(c, A, "Fleming", A.P("gesicht"), 120, 140, bis(c, k.kaum - 0.06, 0), 58, "#0E0D0C", true);
+  aCalloutF(c, A, "Fleming", A.P("gesicht"), 120, 140, bis(c, k.kaum - 0.06, 0), 70, "#0E0D0C", true);
   var T = vTipp(c, A, "AUFSATZ 1929", px(A, 0.50, 0.95), bis(c, k.interessiert + 0.06, 12 / 12), { cps: 12, size: 54, rot: -3, zeitung: true });
   vMarker(c, T, Math.min(T.t.inPoint + f2s(3) + 12 / 12 + 0.12, k.mengen - 0.9), YEL);
   var K = kindBild(c, A, "p-kultur.jpg", [700, 640], 240, 6);
@@ -2153,7 +2154,7 @@ B.oxford = function (c, k) {
   schichten(c, "oxford", { ut: 52 });
   var A = objekt(c, "o-oxford.png", 470, 720, 660, -2, 0.0, "pop", { prot: 0 });
   aBlitzFx(A, 0.10);
-  vZahl(c, A, "1940", S(A, [700, 390]), 120, bis(c, k.zwoelf - 0.04, 0.4), { cps: 10, rot: 4 });
+  vZahl(c, A, "1940", S(A, [655, 390]), 120, bis(c, k.zwoelf - 0.04, 0.4), { cps: 10, rot: 4 });
   var fl = A.P("florey"), ch = A.P("chain");
   ende(aKreis(c, A, "Florey", fl, 70, 82, bis(c, k.forscher - 0.40, f2s(9)), MARK, 9, true), k.oxford - 0.04);
   aKreis(c, A, "Chain", ch, 70, 82, bis(c, k.oxford - 0.02, f2s(9)), MARK, 9);
@@ -2167,7 +2168,7 @@ B.krieg = function (c, k) {
   var A = abz(c, "p-plakat.jpg", 470, 690, 540, -2, 0.0, "drop", { dy: 110, dur: 0.28 });
   var V = kindObjekt(c, A, "o-flaeschchen.png", [735, 870], 150, 7, bis(c, k.weltkrieg - 0.10, f2s(9)));
   var so = A.P("soldat");
-  var pf = aPfeil(c, A, "rettet", S(A, [705, 745]), [so[0] + 50, so[1] + 60], 0.40, bis(c, k.rettet - 0.04, f2s(14)), f2s(14), YEL, 10, true);
+  var pf = aPfeil(c, A, "rettet", S(A, [705, 745]), [so[0] + 40, so[1] + 10], 0.40, bis(c, k.rettet - 0.04, f2s(14)), f2s(14), LRED, 14, true);
   var kr = aKreis(c, A, "Soldat", so, 150, 110, bis(c, k.soldaten - 0.04, f2s(9)), YEL, 9);
   if (pf && kr) ende(pf, Math.max(pf.inPoint + 0.9, kr.inPoint - 0.04));
   credits(c, ["p-plakat.jpg", "o-flaeschchen.png"]);
@@ -2194,8 +2195,8 @@ B.outro = function (c, k) {
   schichten(c, "outro", { ut: 52 });
   var L = abz(c, "logo.png", 470, 600, 380, 0, 0.08, "pop", { fahrt: 103 }); voxTag(L.l, "logo", true);
   aKreis(c, L, "Logo", L.P("mitte"), 930, 930, 0.30, HELL ? INK : CREAM, 7);
-  followBtn(c, 540, 1000, k.allgemein - 0.06, k.allgemein + 0.80, 1.2);
-  var bio = txt(c, "In der Bio", F_SERIF_BI, 84, HELL ? INK : CREAM, [540, 1200]); bio.name = "Text In der Bio"; if (!HELL) schatten(bio);
+  followBtn(c, 540, 1050, k.allgemein - 0.06, k.allgemein + 0.80, 1.2);
+  var bio = txt(c, "In der Bio", F_SERIF_BI, 84, HELL ? INK : CREAM, [540, 1235]); bio.name = "Text In der Bio"; if (!HELL) schatten(bio);
   tippAusdruck(bio, k.bio - 0.30, 12);
   credits(c, ["logo.png"]);
   camRig(c, 540, 900, { punchIn: false, s0: 100, s1: 102, punchOut: false });

@@ -1,0 +1,240 @@
+{
+ "logo.png": {
+  "kurz": "",
+  "lizenz": "eigene Grafik",
+  "quelle": "",
+  "motiv": "",
+  "geprueft": "angesehen 26.11.2026"
+ },
+ "logo-ecke.png": {
+  "kurz": "",
+  "lizenz": "eigene Grafik",
+  "quelle": "",
+  "motiv": "",
+  "geprueft": "angesehen 26.11.2026"
+ },
+ "p-m100-alt.jpg": {
+  "kurz": "Foto: NASA/STScI",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/9408670",
+  "motiv": "M100, Kern der Galaxie: WF/PC1 (vor der Reparatur) und WFPC2 (danach)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "p-m100-neu.jpg": {
+  "kurz": "Foto: NASA/STScI",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/9408670",
+  "motiv": "M100, Kern der Galaxie: WF/PC1 (vor der Reparatur) und WFPC2 (danach)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "p-deepfield.jpg": {
+  "kurz": "Foto: NASA/STScI",
+  "lizenz": "NASA/STScI (Hubble Deep Field Team), gemeinfrei",
+  "quelle": "https://images.nasa.gov/details/PIA12110",
+  "motiv": "Hubble Deep Field (1996)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "p-saeulen.jpg": {
+  "kurz": "Foto: NASA/STScI",
+  "lizenz": "NASA, J. Hester und P. Scowen (Arizona State Univ.), gemeinfrei",
+  "quelle": "https://images.nasa.gov/details/9514774",
+  "motiv": "Saeulen der Schoepfung, Adlernebel M16 (1995)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "p-carina.jpg": {
+  "kurz": "Foto: NASA/ESA/STScI",
+  "lizenz": "NASA, ESA, M. Livio und Hubble 20th Anniversary Team (STScI); NASA-Anteil gemeinfrei, ESA CC BY 4.0",
+  "quelle": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002074",
+  "motiv": "Mystic Mountain im Carinanebel (2010)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "p-bucht.jpg": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/s82e5147",
+  "motiv": "Hubble in der Ladebucht (STS-82, 1997)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-hubble.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/sts061-73-040",
+  "motiv": "STS-61 (4.12.1993): Hubble vor schwarzem All kurz vor dem Einfangen",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-start.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/s31-s-064",
+  "motiv": "Start STS-31 Discovery, Startrampe 39B, 24.4.1990",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-shuttle.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/S31-S-074",
+  "motiv": "Start STS-31 Discovery mit Hubble an Bord, 24.4.1990",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-spiegel.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/8109563",
+  "motiv": "Hubble-Hauptspiegel bei Perkin-Elmer, Ingenieure pruefen (1981)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-polieren.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/8108126",
+  "motiv": "Hubble-Hauptspiegel wird poliert (1981)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-schleifen.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/7995584",
+  "motiv": "Hubble-Hauptspiegel wird geschliffen (1979)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-m100.png": {
+  "kurz": "Foto: NASA/STScI",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/9408670",
+  "motiv": "M100, Kern der Galaxie: WF/PC1 (vor der Reparatur) und WFPC2 (danach)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-crew.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/STS061-S-002",
+  "motiv": "STS-61-Crew (7 Astronauten), offizielles Portraet 1.10.1993",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-eva.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/9400368",
+  "motiv": "STS-61 Aussenbordeinsatz am Roboterarm (Dez. 1993)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-bucht.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/s82e5147",
+  "motiv": "Hubble in der Ladebucht (STS-82, 1997)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-arme.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/9400254",
+  "motiv": "Hubble ueber der Erde mit Solarzellen (STS-61, Dez. 1993)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-roboter.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/s31-76-034",
+  "motiv": "Hubble am Roboterarm, Aussetzen STS-31 (April 1990)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-solar.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/sts061-99-002",
+  "motiv": "Hubble mit neuen Solarzellen (STS-61, 9.12.1993)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-deep.png": {
+  "kurz": "Foto: NASA/STScI",
+  "lizenz": "NASA/STScI (Hubble Deep Field Team), gemeinfrei",
+  "quelle": "https://images.nasa.gov/details/PIA12110",
+  "motiv": "Hubble Deep Field (1996)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-saeulen.png": {
+  "kurz": "Foto: NASA/STScI",
+  "lizenz": "NASA, J. Hester und P. Scowen (Arizona State Univ.), gemeinfrei",
+  "quelle": "https://images.nasa.gov/details/9514774",
+  "motiv": "Saeulen der Schoepfung, Adlernebel M16 (1995)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-carina.png": {
+  "kurz": "Foto: NASA/ESA/STScI",
+  "lizenz": "NASA, ESA, M. Livio und Hubble 20th Anniversary Team (STScI); NASA-Anteil gemeinfrei, ESA CC BY 4.0",
+  "quelle": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002074",
+  "motiv": "Mystic Mountain im Carinanebel (2010)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-erde.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/as17-148-22727",
+  "motiv": "Erde, Apollo 17 (7.12.1972)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "g-costar.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/STS061-94-059",
+  "motiv": "Thomas Akers beim COSTAR-Einbau, Aussenbordeinsatz 8.12.1993",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "f-sehtafel.png": {
+  "kurz": "",
+  "lizenz": "eigene Grafik",
+  "quelle": "gen/bilder_hubble.py",
+  "motiv": "Sehtafel (eigene Vektorgrafik)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "f-haar.png": {
+  "kurz": "",
+  "lizenz": "eigene Grafik",
+  "quelle": "gen/bilder_hubble.py",
+  "motiv": "Menschliches Haar, stark vergroessert (eigene Vektorgrafik)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "o-hubble.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/sts061-73-040",
+  "motiv": "STS-61 (4.12.1993): Hubble vor schwarzem All kurz vor dem Einfangen (freigestellt mit rembg, weisse Kontur)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "o-shuttle.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/S31-S-074",
+  "motiv": "Start STS-31 Discovery mit Hubble an Bord, 24.4.1990 (freigestellt mit rembg, weisse Kontur)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "o-spiegel.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/8109563",
+  "motiv": "Hubble-Hauptspiegel bei Perkin-Elmer, Ingenieure pruefen (1981) (freigestellt mit rembg, weisse Kontur)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "o-crew.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/STS061-S-002",
+  "motiv": "STS-61-Crew (7 Astronauten), offizielles Portraet 1.10.1993 (freigestellt mit rembg, weisse Kontur)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "o-astronaut.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/STS061-94-059",
+  "motiv": "Thomas Akers beim COSTAR-Einbau, Aussenbordeinsatz 8.12.1993 (freigestellt mit rembg, weisse Kontur)",
+  "geprueft": "angesehen 28.11.2026"
+ },
+ "o-erde.png": {
+  "kurz": "Foto: NASA",
+  "lizenz": "NASA, gemeinfrei (images.nasa.gov, NASA-Medienrichtlinie: nicht urheberrechtlich geschuetzt)",
+  "quelle": "https://images.nasa.gov/details/as17-148-22727",
+  "motiv": "Erde, Apollo 17 (7.12.1972) (freigestellt mit rembg, weisse Kontur)",
+  "geprueft": "angesehen 28.11.2026"
+ }
+}

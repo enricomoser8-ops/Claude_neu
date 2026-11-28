@@ -676,6 +676,7 @@ out.TIPPTON = [];
       if (L.kind !== 'text' || !L.enabled || /^(FIX |UT )/.test(L.name)) continue;
       nT++;
       const m = /(^|;)TIPP:([-\d.]+):([\d.]+)/.exec(L.comment || '');
+      if (!m && /TIPPSTUMM/.test(String(L.comment || ''))) continue;   // PC 28.11.: einzelnes Zeichen ohne Anschlag (gewollt)
       if (!m) { out.TIPPTON.push('TIPPTON ' + nm + ': Text "' + L._doc().text + '" wird nicht getippt (kein TIPP-Kommentar)'); continue; }
       if (!/\(time - [-\d.]+\) \* [\d.]+/.test(L._tdoc.expression || '')) { out.TIPPTON.push('TIPPTON ' + nm + ': "' + L.name + '" hat TIPP, aber keinen Tipp-Ausdruck'); continue; }
       if (!hits) continue;

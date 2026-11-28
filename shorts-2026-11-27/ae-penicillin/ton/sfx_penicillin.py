@@ -8,7 +8,7 @@
 #   - alle Zeiten sind SICHTBARE Frames (Master hat Posterize Time 12)
 #   - Quellen nur ton/sfx_real/ (alle CC0, Liste ton/sfx_real_liste.json) und ennos eigene Aufnahmen ton/sfx_enno/; keine CC-BY-Dateien
 # Aufruf: python3 ton/sfx_penicillin.py   -> ton/sfx.wav (Stereo 48 kHz, Spitzen-normiert), ton/sfx_events.json, ton/credits_sfx.json
-import glob, json, os, subprocess, sys
+import glob, json, os, re, subprocess, sys
 sys.dont_write_bytecode = True
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -217,9 +217,11 @@ for e in E:
     if neben and rolle in ('pop', 'paper'):
         def go2(rolle=rolle, f0=f0, w=w, e=e, fe=fe, art=art):
             hits = [int(round(t * FPS)) for t in e.get('hits_sicht', [f0 / FPS])]
-            for h in hits:
+            for j, h in enumerate(hits):
                 if h > fe - 2: continue
-                if rolle == 'pop': oneshot('pop', h, -9, pside, 'Sticker ploppt: ' + w, h, maxlen=0.3)
+                if rolle == 'pop' and re.search(r'Medaille|Muenze|Metall', w): oneshot('coin', h, -10, pside, 'Metall-Objekt ploppt (Muenze): ' + w, h, maxlen=0.4)
+                elif rolle == 'pop' and j > 0: oneshot('paper', h, -15, pside, 'Sticker setzt nach (Papier): ' + w, h, maxlen=0.2)
+                elif rolle == 'pop': oneshot('pop', h, -9, pside, 'Sticker ploppt: ' + w, h, maxlen=0.3)
                 else: oneshot('paper', h, -13, pside, 'Papierstreifen klatscht hin: ' + w, h, maxlen=0.22)
         in_scene(go2, fe); continue
     def go():
@@ -247,7 +249,7 @@ for e in E:
             hits = [int(round(t * FPS)) for t in e.get('hits_sicht', [f0 / FPS])][:3]
             keys('tap', [h for h in hits if h <= fe - 2], -7, pside, 'Tap je Einsatz (%s): %s' % (art, w), f0)
         elif rolle == 'click':
-            oneshot('click', f0, -3, 0.1, 'Mausklick: Folgen -> Gefolgt', f0)
+            oneshot('click', f0, -8, 0.1, 'Mausklick: Folgen -> Gefolgt', f0)   # PC 28.11.: -8 statt -3 (zu laut)
         elif rolle == 'coin':
             oneshot('coin', f0, -6, pside, 'Muenze wird geworfen (echte Muenze): ' + w, f0)
         elif rolle == 'shutter':
@@ -256,8 +258,11 @@ for e in E:
             oneshot('whoosh', f0, -7, -0.3, 'Windstoss (echter Whoosh) auf den Wind-Strichen: ' + w, f0, maxlen=0.9)
         elif rolle == 'pop':
             hits = [int(round(t * FPS)) for t in e.get('hits_sicht', [f0 / FPS])]
-            for h in hits:
-                if h <= fe - 2: oneshot('pop', h, -6, pside, 'Sticker ploppt (Pop): ' + w, h, maxlen=0.3)
+            for j, h in enumerate(hits):   # PC 28.11.: Medaille/Metall -> coin; weitere Hits desselben Pops -> leises Papier statt 7x pop_real
+                if h > fe - 2: continue
+                if re.search(r'Medaille|Muenze|Metall', w): oneshot('coin', h, -7, pside, 'Metall-Objekt ploppt (Muenze): ' + w, h, maxlen=0.4)
+                elif j == 0: oneshot('pop', h, -6, pside, 'Sticker ploppt (Pop): ' + w, h, maxlen=0.3)
+                else: oneshot('paper', h, -14, pside, 'Sticker setzt nach (Papier): ' + w, h, maxlen=0.2)
     DB_OFF[0] = dn; in_scene(go, fe); DB_OFF[0] = 0.0
 
 o = hp(out, 30)
