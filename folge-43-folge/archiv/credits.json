@@ -310,5 +310,18 @@
  "p-napoleon.jpg": {
   "kurz": "The Met (gemeinfrei)",
   "roh": "g-napoleon.jpg"
+ },
+ "f-actium-karte.png": {
+  "kurz": ""
+ },
+ "f-leer.png": {
+  "kurz": ""
+ },
+ "p-nilmosaik-voll.jpg": {
+  "kurz": "Nilmosaik von Palestrina (gemeinfrei)",
+  "lizenz": "Public domain",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Mosaïque_nilotique,_Praeneste,_Italie.jpg",
+  "motiv": "Nilmosaik, um 100 v. Chr. (unterer Teil, Ecken oben gespiegelt ergaenzt fuer Vollbild)",
+  "geprueft": "angesehen 30.11.2026 (keine Nacktheit, keine Toten)"
  }
 }

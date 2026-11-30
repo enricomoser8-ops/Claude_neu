@@ -2,7 +2,7 @@
 // erzeugt von gen/gen_folge.py, nicht von Hand aendern. Lauf ueber die Bridge: node edit-tools\ae.mjs <diese Datei> 900000
 var BASE = "C:/Users/Enrico/Claude/Podcast-Folgen/Folge-43-Kleopatra/folge/";
 var FPS = 25, W = 1920, H = 1080;
-var D = {"title":"Folge 43 Teil 6 Kapitel 6 (k43t6)","key":"k43t6","teil":6,"end":118.8,"scenes":[{"id":"k6_titel","start":0.0,"end":5.56,"dur":5.56,"k":{"kapitel":0.797,"legende":3.857}},{"id":"k6_andere","start":5.56,"end":17.56,"dur":12.0,"k":{"aufgeschrieben":3.937,"roemer":5.997,"jahrzehnte":7.997,"hundert":9.817}},{"id":"k6_sieger","start":17.56,"end":21.24,"dur":3.68,"k":{"erzaehlt":0.077,"gewonnen":2.317}},{"id":"k6_dichter","start":21.24,"end":30.08,"dur":8.84,"k":{"dichter":0.477,"sieg":2.077,"feindin":5.617,"zerstoeren":7.437}},{"id":"k6_verfuehrerin","start":30.08,"end":35.56,"dur":5.48,"k":{"bild":1.037,"verfuehrerin":1.517,"finger":3.737}},{"id":"k6_schoenheit","start":35.56,"end":41.64,"dur":6.08,"k":{"schoenheit":2.017,"einig":5.037}},{"id":"k6_einig","start":41.64,"end":50.28,"dur":8.64,"k":{"dio":0.557,"schoen":2.117,"plutarch":3.217,"gar":7.457}},{"id":"k6_stimme","start":50.28,"end":54.8,"dur":4.52,"k":{"reden":2.417,"stimme":3.277,"witz":4.297}},{"id":"k6_traumfrau","start":54.8,"end":59.28,"dur":4.48,"k":{"traumfrau":1.397,"spaeter":3.497}},{"id":"k6_shakespeare","start":59.28,"end":67.12,"dur":7.84,"k":{"dichter":0.257,"gemaelde":1.197,"shakespeare":2.617,"theaterstueck":4.237,"hollywood":6.477}},{"id":"k6_bueste","start":67.12,"end":76.08,"dur":8.96,"k":{"echt":0.997,"buesten":5.037,"berlin":6.917,"muenzen":7.897}},{"id":"k6_tempel","start":76.08,"end":82.4,"dur":6.32,"k":{"tempel":0.237,"dendera":0.837,"caesarion":4.917}},{"id":"k6_papyrus","start":82.4,"end":94.6,"dur":12.2,"k":{"papyrus":1.797,"schilf":3.877,"anordnung":5.497,"griechisches":8.717,"geschehen":11.017}},{"id":"k6_mumie","start":94.6,"end":102.0,"dur":7.4,"k":{"vielleicht":0.077,"selbst":1.457,"verpackung":4.977,"mumie":5.937}},{"id":"k6_grab","start":102.0,"end":104.6,"dur":2.6,"k":{"grab":0.157,"nie":1.377,"gefunden":1.677}},{"id":"k6_gegner","start":104.6,"end":113.36,"dur":8.76,"k":{"kennt":1.306,"gegner":3.986,"falsch":7.226}},{"id":"k6_2000","start":113.36,"end":118.8,"dur":5.44,"k":{"genau":0.066,"zweitausend":2.666,"lang":3.666}}],"words":[],"schicht":{"k6_titel":{"mode":"hell","drift":[-16,-9]},"k6_andere":{"mode":"hell","drift":[14,-10]},"k6_sieger":{"mode":"hell","drift":[-12,10]},"k6_dichter":{"mode":"hell","drift":[16,8]},"k6_verfuehrerin":{"mode":"hell","drift":[-16,-9]},"k6_schoenheit":{"mode":"hell","drift":[14,-10]},"k6_einig":{"mode":"hell","drift":[-12,10]},"k6_stimme":{"mode":"hell","drift":[16,8]},"k6_traumfrau":{"mode":"hell","drift":[-16,-9]},"k6_shakespeare":{"mode":"hell","drift":[14,-10]},"k6_bueste":{"mode":"hell","drift":[-12,10]},"k6_tempel":{"mode":"hell","drift":[16,8]},"k6_papyrus":{"mode":"hell","drift":[-16,-9]},"k6_mumie":{"mode":"hell","drift":[14,-10]},"k6_grab":{"mode":"hell","drift":[-12,10]},"k6_gegner":{"mode":"hell","drift":[16,8]},"k6_2000":{"mode":"hell","drift":[-16,-9]}},"bilder":{"f-zeitstrahl.png":{"size":[1800,330],"pts":{"v48":[442.1,175],"null":[471.0,175],"heute":[1690.0,175],"oben48":[442.1,80],"mitte":[900.0,175],"pfeil_a":[1660,300],"pfeil_b":[520,300]}},"f-rahmen.png":{"size":[620,760],"pts":{"mitte":[310.0,380.0],"unten":[310.0,740],"oben":[310.0,40],"kopf":[310.0,304.0]}},"f-blase.png":{"size":[900,560],"pts":{"mitte":[450.0,205.0],"p1":[300.0,205.0],"p2":[450.0,205.0],"p3":[600.0,205.0],"oben_r":[810,60]}},"f-handy.png":{"size":[560,1060],"pts":{"mitte":[280.0,530.0],"bild":[280.0,487.6],"unten":[280.0,940],"rand_r":[550,318.0],"rand_l":[10,318.0]}},"f-zettel.png":{"size":[840,600],"pts":{"mitte":[420.0,300.0],"haken":[700,140]}},"f-zahlenstrahl.png":{"size":[1800,380],"pts":{"v69":[543.5,170],"v48":[830.4,170],"null":[1486.1,170],"v100":[120.0,170],"pfeil_a":[1431.4,100],"pfeil_b":[174.6,100],"o69":[543.5,65],"o48":[830.4,65],"mitte":[900.0,170]}},"f-ptolemaeer.png":{"size":[1800,420],"pts":{"start":[130.0,190.0],"ende":[1670.0,190.0],"letzte":[1611.2,190.0],"letzte_r":[84.8,70],"mass_a":[130.0,100],"mass_b":[1670.0,100],"oben":[900.0,62],"mitte":[900.0,190.0]}},"f-stammbaum.png":{"size":[1900,720],"pts":{"caesar":[230,150],"kleopatra":[900,150],"antonius":[1620,150],"caesarion":[546.1,560],"kind1":[895.6,560],"kind2":[1325.6,560],"kind3":[1715.6,560],"zwillinge":[1110.6,630],"mitte":[950.0,360.0],"unten":[950.0,600]}},"f-kalender.png":{"size":[1700,520],"pts":{"jahr1":[286.0,260.0],"jahr2":[662.0,260.0],"jahr3":[1038.0,260.0],"jahr4":[1414.0,260.0],"schalt":[1559.0,130],"schalt_r":[204.6,173.6],"mitte":[850.0,260.0],"oben":[850.0,60]}},"f-diktator.png":{"size":[1800,560],"pts":{"x0":[120,470],"halb":[276.0,470],"ende":[1720,470],"zeile1":[120,200],"zeile2":[120,340],"label1":[536.0,130],"label2":[1056.0,270],"mitte":[900.0,280.0]}},"f-quellen.png":{"size":[1800,460],"pts":{"tod":[222.7,210],"tod_o":[222.7,118],"tod_u":[222.7,320],"plinius":[771.9,210],"plinius_o":[771.9,118],"plinius_u":[771.9,320],"plutarch":[890.0,210],"plutarch_o":[890.0,118],"plutarch_u":[890.0,320],"dio":[1429.0,210],"dio_o":[1429.0,118],"dio_u":[1429.0,320],"mitte":[900.0,210]}},"f-actium.png":{"size":[1800,1100],"pts":{"antonius":[960,560],"kleopatra":[1110,520],"octavian":[560,600],"luecke":[900,470],"weg":[380,330],"ausgang":[1180,500],"antonius_r":[110,260],"kleopatra_r":[70,90],"octavian_r":[130,330],"bucht":[1500,450],"mitte":[900.0,550.0]}},"f-checkliste.png":{"size":[1100,1000],"pts":{"box1":[150,160],"box2":[150,300],"box3":[150,440],"box4":[150,580],"box5":[150,720],"box6":[150,860],"mitte":[550.0,500.0]}},"f-handy-kleo.png":{"size":[560,1060],"pts":{"mitte":[280.0,530.0],"bild":[280.0,487.6],"unten":[280.0,940],"rand_r":[550,318.0],"rand_l":[10,318.0]}},"f-karte-klein.png":{"size":[1400,822],"pts":{"rom":[278.3,87.7],"alexandria":[917.1,577.6],"actium":[580.8,229.9]}},"f-logo-facebook.png":{"size":[512,512],"pts":{}},"f-logo-instagram.png":{"size":[512,512],"pts":{}},"f-logo-snapchat.png":{"size":[512,512],"pts":{}},"f-logo-spotify.png":{"size":[512,512],"pts":{}},"f-logo-tiktok.png":{"size":[1200,350],"pts":{}},"f-logo-youtube.png":{"size":[731,512],"pts":{}},"f-logos-social.png":{"size":[240,894],"pts":{"logo1":[120.0,42.0],"logo2":[120.0,234.0],"logo3":[120.0,504.0],"logo4":[120.0,774.0]}},"f-logos-sy.png":{"size":[320,580],"pts":{"logo1":[160.0,160.0],"logo2":[160.0,465.0]}},"f-silhouette.png":{"size":[520,640],"pts":{"mitte":[260.0,320.0]}},"k-aegypten.png":{"size":[3840,2160],"pts":{"alexandria":[2551.5,1564.0],"rom":[693.3,138.9],"antiochia":[3217.1,922.6],"pelusium":[2832.0,1584.0],"actium":[1573.3,552.4],"aegypten_mitte":[2645.3,1956.7],"delta":[2666.7,1601.4],"syrien":[3360.0,1080.0],"askalon":[3047.5,1505.3],"tarsos":[3082.7,827.0],"zoomziel":[2551.0,1530.0],"alex_tipp":[2381.5,1684.0],"ost_mitte":[2800.0,1400.0],"muenze_ost":[3300.0,1250.0],"alex_ost":[2591.5,1544.0],"augustus":[1000.0,1000.0],"reich_mitte":[1920.0,1080.0],"pella":[1762.1,300.9],"makedonien":[1749.3,267.0],"pharsalos":[1747.2,504.3],"jerusalem":[3117.9,1491.5],"petra":[3140.3,1672.0],"dendera":[2844.8,2179.5],"zypern":[2901.3,1073.5],"kyrene":[1691.7,1360.2],"athen":[1891.2,684.5],"ephesos":[2276.3,689.9],"taposiris":[2508.8,1595.2],"nil_schlacht":[2640.0,1644.8],"armenien":[3680.0,407.3],"kilikien":[3040.0,829.6],"syrien_k":[3253.3,1132.0],"westrand":[64.0,1001.6],"babylon_rand":[3797.3,1337.4],"kairo":[2688.0,1712.7],"meroe_rand":[2869.3,2196.1],"griechenland":[1706.7,545.5],"kleinasien":[2773.3,545.5],"italien":[906.7,196.1],"actium_bucht":[1589.3,552.4],"mitte_mm":[1706.7,1080.0],"t1a":[3178.7,1235.1],"t1b":[3018.7,2124.7],"t2a":[2240.0,95.8],"t2b":[2090.7,1027.8],"rom_pfeil":[810.7,295.2]}},"k-alexander.png":{"size":[3840,2160],"pts":{"alexandria":[2551.5,1564.0],"rom":[693.3,138.9],"antiochia":[3217.1,922.6],"pelusium":[2832.0,1584.0],"actium":[1573.3,552.4],"aegypten_mitte":[2645.3,1956.7],"delta":[2666.7,1601.4],"syrien":[3360.0,1080.0],"askalon":[3047.5,1505.3],"tarsos":[3082.7,827.0],"zoomziel":[2551.0,1530.0],"alex_tipp":[2381.5,1684.0],"ost_mitte":[2800.0,1400.0],"muenze_ost":[3300.0,1250.0],"alex_ost":[2591.5,1544.0],"augustus":[1000.0,1000.0],"reich_mitte":[1920.0,1080.0],"pella":[1762.1,300.9],"makedonien":[1749.3,267.0],"pharsalos":[1747.2,504.3],"jerusalem":[3117.9,1491.5],"petra":[3140.3,1672.0],"dendera":[2844.8,2179.5],"zypern":[2901.3,1073.5],"kyrene":[1691.7,1360.2],"athen":[1891.2,684.5],"ephesos":[2276.3,689.9],"taposiris":[2508.8,1595.2],"nil_schlacht":[2640.0,1644.8],"armenien":[3680.0,407.3],"kilikien":[3040.0,829.6],"syrien_k":[3253.3,1132.0],"westrand":[64.0,1001.6],"babylon_rand":[3797.3,1337.4],"kairo":[2688.0,1712.7],"meroe_rand":[2869.3,2196.1],"griechenland":[1706.7,545.5],"kleinasien":[2773.3,545.5],"italien":[906.7,196.1],"actium_bucht":[1589.3,552.4],"mitte_mm":[1706.7,1080.0],"t1a":[3178.7,1235.1],"t1b":[3018.7,2124.7],"t2a":[2240.0,95.8],"t2b":[2090.7,1027.8],"rom_pfeil":[810.7,295.2]}},"k-karte-mittelmeer.png":{"size":[3840,2160],"pts":{"alexandria":[2551.5,1564.0],"rom":[693.3,138.9],"antiochia":[3217.1,922.6],"pelusium":[2832.0,1584.0],"actium":[1573.3,552.4],"aegypten_mitte":[2645.3,1956.7],"delta":[2666.7,1601.4],"syrien":[3360.0,1080.0],"askalon":[3047.5,1505.3],"tarsos":[3082.7,827.0],"zoomziel":[2551.0,1530.0],"alex_tipp":[2381.5,1684.0],"ost_mitte":[2800.0,1400.0],"muenze_ost":[3300.0,1250.0],"alex_ost":[2591.5,1544.0],"augustus":[1000.0,1000.0],"reich_mitte":[1920.0,1080.0],"pella":[1762.1,300.9],"makedonien":[1749.3,267.0],"pharsalos":[1747.2,504.3],"jerusalem":[3117.9,1491.5],"petra":[3140.3,1672.0],"dendera":[2844.8,2179.5],"zypern":[2901.3,1073.5],"kyrene":[1691.7,1360.2],"athen":[1891.2,684.5],"ephesos":[2276.3,689.9],"taposiris":[2508.8,1595.2],"nil_schlacht":[2640.0,1644.8],"armenien":[3680.0,407.3],"kilikien":[3040.0,829.6],"syrien_k":[3253.3,1132.0],"westrand":[64.0,1001.6],"babylon_rand":[3797.3,1337.4],"kairo":[2688.0,1712.7],"meroe_rand":[2869.3,2196.1],"griechenland":[1706.7,545.5],"kleinasien":[2773.3,545.5],"italien":[906.7,196.1],"actium_bucht":[1589.3,552.4],"mitte_mm":[1706.7,1080.0],"t1a":[3178.7,1235.1],"t1b":[3018.7,2124.7],"t2a":[2240.0,95.8],"t2b":[2090.7,1027.8],"rom_pfeil":[810.7,295.2]}},"k-makedonien.png":{"size":[3840,2160],"pts":{"alexandria":[2551.5,1564.0],"rom":[693.3,138.9],"antiochia":[3217.1,922.6],"pelusium":[2832.0,1584.0],"actium":[1573.3,552.4],"aegypten_mitte":[2645.3,1956.7],"delta":[2666.7,1601.4],"syrien":[3360.0,1080.0],"askalon":[3047.5,1505.3],"tarsos":[3082.7,827.0],"zoomziel":[2551.0,1530.0],"alex_tipp":[2381.5,1684.0],"ost_mitte":[2800.0,1400.0],"muenze_ost":[3300.0,1250.0],"alex_ost":[2591.5,1544.0],"augustus":[1000.0,1000.0],"reich_mitte":[1920.0,1080.0],"pella":[1762.1,300.9],"makedonien":[1749.3,267.0],"pharsalos":[1747.2,504.3],"jerusalem":[3117.9,1491.5],"petra":[3140.3,1672.0],"dendera":[2844.8,2179.5],"zypern":[2901.3,1073.5],"kyrene":[1691.7,1360.2],"athen":[1891.2,684.5],"ephesos":[2276.3,689.9],"taposiris":[2508.8,1595.2],"nil_schlacht":[2640.0,1644.8],"armenien":[3680.0,407.3],"kilikien":[3040.0,829.6],"syrien_k":[3253.3,1132.0],"westrand":[64.0,1001.6],"babylon_rand":[3797.3,1337.4],"kairo":[2688.0,1712.7],"meroe_rand":[2869.3,2196.1],"griechenland":[1706.7,545.5],"kleinasien":[2773.3,545.5],"italien":[906.7,196.1],"actium_bucht":[1589.3,552.4],"mitte_mm":[1706.7,1080.0],"t1a":[3178.7,1235.1],"t1b":[3018.7,2124.7],"t2a":[2240.0,95.8],"t2b":[2090.7,1027.8],"rom_pfeil":[810.7,295.2]}},"k-reich-purpur.png":{"size":[3840,2160],"pts":{"alexandria":[2551.5,1564.0],"rom":[693.3,138.9],"antiochia":[3217.1,922.6],"pelusium":[2832.0,1584.0],"actium":[1573.3,552.4],"aegypten_mitte":[2645.3,1956.7],"delta":[2666.7,1601.4],"syrien":[3360.0,1080.0],"askalon":[3047.5,1505.3],"tarsos":[3082.7,827.0],"zoomziel":[2551.0,1530.0],"alex_tipp":[2381.5,1684.0],"ost_mitte":[2800.0,1400.0],"muenze_ost":[3300.0,1250.0],"alex_ost":[2591.5,1544.0],"augustus":[1000.0,1000.0],"reich_mitte":[1920.0,1080.0],"pella":[1762.1,300.9],"makedonien":[1749.3,267.0],"pharsalos":[1747.2,504.3],"jerusalem":[3117.9,1491.5],"petra":[3140.3,1672.0],"dendera":[2844.8,2179.5],"zypern":[2901.3,1073.5],"kyrene":[1691.7,1360.2],"athen":[1891.2,684.5],"ephesos":[2276.3,689.9],"taposiris":[2508.8,1595.2],"nil_schlacht":[2640.0,1644.8],"armenien":[3680.0,407.3],"kilikien":[3040.0,829.6],"syrien_k":[3253.3,1132.0],"westrand":[64.0,1001.6],"babylon_rand":[3797.3,1337.4],"kairo":[2688.0,1712.7],"meroe_rand":[2869.3,2196.1],"griechenland":[1706.7,545.5],"kleinasien":[2773.3,545.5],"italien":[906.7,196.1],"actium_bucht":[1589.3,552.4],"mitte_mm":[1706.7,1080.0],"t1a":[3178.7,1235.1],"t1b":[3018.7,2124.7],"t2a":[2240.0,95.8],"t2b":[2090.7,1027.8],"rom_pfeil":[810.7,295.2]}},"k-rom60.png":{"size":[3840,2160],"pts":{"alexandria":[2551.5,1564.0],"rom":[693.3,138.9],"antiochia":[3217.1,922.6],"pelusium":[2832.0,1584.0],"actium":[1573.3,552.4],"aegypten_mitte":[2645.3,1956.7],"delta":[2666.7,1601.4],"syrien":[3360.0,1080.0],"askalon":[3047.5,1505.3],"tarsos":[3082.7,827.0],"zoomziel":[2551.0,1530.0],"alex_tipp":[2381.5,1684.0],"ost_mitte":[2800.0,1400.0],"muenze_ost":[3300.0,1250.0],"alex_ost":[2591.5,1544.0],"augustus":[1000.0,1000.0],"reich_mitte":[1920.0,1080.0],"pella":[1762.1,300.9],"makedonien":[1749.3,267.0],"pharsalos":[1747.2,504.3],"jerusalem":[3117.9,1491.5],"petra":[3140.3,1672.0],"dendera":[2844.8,2179.5],"zypern":[2901.3,1073.5],"kyrene":[1691.7,1360.2],"athen":[1891.2,684.5],"ephesos":[2276.3,689.9],"taposiris":[2508.8,1595.2],"nil_schlacht":[2640.0,1644.8],"armenien":[3680.0,407.3],"kilikien":[3040.0,829.6],"syrien_k":[3253.3,1132.0],"westrand":[64.0,1001.6],"babylon_rand":[3797.3,1337.4],"kairo":[2688.0,1712.7],"meroe_rand":[2869.3,2196.1],"griechenland":[1706.7,545.5],"kleinasien":[2773.3,545.5],"italien":[906.7,196.1],"actium_bucht":[1589.3,552.4],"mitte_mm":[1706.7,1080.0],"t1a":[3178.7,1235.1],"t1b":[3018.7,2124.7],"t2a":[2240.0,95.8],"t2b":[2090.7,1027.8],"rom_pfeil":[810.7,295.2]}},"k-schenkungen.png":{"size":[3840,2160],"pts":{"alexandria":[2551.5,1564.0],"rom":[693.3,138.9],"antiochia":[3217.1,922.6],"pelusium":[2832.0,1584.0],"actium":[1573.3,552.4],"aegypten_mitte":[2645.3,1956.7],"delta":[2666.7,1601.4],"syrien":[3360.0,1080.0],"askalon":[3047.5,1505.3],"tarsos":[3082.7,827.0],"zoomziel":[2551.0,1530.0],"alex_tipp":[2381.5,1684.0],"ost_mitte":[2800.0,1400.0],"muenze_ost":[3300.0,1250.0],"alex_ost":[2591.5,1544.0],"augustus":[1000.0,1000.0],"reich_mitte":[1920.0,1080.0],"pella":[1762.1,300.9],"makedonien":[1749.3,267.0],"pharsalos":[1747.2,504.3],"jerusalem":[3117.9,1491.5],"petra":[3140.3,1672.0],"dendera":[2844.8,2179.5],"zypern":[2901.3,1073.5],"kyrene":[1691.7,1360.2],"athen":[1891.2,684.5],"ephesos":[2276.3,689.9],"taposiris":[2508.8,1595.2],"nil_schlacht":[2640.0,1644.8],"armenien":[3680.0,407.3],"kilikien":[3040.0,829.6],"syrien_k":[3253.3,1132.0],"westrand":[64.0,1001.6],"babylon_rand":[3797.3,1337.4],"kairo":[2688.0,1712.7],"meroe_rand":[2869.3,2196.1],"griechenland":[1706.7,545.5],"kleinasien":[2773.3,545.5],"italien":[906.7,196.1],"actium_bucht":[1589.3,552.4],"mitte_mm":[1706.7,1080.0],"t1a":[3178.7,1235.1],"t1b":[3018.7,2124.7],"t2a":[2240.0,95.8],"t2b":[2090.7,1027.8],"rom_pfeil":[810.7,295.2]}},"logo-ecke.png":{"size":[256,256],"pts":{}},"logo-rund.png":{"size":[800,800],"pts":{"mitte":[400.0,400.0],"pfeil":[736.0,680.0]}},"logo.png":{"size":[1254,1254],"pts":{"mitte":[627.0,627.0]}},"o-antonius.png":{"size":[764,1136],"pts":{"mitte":[382.0,568.0],"haken":[779.3,249.9]}},"o-augustus.png":{"size":[1064,1232],"pts":{"mitte":[532.0,616.0]}},"o-buecher.png":{"size":[1136,1102],"pts":{"haken1":[1204.2,198.4],"haken2":[1204.2,495.9],"null":[1385.9,881.6]}},"o-buendel.png":{"size":[685,1044],"pts":{"mitte":[342.5,522.0],"schnur1":[328.8,292.3],"schnur2":[376.8,626.4],"frage":[856.2,365.4]}},"o-buste.png":{"size":[754,1236],"pts":{"mitte":[377.0,618.0],"kopf":[377.0,432.6],"kopf_r":[271.4,370.8]}},"o-caesar.png":{"size":[710,1136],"pts":{"mitte":[355.0,511.2],"haken":[766.8,340.8]}},"o-denar.png":{"size":[875,855],"pts":{}},"o-juba.png":{"size":[832,784],"pts":{}},"o-muenze.png":{"size":[1187,1187],"pts":{"mitte":[593.5,593.5],"zahl":[1210.7,178.0],"frage":[1483.8,534.1]}},"o-muenze12.png":{"size":[932,863],"pts":{}},"o-octavia.png":{"size":[605,1136],"pts":{}},"o-octavian.png":{"size":[673,1136],"pts":{}},"o-pompeius.png":{"size":[784,1136],"pts":{}},"o-ptol1.png":{"size":[678,1136],"pts":{}},"o-tetra-ak.png":{"size":[767,767],"pts":{}},"p-actium.jpg":{"size":[1636,1161],"pts":{"schiff":[850.7,673.4],"schiff_r":[278.1,139.3],"jahr":[1472.4,1068.1]}},"p-alexander.jpg":{"size":[1316,1216],"pts":{}},"p-alexandria-plan.jpg":{"size":[1316,878],"pts":{"hafen":[592.2,201.9],"palast":[894.9,272.2],"wache1":[862.0,296.8],"wache2":[937.0,296.8],"fokus_r":[105.3,79.0]}},"p-almatadema.jpg":{"size":[1956,1398],"pts":{}},"p-bireme.jpg":{"size":[1316,1021],"pts":{}},"p-dendera.jpg":{"size":[1956,1485],"pts":{}},"p-fasti.jpg":{"size":[1316,700],"pts":{}},"p-folio.jpg":{"size":[996,1440],"pts":{}},"p-gerome.jpg":{"size":[491,667],"pts":{"teppich":[304.4,538.3],"teppich_r":[142.4,86.7],"jahr":[392.8,53.4]}},"p-herculaneum.jpg":{"size":[1196,1606],"pts":{}},"p-menna-ernte.jpg":{"size":[1928,816],"pts":{}},"p-menna-seil.jpg":{"size":[1956,649],"pts":{}},"p-napoleon.jpg":{"size":[1336,1364],"pts":{}},"p-nilmosaik.jpg":{"size":[1956,1564],"pts":{"boot":[322.7,1212.1],"boot_r":[195.6,93.8],"boot_pfeil":[528.1,1141.7],"palast":[1564.8,938.4]}},"p-pharos.jpg":{"size":[1096,1125],"pts":{}},"p-plinius.jpg":{"size":[1316,1846],"pts":{}},"p-plutarch.jpg":{"size":[1500,1070],"pts":{"tipp":[-10,62],"bettsack":[79,814],"bettsack_ende":[492,814],"zeile_h":[0,54]}},"p-pyramiden.jpg":{"size":[1836,816],"pts":{}},"p-rosetta.jpg":{"size":[1536,1869],"pts":{}},"p-senat.jpg":{"size":[1316,869],"pts":{}},"p-sphinx.jpg":{"size":[1956,1255],"pts":{}},"p-tiepolo.jpg":{"size":[1956,1378],"pts":{}},"p-titus.jpg":{"size":[1316,629],"pts":{}},"p-waterhouse.jpg":{"size":[1136,1344],"pts":{"jahr":[954.2,1276.8],"paar":[533.9,403.2],"paar_r":[147.7,121.0],"lupe_b":[568.0,866.9]}}},"alpha":{},"ki":{},"credits":{"f-zeitstrahl.png":"","f-rahmen.png":"","f-blase.png":"","f-handy.png":"","f-zettel.png":"","logo.png":"","logo-ecke.png":"","k-reich-purpur.png":"","k-karte-mittelmeer.png":"Karte: Natural Earth (gemeinfrei)","f-karte-klein.png":"Karte: Natural Earth (gemeinfrei)","f-logo-facebook.png":"","f-logo-instagram.png":"","f-logo-snapchat.png":"","f-logo-spotify.png":"","f-logo-tiktok.png":"","f-logo-youtube.png":"","o-antonius.png":"Foto S. Sosnovskiy (gemeinfrei)","o-augustus.png":"Foto T. Niermann (gemeinfrei)","o-buecher.png":"Foto Ch. Maderthoner (CC0)","o-buendel.png":"Foto katorisi (CC BY 2.5)","o-buste.png":"Foto José Luiz (gemeinfrei)","o-caesar.png":"Foto M.-L. Taÿ Pamart (gemeinfrei)","o-muenze.png":"Foto PHGCOM (gemeinfrei)","p-actium.jpg":"L. a Castro 1672 (gemeinfrei)","p-alexandria-plan.jpg":"Plan Alexandria, Vigouroux (gemeinfrei)","p-gerome.jpg":"J.-L. Gérôme 1866 (gemeinfrei)","p-nilmosaik.jpg":"Nilmosaik von Palestrina (gemeinfrei)","p-plutarch.jpg":"Plutarch, Caesar 49 (Loeb 1919, archive.org)","p-waterhouse.jpg":"J. W. Waterhouse 1888 (CC BY 2.0)","f-logos-social.png":"","f-logos-sy.png":"","f-handy-kleo.png":"","logo-rund.png":"","f-silhouette.png":"","p-pyramiden.jpg":"Wikimedia Commons (gemeinfrei)","p-alexander.jpg":"Wikimedia Commons (gemeinfrei)","p-rosetta.jpg":"Wikimedia Commons (gemeinfrei)","p-pharos.jpg":"Wikimedia Commons (gemeinfrei)","p-menna-ernte.jpg":"Wikimedia Commons (CC0)","p-menna-seil.jpg":"Wikimedia Commons (CC0)","p-herculaneum.jpg":"Wikimedia Commons (gemeinfrei)","p-dendera.jpg":"Wikimedia Commons (gemeinfrei)","p-titus.jpg":"Wikimedia Commons (gemeinfrei)","p-senat.jpg":"Wikimedia Commons (gemeinfrei)","p-fasti.jpg":"Wikimedia Commons (CC0)","p-almatadema.jpg":"Wikimedia Commons (gemeinfrei)","p-tiepolo.jpg":"Wikimedia Commons (gemeinfrei)","p-plinius.jpg":"Wikimedia Commons (gemeinfrei)","p-gardner.jpg":"Wikimedia Commons (gemeinfrei)","p-folio.jpg":"Wikimedia Commons (gemeinfrei)","p-bireme.jpg":"Wikimedia Commons (gemeinfrei)","o-ptol1.png":"Wikimedia Commons (gemeinfrei)","o-pompeius.png":"Richard Mortel, CC BY 2.0 (Wikimedia Commons)","o-octavia.png":"Wikimedia Commons (CC0)","o-muenze12.png":"Wikimedia Commons (gemeinfrei)","o-ptol12.png":"Wikimedia Commons (gemeinfrei)","o-octavian.png":"Wikimedia Commons (gemeinfrei)","o-juba.png":"Wikimedia Commons (gemeinfrei)","o-tetra-ak.png":"Wikimedia Commons (gemeinfrei)","o-denar.png":"The Portable Antiquities Scheme, S, CC BY 2.0 (Wikimedia Commons)","f-actium.png":"","f-checkliste.png":"","f-diktator.png":"","f-kalender.png":"","f-ptolemaeer.png":"","f-quellen.png":"","f-stammbaum.png":"","f-zahlenstrahl.png":"","k-aegypten.png":"","k-alexander.png":"","k-makedonien.png":"","k-rom60.png":"","k-schenkungen.png":"","p-sphinx.jpg":"Wikimedia Commons (gemeinfrei)","p-napoleon.jpg":"The Met (gemeinfrei)"},"audio":["audio/teil6.wav"],"logoAus":null};
+var D = {"title":"Folge 43 Teil 6 Kapitel 6 (k43t6)","key":"k43t6","teil":6,"end":118.8,"scenes":[{"id":"k6_titel","start":0.0,"end":5.56,"dur":5.56,"k":{"kapitel":0.797,"legende":3.857}},{"id":"k6_andere","start":5.56,"end":17.56,"dur":12.0,"k":{"aufgeschrieben":3.937,"roemer":5.997,"jahrzehnte":7.997,"hundert":9.817}},{"id":"k6_sieger","start":17.56,"end":21.24,"dur":3.68,"k":{"erzaehlt":0.077,"gewonnen":2.317}},{"id":"k6_dichter","start":21.24,"end":30.08,"dur":8.84,"k":{"dichter":0.477,"sieg":2.077,"feindin":5.617,"zerstoeren":7.437}},{"id":"k6_verfuehrerin","start":30.08,"end":35.56,"dur":5.48,"k":{"bild":1.037,"verfuehrerin":1.517,"finger":3.737}},{"id":"k6_schoenheit","start":35.56,"end":41.64,"dur":6.08,"k":{"schoenheit":2.017,"einig":5.037}},{"id":"k6_einig","start":41.64,"end":50.28,"dur":8.64,"k":{"dio":0.557,"schoen":2.117,"plutarch":3.217,"gar":7.457}},{"id":"k6_stimme","start":50.28,"end":54.8,"dur":4.52,"k":{"reden":2.417,"stimme":3.277,"witz":4.297}},{"id":"k6_traumfrau","start":54.8,"end":59.28,"dur":4.48,"k":{"traumfrau":1.397,"spaeter":3.497}},{"id":"k6_shakespeare","start":59.28,"end":67.12,"dur":7.84,"k":{"dichter":0.257,"gemaelde":1.197,"shakespeare":2.617,"theaterstueck":4.237,"hollywood":6.477}},{"id":"k6_echt","start":67.12,"end":102.0,"dur":34.88,"k":{"echt":0.997,"buesten":5.037,"berlin":6.917,"muenzen":7.897,"tempel":9.197,"dendera":9.797,"caesarion":13.877,"papyrus":17.077,"schilf":19.157,"anordnung":20.777,"griechisches":23.997,"geschehen":26.297,"vielleicht":27.557,"selbst":28.937,"verpackung":32.457,"mumie":33.417}},{"id":"k6_grab","start":102.0,"end":104.6,"dur":2.6,"k":{"grab":0.157,"nie":1.377,"gefunden":1.677}},{"id":"k6_gegner","start":104.6,"end":113.36,"dur":8.76,"k":{"kennt":1.306,"gegner":3.986,"falsch":7.226}},{"id":"k6_2000","start":113.36,"end":118.8,"dur":5.44,"k":{"genau":0.066,"zweitausend":2.666,"lang":3.666}}],"words":[],"schicht":{"k6_titel":{"mode":"hell","drift":[-16,-9]},"k6_andere":{"mode":"hell","drift":[14,-10]},"k6_sieger":{"mode":"hell","drift":[-12,10]},"k6_dichter":{"mode":"hell","drift":[16,8]},"k6_verfuehrerin":{"mode":"hell","drift":[-16,-9]},"k6_schoenheit":{"mode":"hell","drift":[14,-10]},"k6_einig":{"mode":"hell","drift":[-12,10]},"k6_stimme":{"mode":"hell","drift":[16,8]},"k6_traumfrau":{"mode":"hell","drift":[-16,-9]},"k6_shakespeare":{"mode":"hell","drift":[14,-10]},"k6_echt":{"mode":"hell","drift":[-12,10]},"k6_grab":{"mode":"hell","drift":[16,8]},"k6_gegner":{"mode":"hell","drift":[-16,-9]},"k6_2000":{"mode":"hell","drift":[14,-10]}},"bilder":{"f-zeitstrahl.png":{"size":[1800,330],"pts":{"v48":[442.1,175],"null":[471.0,175],"heute":[1690.0,175],"oben48":[442.1,80],"mitte":[900.0,175],"pfeil_a":[1660,300],"pfeil_b":[520,300]}},"f-rahmen.png":{"size":[620,760],"pts":{"mitte":[310.0,380.0],"unten":[310.0,740],"oben":[310.0,40],"kopf":[310.0,304.0]}},"f-blase.png":{"size":[900,560],"pts":{"mitte":[450.0,205.0],"p1":[300.0,205.0],"p2":[450.0,205.0],"p3":[600.0,205.0],"oben_r":[810,60]}},"f-handy.png":{"size":[560,1060],"pts":{"mitte":[280.0,530.0],"bild":[280.0,487.6],"unten":[280.0,940],"rand_r":[550,318.0],"rand_l":[10,318.0]}},"f-zettel.png":{"size":[840,600],"pts":{"mitte":[420.0,300.0],"haken":[700,140]}},"f-leer.png":{"size":[840,600],"pts":{"mitte":[420,300],"haken":[700,140]}},"f-zahlenstrahl.png":{"size":[1800,380],"pts":{"v69":[543.5,170],"v48":[830.4,170],"null":[1486.1,170],"v100":[120.0,170],"pfeil_a":[1431.4,100],"pfeil_b":[174.6,100],"o69":[543.5,65],"o48":[830.4,65],"mitte":[900.0,170]}},"f-ptolemaeer.png":{"size":[1800,420],"pts":{"start":[130.0,190.0],"ende":[1670.0,190.0],"letzte":[1611.2,190.0],"letzte_r":[84.8,70],"mass_a":[130.0,100],"mass_b":[1670.0,100],"oben":[900.0,62],"mitte":[900.0,190.0]}},"f-stammbaum.png":{"size":[1900,720],"pts":{"caesar":[230,150],"kleopatra":[900,150],"antonius":[1620,150],"caesarion":[546.1,560],"kind1":[895.6,560],"kind2":[1325.6,560],"kind3":[1715.6,560],"zwillinge":[1110.6,630],"mitte":[950.0,360.0],"unten":[950.0,600]}},"f-kalender.png":{"size":[1700,520],"pts":{"jahr1":[286.0,260.0],"jahr2":[662.0,260.0],"jahr3":[1038.0,260.0],"jahr4":[1414.0,260.0],"schalt":[1559.0,130],"schalt_r":[204.6,173.6],"mitte":[850.0,260.0],"oben":[850.0,60]}},"f-diktator.png":{"size":[1800,560],"pts":{"x0":[120,470],"halb":[276.0,470],"ende":[1720,470],"zeile1":[120,200],"zeile2":[120,340],"label1":[536.0,130],"label2":[1056.0,270],"mitte":[900.0,280.0]}},"f-quellen.png":{"size":[1800,460],"pts":{"tod":[222.7,210],"tod_o":[222.7,118],"tod_u":[222.7,320],"plinius":[771.9,210],"plinius_o":[771.9,118],"plinius_u":[771.9,320],"plutarch":[890.0,210],"plutarch_o":[890.0,118],"plutarch_u":[890.0,320],"dio":[1429.0,210],"dio_o":[1429.0,118],"dio_u":[1429.0,320],"mitte":[900.0,210]}},"f-actium.png":{"size":[1800,1100],"pts":{"antonius":[960,560],"kleopatra":[1110,520],"octavian":[560,600],"luecke":[900,470],"weg":[380,330],"ausgang":[1180,500],"antonius_r":[110,260],"kleopatra_r":[70,90],"octavian_r":[130,330],"bucht":[1500,450],"mitte":[900.0,550.0]}},"f-actium-karte.png":{"size":[1800,1100],"pts":{"antonius":[960,560],"kleopatra":[1110,520],"octavian":[560,600],"luecke":[900,470],"weg":[380,330],"ausgang":[1180,500],"antonius_r":[110,260],"kleopatra_r":[70,90],"octavian_r":[130,330],"bucht":[1500,450],"mitte":[900.0,550.0]}},"f-checkliste.png":{"size":[1100,1000],"pts":{"box1":[150,160],"box2":[150,300],"box3":[150,440],"box4":[150,580],"box5":[150,720],"box6":[150,860],"mitte":[550.0,500.0]}},"f-handy-kleo.png":{"size":[560,1060],"pts":{"mitte":[280.0,530.0],"bild":[280.0,487.6],"unten":[280.0,940],"rand_r":[550,318.0],"rand_l":[10,318.0]}},"f-karte-klein.png":{"size":[1400,822],"pts":{"rom":[278.3,87.7],"alexandria":[917.1,577.6],"actium":[580.8,229.9]}},"f-logo-facebook.png":{"size":[512,512],"pts":{}},"f-logo-instagram.png":{"size":[512,512],"pts":{}},"f-logo-snapchat.png":{"size":[512,512],"pts":{}},"f-logo-spotify.png":{"size":[512,512],"pts":{}},"f-logo-tiktok.png":{"size":[1200,350],"pts":{}},"f-logo-youtube.png":{"size":[731,512],"pts":{}},"f-logos-social.png":{"size":[240,894],"pts":{"logo1":[120.0,42.0],"logo2":[120.0,234.0],"logo3":[120.0,504.0],"logo4":[120.0,774.0]}},"f-logos-sy.png":{"size":[320,580],"pts":{"logo1":[160.0,160.0],"logo2":[160.0,465.0]}},"f-silhouette.png":{"size":[520,640],"pts":{"mitte":[260.0,320.0]}},"k-aegypten.png":{"size":[3840,2160],"pts":{"alexandria":[2551.5,1564.0],"rom":[693.3,138.9],"antiochia":[3217.1,922.6],"pelusium":[2832.0,1584.0],"actium":[1573.3,552.4],"aegypten_mitte":[2645.3,1956.7],"delta":[2666.7,1601.4],"syrien":[3360.0,1080.0],"askalon":[3047.5,1505.3],"tarsos":[3082.7,827.0],"zoomziel":[2551.0,1530.0],"alex_tipp":[2381.5,1684.0],"ost_mitte":[2800.0,1400.0],"muenze_ost":[3300.0,1250.0],"alex_ost":[2591.5,1544.0],"augustus":[1000.0,1000.0],"reich_mitte":[1920.0,1080.0],"pella":[1762.1,300.9],"makedonien":[1749.3,267.0],"pharsalos":[1747.2,504.3],"jerusalem":[3117.9,1491.5],"petra":[3140.3,1672.0],"dendera":[2844.8,2179.5],"zypern":[2901.3,1073.5],"kyrene":[1691.7,1360.2],"athen":[1891.2,684.5],"ephesos":[2276.3,689.9],"taposiris":[2508.8,1595.2],"nil_schlacht":[2640.0,1644.8],"armenien":[3680.0,407.3],"kilikien":[3040.0,829.6],"syrien_k":[3253.3,1132.0],"westrand":[64.0,1001.6],"babylon_rand":[3797.3,1337.4],"kairo":[2688.0,1712.7],"meroe_rand":[2869.3,2196.1],"griechenland":[1706.7,545.5],"kleinasien":[2773.3,545.5],"italien":[906.7,196.1],"actium_bucht":[1589.3,552.4],"mitte_mm":[1706.7,1080.0],"t1a":[3178.7,1235.1],"t1b":[3018.7,2124.7],"t2a":[2240.0,95.8],"t2b":[2090.7,1027.8],"rom_pfeil":[810.7,295.2]}},"k-alexander.png":{"size":[3840,2160],"pts":{"alexandria":[2551.5,1564.0],"rom":[693.3,138.9],"antiochia":[3217.1,922.6],"pelusium":[2832.0,1584.0],"actium":[1573.3,552.4],"aegypten_mitte":[2645.3,1956.7],"delta":[2666.7,1601.4],"syrien":[3360.0,1080.0],"askalon":[3047.5,1505.3],"tarsos":[3082.7,827.0],"zoomziel":[2551.0,1530.0],"alex_tipp":[2381.5,1684.0],"ost_mitte":[2800.0,1400.0],"muenze_ost":[3300.0,1250.0],"alex_ost":[2591.5,1544.0],"augustus":[1000.0,1000.0],"reich_mitte":[1920.0,1080.0],"pella":[1762.1,300.9],"makedonien":[1749.3,267.0],"pharsalos":[1747.2,504.3],"jerusalem":[3117.9,1491.5],"petra":[3140.3,1672.0],"dendera":[2844.8,2179.5],"zypern":[2901.3,1073.5],"kyrene":[1691.7,1360.2],"athen":[1891.2,684.5],"ephesos":[2276.3,689.9],"taposiris":[2508.8,1595.2],"nil_schlacht":[2640.0,1644.8],"armenien":[3680.0,407.3],"kilikien":[3040.0,829.6],"syrien_k":[3253.3,1132.0],"westrand":[64.0,1001.6],"babylon_rand":[3797.3,1337.4],"kairo":[2688.0,1712.7],"meroe_rand":[2869.3,2196.1],"griechenland":[1706.7,545.5],"kleinasien":[2773.3,545.5],"italien":[906.7,196.1],"actium_bucht":[1589.3,552.4],"mitte_mm":[1706.7,1080.0],"t1a":[3178.7,1235.1],"t1b":[3018.7,2124.7],"t2a":[2240.0,95.8],"t2b":[2090.7,1027.8],"rom_pfeil":[810.7,295.2]}},"k-karte-mittelmeer.png":{"size":[3840,2160],"pts":{"alexandria":[2551.5,1564.0],"rom":[693.3,138.9],"antiochia":[3217.1,922.6],"pelusium":[2832.0,1584.0],"actium":[1573.3,552.4],"aegypten_mitte":[2645.3,1956.7],"delta":[2666.7,1601.4],"syrien":[3360.0,1080.0],"askalon":[3047.5,1505.3],"tarsos":[3082.7,827.0],"zoomziel":[2551.0,1530.0],"alex_tipp":[2381.5,1684.0],"ost_mitte":[2800.0,1400.0],"muenze_ost":[3300.0,1250.0],"alex_ost":[2591.5,1544.0],"augustus":[1000.0,1000.0],"reich_mitte":[1920.0,1080.0],"pella":[1762.1,300.9],"makedonien":[1749.3,267.0],"pharsalos":[1747.2,504.3],"jerusalem":[3117.9,1491.5],"petra":[3140.3,1672.0],"dendera":[2844.8,2179.5],"zypern":[2901.3,1073.5],"kyrene":[1691.7,1360.2],"athen":[1891.2,684.5],"ephesos":[2276.3,689.9],"taposiris":[2508.8,1595.2],"nil_schlacht":[2640.0,1644.8],"armenien":[3680.0,407.3],"kilikien":[3040.0,829.6],"syrien_k":[3253.3,1132.0],"westrand":[64.0,1001.6],"babylon_rand":[3797.3,1337.4],"kairo":[2688.0,1712.7],"meroe_rand":[2869.3,2196.1],"griechenland":[1706.7,545.5],"kleinasien":[2773.3,545.5],"italien":[906.7,196.1],"actium_bucht":[1589.3,552.4],"mitte_mm":[1706.7,1080.0],"t1a":[3178.7,1235.1],"t1b":[3018.7,2124.7],"t2a":[2240.0,95.8],"t2b":[2090.7,1027.8],"rom_pfeil":[810.7,295.2]}},"k-makedonien.png":{"size":[3840,2160],"pts":{"alexandria":[2551.5,1564.0],"rom":[693.3,138.9],"antiochia":[3217.1,922.6],"pelusium":[2832.0,1584.0],"actium":[1573.3,552.4],"aegypten_mitte":[2645.3,1956.7],"delta":[2666.7,1601.4],"syrien":[3360.0,1080.0],"askalon":[3047.5,1505.3],"tarsos":[3082.7,827.0],"zoomziel":[2551.0,1530.0],"alex_tipp":[2381.5,1684.0],"ost_mitte":[2800.0,1400.0],"muenze_ost":[3300.0,1250.0],"alex_ost":[2591.5,1544.0],"augustus":[1000.0,1000.0],"reich_mitte":[1920.0,1080.0],"pella":[1762.1,300.9],"makedonien":[1749.3,267.0],"pharsalos":[1747.2,504.3],"jerusalem":[3117.9,1491.5],"petra":[3140.3,1672.0],"dendera":[2844.8,2179.5],"zypern":[2901.3,1073.5],"kyrene":[1691.7,1360.2],"athen":[1891.2,684.5],"ephesos":[2276.3,689.9],"taposiris":[2508.8,1595.2],"nil_schlacht":[2640.0,1644.8],"armenien":[3680.0,407.3],"kilikien":[3040.0,829.6],"syrien_k":[3253.3,1132.0],"westrand":[64.0,1001.6],"babylon_rand":[3797.3,1337.4],"kairo":[2688.0,1712.7],"meroe_rand":[2869.3,2196.1],"griechenland":[1706.7,545.5],"kleinasien":[2773.3,545.5],"italien":[906.7,196.1],"actium_bucht":[1589.3,552.4],"mitte_mm":[1706.7,1080.0],"t1a":[3178.7,1235.1],"t1b":[3018.7,2124.7],"t2a":[2240.0,95.8],"t2b":[2090.7,1027.8],"rom_pfeil":[810.7,295.2]}},"k-reich-purpur.png":{"size":[3840,2160],"pts":{"alexandria":[2551.5,1564.0],"rom":[693.3,138.9],"antiochia":[3217.1,922.6],"pelusium":[2832.0,1584.0],"actium":[1573.3,552.4],"aegypten_mitte":[2645.3,1956.7],"delta":[2666.7,1601.4],"syrien":[3360.0,1080.0],"askalon":[3047.5,1505.3],"tarsos":[3082.7,827.0],"zoomziel":[2551.0,1530.0],"alex_tipp":[2381.5,1684.0],"ost_mitte":[2800.0,1400.0],"muenze_ost":[3300.0,1250.0],"alex_ost":[2591.5,1544.0],"augustus":[1000.0,1000.0],"reich_mitte":[1920.0,1080.0],"pella":[1762.1,300.9],"makedonien":[1749.3,267.0],"pharsalos":[1747.2,504.3],"jerusalem":[3117.9,1491.5],"petra":[3140.3,1672.0],"dendera":[2844.8,2179.5],"zypern":[2901.3,1073.5],"kyrene":[1691.7,1360.2],"athen":[1891.2,684.5],"ephesos":[2276.3,689.9],"taposiris":[2508.8,1595.2],"nil_schlacht":[2640.0,1644.8],"armenien":[3680.0,407.3],"kilikien":[3040.0,829.6],"syrien_k":[3253.3,1132.0],"westrand":[64.0,1001.6],"babylon_rand":[3797.3,1337.4],"kairo":[2688.0,1712.7],"meroe_rand":[2869.3,2196.1],"griechenland":[1706.7,545.5],"kleinasien":[2773.3,545.5],"italien":[906.7,196.1],"actium_bucht":[1589.3,552.4],"mitte_mm":[1706.7,1080.0],"t1a":[3178.7,1235.1],"t1b":[3018.7,2124.7],"t2a":[2240.0,95.8],"t2b":[2090.7,1027.8],"rom_pfeil":[810.7,295.2]}},"k-rom60.png":{"size":[3840,2160],"pts":{"alexandria":[2551.5,1564.0],"rom":[693.3,138.9],"antiochia":[3217.1,922.6],"pelusium":[2832.0,1584.0],"actium":[1573.3,552.4],"aegypten_mitte":[2645.3,1956.7],"delta":[2666.7,1601.4],"syrien":[3360.0,1080.0],"askalon":[3047.5,1505.3],"tarsos":[3082.7,827.0],"zoomziel":[2551.0,1530.0],"alex_tipp":[2381.5,1684.0],"ost_mitte":[2800.0,1400.0],"muenze_ost":[3300.0,1250.0],"alex_ost":[2591.5,1544.0],"augustus":[1000.0,1000.0],"reich_mitte":[1920.0,1080.0],"pella":[1762.1,300.9],"makedonien":[1749.3,267.0],"pharsalos":[1747.2,504.3],"jerusalem":[3117.9,1491.5],"petra":[3140.3,1672.0],"dendera":[2844.8,2179.5],"zypern":[2901.3,1073.5],"kyrene":[1691.7,1360.2],"athen":[1891.2,684.5],"ephesos":[2276.3,689.9],"taposiris":[2508.8,1595.2],"nil_schlacht":[2640.0,1644.8],"armenien":[3680.0,407.3],"kilikien":[3040.0,829.6],"syrien_k":[3253.3,1132.0],"westrand":[64.0,1001.6],"babylon_rand":[3797.3,1337.4],"kairo":[2688.0,1712.7],"meroe_rand":[2869.3,2196.1],"griechenland":[1706.7,545.5],"kleinasien":[2773.3,545.5],"italien":[906.7,196.1],"actium_bucht":[1589.3,552.4],"mitte_mm":[1706.7,1080.0],"t1a":[3178.7,1235.1],"t1b":[3018.7,2124.7],"t2a":[2240.0,95.8],"t2b":[2090.7,1027.8],"rom_pfeil":[810.7,295.2]}},"k-schenkungen.png":{"size":[3840,2160],"pts":{"alexandria":[2551.5,1564.0],"rom":[693.3,138.9],"antiochia":[3217.1,922.6],"pelusium":[2832.0,1584.0],"actium":[1573.3,552.4],"aegypten_mitte":[2645.3,1956.7],"delta":[2666.7,1601.4],"syrien":[3360.0,1080.0],"askalon":[3047.5,1505.3],"tarsos":[3082.7,827.0],"zoomziel":[2551.0,1530.0],"alex_tipp":[2381.5,1684.0],"ost_mitte":[2800.0,1400.0],"muenze_ost":[3300.0,1250.0],"alex_ost":[2591.5,1544.0],"augustus":[1000.0,1000.0],"reich_mitte":[1920.0,1080.0],"pella":[1762.1,300.9],"makedonien":[1749.3,267.0],"pharsalos":[1747.2,504.3],"jerusalem":[3117.9,1491.5],"petra":[3140.3,1672.0],"dendera":[2844.8,2179.5],"zypern":[2901.3,1073.5],"kyrene":[1691.7,1360.2],"athen":[1891.2,684.5],"ephesos":[2276.3,689.9],"taposiris":[2508.8,1595.2],"nil_schlacht":[2640.0,1644.8],"armenien":[3680.0,407.3],"kilikien":[3040.0,829.6],"syrien_k":[3253.3,1132.0],"westrand":[64.0,1001.6],"babylon_rand":[3797.3,1337.4],"kairo":[2688.0,1712.7],"meroe_rand":[2869.3,2196.1],"griechenland":[1706.7,545.5],"kleinasien":[2773.3,545.5],"italien":[906.7,196.1],"actium_bucht":[1589.3,552.4],"mitte_mm":[1706.7,1080.0],"t1a":[3178.7,1235.1],"t1b":[3018.7,2124.7],"t2a":[2240.0,95.8],"t2b":[2090.7,1027.8],"rom_pfeil":[810.7,295.2]}},"logo-ecke.png":{"size":[256,256],"pts":{}},"logo-rund.png":{"size":[800,800],"pts":{"mitte":[400.0,400.0],"pfeil":[736.0,680.0]}},"logo.png":{"size":[1254,1254],"pts":{"mitte":[627.0,627.0]}},"o-antonius.png":{"size":[764,1136],"pts":{"mitte":[382.0,568.0],"haken":[779.3,249.9]}},"o-augustus.png":{"size":[1064,1232],"pts":{"mitte":[532.0,616.0]}},"o-buecher.png":{"size":[1136,1102],"pts":{"haken1":[1204.2,198.4],"haken2":[1204.2,495.9],"null":[1385.9,881.6]}},"o-buendel.png":{"size":[685,1044],"pts":{"mitte":[342.5,522.0],"schnur1":[328.8,292.3],"schnur2":[376.8,626.4],"frage":[856.2,365.4]}},"o-buste.png":{"size":[754,1236],"pts":{"mitte":[377.0,618.0],"kopf":[377.0,432.6],"kopf_r":[271.4,370.8]}},"o-caesar.png":{"size":[710,1136],"pts":{"mitte":[355.0,511.2],"haken":[766.8,340.8]}},"o-denar.png":{"size":[875,855],"pts":{}},"o-juba.png":{"size":[832,784],"pts":{}},"o-muenze.png":{"size":[1187,1187],"pts":{"mitte":[593.5,593.5],"zahl":[1210.7,178.0],"frage":[1483.8,534.1]}},"o-muenze12.png":{"size":[932,863],"pts":{}},"o-octavia.png":{"size":[605,1136],"pts":{}},"o-octavian.png":{"size":[673,1136],"pts":{}},"o-pompeius.png":{"size":[784,1136],"pts":{}},"o-ptol1.png":{"size":[678,1136],"pts":{}},"o-tetra-ak.png":{"size":[767,767],"pts":{}},"p-actium.jpg":{"size":[1636,1161],"pts":{"schiff":[850.7,673.4],"schiff_r":[278.1,139.3],"jahr":[1472.4,1068.1]}},"p-alexander.jpg":{"size":[1316,1216],"pts":{}},"p-alexandria-plan.jpg":{"size":[1316,878],"pts":{"hafen":[592.2,201.9],"palast":[894.9,272.2],"wache1":[862.0,296.8],"wache2":[937.0,296.8],"fokus_r":[105.3,79.0]}},"p-almatadema.jpg":{"size":[1956,1398],"pts":{}},"p-bireme.jpg":{"size":[1316,1021],"pts":{}},"p-dendera.jpg":{"size":[1956,1485],"pts":{}},"p-fasti.jpg":{"size":[1316,700],"pts":{}},"p-folio.jpg":{"size":[996,1440],"pts":{}},"p-gerome.jpg":{"size":[491,667],"pts":{"teppich":[304.4,538.3],"teppich_r":[142.4,86.7],"jahr":[392.8,53.4]}},"p-herculaneum.jpg":{"size":[1196,1606],"pts":{}},"p-menna-ernte.jpg":{"size":[1928,816],"pts":{}},"p-menna-seil.jpg":{"size":[1956,649],"pts":{}},"p-napoleon.jpg":{"size":[1336,1364],"pts":{}},"p-nilmosaik.jpg":{"size":[1956,1564],"pts":{"boot":[322.7,1212.1],"boot_r":[195.6,93.8],"boot_pfeil":[528.1,1141.7],"palast":[1564.8,938.4]}},"p-pharos.jpg":{"size":[1096,1125],"pts":{}},"p-plinius.jpg":{"size":[1316,1846],"pts":{}},"p-plutarch.jpg":{"size":[1500,1070],"pts":{"tipp":[-10,62],"bettsack":[79,814],"bettsack_ende":[492,814],"zeile_h":[0,54]}},"p-pyramiden.jpg":{"size":[1836,816],"pts":{}},"p-rosetta.jpg":{"size":[1536,1869],"pts":{}},"p-senat.jpg":{"size":[1316,869],"pts":{}},"p-sphinx.jpg":{"size":[1956,1255],"pts":{}},"p-tiepolo.jpg":{"size":[1956,1378],"pts":{}},"p-titus.jpg":{"size":[1316,629],"pts":{}},"p-waterhouse.jpg":{"size":[1136,1344],"pts":{"jahr":[954.2,1276.8],"paar":[533.9,403.2],"paar_r":[147.7,121.0],"lupe_b":[568.0,866.9]}},"p-nilmosaik-voll.jpg":{"size":[1920,1087],"pts":{}}},"alpha":{},"ki":{},"credits":{"f-zeitstrahl.png":"","f-rahmen.png":"","f-blase.png":"","f-handy.png":"","f-zettel.png":"","logo.png":"","logo-ecke.png":"","k-reich-purpur.png":"","k-karte-mittelmeer.png":"Karte: Natural Earth (gemeinfrei)","f-karte-klein.png":"Karte: Natural Earth (gemeinfrei)","f-logo-facebook.png":"","f-logo-instagram.png":"","f-logo-snapchat.png":"","f-logo-spotify.png":"","f-logo-tiktok.png":"","f-logo-youtube.png":"","o-antonius.png":"Foto S. Sosnovskiy (gemeinfrei)","o-augustus.png":"Foto T. Niermann (gemeinfrei)","o-buecher.png":"Foto Ch. Maderthoner (CC0)","o-buendel.png":"Foto katorisi (CC BY 2.5)","o-buste.png":"Foto José Luiz (gemeinfrei)","o-caesar.png":"Foto M.-L. Taÿ Pamart (gemeinfrei)","o-muenze.png":"Foto PHGCOM (gemeinfrei)","p-actium.jpg":"L. a Castro 1672 (gemeinfrei)","p-alexandria-plan.jpg":"Plan Alexandria, Vigouroux (gemeinfrei)","p-gerome.jpg":"J.-L. Gérôme 1866 (gemeinfrei)","p-nilmosaik.jpg":"Nilmosaik von Palestrina (gemeinfrei)","p-plutarch.jpg":"Plutarch, Caesar 49 (Loeb 1919, archive.org)","p-waterhouse.jpg":"J. W. Waterhouse 1888 (CC BY 2.0)","f-logos-social.png":"","f-logos-sy.png":"","f-handy-kleo.png":"","logo-rund.png":"","f-silhouette.png":"","p-pyramiden.jpg":"Wikimedia Commons (gemeinfrei)","p-alexander.jpg":"Wikimedia Commons (gemeinfrei)","p-rosetta.jpg":"Wikimedia Commons (gemeinfrei)","p-pharos.jpg":"Wikimedia Commons (gemeinfrei)","p-menna-ernte.jpg":"Wikimedia Commons (CC0)","p-menna-seil.jpg":"Wikimedia Commons (CC0)","p-herculaneum.jpg":"Wikimedia Commons (gemeinfrei)","p-dendera.jpg":"Wikimedia Commons (gemeinfrei)","p-titus.jpg":"Wikimedia Commons (gemeinfrei)","p-senat.jpg":"Wikimedia Commons (gemeinfrei)","p-fasti.jpg":"Wikimedia Commons (CC0)","p-almatadema.jpg":"Wikimedia Commons (gemeinfrei)","p-tiepolo.jpg":"Wikimedia Commons (gemeinfrei)","p-plinius.jpg":"Wikimedia Commons (gemeinfrei)","p-gardner.jpg":"Wikimedia Commons (gemeinfrei)","p-folio.jpg":"Wikimedia Commons (gemeinfrei)","p-bireme.jpg":"Wikimedia Commons (gemeinfrei)","o-ptol1.png":"Wikimedia Commons (gemeinfrei)","o-pompeius.png":"Richard Mortel, CC BY 2.0 (Wikimedia Commons)","o-octavia.png":"Wikimedia Commons (CC0)","o-muenze12.png":"Wikimedia Commons (gemeinfrei)","o-ptol12.png":"Wikimedia Commons (gemeinfrei)","o-octavian.png":"Wikimedia Commons (gemeinfrei)","o-juba.png":"Wikimedia Commons (gemeinfrei)","o-tetra-ak.png":"Wikimedia Commons (gemeinfrei)","o-denar.png":"The Portable Antiquities Scheme, S, CC BY 2.0 (Wikimedia Commons)","f-actium.png":"","f-checkliste.png":"","f-diktator.png":"","f-kalender.png":"","f-ptolemaeer.png":"","f-quellen.png":"","f-stammbaum.png":"","f-zahlenstrahl.png":"","k-aegypten.png":"","k-alexander.png":"","k-makedonien.png":"","k-rom60.png":"","k-schenkungen.png":"","p-sphinx.jpg":"Wikimedia Commons (gemeinfrei)","p-napoleon.jpg":"The Met (gemeinfrei)","f-actium-karte.png":"","f-leer.png":"","p-nilmosaik-voll.jpg":"Nilmosaik von Palestrina (gemeinfrei)"},"audio":["audio/teil6.wav"],"logoAus":null};
 // ===================== Vox-Bausteine (After Effects 2023, ES3) =====================
 // Werte aus podcast/stil-referenzen/vox-chrismoran/00-vox-handbuch.md (Chris Moran) + createdaley-Playlist.
 // Erwartet: D (Daten), BASE (Ordner mit tex/, archiv/, audio/), FPS, W, H.
@@ -553,7 +553,7 @@ function label(comp, s, x, y, size, t0, color, arrowTo) {
 function step(name, fn) {
   plog("-> " + name);
   try { fn(); log.push("OK " + name); }
-  catch (e) { log.push("FEHLER " + name + ": " + e.toString() + " (Zeile " + e.line + ")"); plog("FEHLER " + name + ": " + e.toString() + " (Zeile " + e.line + ")"); }
+  catch (e) { log.push("FEHLER " + name + ": " + e.toString() + " (Zeile " + e.line + ")"); plog("FEHLER " + name + ": " + e.toString() + " (Zeile " + e.line + ")"); if (typeof process !== "undefined" && e.stack) log.push(String(e.stack).split("\n").slice(0, 4).join(" | ")); }
 }
 
 // Text auf Hoechstbreite skalieren (gemessen am Endzustand)
@@ -1455,9 +1455,13 @@ function abz(c, file, x, y, w, rot, t0, mode, opt) {
   var s = w / it.width;
   l.scale.setValue([s * 100, s * 100]); l.position.setValue([x, y]); l.rotation.setValue(rot || 0);
   var bc = addFx(l, "ADBE Brightness & Contrast 2", "Angleichen"); if (bc) { setP(bc, ["Contrast"], 6); setP(bc, ["Brightness"], 2); }
-  var ds = addFx(l, "ADBE Drop Shadow", "Abzug Schatten");
-  if (ds) { setP(ds, ["Opacity"], 150); setP(ds, ["Distance"], 16); setP(ds, ["Softness"], 38); setP(ds, ["Direction"], 160); }
-  var A = { l: l, s: s, iw: it.width, ih: it.height, x: x, y: y, rot: rot || 0, file: file };
+  var tinte = typeof TINTE !== 'undefined' && TINTE[file];   // Folge 43 v2 (enno 30.11. 20:56): Diagramme direkt aufs Papier (Tinte, kein Extra-Zettel)
+  if (tinte) { l.blendingMode = BlendingMode.MULTIPLY; l.name = "Tinte " + file; }
+  else {
+    var ds = addFx(l, "ADBE Drop Shadow", "Abzug Schatten");
+    if (ds) { setP(ds, ["Opacity"], 150); setP(ds, ["Distance"], 16); setP(ds, ["Softness"], 38); setP(ds, ["Direction"], 160); }
+  }
+  var A = { l: l, s: s, iw: it.width, ih: it.height, x: x, y: y, rot: rot || 0, file: file, tinte: !!tinte };
   A.P = function (n) { var b = D.bilder[file]; if (!b || !b.pts || !b.pts[n]) { log.push("FEHLER Bildpunkt fehlt: " + file + " / " + n); return [it.width / 2, it.height / 2]; } return b.pts[n]; };
   A.S = function (p) { var dx = (p[0] - A.iw / 2) * A.s, dy = (p[1] - A.ih / 2) * A.s, r = A.rot * Math.PI / 180; return [A.x + dx * Math.cos(r) - dy * Math.sin(r), A.y + dx * Math.sin(r) + dy * Math.cos(r)]; };
   // Fahrt-Null ZUERST anhaengen, dann die Eintrittsanimation (sonst setValue auf Keyframes: AE-Fehler, PC-Build 23.11.)
@@ -1468,7 +1472,9 @@ function abz(c, file, x, y, w, rot, t0, mode, opt) {
     attach(l, n); l.position.setValue([x, y]);
     A.n = n;
   }
-  if (t0 !== undefined && t0 !== null) {
+  if (t0 !== undefined && t0 !== null && tinte) {   // Tinte: wird von links nach rechts aufs Papier gezeichnet (weiche Wisch-Maske), der leere Traeger erscheint einfach
+    if (mode && file !== "f-leer.png") tinteAuf(l, it.width, it.height, t0, opt.zeichnen || 0.4); else setIn(l, t0);
+  } else if (t0 !== undefined && t0 !== null) {
     if (mode === "drop") dropIn(l, t0, opt.dy || 170, opt.dur || 0.32);
     else if (mode === "slide") stopSlide(l, t0, opt.von || "unten");
     else if (mode === "pop") popIn(l, t0, opt.prot === undefined ? -5 : opt.prot);
@@ -1477,6 +1483,14 @@ function abz(c, file, x, y, w, rot, t0, mode, opt) {
   }
   ABZ[file] = A;
   return A;
+}
+// Folge 43 v2: Tinten-Diagramm zeichnet sich auf (Maske waechst von links nach rechts, Kante weich), Ton = Filzstift (voxTag 'marker')
+function tinteAuf(l, iw, ih, t0, dur) {
+  var m = l.property("ADBE Mask Parade").addProperty("ADBE Mask Atom");
+  var a = line2([[-60, -40], [iw * 0.45, -40], [iw * 0.45, ih + 40], [-60, ih + 40]], true)   /* ein Drittel steht schon: nie leeres Papier nach dem Schnitt */, b = line2([[-60, -40], [iw + 80, -40], [iw + 80, ih + 40], [-60, ih + 40]], true);
+  keys(m.property("ADBE Mask Shape"), [t0, t0 + dur], [mkShape(a), mkShape(b)], 45);
+  m.property("ADBE Mask Feather").setValue([60, 0]);
+  setIn(l, t0); noteAnim(m.property("ADBE Mask Shape"), t0 + dur, l); voxTag(l, "marker");
 }
 // Stop-Motion-Rutschen (wie die Zeitung): Hold-Keys, 2 Frames je Stufe, rastet leicht gedreht ein
 function stopSlide(l, t0, von) {
@@ -1916,8 +1930,9 @@ function vTipp(c, A, s, p, t0, opt) {
   t.name = "Tipp " + s;
   var rc = t.sourceRectAtTime(0, false), w = rc.width + size * 2.0, h = size * 1.6;   /* PC 28.11.: Streifen breiter (Riss frisst die Raender) */
   var r = shape(c, "Etikett Flaeche " + s), g = grp(r, "Streifen");
-  addPath(g, rissPfad(w, h, s.length * 3 + Math.round(size))); fill(g, opt.papier || (opt.zeitung ? ZEITUNG : PAPIER_T));
-  papierLeben(r, opt.zeitung ? 1.3 : 1);
+  if (!opt.direkt) { addPath(g, rissPfad(w, h, s.length * 3 + Math.round(size))); fill(g, opt.papier || (opt.zeitung ? ZEITUNG : PAPIER_T));
+    papierLeben(r, opt.zeitung ? 1.3 : 1); }
+  else { r.name = "Traeger " + s; t.blendingMode = BlendingMode.MULTIPLY; }   // Folge 43 v2: direkt aufs Papier getippt, kein Streifen
   r.moveAfter(t);
   attach(t, r); t.position.setValue([-(rc.left + rc.width / 2), -(rc.top + rc.height / 2)]);
   var tinte = addFx(t, "ADBE Turbulent Displace", "Tinte"); if (tinte) { setP(tinte, ["Amount"], 6); setP(tinte, ["Size"], 2); }
@@ -1928,7 +1943,7 @@ function vTipp(c, A, s, p, t0, opt) {
   keys(r.scale, [tk, tk + f2s(2), tk + f2s(3)], [[s0 * 1.2, s0 * 1.2], [s0 * 0.97, s0 * 0.97], [s0, s0]], [[10, 10], [60, 60], [80, 80]]);
   r.inPoint = tk; t.inPoint = tk;
   tippAusdruck(t, t0, cps);
-  voxTag(r, "streifen");   // Streifen-Klatscher: eigener (leiser) Papier-Ton
+  if (!opt.direkt) voxTag(r, "streifen");   // Streifen-Klatscher: eigener (leiser) Papier-Ton
   return { r: r, t: voxTag(t, opt.art || "tipp", opt.haupt), w: w, h: h, size: size };
 }
 // grosse Serifenzahl (Vox: cremefarbene Antiqua mit Schatten) auf dunklem gerissenem Schnipsel, Ziffer fuer Ziffer getippt
@@ -1955,7 +1970,7 @@ function vZahl(c, A, s, p, size, t0, opt) {
   schatten(t, 160);
   var ed = addFx(t, "ADBE Turbulent Displace", "Zahl Kante"); if (ed) { setP(ed, ["Amount"], 8); setP(ed, ["Size"], 3); exprP(ed, ["Evolution"], "posterizeTime(4); time*360"); }
   tippAusdruck(t, t0, cps, opt.ohne && s.length === 1);
-  return { r: r || t, t: voxTag(t, opt.art || "zahl", opt.haupt) };
+  return { r: r || t, t: voxTag(t, opt.art || "zahl", opt.haupt), w: rc.width + 2 * size, size: size };   // v2: w/size fuer aStreich
 }
 // Textmarker-Strich ueber einen getippten Streifen (Multiply, Trim ohne starkes Easing, zwei Turbulent Displace wie im Handbuch)
 function vMarker(c, T, t0, color, haupt) {
@@ -1976,7 +1991,7 @@ function objekt(c, file, x, y, w, rot, t0, mode, opt) {
   opt = opt || {};
   var A = abz(c, file, x, y, w, rot, t0, mode, opt); if (!A) return null;
   var ds = fxGet(A.l, "Abzug Schatten"); if (ds) { setP(ds, ["Opacity"], 170); setP(ds, ["Distance"], 20); setP(ds, ["Softness"], 30); }
-  if (A.n && opt.schweben !== false) schweben(A.n, (t0 || 0) + 0.45, 8 * (opt.schweben || 1), 1.4 * (opt.schweben || 1), 1.2, file.length + x);   // 29.11.: schwebt nach dem Auftritt weiter
+  if (A.n && opt.schweben !== false && !A.tinte) schweben(A.n, (t0 || 0) + 0.45, 8 * (opt.schweben || 1), 1.4 * (opt.schweben || 1), 1.2, file.length + x);   // 29.11.: schwebt nach dem Auftritt weiter
   return A;
 }
 // Sticker als Kind eines Bildes, ploppt mit Ueberschwingen auf (Skalierung 0 -> 112 -> 96 -> 100, 9 Frames) und schwebt
@@ -2096,12 +2111,13 @@ function schichten(c, sid, opt) {
   if (!S) { log.push("FEHLER Schicht fehlt: " + sid); return out; }
   HELL = S.mode !== "dunkel"; LINIE = HELL ? GRAPHIT : CREAM; MARK = HELL ? GRAPHIT : YEL;
   NOANIM = true;   // die Drift laeuft bewusst bis zum Schnitt
-  var it = imp(HELL ? "tex/papier-hell.jpg" : "tex/papier-dunkel.jpg");
+  var it = imp(opt.welt ? "tex/papier-welt.jpg" : HELL ? "tex/papier-hell.jpg" : "tex/papier-dunkel.jpg");
   if (it) {
-    var g = c.layers.add(it); g.name = "Grund Foto Papier " + S.mode;
-    var dx = (S.drift && S.drift[0]) || -16, dy = (S.drift && S.drift[1]) || -9;
-    keys(g.position, [0, d], [[960, 540], [960 + dx, 540 + dy]], 30);
-    keys(g.scale, [0, d], [[100, 100], [101.5, 101.5]], 30);
+    var g = c.layers.add(it); g.name = (opt.welt ? "Grund Foto Welt Papier " : "Grund Foto Papier ") + S.mode;   // v2: Welt-Papier (5490 x 3088, 77 %) faehrt mit der Kamera (kWelt)
+    var dx = (S.drift && S.drift[0]) || -16, dy = (S.drift && S.drift[1]) || -9, ws = opt.welt ? 77 : 100;
+    var wm = opt.weltMitte || [960, 540];   // v2: Mitte des Welt-Papiers (Szenen, deren Blatt weit nach rechts reicht)
+    keys(g.position, [0, d], [wm, [wm[0] + dx, wm[1] + dy]], 30);
+    keys(g.scale, [0, d], [[ws, ws], [ws * 1.015, ws * 1.015]], 30);
     out.push(g);
   }
   var lk = lensLeak(c, HELL ? 7 : 10);
@@ -2118,6 +2134,11 @@ function leerRahmen(c, name, x, y, w, h, rot, t0, mode) {
   if (mode === "drop") dropIn(l, t0, 150, 0.3); else if (mode === "pop") popIn(l, t0, -4); else setIn(l, t0);
   return l;
 }
+
+// Folge 43 v2 (enno 30.11. 20:56): diese eigenen Diagramme liegen als TINTE direkt auf dem Papier (transparent, Multiplizieren, ohne Schatten/Schweben);
+// f-leer = unsichtbarer Traeger statt Notizzettel: Text und Sticker stehen direkt auf dem Papier
+var TINTE = { "f-zahlenstrahl.png": 1, "f-ptolemaeer.png": 1, "f-stammbaum.png": 1, "f-kalender.png": 1, "f-diktator.png": 1, "f-quellen.png": 1,
+  "f-checkliste.png": 1, "f-zeitstrahl.png": 1, "f-actium.png": 1, "f-actium-karte.png": 1, "f-leer.png": 1 };
 
 // ===================== Szenen: Folge 43 Kleopatra, PROBE Einstieg + Begruessung (16:9, Vox-Papier) =====================
 // Vox-Plan: video-ae/vox-plan-probe.md. k = Zeiten der Schluesselwoerter ab Szenenanfang (gen/gen_kleo.py).
@@ -2370,9 +2391,9 @@ B.teppich = function (c, k) {
 // ---------- 13 mythos: Notizzettel, "Teppich" getippt, grau durchgestrichen auf "spaeter" ----------
 B.mythos = function (c, k) {
   schichten(c, "mythos");
-  var A = objekt(c, "f-zettel.png", 960, 540, 640, -3, 0.05, "pop", { prot: 5 });
+  var A = objekt(c, "f-leer.png", 960, 540, 840, -3, 0.05, "pop", { prot: 5 });   // v2: direkt aufs Papier statt Zettel
   var p = A.P("mitte");
-  var T = vTipp(c, A, "Teppich", p, bis(c, k.teppich - 0.05, 7 / 12), { size: 64, rot: -2 });
+  var T = vTipp(c, A, "Teppich", p, bis(c, 0.12, 7 / 12), { size: 96, rot: -2 });
   aDurch(c, A, T, p, bis(c, k.spaeter - 0.05, 0.6), MYTHOS, true);
   credits(c, ["f-zettel.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.spaeter - 0.02, 1.04); voxTag(cam, "punch");
@@ -2558,7 +2579,8 @@ function flaecheFix(c, A, file) {
   return Bf;
 }
 // Kapitel-Karte: Sticker faellt, grosse Serifenzahl wird getippt (Hauptgeraet), Ring auf dem Titelwort
-function kapitel(c, k, nr, file, w, farbe, tRing) {
+function kapitel(c, k, nr, file, w, farbe, tRing, V) {
+  if (V) return kapitelVoll(c, k, nr, file, w, farbe, V);
   var A = objekt(c, file, 1180, 540, w, 3, 0.05, "drop", { dy: 150, dur: 0.3 });
   vZahl(c, A, String(nr), S(A, [690, 520]), 300, bis(c, Math.min(0.5, k.kapitel || 0.5), 0.3), { cps: 10, rot: -4, haupt: true });
   glanz(A.l, bis(c, (k.kapitel || 0.5) + 1.1, 0.9), 0.8, A.iw, A.ih);
@@ -2569,14 +2591,98 @@ function kapitel(c, k, nr, file, w, farbe, tRing) {
   return A;
 }
 
+// v2 (enno 30.11. 20:56: "Dinge nicht richtig durchgestrichen"): Strich DURCH einen getippten Text (vTipp/vZahl-Ergebnis R),
+// genau ueber die Buchstaben (etwas ueber den Rand hinaus), leicht steigend, wie mit dem Stift durchgestrichen
+function aStreich(c, R, name, t0, color, haupt) {
+  var tw = R.w - 2 * R.size, x = tw / 2 + R.size * 0.25;
+  var l = pencil(c, "Kreuz " + name, [line2([[-x, R.size * 0.10], [x, -R.size * 0.12]])], color || RED, Math.max(7, R.size * 0.14), t0, f2s(7));
+  zKind(R.r, l); l.moveBefore(R.t); l.inPoint = t0;
+  return voxTag(l, "kreuz", haupt);
+}
 // Kreuz ueber einen Bildschirm-Rahmen (x0,y0)-(x1,y1), umgerechnet auf A
 function kreuzS(c, A, name, x0, y0, x1, y1, t0, color, haupt) { var a = S(A, [x0, y0]), b = S(A, [x1, y1]); return aKreuz(c, A, name, [a[0], a[1], b[0], b[1]], t0, color, haupt); }
+
+// ===================== Folge 43 v2 (enno 30.11. 20:56): Welt-Szenen, Vollbild, Flug, Tinte =====================
+// kWelt: EINE durchgehende Kamerafahrt ueber das Papier (wie Vox: Dinge stehen nebeneinander auf einem Blatt, die Kamera faehrt hin).
+// P = [[t, [x, y] (Comp-Punkt, der in die Bildmitte soll), Zoom %], ...]; zwischen zwei Punkten faehrt die Kamera ab t in 'dauer' s.
+// Das Papier muss mit schichten(c, sid, {welt: true}) angelegt sein (tex/papier-welt.jpg faehrt mit, ohne Rand).
+function kWelt(c, P, dauer) {
+  dauer = dauer || 0.9;
+  var n = c.layers.addNull(c.duration); n.name = "Kamera Welt";
+  n.anchorPoint.setValue([CX, FCY]); n.position.setValue([CX, FCY]);
+  for (var i = c.numLayers; i >= 1; i--) {
+    var l = c.layer(i);
+    if (l === n || l.parent !== null || l.adjustmentLayer || l.name.indexOf("FIX ") === 0 || (l.name.indexOf("Grund") === 0 && l.name.indexOf("Grund Foto Welt") !== 0) || l.name === "Lichtleck" || l.name === "Halftone" || l.name === "Vignette") continue;
+    l.parent = n;
+  }
+  function pos(q, s) { return [CX - (q[0] - CX) * s / 100, FCY - (q[1] - FCY) * s / 100]; }
+  var T = [P[0][0]], VP = [pos(P[0][1], P[0][2])], VS = [[P[0][2], P[0][2]]];
+  for (var k = 1; k < P.length; k++) {
+    var a = Math.max(P[k][0], T[T.length - 1] + 0.04), b = Math.min(a + dauer, c.duration - 0.04);
+    T.push(a); VP.push(VP[VP.length - 1]); VS.push(VS[VS.length - 1]);
+    T.push(b); VP.push(pos(P[k][1], P[k][2])); VS.push([P[k][2], P[k][2]]);
+  }
+  NOANIM = true; keys(n.position, T, VP, 70); keys(n.scale, T, VS, 70); NOANIM = false;
+  return voxTag(n, "zoom");
+}
+// Text direkt aufs Papier getippt (ohne Papierstreifen): wie die Titel im Vox-Raster
+function vDirekt(c, A, s, p, t0, opt) { opt = opt || {}; opt.direkt = true; return vTipp(c, A, s, p, t0, opt); }
+
+// v2 (enno 30.11. 20:56, Anhang 4 "American Inflation"): Kapitel-Titel als VOLLBILD. Ein Archivbild/eine Karte deckt das ganze Papier
+// (kein eingeblendetes Bild), davor faellt der Freisteller, die grosse Zahl wird getippt, der Titel steht in zwei gelb hinterlegten Zeilen.
+function vollbild(c, file, fahrt, aus) {   // aus = [x0, y0, x1, y1] Anteil des Bildes, der das Bild fuellen soll (z. B. Mosaik ohne runden Bogen)
+  var b = D.bilder[file]; if (!b) { log.push("FEHLER Vollbild fehlt: " + file); return null; }
+  aus = aus || [0, 0, 1, 1];
+  var sk = Math.max(1920 / (b.size[0] * (aus[2] - aus[0])), 1080 / (b.size[1] * (aus[3] - aus[1]))) * 1.01;
+  var mx = 960 - ((aus[0] + aus[2]) / 2 - 0.5) * b.size[0] * sk, my = 540 - ((aus[1] + aus[3]) / 2 - 0.5) * b.size[1] * sk;
+  var V = abz(c, file, mx, my, b.size[0] * sk, 0, 0.0, null, { fahrt: fahrt || 104 });
+  if (V) { V.l.name = "Abzug Vollbild " + file; var ds = fxGet(V.l, "Abzug Schatten"); if (ds) setP(ds, ["Opacity"], 0); }
+  return V;
+}
+function kapitelVoll(c, k, nr, file, w, farbe, V) {
+  var H = vollbild(c, V.bild, V.fahrt || 105, V.ausschnitt);
+  var A = objekt(c, file, 1560, 600, w, 3, 0.05, "drop", { dy: 150, dur: 0.3 });
+  var T = objekt(c, "f-leer.png", 640, 540, 840, 0, 0.0, null);
+  vZahl(c, T, String(nr), S(T, [360, 300]), 170, bis(c, Math.min(0.5, k.kapitel || 0.5), 0.3), { cps: 10, rot: -4, haupt: true });
+  vTipp(c, T, V.zeilen[0], S(T, [640, 540]), bis(c, V.t1, V.zeilen[0].length / 12), { size: 76, font: F_SERIF_B, papier: YEL, rot: -2, cps: 12 });
+  vTipp(c, T, V.zeilen[1], S(T, [680, 670]), bis(c, V.t2, V.zeilen[1].length / 12), { size: 76, font: F_SERIF_B, papier: YEL, rot: 1, cps: 12 });
+  glanz(A.l, bis(c, (k.kapitel || 0.5) + 1.1, 0.9), 0.8, A.iw, A.ih);
+  credits(c, [V.bild, file]);
+  kamera(c, 103);
+  voxSauce(c, "archiv");
+  return A;
+}
+
+// v2 (enno 30.11. 20:56, Anhang 5 "Vogel-Effekt"): ein Freisteller fliegt von Station zu Station (Bogen nach oben, kippt in Flugrichtung,
+// setzt mit kleinem Nachwippen auf). A = objekt(...) mit Fahrt-Null; W = [[t, [x, y] Comp], ...], Flug je 0,55 s.
+function fliegen(A, W, haupt) {
+  var p0 = [A.n.position.value[0], A.n.position.value[1]], TP = [], VP = [], TR = [], VR = [];
+  for (var i = 0; i < W.length; i++) {
+    var t = W[i][0], q = W[i][1], m = [(p0[0] + q[0]) / 2, Math.min(p0[1], q[1]) - 80], d = q[0] >= p0[0] ? 1 : -1;
+    TP.push(t, t + 0.28, t + 0.55); VP.push(p0, m, q);
+    TR.push(t, t + 0.18, t + 0.45, t + 0.62); VR.push(0, 12 * d, -4 * d, 0);
+    p0 = q;
+  }
+  keys(A.n.position, TP, VP, 45); keys(A.n.rotation, TR, VR, 50);
+  return voxTag(A.l, "wisch", haupt);
+}
+// v2 (Pruefer): ein gezeichnetes Papyrusblatt (Komp-Koordinaten), ploppt auf; Fasern als feine Streifen. Liegt direkt auf dem Welt-Papier.
+function papyrusBlatt(c, x, y, w, h, rot, t0) {
+  var l = shape(c, "Abzug Papyrus");
+  var g = grp(l, "Blatt"); rectG(g, w, h, 0, 0, 6); fill(g, "#E8D9A8"); stroke(g, "#8A7A55", 3);
+  for (var i = 0; i < 9; i++) { var f = grp(l, "Faser " + (i + 1)); rectG(f, w - 40, 3, 0, -h / 2 + 30 + i * (h - 60) / 8); fill(f, i % 2 ? "#D9C690" : "#F1E4BC"); }
+  l.position.setValue([x, y]); l.rotation.setValue(rot || 0);
+  keys(l.scale, [t0, t0 + f2s(4), t0 + f2s(7), t0 + f2s(9)], [[0, 0], [108, 108], [97, 97], [100, 100]], [[10, 10], [60, 60], [60, 60], [80, 80]]);
+  l.inPoint = t0;
+  voxTag(l, "sticker");
+  return l;
+}
 
 // ===================== Teil 6: Kapitel 6 "Wie aus Kleopatra eine Legende wurde" (Vox-Papier 16:9) =====================
 // Je Szene >= 2 Geraetearten, genau 1 Hauptgeraet, Text nur vTipp/vZahl (<= 2, <= 3 Woerter). Mythos/Unsicheres in Mythos-Grau.
 B.k6_titel = function (c, k) {
   schichten(c, "k6_titel");
-  kapitel(c, k, 6, "o-buecher.png", 380, MYTHOS, k.legende - 0.04);
+  kapitel(c, k, 6, "o-buecher.png", 380, MYTHOS, k.legende - 0.04, { bild: "p-tiepolo.jpg", zeilen: ["Wie aus Kleopatra", "eine Legende wurde"], t1: k.legende - 1.4, t2: k.legende - 0.3 });
 };
 // Andere haben aufgeschrieben: Zeitleiste der Quellen, Lapis-Kreis an ihrem Tod, Massstrich bis zu den spaeten Quellen (Hauptgeraet)
 B.k6_andere = function (c, k) {
@@ -2676,51 +2782,31 @@ B.k6_shakespeare = function (c, k) {
   kamera(c, 102);
   voxSauce(c, "archiv");
 };
-// Was ist echt? Bueste in Berlin (gruener Haken, Hauptgeraet), "Berlin", dann Muenze
-B.k6_bueste = function (c, k) {
-  schichten(c, "k6_bueste");
-  var A = objekt(c, "o-buste.png", 640, 540, 360, 2, 0.05, "drop", { dy: 140, dur: 0.3 });
-  aHaken(c, A, "echt", S(A, [960, 260]), 1.4, bis(c, k.buesten - 0.04, 0.5), GRUEN, true);
-  vTipp(c, A, "Berlin", S(A, [1360, 380]), bis(c, k.berlin - 0.1, 6 / 12), { size: 52, rot: -2 });
-  kindObjekt(c, A, "o-muenze.png", [1360, 700], 260, 3, bis(c, k.muenzen - 0.6, 1.0));
-  credits(c, ["o-buste.png", "o-muenze.png"]);
-  kamera(c, 103);
+// v2: Was ist echt? Alle Fundstuecke liegen auf EINEM Blatt (Bueste, Muenze, Tempelbild, Papyrus), die Kamera geht von Stueck zu Stueck;
+// Kleopatras Muenze fliegt bei "selbst geschrieben?" hinueber zum Papyrus (Vogel-Effekt); am Ende Blick auf den ganzen Tisch.
+B.k6_echt = function (c, k) {
+  schichten(c, "k6_echt", { welt: true, weltMitte: [1500, 560] });
+  var T = objekt(c, "f-leer.png", 960, 540, 840, 0, 0.0, null);   // Traeger fuer Text (Bild = Comp - [540, 240])
+  var q = function (x, y) { return S(T, [x, y]); };
+  var Bu = objekt(c, "o-buste.png", 420, 520, 360, 2, 0.05, "drop", { dy: 140, dur: 0.3 });
+  aHaken(c, Bu, "echt", S(Bu, [700, 250]), 1.4, bis(c, k.buesten - 0.04, 0.5), GRUEN, true);
+  vDirekt(c, T, "Berlin", q(430, 880), bis(c, k.berlin - 0.1, 6 / 12), { size: 52, rot: -2 });
+  var Mu = objekt(c, "o-muenze.png", 1060, 700, 260, 3, bis(c, k.muenzen - 0.4, 1.0), "pop", { prot: -6 });
+  var De = abz(c, "p-dendera.jpg", 1700, 500, wFit("p-dendera.jpg", 900, 640), 1, bis(c, k.tempel - 0.5, 1.0), "drop", { dy: 140, dur: 0.3, fahrt: false });
+  vTipp(c, De, "Dendera", F(De, 0.80, 0.06), bis(c, k.dendera - 0.1, 7 / 12), { size: 48, rot: -2 });
+  aKreis(c, De, "Caesarion", F(De, 0.33, 0.55), De.iw * 0.10, De.ih * 0.30, bis(c, k.caesarion - 0.04, f2s(9)), LAPIS, 10);
+  papyrusBlatt(c, 2700, 570, 600, 420, -2, bis(c, k.papyrus - 0.3, 1.0));
+  vDirekt(c, T, "Papyrus", q(2700, 300), bis(c, k.papyrus - 0.1, 7 / 12), { size: 52, rot: -2 });
+  vTipp(c, T, "ginésthoi", q(2700, 560), bis(c, k.griechisches + 0.2, 9 / 12), { size: 66, rot: 1, papier: "#E8D9A8" });
+  aMarker(c, T, "Wort", 2700 - 540 - 190, 2700 - 540 + 190, 650 - 240, 22, bis(c, k.geschehen - 0.3, 0.7), GOLD);
+  fliegen(Mu, [[bis(c, k.selbst - 0.5, 1), [2320, 560]]]);
+  aFrage(c, T, q(2320, 380), 110, bis(c, k.vielleicht + 0.3, 0.6), MYTHOS);
+  aPfeil(c, T, "Verpackung", q(2700, 640), q(2700, 760), 0.25, bis(c, k.verpackung - 0.5, 0.5), 0.4, MYTHOS, 9);
+  vDirekt(c, T, "Mumienverpackung", q(2700, 800), bis(c, k.verpackung - 0.2, 17 / 12), { size: 44, rot: -2, tinte: MYTHOS });
+  credits(c, ["o-buste.png", "o-muenze.png", "p-dendera.jpg"]);
+  kWelt(c, [[0, [620, 600], 112], [k.tempel - 0.8, [1700, 520], 110], [k.papyrus - 0.8, [2640, 560], 116],
+    [k.selbst - 0.7, [2450, 560], 104], [Math.min(k.mumie + 0.6, c.duration - 2.0), [1600, 600], 55]], 1.0);
   voxSauce(c, "archiv");
-};
-// Tempel von Dendera: Lapis-Kreis um Caesarion (Hauptgeraet), "Dendera", Ring
-B.k6_tempel = function (c, k) {
-  schichten(c, "k6_tempel");
-  var A = abz(c, "p-dendera.jpg", 960, 520, wFit("p-dendera.jpg", 1300, 820), 1, 0.05, "slide", { von: "rechts", fahrt: 105 });
-  vTipp(c, A, "Dendera", F(A, 0.84, 0.07), bis(c, k.dendera - 0.1, 7 / 12), { size: 52, rot: -2 });
-  aRing(c, A, F(A, 0.5, 0.5), bis(c, k.tempel, 0.6), GOLD, 900, 0.5);
-  aKreis(c, A, "Caesarion", F(A, 0.33, 0.55), A.iw * 0.10, A.ih * 0.30, bis(c, k.caesarion - 0.04, f2s(9)), LAPIS, 10, true);
-  credits(c, ["p-dendera.jpg"]);
-  kamera(c, 102);
-  voxSauce(c, "archiv");
-};
-// Papyrus mit einem Wort: "Papyrus", griechisch "ginésthoi", goldener Marker darunter (Hauptgeraet)
-B.k6_papyrus = function (c, k) {
-  schichten(c, "k6_papyrus");
-  var A = objekt(c, "f-zettel.png", 960, 560, 840, -1, 0.05, "slide", { von: "unten", schweben: 0.3 });
-  vTipp(c, A, "Papyrus", S(A, [960, 330]), bis(c, k.papyrus - 0.1, 7 / 12), { size: 52, rot: -2 });
-  vTipp(c, A, "ginésthoi", S(A, [960, 580]), bis(c, k.griechisches + 0.2, 9 / 12), { size: 60, rot: 1 });
-  aMarker(c, A, "Wort", S(A, [760, 0])[0], S(A, [1160, 0])[0], S(A, [0, 650])[1], 26, bis(c, k.geschehen - 0.3, 0.7), GOLD, true);
-  credits(c, ["f-zettel.png"]);
-  kamera(c, 102);
-  voxSauce(c, "grafik");
-};
-// Vielleicht selbst geschrieben? Kleopatras Muenze, Lapis-Pfeil zum Papyrus, Mythos-Frage (Hauptgeraet), spaeter Mumien-Verpackung
-B.k6_mumie = function (c, k) {
-  schichten(c, "k6_mumie");
-  var A = objekt(c, "f-zettel.png", 1200, 540, 600, 2, 0.0, null, { schweben: 0.3 });
-  kindObjekt(c, A, "o-muenze.png", [500, 560], 300, -3, 0.1);
-  aPfeil(c, A, "selbst", S(A, [680, 520]), S(A, [880, 520]), -0.15, bis(c, k.selbst - 0.2, 0.5), 0.4, LAPIS, 10, true);
-  aFrage(c, A, S(A, [780, 330]), 120, bis(c, k.vielleicht + 0.3, 0.6), MYTHOS);
-  vTipp(c, A, "Mumienverpackung", S(A, [1200, 560]), bis(c, k.verpackung - 0.2, 17 / 12), { size: 40, rot: -2 });
-  aWackeln(A, bis(c, k.mumie, 0.6));
-  credits(c, ["o-muenze.png"]);
-  kamera(c, 102);
-  voxSauce(c, "grafik");
 };
 // Grab nie gefunden: Karte Alexandria, Mythos-Fragezeichen (Hauptgeraet), Ring
 B.k6_grab = function (c, k) {
@@ -2735,13 +2821,13 @@ B.k6_grab = function (c, k) {
 // Nur von Gegnern erzaehlt: ein Lapis-Punkt, graue Gegner-Punkte umringen ihn (Hauptgeraet), "nur Gegner", "ganz falsch"
 B.k6_gegner = function (c, k) {
   schichten(c, "k6_gegner");
-  var A = objekt(c, "f-zettel.png", 960, 560, 840, 1, 0.05, "slide", { von: "rechts", schweben: 0.3 });
-  aPunkte(c, A, "Person", [S(A, [960, 1300])], [S(A, [960, 600])], [bis(c, k.kennt - 0.4, 1.0)], 30, [LAPIS], null);
+  var A = objekt(c, "f-leer.png", 960, 560, 840, 1, 0.05, "slide", { von: "rechts", schweben: 0.3 });
+  kindObjekt(c, A, "f-silhouette.png", [960, 600], 200, 0, 0.15);   // v2: der Mensch steht sofort da (kein leeres Papier)
   var V = [], Z = [], T = [], C = [];
-  for (var i = 0; i < 6; i++) { var w = i / 6 * 2 * Math.PI; Z.push(S(A, [960 + Math.cos(w) * 190, 600 + Math.sin(w) * 120])); V.push(S(A, [960 + Math.cos(w) * 900, 600 + Math.sin(w) * 700])); T.push(bis(c, k.gegner - 0.6 + i * 0.05, 1.0)); C.push(GRAPHIT); }
-  aPunkte(c, A, "Gegner", V, Z, T, 20, C, null, true);
-  vTipp(c, A, "nur Gegner", S(A, [960, 330]), bis(c, k.gegner - 0.1, 10 / 12), { size: 50, rot: -2 });
-  vTipp(c, A, "ganz falsch", S(A, [960, 820]), bis(c, k.falsch - 0.1, 11 / 12), { size: 44, rot: 2 });
+  for (var i = 0; i < 6; i++) { var w = i / 6 * 2 * Math.PI; Z.push(S(A, [960 + Math.cos(w) * 280, 600 + Math.sin(w) * 170])); V.push(S(A, [960 + Math.cos(w) * 900, 600 + Math.sin(w) * 700])); T.push(bis(c, k.gegner - 0.6 + i * 0.05, 1.0)); C.push(GRAPHIT); }
+  aPunkte(c, A, "Gegner", V, Z, T, 28, C, null, true);
+  vTipp(c, A, "nur Gegner", S(A, [960, 300]), bis(c, k.gegner - 0.1, 10 / 12), { size: 60, rot: -2 });
+  vTipp(c, A, "ganz falsch", S(A, [960, 860]), bis(c, k.falsch - 0.1, 11 / 12), { size: 56, rot: 2 });
   credits(c, ["f-zettel.png"]);
   kamera(c, 102);
   voxSauce(c, "grafik");
