@@ -2066,7 +2066,7 @@ function aWisch(c, A, file, t0, dur, haupt) {
 // enno 30.11.: Folgen bekommen den normalen Vox-Papiergrund wie Chris Moran (keine Bild-Collagen), keine Untertitel,
 // Farben nach Bedeutung (nicht alles orange), rundes Logo unten links (88/996, 84 px), Bildquelle klein unten rechts.
 CX = 960; SCY = 540; FCY = 540; ABZ_DX = 0; ABZ_DY = 0;
-var KNOPF_FARBE = null; var LAPIS = "#1F5FA8", TUERKIS = "#1E9C9C", PURPUR = "#7A2850", GOLD = "#C9A227", MYTHOS = "#8A8273", GRAPHIT = "#2A2826", HELLBLAU = "#8FC3E8";
+var KNOPF_FARBE = null; var LAPIS = "#1F5FA8", TUERKIS = "#1E9C9C", PURPUR = "#7A2850", GOLD = "#C9A227", MYTHOS = "#8A8273", GRAPHIT = "#2A2826", HELLBLAU = "#8FC3E8", ANTON = "#B0789A";
 
 // Bildquelle: eine Zeile unten rechts, rechtsbuendig, klein, lesbar auf hellem und dunklem Papier
 function credits(c, ks) {
@@ -2660,7 +2660,7 @@ B.k6_traumfrau = function (c, k) {
   schichten(c, "k6_traumfrau");
   var A = objekt(c, "f-zeitstrahl.png", 960, 540, 1600, -1, 0.05, "slide", { von: "unten", schweben: 0.3 });
   vTipp(c, A, "Traumfrau", plus(A.P("heute"), -330, -260), bis(c, k.traumfrau - 0.1, 9 / 12), { size: 52, rot: -2 });
-  aMarker(c, A, "spaeter", 1150, A.P("heute")[0], A.P("heute")[1], 60, bis(c, k.spaeter - 0.8, 0.7), GOLD, true);
+  aMarker(c, A, "spaeter", 1380, A.P("heute")[0], A.P("heute")[1], 60, bis(c, k.spaeter - 0.8, 0.7), MYTHOS, true);
   credits(c, ["f-zeitstrahl.png"]);
   kamera(c, 102);
   voxSauce(c, "grafik");
@@ -2716,7 +2716,7 @@ B.k6_mumie = function (c, k) {
   kindObjekt(c, A, "o-muenze.png", [500, 560], 300, -3, 0.1);
   aPfeil(c, A, "selbst", S(A, [680, 520]), S(A, [880, 520]), -0.15, bis(c, k.selbst - 0.2, 0.5), 0.4, LAPIS, 10, true);
   aFrage(c, A, S(A, [780, 330]), 120, bis(c, k.vielleicht + 0.3, 0.6), MYTHOS);
-  vTipp(c, A, "Mumien-Verpackung", S(A, [1200, 560]), bis(c, k.verpackung - 0.2, 17 / 12), { size: 40, rot: -2 });
+  vTipp(c, A, "Mumienverpackung", S(A, [1200, 560]), bis(c, k.verpackung - 0.2, 17 / 12), { size: 40, rot: -2 });
   aWackeln(A, bis(c, k.mumie, 0.6));
   credits(c, ["o-muenze.png"]);
   kamera(c, 102);
@@ -2751,7 +2751,7 @@ B.k6_2000 = function (c, k) {
   schichten(c, "k6_2000");
   var A = objekt(c, "f-zeitstrahl.png", 960, 540, 1600, 1, 0.05, "slide", { von: "unten", schweben: 0.3 });
   aMass(c, A, "2000", plus(A.P("null"), 0, -110), plus(A.P("heute"), 0, -110), bis(c, k.zweitausend - 0.4, 0.8), GOLD, true);
-  vZahl(c, A, "2000 Jahre", plus(A.P("mitte"), 0, -300), 60, bis(c, k.zweitausend - 0.2, 1.0), { cps: 10, rot: -2 });
+  vZahl(c, A, "2.000 Jahre", plus(A.P("mitte"), 0, -300), 60, bis(c, k.zweitausend - 0.2, 1.1), { cps: 10, rot: -2 });
   credits(c, ["f-zeitstrahl.png"]);
   kamera(c, 102);
   voxSauce(c, "grafik");

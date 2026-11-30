@@ -2066,7 +2066,7 @@ function aWisch(c, A, file, t0, dur, haupt) {
 // enno 30.11.: Folgen bekommen den normalen Vox-Papiergrund wie Chris Moran (keine Bild-Collagen), keine Untertitel,
 // Farben nach Bedeutung (nicht alles orange), rundes Logo unten links (88/996, 84 px), Bildquelle klein unten rechts.
 CX = 960; SCY = 540; FCY = 540; ABZ_DX = 0; ABZ_DY = 0;
-var KNOPF_FARBE = null; var LAPIS = "#1F5FA8", TUERKIS = "#1E9C9C", PURPUR = "#7A2850", GOLD = "#C9A227", MYTHOS = "#8A8273", GRAPHIT = "#2A2826", HELLBLAU = "#8FC3E8";
+var KNOPF_FARBE = null; var LAPIS = "#1F5FA8", TUERKIS = "#1E9C9C", PURPUR = "#7A2850", GOLD = "#C9A227", MYTHOS = "#8A8273", GRAPHIT = "#2A2826", HELLBLAU = "#8FC3E8", ANTON = "#B0789A";
 
 // Bildquelle: eine Zeile unten rechts, rechtsbuendig, klein, lesbar auf hellem und dunklem Papier
 function credits(c, ks) {
@@ -2687,7 +2687,7 @@ B.k2_verliert = function (c, k) {
   var A = karte(c), al = A.P("alexandria");
   aRing(c, A, al, bis(c, k.streit, 0.6), LAPIS, 180, 0.5);
   aKreuz(c, A, "verloren", [al[0] - 70, al[1] - 70, al[0] + 70, al[1] + 70], bis(c, k.verliert - 0.04, 0.5), RED, true);
-  aPfeil(c, A, "hinaus", plus(al, 40, -60), plus(al, 330, -330), -0.2, bis(c, k.vertreiben - 0.1, 0.5), 0.45, LAPIS, 9);
+  aPfeil(c, A, "hinaus", plus(al, 40, -60), plus(A.P("syrien_k"), -40, 30), -0.2, bis(c, k.vertreiben - 0.1, 0.5), 0.45, LAPIS, 9);
   credits(c, ["k-karte-mittelmeer.png"]);
   karteAuf(c, A, plus(al, 200, -150), 180, 186);
   voxSauce(c, "grafik");
@@ -2824,9 +2824,9 @@ B.k2_wuetend = function (c, k) {
 B.k2_palast = function (c, k) {
   schichten(c, "k2_palast");
   var A = abz(c, "p-alexandria-plan.jpg", 900, 540, wFit("p-alexandria-plan.jpg", 1300, 840), -1, 0.05, "slide", { von: "rechts", fahrt: 104 });
-  aKreis(c, A, "Palast", F(A, 0.59, 0.55), A.iw * 0.13, A.ih * 0.10, bis(c, k.palast - 0.04, f2s(9)), PURPUR, 9, true);
+  aKreis(c, A, "Palast", A.P("palast"), A.iw * 0.13, A.ih * 0.10, bis(c, k.palast - 0.04, f2s(9)), PURPUR, 9, true);
   kindObjekt(c, A, "o-caesar.png", [1560, 430], 260, 3, bis(c, k.selbst - 0.2, 1.0));
-  aPunkte(c, A, "Geschwister", [F(A, 0.10, 0.95), F(A, 0.95, 0.95)], [F(A, 0.55, 0.62), F(A, 0.63, 0.62)], [bis(c, k.streit - 0.2, 1.0), bis(c, k.streit - 0.2, 1.0)], 18, [LAPIS, GRAPHIT], null);
+  aPunkte(c, A, "Geschwister", [F(A, 0.10, 0.95), F(A, 0.95, 0.95)], [plus(A.P("palast"), -50, 30), plus(A.P("palast"), 50, 30)], [bis(c, k.streit - 0.2, 1.0), bis(c, k.streit - 0.2, 1.0)], 18, [LAPIS, GRAPHIT], null);
   credits(c, ["p-alexandria-plan.jpg", "o-caesar.png"]);
   kamera(c, 102);
   voxSauce(c, "archiv");
@@ -2847,10 +2847,10 @@ B.k2_chance = function (c, k) {
 B.k2_wie = function (c, k) {
   schichten(c, "k2_wie");
   var A = abz(c, "p-alexandria-plan.jpg", 900, 520, wFit("p-alexandria-plan.jpg", 1180, 760), 1, 0.0, null, { fahrt: 104 });
-  var m = F(A, 0.59, 0.55), Z = [], V = [], T = [], C = [];
+  var m = A.P("palast"), Z = [], V = [], T = [], C = [];
   for (var i = 0; i < 8; i++) { var w = i * Math.PI / 4; Z.push([m[0] + Math.cos(w) * A.iw * 0.11, m[1] + Math.sin(w) * A.ih * 0.09]); V.push([m[0] + Math.cos(w) * A.iw * 0.6, m[1] + Math.sin(w) * A.ih * 0.6]); T.push(bis(c, k.feinde - 0.3 + i * 0.06, 1.0)); C.push(GRAPHIT); }
   aPunkte(c, A, "Feinde", V, Z, T, 16, C, null);
-  aFrage(c, A, F(A, 0.80, 0.30), 220, bis(c, k.wie - 0.05, 0.6), LAPIS, true);
+  aFrage(c, A, F(A, 0.40, 0.30), 220, bis(c, k.wie - 0.05, 0.6), LAPIS, true);
   aCallout(c, A, "Palast", m, A.iw * 0.16, A.ih * 0.14, bis(c, k.palast - 0.08, 0.6), null, 55);
   credits(c, ["p-alexandria-plan.jpg"]);
   var cam = kamera(c, 103); punchAt(cam, k.keinen - 0.02, 1.04);

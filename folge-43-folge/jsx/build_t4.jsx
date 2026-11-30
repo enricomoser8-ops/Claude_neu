@@ -2066,7 +2066,7 @@ function aWisch(c, A, file, t0, dur, haupt) {
 // enno 30.11.: Folgen bekommen den normalen Vox-Papiergrund wie Chris Moran (keine Bild-Collagen), keine Untertitel,
 // Farben nach Bedeutung (nicht alles orange), rundes Logo unten links (88/996, 84 px), Bildquelle klein unten rechts.
 CX = 960; SCY = 540; FCY = 540; ABZ_DX = 0; ABZ_DY = 0;
-var KNOPF_FARBE = null; var LAPIS = "#1F5FA8", TUERKIS = "#1E9C9C", PURPUR = "#7A2850", GOLD = "#C9A227", MYTHOS = "#8A8273", GRAPHIT = "#2A2826", HELLBLAU = "#8FC3E8";
+var KNOPF_FARBE = null; var LAPIS = "#1F5FA8", TUERKIS = "#1E9C9C", PURPUR = "#7A2850", GOLD = "#C9A227", MYTHOS = "#8A8273", GRAPHIT = "#2A2826", HELLBLAU = "#8FC3E8", ANTON = "#B0789A";
 
 // Bildquelle: eine Zeile unten rechts, rechtsbuendig, klein, lesbar auf hellem und dunklem Papier
 function credits(c, ks) {
@@ -2749,7 +2749,7 @@ B.k4_frieden = function (c, k) {
   schichten(c, "k4_frieden");
   var A = karte(c), r = A.P("rom_pfeil");
   aPfeil(c, A, "zurueck", plus(r, 60, 60), plus(A.P("alexandria"), -40, -50), -0.22, bis(c, k.kehrt - 0.2, 0.9), 0.8, PURPUR, 11, true);
-  var O = kindObjekt(c, A, "o-octavia.png", A.S(plus(r, -200, 650)), 200, -3, bis(c, k.octavia - 0.2, 1.0));
+  var O = kindObjekt(c, A, "o-octavia.png", A.S(plus(r, -220, 260)), 200, -3, bis(c, k.octavia - 0.2, 1.0));
   if (O) vTipp(c, O, "allein", F(O, 0.5, 1.04), bis(c, k.allein - 0.05, 6 / 12), { size: 42, rot: -2 });
   credits(c, ["k-karte-mittelmeer.png", "o-octavia.png"]);
   karteAuf(c, A, [1800, 1000], 108, 111);
@@ -2860,7 +2860,7 @@ B.k4_kriegserklaerung = function (c, k) {
   schichten(c, "k4_kriegserklaerung");
   var A = karte(c), r = A.P("rom_pfeil"), al = A.P("alexandria");
   flaecheFix(c, A, "k-rom60.png");
-  aPfeil(c, A, "Krieg", plus(r, 60, 60), plus(al, -60, -60), -0.2, bis(c, k.krieg - 0.2, 0.8), 0.6, PURPUR, 13, true);
+  aPfeil(c, A, "Krieg", plus(r, 60, 60), plus(al, -200, -340), -0.2, bis(c, k.krieg - 0.2, 0.8), 0.6, PURPUR, 13, true);
   kindObjekt(c, A, "o-muenze.png", A.S(plus(al, -200, -560)), 190, -3, bis(c, k.kleopatra - 0.1, 1.0));
   kindObjekt(c, A, "o-antonius.png", A.S(plus(al, 260, -600)), 170, 3, bis(c, k.beide - 0.1, 1.0));
   credits(c, ["k-karte-mittelmeer.png", "o-muenze.png", "o-antonius.png"]);

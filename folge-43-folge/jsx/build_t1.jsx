@@ -2066,7 +2066,7 @@ function aWisch(c, A, file, t0, dur, haupt) {
 // enno 30.11.: Folgen bekommen den normalen Vox-Papiergrund wie Chris Moran (keine Bild-Collagen), keine Untertitel,
 // Farben nach Bedeutung (nicht alles orange), rundes Logo unten links (88/996, 84 px), Bildquelle klein unten rechts.
 CX = 960; SCY = 540; FCY = 540; ABZ_DX = 0; ABZ_DY = 0;
-var KNOPF_FARBE = null; var LAPIS = "#1F5FA8", TUERKIS = "#1E9C9C", PURPUR = "#7A2850", GOLD = "#C9A227", MYTHOS = "#8A8273", GRAPHIT = "#2A2826", HELLBLAU = "#8FC3E8";
+var KNOPF_FARBE = null; var LAPIS = "#1F5FA8", TUERKIS = "#1E9C9C", PURPUR = "#7A2850", GOLD = "#C9A227", MYTHOS = "#8A8273", GRAPHIT = "#2A2826", HELLBLAU = "#8FC3E8", ANTON = "#B0789A";
 
 // Bildquelle: eine Zeile unten rechts, rechtsbuendig, klein, lesbar auf hellem und dunklem Papier
 function credits(c, ks) {
@@ -2585,7 +2585,7 @@ B.k1_geburt = function (c, k) {
   var A = karte(c), al = A.P("alexandria");
   vZahl(c, A, "69 v. Chr.", plus(al, -40, -300), 72, bis(c, k.jahr, 1.0), { cps: 10, rot: -3 });
   voxTag(aNadel(c, A, "Alexandria", al, bis(c, k.wahrsch, 0.5), LAPIS), "nadel", true);
-  aFrage(c, A, plus(al, 190, -110), 110, bis(c, k.alex - 0.1, 0.6), GRAPHIT);
+  aFrage(c, A, plus(al, -190, -110), 110, bis(c, k.alex - 0.1, 0.6), MYTHOS);
   credits(c, ["k-karte-mittelmeer.png"]);
   kFahrt(c, A, A.P("delta"), A.P("alexandria"), 0.0, c.duration, 150, 185);
   voxSauce(c, "grafik");
@@ -2674,7 +2674,7 @@ B.k1_reich = function (c, k) {
 B.k1_teilen = function (c, k) {
   schichten(c, "k1_teilen");
   var A = karte(c);
-  var P = kindObjekt(c, A, "o-ptol1.png", A.S(plus(A.P("kairo"), -1080, -420)), 190, 4, bis(c, k.ptol - 0.3, 1.2), true);
+  var P = kindObjekt(c, A, "o-ptol1.png", A.S(plus(A.P("kairo"), -420, -60)), 190, 4, bis(c, k.ptol - 0.3, 1.2), true);
   if (P) vTipp(c, P, "Ptolemaios I.", F(P, 0.5, 1.04), bis(c, k.ptol + 0.25, 13 / 12), { size: 38, rot: -2 });
   flaecheFix(c, A, "k-alexander.png");
   aStrich(c, A, "Teilung 1", [A.P("t1a"), plus(A.P("t1b"), 0, -560)], bis(c, k.teilten - 0.05, 0.6), GRAPHIT, 9, f2s(8));
@@ -2693,7 +2693,7 @@ B.k1_dynastie = function (c, k) {
   vZahl(c, A, "fast 300 Jahre", A.P("oben"), 56, bis(c, k.dreihundert, 1.5), { cps: 10, rot: -2 });
   vTipp(c, A, "Ptolemäer", plus(A.P("mitte"), -300, 230), bis(c, k.ptolemaeer - 0.05, 9 / 12), { size: 46, rot: 2 });
   var lr = A.P("letzte_r");
-  aKreis(c, A, "Kleopatra", A.P("letzte"), lr[0], lr[1], bis(c, k.letzte - 0.04, f2s(9)), GOLD, 10);
+  aKreis(c, A, "Kleopatra", A.P("letzte"), lr[0], lr[1], bis(c, k.letzte - 0.04, f2s(9)), LAPIS, 10);
   credits(c, ["f-ptolemaeer.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.letzte - 0.02, 1.04); voxTag(cam, "punch");
   voxSauce(c, "grafik");

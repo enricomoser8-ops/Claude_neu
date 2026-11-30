@@ -2066,7 +2066,7 @@ function aWisch(c, A, file, t0, dur, haupt) {
 // enno 30.11.: Folgen bekommen den normalen Vox-Papiergrund wie Chris Moran (keine Bild-Collagen), keine Untertitel,
 // Farben nach Bedeutung (nicht alles orange), rundes Logo unten links (88/996, 84 px), Bildquelle klein unten rechts.
 CX = 960; SCY = 540; FCY = 540; ABZ_DX = 0; ABZ_DY = 0;
-var KNOPF_FARBE = null; var LAPIS = "#1F5FA8", TUERKIS = "#1E9C9C", PURPUR = "#7A2850", GOLD = "#C9A227", MYTHOS = "#8A8273", GRAPHIT = "#2A2826", HELLBLAU = "#8FC3E8";
+var KNOPF_FARBE = null; var LAPIS = "#1F5FA8", TUERKIS = "#1E9C9C", PURPUR = "#7A2850", GOLD = "#C9A227", MYTHOS = "#8A8273", GRAPHIT = "#2A2826", HELLBLAU = "#8FC3E8", ANTON = "#B0789A";
 
 // Bildquelle: eine Zeile unten rechts, rechtsbuendig, klein, lesbar auf hellem und dunklem Papier
 function credits(c, ks) {
@@ -2600,7 +2600,7 @@ B.k5_seiten = function (c, k) {
   var T = kindObjekt(c, A, "o-tetra-ak.png", [1330, 830], 210, 3, bis(c, k.antonius - 0.4, 1.0));
   vZahl(c, A, "Hunderte Schiffe", S(A, [1250, 170]), 52, bis(c, k.hunderte - 0.1, 1.6), { cps: 10, rot: -2 });
   aKreis(c, A, "Octavian", A.P("octavian"), A.P("octavian_r")[0], A.P("octavian_r")[1], bis(c, k.octavian - 0.04, f2s(9)), PURPUR, 9, true);
-  aKreis(c, A, "Antonius", A.P("antonius"), A.P("antonius_r")[0] + 120, A.P("antonius_r")[1], bis(c, k.kleopatra - 0.04, f2s(9)), LAPIS, 9);
+  aKreis(c, A, "Antonius", A.P("antonius"), A.P("antonius_r")[0] + 120, A.P("antonius_r")[1], bis(c, k.kleopatra - 0.04, f2s(9)), PURPUR, 9);
   credits(c, ["f-actium.png", "o-octavian.png", "o-tetra-ak.png"]);
   kamera(c, 102);
   voxSauce(c, "grafik");
@@ -2612,7 +2612,7 @@ B.k5_lage = function (c, k) {
   vTipp(c, A, "Lage schlecht", S(A, [1250, 170]), bis(c, k.lage - 0.05, 13 / 12), { size: 46, rot: -2 });
   aRechteck(c, A, "Bucht", [1040, 330, 1700, 660], bis(c, k.bucht - 0.06, f2s(9)), GRAPHIT);
   var a = A.P("antonius"), o = A.P("octavian");
-  aPunkte(c, A, "Ueberlaeufer", [plus(a, -20, -120), plus(a, -40, 40), plus(a, -60, 180)], [plus(o, 70, -140), plus(o, 60, 20), plus(o, 50, 200)], [bis(c, k.uebergelaufen - 0.6, 1.2), bis(c, k.uebergelaufen - 0.45, 1.2), bis(c, k.uebergelaufen - 0.3, 1.2)], 18, [LAPIS, LAPIS, LAPIS], null, true);
+  aPunkte(c, A, "Ueberlaeufer", [plus(a, -20, -120), plus(a, -40, 40), plus(a, -60, 180)], [plus(o, 70, -140), plus(o, 60, 20), plus(o, 50, 200)], [bis(c, k.uebergelaufen - 0.6, 1.2), bis(c, k.uebergelaufen - 0.45, 1.2), bis(c, k.uebergelaufen - 0.3, 1.2)], 18, [ANTON, ANTON, ANTON], null, true);
   vTipp(c, A, "übergelaufen", plus(o, -40, -400), bis(c, k.uebergelaufen + 0.1, 12 / 12), { size: 40, rot: 2 });
   credits(c, ["f-actium.png"]);
   kamera(c, 102);
@@ -2624,8 +2624,8 @@ B.k5_durchbruch = function (c, k) {
   var A = actium(c);
   aRing(c, A, A.P("luecke"), bis(c, k.luecke - 0.04, 0.6), GOLD, 160, 0.5);
   vTipp(c, A, "Lücke", plus(A.P("luecke"), 170, -170), bis(c, k.luecke, 5 / 12), { size: 44, rot: -3 });
-  aPfeil(c, A, "Kleopatra weg", A.P("kleopatra"), A.P("weg"), 0.04, bis(c, k.davon - 0.6, 0.9), 0.8, GOLD, 12, true);
-  aPfeil(c, A, "Antonius folgt", plus(A.P("antonius"), -30, 60), plus(A.P("weg"), 30, 90), -0.08, bis(c, k.folgt - 0.1, 0.8), 0.7, LAPIS, 10);
+  aPfeil(c, A, "Kleopatra weg", A.P("kleopatra"), A.P("weg"), 0.04, bis(c, k.davon - 0.6, 0.9), 0.8, TUERKIS, 12, true);
+  aPfeil(c, A, "Antonius folgt", plus(A.P("antonius"), -30, 60), plus(A.P("weg"), 30, 90), -0.08, bis(c, k.folgt - 0.1, 0.8), 0.7, PURPUR, 10);
   var cam = kamera(c, 102); punchAt(cam, k.passiert - 0.02, 1.04);
   credits(c, ["f-actium.png"]);
   voxSauce(c, "grafik");
@@ -2650,7 +2650,7 @@ B.k5_flucht = function (c, k) {
   kindObjekt(c, A, "o-antonius.png", [1180, 600], 170, 3, bis(c, k.verliebte - 0.4, 1.0));
   aPfeil(c, A, "flieht", S(A, [700, 720]), S(A, [560, 720]), 0.0, bis(c, k.feige - 0.1, 0.5), 0.4, LAPIS, 9);
   aPfeil(c, A, "hinterher", S(A, [1080, 760]), S(A, [920, 760]), 0.1, bis(c, k.hinterher - 0.3, 0.5), 0.4, PURPUR, 9);
-  vTipp(c, A, "feige Königin", S(A, [800, 450]), bis(c, k.feige - 0.05, 13 / 12), { size: 38, rot: 2 });
+  vTipp(c, A, "„feige Königin“", S(A, [800, 450]), bis(c, k.feige - 0.05, 15 / 12), { size: 38, rot: 2, tinte: MYTHOS });
   credits(c, ["o-muenze.png", "o-antonius.png"]);
   kamera(c, 102);
   voxSauce(c, "grafik");
@@ -2715,12 +2715,12 @@ B.k5_kampflos = function (c, k) {
   var A = karte(c), al = A.P("alexandria");
   vZahl(c, A, "30 v. Chr.", plus(al, -360, -300), 60, bis(c, k.jahr, 1.0), { cps: 10, rot: -2 });
   var V = [], Z = [], T = [], C = [];
-  for (var i = 0; i < 6; i++) { V.push(plus(al, 300 + (i % 3) * 40, -60 + Math.floor(i / 3) * 40)); Z.push(plus(al, 300 + (i % 3) * 40, -60 + Math.floor(i / 3) * 40)); T.push(bis(c, k.august - 0.2 + i * 0.05, 1.0)); C.push(PURPUR); }
-  aPunkte(c, A, "Octavian", [plus(al, 900, -60), plus(al, 940, -60), plus(al, 980, -60), plus(al, 900, -20), plus(al, 940, -20), plus(al, 980, -20)], V, T, 13, C, null);
+  for (var i = 0; i < 6; i++) { V.push(plus(al, 130 + (i % 3) * 40, -80 + Math.floor(i / 3) * 40)); Z.push(plus(al, 130 + (i % 3) * 40, -80 + Math.floor(i / 3) * 40)); T.push(bis(c, k.august - 0.2 + i * 0.05, 1.0)); C.push(PURPUR); }
+  aPunkte(c, A, "Octavian", [plus(al, 700, -80), plus(al, 740, -80), plus(al, 780, -80), plus(al, 700, -40), plus(al, 740, -40), plus(al, 780, -40)], V, T, 13, C, null);
   var V2 = [], Z2 = [], T2 = [], C2 = [];
-  for (var j = 0; j < 5; j++) { V2.push(plus(al, -40 + j * 30, 40)); Z2.push(plus(al, 300 + (j % 3) * 40, 40 + Math.floor(j / 3) * 40)); T2.push(bis(c, k.reiter - 0.5 + j * 0.05, 1.2)); C2.push(LAPIS); }
+  for (var j = 0; j < 5; j++) { V2.push(plus(al, -40 + j * 30, 40)); Z2.push(plus(al, 130 + (j % 3) * 40, 20 + Math.floor(j / 3) * 40)); T2.push(bis(c, k.reiter - 0.5 + j * 0.05, 1.2)); C2.push(LAPIS); }
   aPunkte(c, A, "kampflos", V2, Z2, T2, 13, C2, null, true);
-  vTipp(c, A, "kampflos", plus(al, 400, 200), bis(c, k.kampflos - 0.1, 8 / 12), { size: 40, rot: 2 });
+  vTipp(c, A, "kampflos", plus(al, 280, 200), bis(c, k.kampflos - 0.1, 8 / 12), { size: 40, rot: 2 });
   credits(c, ["k-karte-mittelmeer.png"]);
   karteAuf(c, A, plus(al, 200, -40), 190, 196);
   voxSauce(c, "grafik");
@@ -2824,7 +2824,7 @@ B.k5_bild = function (c, k) {
   var A = objekt(c, "f-quellen.png", 960, 540, 1600, 1, 0.05, "slide", { von: "unten", schweben: 0.3 });
   vTipp(c, A, "Triumphzug", plus(A.P("tod_o"), 120, -150), bis(c, k.triumphzug - 0.05, 10 / 12), { size: 46, rot: -2 });
   aKreis(c, A, "frueh", A.P("tod"), 90, 90, bis(c, k.bild - 0.04, f2s(9)), GOLD, 9, true);
-  aRing(c, A, A.P("tod"), bis(c, k.frueh - 0.1, 0.6), GOLD, 220, 0.5);
+  aRing(c, A, A.P("tod"), bis(c, k.frueh - 0.1, 0.6), GOLD, 130, 0.5);
   credits(c, ["f-quellen.png"]);
   kamera(c, 103);
   voxSauce(c, "grafik");
@@ -2832,10 +2832,10 @@ B.k5_bild = function (c, k) {
 // Plutarch: "weiss niemand" -> Mythos-Fragezeichen (Hauptgeraet) auf seiner Seite
 B.k5_niemand = function (c, k) {
   schichten(c, "k5_niemand");
-  var A = abz(c, "p-plutarch.jpg", 820, 540, wFit("p-plutarch.jpg", 1200, 820), 1.5, 0.05, "slide", { von: "links", fahrt: 105 });
-  vTipp(c, A, "Plutarch", plus(A.P("tipp"), 260, 10), bis(c, k.plutarch, 8 / 12), { size: 46, rot: -3 });
-  aFrage(c, A, S(A, [1600, 560]), 180, bis(c, k.niemand - 0.6, 0.6), MYTHOS, true);
-  credits(c, ["p-plutarch.jpg"]);
+  var A = objekt(c, "o-buecher.png", 820, 560, 620, -2, 0.05, "slide", { von: "links", schweben: 0.3 });
+  vTipp(c, A, "Plutarch", F(A, 0.5, 1.02), bis(c, k.plutarch, 8 / 12), { size: 46, rot: -3 });
+  aFrage(c, A, F(A, 1.45, 0.45), 180, bis(c, k.niemand - 0.6, 0.6), MYTHOS, true);
+  credits(c, ["o-buecher.png"]);
   voxSauce(c, "archiv");
 };
 // Keine Schlange im Raum, drei Menschen: drei Punkte (Hauptgeraet), Rahmen, Mythos-Frage bei "unwahrscheinlich"
@@ -2903,7 +2903,7 @@ B.k5_erbe = function (c, k) {
   aBahn(c, A, "Testament", S(A, [840, 380]), S(A, [580, 520]), 0.15, bis(c, k.testament - 0.2, 0.8), bis(c, k.testament + 0.6, 0.2), PURPUR, 10, true);
   vTipp(c, A, "Testament", S(A, [520, 420]), bis(c, k.testament, 9 / 12), { size: 40, rot: -3 });
   if (O) aWackeln(O, bis(c, k.gefaehrlich, 0.6));
-  aKreis(c, A, "echter Erbe", S(A, [1420, 680]), 150, 200, bis(c, k.echte - 0.04, f2s(9)), GOLD, 9);
+  aKreis(c, A, "echter Erbe", S(A, [1420, 680]), 150, 200, bis(c, k.echte - 0.04, f2s(9)), LAPIS, 9);
   credits(c, ["o-caesar.png", "o-octavian.png"]);
   kamera(c, 102);
   voxSauce(c, "grafik");
@@ -2957,7 +2957,7 @@ B.k5_rom = function (c, k) {
   var A = karte(c), al = A.P("alexandria"), r = A.P("rom_pfeil");
   aPunkte(c, A, "Kinder", [plus(al, -40, 0), plus(al, 0, 30), plus(al, 40, 0)], [plus(r, 60, 80), plus(r, 100, 110), plus(r, 140, 80)], [bis(c, k.rom - 0.6, 1.6), bis(c, k.rom - 0.5, 1.6), bis(c, k.rom - 0.4, 1.6)], 16, [LAPIS, LAPIS, LAPIS], null, true);
   vTipp(c, A, "nach Rom", plus(r, 520, 160), bis(c, k.leben - 0.1, 8 / 12), { size: 42, rot: -2 });
-  var O = kindObjekt(c, A, "o-octavia.png", A.S(plus(r, -200, 650)), 200, -3, bis(c, k.octavia - 0.5, 1.0));
+  var O = kindObjekt(c, A, "o-octavia.png", A.S(plus(r, -220, 260)), 200, -3, bis(c, k.octavia - 0.5, 1.0));
   credits(c, ["k-karte-mittelmeer.png", "o-octavia.png"]);
   karteAuf(c, A, [1800, 1000], 108, 111);
   voxSauce(c, "grafik");

@@ -2066,7 +2066,7 @@ function aWisch(c, A, file, t0, dur, haupt) {
 // enno 30.11.: Folgen bekommen den normalen Vox-Papiergrund wie Chris Moran (keine Bild-Collagen), keine Untertitel,
 // Farben nach Bedeutung (nicht alles orange), rundes Logo unten links (88/996, 84 px), Bildquelle klein unten rechts.
 CX = 960; SCY = 540; FCY = 540; ABZ_DX = 0; ABZ_DY = 0;
-var KNOPF_FARBE = null; var LAPIS = "#1F5FA8", TUERKIS = "#1E9C9C", PURPUR = "#7A2850", GOLD = "#C9A227", MYTHOS = "#8A8273", GRAPHIT = "#2A2826", HELLBLAU = "#8FC3E8";
+var KNOPF_FARBE = null; var LAPIS = "#1F5FA8", TUERKIS = "#1E9C9C", PURPUR = "#7A2850", GOLD = "#C9A227", MYTHOS = "#8A8273", GRAPHIT = "#2A2826", HELLBLAU = "#8FC3E8", ANTON = "#B0789A";
 
 // Bildquelle: eine Zeile unten rechts, rechtsbuendig, klein, lesbar auf hellem und dunklem Papier
 function credits(c, ks) {
@@ -2654,7 +2654,7 @@ B.k3_nuetzlich = function (c, k) {
 B.k3_bruder_wut = function (c, k) {
   schichten(c, "k3_bruder_wut");
   var A = abz(c, "p-alexandria-plan.jpg", 900, 520, wFit("p-alexandria-plan.jpg", 1240, 800), -1, 0.05, "slide", { von: "links", fahrt: 104 });
-  var m = F(A, 0.59, 0.55);
+  var m = A.P("palast");
   aKreis(c, A, "Palast", m, A.iw * 0.13, A.ih * 0.10, bis(c, k.sieht - 0.3, f2s(9)), PURPUR, 9);
   aPfeil(c, A, "hinaus", plus(m, 60, 40), F(A, 0.80, 0.82), 0.2, bis(c, k.rennt - 0.1, 0.6), 0.45, GRAPHIT, 11, true);
   var Z = [], V = [], T = [], C = [];
@@ -2668,7 +2668,7 @@ B.k3_bruder_wut = function (c, k) {
 B.k3_krieg = function (c, k) {
   schichten(c, "k3_krieg");
   var A = abz(c, "p-alexandria-plan.jpg", 960, 520, wFit("p-alexandria-plan.jpg", 1240, 800), 1, 0.0, null, { fahrt: 105 });
-  var m = F(A, 0.59, 0.55);
+  var m = A.P("palast");
   aPfeil(c, A, "Angriff 1", F(A, 0.30, 0.90), plus(m, -A.iw * 0.10, A.ih * 0.06), -0.15, bis(c, k.greift - 0.1, 0.5), 0.4, GRAPHIT, 10);
   aPfeil(c, A, "Angriff 2", F(A, 0.92, 0.85), plus(m, A.iw * 0.10, A.ih * 0.07), 0.15, bis(c, k.krieg - 0.1, 0.5), 0.4, GRAPHIT, 10);
   aRechteck(c, A, "Palastviertel", [m[0] - A.iw * 0.11, m[1] - A.ih * 0.09, m[0] + A.iw * 0.11, m[1] + A.ih * 0.09], bis(c, k.wenige - 0.06, f2s(9)), PURPUR, true);
@@ -2984,7 +2984,7 @@ B.k3_ohne = function (c, k) {
   schichten(c, "k3_ohne");
   var A = karte(c), m = [1500, 760];
   aBildFlaeche(c, A, "k-rom60.png", bis(c, k.freund - 0.3, 0.9), 0.6, true);
-  aPunkte(c, A, "neue Maenner", [[700, 1500], [2300, 1500], [1500, 1900]], [plus(m, -70, 0), plus(m, 70, 0), plus(m, 0, 70)],
+  aPunkte(c, A, "neue Maenner", [[700, 1500], [2300, 1500], [1500, 1900]], [plus(m, -150, 0), plus(m, 150, 0), plus(m, 0, 140)],
           [bis(c, k.kaempfen - 0.3, 1.0), bis(c, k.kaempfen - 0.2, 1.0), bis(c, k.kaempfen - 0.1, 1.0)], 30, [PURPUR, PURPUR, PURPUR], null);
   aFrage(c, A, plus(m, 0, -330), 200, bis(c, k.erbe - 0.1, 0.6), GRAPHIT);
   credits(c, ["k-karte-mittelmeer.png"]);
