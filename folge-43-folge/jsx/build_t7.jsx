@@ -2111,7 +2111,7 @@ function schichten(c, sid, opt) {
   if (!S) { log.push("FEHLER Schicht fehlt: " + sid); return out; }
   HELL = S.mode !== "dunkel"; LINIE = HELL ? GRAPHIT : CREAM; MARK = HELL ? GRAPHIT : YEL;
   NOANIM = true;   // die Drift laeuft bewusst bis zum Schnitt
-  var it = imp(opt.welt ? "tex/papier-welt.jpg" : HELL ? "tex/papier-hell.jpg" : "tex/papier-dunkel.jpg");
+  var it = imp(opt.welt ? "tex/papier-welt.jpg" : (HELL ? "tex/papier-hell.jpg" : "tex/papier-dunkel.jpg"));   // Klammern noetig: ExtendScript wertet verschachtelte ?: ohne Klammern falsch aus (PC-Runde v2)
   if (it) {
     var g = c.layers.add(it); g.name = (opt.welt ? "Grund Foto Welt Papier " : "Grund Foto Papier ") + S.mode;   // v2: Welt-Papier (5490 x 3088, 77 %) faehrt mit der Kamera (kWelt)
     var dx = (S.drift && S.drift[0]) || -16, dy = (S.drift && S.drift[1]) || -9, ws = opt.welt ? 77 : 100;
@@ -2645,7 +2645,7 @@ function kapitelVoll(c, k, nr, file, w, farbe, V) {
   var T = objekt(c, "f-leer.png", 640, 540, 840, 0, 0.0, null);
   vZahl(c, T, String(nr), S(T, [360, 300]), 170, bis(c, Math.min(0.5, k.kapitel || 0.5), 0.3), { cps: 10, rot: -4, haupt: true });
   vTipp(c, T, V.zeilen[0], S(T, [640, 540]), bis(c, V.t1, V.zeilen[0].length / 12), { size: 76, font: F_SERIF_B, papier: YEL, rot: -2, cps: 12 });
-  vTipp(c, T, V.zeilen[1], S(T, [680, 670]), bis(c, V.t2, V.zeilen[1].length / 12), { size: 76, font: F_SERIF_B, papier: YEL, rot: 1, cps: 12 });
+  vTipp(c, T, V.zeilen[1], S(T, [680, 670]), bis(c, V.t2, V.zeilen[1].length / (V.cps2 || 12)), { size: 76, font: F_SERIF_B, papier: YEL, rot: 1, cps: V.cps2 || 12 });
   glanz(A.l, bis(c, (k.kapitel || 0.5) + 1.1, 0.9), 0.8, A.iw, A.ih);
   credits(c, [V.bild, file]);
   kamera(c, 103);
@@ -2711,8 +2711,8 @@ B.k7_liste = function (c, k) {
   credits(c, ["f-checkliste.png"]);
   var z = function (n) { return A.S([620, 160 + (n - 1) * 140]); };
   kWelt(c, [[0, [960, 540], 100],
-    [k.teppich - 0.7, z(1), 132], [k.schlange - 0.6, z(2), 132], [k.schoenheit - 0.6, z(3), 128],
-    [k.gebildete - 0.9, z(4), 132], [k.plutarch - 0.6, z(5), 132], [k.jahre - 0.6, z(6), 132],
+    [k.teppich - 0.7, z(1), 116], [k.schlange - 0.6, z(2), 116], [k.schoenheit - 0.6, z(3), 116],
+    [k.gebildete - 0.9, z(4), 116], [k.plutarch - 0.6, plus(z(5), 0, -30), 116], [k.jahre - 0.6, plus(z(6), 0, -30), 116],   // etwas hoeher: Zeilen liegen ganz im Bild oder ganz draussen (nicht angeschnitten)
     [Math.min(k.rom + 1.4, c.duration - 2.2), [1290, 500], 100]], 0.8);
   voxSauce(c, "grafik");
 };

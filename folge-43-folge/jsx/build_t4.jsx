@@ -2111,7 +2111,7 @@ function schichten(c, sid, opt) {
   if (!S) { log.push("FEHLER Schicht fehlt: " + sid); return out; }
   HELL = S.mode !== "dunkel"; LINIE = HELL ? GRAPHIT : CREAM; MARK = HELL ? GRAPHIT : YEL;
   NOANIM = true;   // die Drift laeuft bewusst bis zum Schnitt
-  var it = imp(opt.welt ? "tex/papier-welt.jpg" : HELL ? "tex/papier-hell.jpg" : "tex/papier-dunkel.jpg");
+  var it = imp(opt.welt ? "tex/papier-welt.jpg" : (HELL ? "tex/papier-hell.jpg" : "tex/papier-dunkel.jpg"));   // Klammern noetig: ExtendScript wertet verschachtelte ?: ohne Klammern falsch aus (PC-Runde v2)
   if (it) {
     var g = c.layers.add(it); g.name = (opt.welt ? "Grund Foto Welt Papier " : "Grund Foto Papier ") + S.mode;   // v2: Welt-Papier (5490 x 3088, 77 %) faehrt mit der Kamera (kWelt)
     var dx = (S.drift && S.drift[0]) || -16, dy = (S.drift && S.drift[1]) || -9, ws = opt.welt ? 77 : 100;
@@ -2645,7 +2645,7 @@ function kapitelVoll(c, k, nr, file, w, farbe, V) {
   var T = objekt(c, "f-leer.png", 640, 540, 840, 0, 0.0, null);
   vZahl(c, T, String(nr), S(T, [360, 300]), 170, bis(c, Math.min(0.5, k.kapitel || 0.5), 0.3), { cps: 10, rot: -4, haupt: true });
   vTipp(c, T, V.zeilen[0], S(T, [640, 540]), bis(c, V.t1, V.zeilen[0].length / 12), { size: 76, font: F_SERIF_B, papier: YEL, rot: -2, cps: 12 });
-  vTipp(c, T, V.zeilen[1], S(T, [680, 670]), bis(c, V.t2, V.zeilen[1].length / 12), { size: 76, font: F_SERIF_B, papier: YEL, rot: 1, cps: 12 });
+  vTipp(c, T, V.zeilen[1], S(T, [680, 670]), bis(c, V.t2, V.zeilen[1].length / (V.cps2 || 12)), { size: 76, font: F_SERIF_B, papier: YEL, rot: 1, cps: V.cps2 || 12 });
   glanz(A.l, bis(c, (k.kapitel || 0.5) + 1.1, 0.9), 0.8, A.iw, A.ih);
   credits(c, [V.bild, file]);
   kamera(c, 103);

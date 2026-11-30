@@ -2111,7 +2111,7 @@ function schichten(c, sid, opt) {
   if (!S) { log.push("FEHLER Schicht fehlt: " + sid); return out; }
   HELL = S.mode !== "dunkel"; LINIE = HELL ? GRAPHIT : CREAM; MARK = HELL ? GRAPHIT : YEL;
   NOANIM = true;   // die Drift laeuft bewusst bis zum Schnitt
-  var it = imp(opt.welt ? "tex/papier-welt.jpg" : HELL ? "tex/papier-hell.jpg" : "tex/papier-dunkel.jpg");
+  var it = imp(opt.welt ? "tex/papier-welt.jpg" : (HELL ? "tex/papier-hell.jpg" : "tex/papier-dunkel.jpg"));   // Klammern noetig: ExtendScript wertet verschachtelte ?: ohne Klammern falsch aus (PC-Runde v2)
   if (it) {
     var g = c.layers.add(it); g.name = (opt.welt ? "Grund Foto Welt Papier " : "Grund Foto Papier ") + S.mode;   // v2: Welt-Papier (5490 x 3088, 77 %) faehrt mit der Kamera (kWelt)
     var dx = (S.drift && S.drift[0]) || -16, dy = (S.drift && S.drift[1]) || -9, ws = opt.welt ? 77 : 100;
@@ -2645,7 +2645,7 @@ function kapitelVoll(c, k, nr, file, w, farbe, V) {
   var T = objekt(c, "f-leer.png", 640, 540, 840, 0, 0.0, null);
   vZahl(c, T, String(nr), S(T, [360, 300]), 170, bis(c, Math.min(0.5, k.kapitel || 0.5), 0.3), { cps: 10, rot: -4, haupt: true });
   vTipp(c, T, V.zeilen[0], S(T, [640, 540]), bis(c, V.t1, V.zeilen[0].length / 12), { size: 76, font: F_SERIF_B, papier: YEL, rot: -2, cps: 12 });
-  vTipp(c, T, V.zeilen[1], S(T, [680, 670]), bis(c, V.t2, V.zeilen[1].length / 12), { size: 76, font: F_SERIF_B, papier: YEL, rot: 1, cps: 12 });
+  vTipp(c, T, V.zeilen[1], S(T, [680, 670]), bis(c, V.t2, V.zeilen[1].length / (V.cps2 || 12)), { size: 76, font: F_SERIF_B, papier: YEL, rot: 1, cps: V.cps2 || 12 });
   glanz(A.l, bis(c, (k.kapitel || 0.5) + 1.1, 0.9), 0.8, A.iw, A.ih);
   credits(c, [V.bild, file]);
   kamera(c, 103);
@@ -2795,17 +2795,17 @@ B.k6_echt = function (c, k) {
   var De = abz(c, "p-dendera.jpg", 1700, 500, wFit("p-dendera.jpg", 900, 640), 1, bis(c, k.tempel - 0.5, 1.0), "drop", { dy: 140, dur: 0.3, fahrt: false });
   vTipp(c, De, "Dendera", F(De, 0.80, 0.06), bis(c, k.dendera - 0.1, 7 / 12), { size: 48, rot: -2 });
   aKreis(c, De, "Caesarion", F(De, 0.33, 0.55), De.iw * 0.10, De.ih * 0.30, bis(c, k.caesarion - 0.04, f2s(9)), LAPIS, 10);
-  papyrusBlatt(c, 2700, 570, 600, 420, -2, bis(c, k.papyrus - 0.3, 1.0));
+  var Pb = papyrusBlatt(c, 2700, 570, 600, 420, -2, bis(c, k.papyrus - 0.3, 1.0)); Pb.moveAfter(T.l);   // unter allen Texten/Markern des Traegers T
   vDirekt(c, T, "Papyrus", q(2700, 300), bis(c, k.papyrus - 0.1, 7 / 12), { size: 52, rot: -2 });
   vTipp(c, T, "ginésthoi", q(2700, 560), bis(c, k.griechisches + 0.2, 9 / 12), { size: 66, rot: 1, papier: "#E8D9A8" });
   aMarker(c, T, "Wort", 2700 - 540 - 190, 2700 - 540 + 190, 650 - 240, 22, bis(c, k.geschehen - 0.3, 0.7), GOLD);
-  fliegen(Mu, [[bis(c, k.selbst - 0.5, 1), [2320, 560]]]);
-  aFrage(c, T, q(2320, 380), 110, bis(c, k.vielleicht + 0.3, 0.6), MYTHOS);
+  fliegen(Mu, [[bis(c, k.selbst - 0.5, 1), [2240, 600]]]);
+  aFrage(c, T, q(2240, 420), 110, bis(c, k.vielleicht + 0.3, 0.6), MYTHOS);
   aPfeil(c, T, "Verpackung", q(2700, 640), q(2700, 760), 0.25, bis(c, k.verpackung - 0.5, 0.5), 0.4, MYTHOS, 9);
   vDirekt(c, T, "Mumienverpackung", q(2700, 800), bis(c, k.verpackung - 0.2, 17 / 12), { size: 44, rot: -2, tinte: MYTHOS });
   credits(c, ["o-buste.png", "o-muenze.png", "p-dendera.jpg"]);
   kWelt(c, [[0, [620, 600], 112], [k.tempel - 0.8, [1700, 520], 110], [k.papyrus - 0.8, [2640, 560], 116],
-    [k.selbst - 0.7, [2450, 560], 104], [Math.min(k.mumie + 0.6, c.duration - 2.0), [1600, 600], 55]], 1.0);
+    [k.selbst - 0.7, [2450, 560], 104], [Math.min(k.mumie + 0.6, c.duration - 2.0), [1600, 600], 60]], 1.0);
   voxSauce(c, "archiv");
 };
 // Grab nie gefunden: Karte Alexandria, Mythos-Fragezeichen (Hauptgeraet), Ring
