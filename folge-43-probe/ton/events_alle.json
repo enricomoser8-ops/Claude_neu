@@ -26,7 +26,7 @@
    "id": "apollo",
    "start": 13.2,
    "end": 19.72,
-   "ton": "streifen"
+   "ton": "sticker"
   },
   {
    "id": "buendel",
@@ -617,6 +617,35 @@
   {
    "typ": "geraet",
    "scene": "apollo",
+   "art": "sticker",
+   "haupt": false,
+   "ton": true,
+   "ton2": false,
+   "rolle": "pop",
+   "grund": "Hauptgeraet tipp ist Dauerbewegung, naechstes klares Ereignis",
+   "what": "Freisteller f-silhouette.png",
+   "t": 14.1,
+   "t1": 17.7,
+   "hits": [
+    14.1,
+    17.34
+   ],
+   "steps": null,
+   "scene_end": 19.72,
+   "f": 353,
+   "f_sicht": 355,
+   "t_sicht": 14.2,
+   "f1_sicht": 444,
+   "t1_sicht": 17.76,
+   "hits_sicht": [
+    14.2,
+    17.44
+   ],
+   "f_ende": 491
+  },
+  {
+   "typ": "geraet",
+   "scene": "apollo",
    "art": "tipp",
    "haupt": true,
    "ton": false,
@@ -646,10 +675,10 @@
    "scene": "apollo",
    "art": "streifen",
    "haupt": false,
-   "ton": true,
-   "ton2": false,
+   "ton": false,
+   "ton2": true,
    "rolle": "paper",
-   "grund": "Hauptgeraet tipp ist Dauerbewegung, naechstes klares Ereignis",
+   "grund": "Nebenton (leiser, 28.11.)",
    "what": "Etikett Flaeche Apollodoros",
    "t": 14.76,
    "t1": 14.88,
@@ -707,33 +736,6 @@
    "f": 374,
    "f_sicht": 375,
    "t_sicht": 15,
-   "f_ende": 491
-  },
-  {
-   "typ": "geraet",
-   "scene": "apollo",
-   "art": "sticker",
-   "haupt": false,
-   "ton": false,
-   "ton2": true,
-   "rolle": "pop",
-   "grund": "Nebenton (leiser, 28.11.)",
-   "what": "Freisteller f-rahmen.png",
-   "t": 17.34,
-   "t1": 17.7,
-   "hits": [
-    17.34
-   ],
-   "steps": null,
-   "scene_end": 19.72,
-   "f": 434,
-   "f_sicht": 436,
-   "t_sicht": 17.44,
-   "f1_sicht": 444,
-   "t1_sicht": 17.76,
-   "hits_sicht": [
-    17.44
-   ],
    "f_ende": 491
   },
   {
@@ -2463,6 +2465,33 @@
    "t1_sicht": 86.36,
    "hits_sicht": [
     85.84
+   ],
+   "f_ende": 2166
+  },
+  {
+   "typ": "geraet",
+   "scene": "actium",
+   "art": "kreis",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Kreis Galeere",
+   "t": 86,
+   "t1": 86.36,
+   "hits": [
+    86
+   ],
+   "steps": null,
+   "scene_end": 86.72,
+   "f": 2150,
+   "f_sicht": 2150,
+   "t_sicht": 86,
+   "f1_sicht": 2161,
+   "t1_sicht": 86.44,
+   "hits_sicht": [
+    86
    ],
    "f_ende": 2166
   },

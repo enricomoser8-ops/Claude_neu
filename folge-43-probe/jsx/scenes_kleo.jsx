@@ -141,6 +141,7 @@ B.boot = function (c, k) {
 B.apollo = function (c, k) {
   schichten(c, "apollo");
   var A = objekt(c, "f-rahmen.png", 640, 520, 380, -2, 0.05, "drop", { dy: 140, dur: 0.3 });
+  kindObjekt(c, A, "f-silhouette.png", [640, 505], 250, 0, bis(c, k.mann - 0.06, 1.0));   // grauer Umriss: ein Mann, von dem es kein Bild gibt
   vTipp(c, A, "Apollodoros", A.P("unten"), bis(c, k.apollo, 11 / 12), { size: 44, rot: -2, haupt: true });
   var R = kindObjekt(c, A, "f-rahmen.png", [1280, 520], 340, 3, bis(c, k.gestalt - 0.1, 0.9));
   if (R) aFrage(c, R, R.P("mitte"), 200, bis(c, k.versteckt - 0.2, 0.6), GRAPHIT);
@@ -164,8 +165,8 @@ B.buendel = function (c, k) {
 B.weg = function (c, k) {
   schichten(c, "weg");
   var A = abz(c, "p-alexandria-plan.jpg", 960, 530, wFit("p-alexandria-plan.jpg", 1560, 860), 1.5, 0.0, "slide", { von: "unten", fahrt: 105 });
-  aBahn(c, A, "Weg zum Palast", A.P("hafen"), A.P("palast"), 0.18, bis(c, k.schulter - 0.2, 1.2), bis(c, k.tor + 0.3, 0.3), INK, 8, true);
-  aPunkte(c, A, "Wache", null, [A.P("wache1"), A.P("wache2")], [bis(c, k.wachen - 0.1, 0.6), bis(c, k.wachen + 0.08, 0.5)], 18, [PURPUR, PURPUR], null);
+  aBahn(c, A, "Weg zum Palast", A.P("hafen"), A.P("palast"), 0.18, bis(c, k.schulter - 0.2, 1.2), bis(c, k.tor + 0.3, 0.3), LAPIS, 13, true);   // RC-Pruefung 30.11.: INK war im Stich unsichtbar
+  aPunkte(c, A, "Wache", null, [A.P("wache1"), A.P("wache2")], [bis(c, k.wachen - 0.1, 0.6), bis(c, k.wachen + 0.08, 0.5)], 21, [PURPUR, PURPUR], null);
   var fr = A.P("fokus_r");
   aFokus(c, A, [A.P("hafen"), A.P("palast")], [bis(c, Math.max(0.5, k.tor - 1.1), 1.4), bis(c, k.tor, 0.8)], fr[0], fr[1], bis(c, k.tor + 0.75, 0.3));
   credits(c, ["p-alexandria-plan.jpg"]);
@@ -310,8 +311,8 @@ B.wahr = function (c, k) {
   aSchlange(c, A, S(A, [1290, 800]), 380, 0.0, GRAPHIT);
   if (K) aHaken(c, K, "wahr", K.P("haken"), 1.4, bis(c, k.wahr - 0.04, 0.5), GRUEN);
   var pr = A.P("paar_r");
+  aLupe(c, A, A.P("paar"), A.P("lupe_b"), 150, 1.6, bis(c, k.genau - 0.1, 1.2), bis(c, k.heute - 0.2, 0.6), true);   // zuerst: sonst liegt die Lupe UNTER dem grauen Callout (RC 30.11.: graue leere Scheibe)
   aCalloutF(c, A, "Legende", A.P("paar"), pr[0], pr[1], bis(c, k.legende - 0.04, 0.6), 45, MYTHOS);
-  aLupe(c, A, A.P("paar"), A.P("lupe_b"), 150, 1.6, bis(c, k.genau - 0.1, 1.2), bis(c, k.heute - 0.2, 0.6), true);
   credits(c, ["p-waterhouse.jpg", "o-caesar.png", "o-antonius.png"]);
   kamera(c, 102);
   voxSauce(c, "archiv");
@@ -322,6 +323,7 @@ B.actium = function (c, k) {
   var A = abz(c, "p-actium.jpg", 960, 530, wFit("p-actium.jpg", 1380, 800), -1, 0.0, "slam", { fahrt: 106 });
   vZahl(c, A, "1672", A.P("jahr"), 52, bis(c, 0.25, 0.4), { cps: 10, rot: 2 });
   var r = aRing(c, A, A.P("schiff"), bis(c, k.see - 0.04, 0.6), CREAM, 520, 0.5); voxTag(r, "ringe", true);
+  var sr = A.P("schiff_r"); aKreis(c, A, "Galeere", A.P("schiff"), sr[0], sr[1], bis(c, k.see + 0.1, f2s(9)), CREAM, 9);
   focusHunt(c, 0.08, true);
   credits(c, ["p-actium.jpg"]);
   kamera(c, 103);
@@ -351,7 +353,7 @@ B.tod = function (c, k) {
 B.willkommen = function (c, k) {
   schichten(c, "willkommen");
   var A = objekt(c, "logo.png", 960, 520, 520, -2, 0.05, "drop", { dy: 150, dur: 0.32 });
-  aKreis(c, A, "Logo", [A.iw / 2, A.ih / 2], A.iw * 0.66, A.ih * 0.62, bis(c, k.deutlich - 0.1, f2s(9)), LAPIS, 10, true);
+  aKreis(c, A, "Logo", [A.iw / 2, A.ih / 2], A.iw * 0.80, A.ih * 0.78, bis(c, k.deutlich - 0.1, f2s(9)), LAPIS, 10, true);
   glanz(A.l, bis(c, k.schoen, 0.9), 0.8, A.iw, A.ih);
   aRing(c, A, [A.iw / 2, A.ih / 2], bis(c, k.allg - 0.04, 0.6), GOLD, 900, 0.5);
   kamera(c, 102);

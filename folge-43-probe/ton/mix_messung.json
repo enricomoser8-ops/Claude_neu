@@ -6,7 +6,7 @@
  "stimme_lufs": -14.0,
  "musik_lufs": -46.0,
  "stimme_minus_musik_lu": 32.0,
- "sfx_lufs": -23.5,
+ "sfx_lufs": -23.6,
  "stimme_spitzen_dbfs_50ms": -17.2,
  "sfx_haupt_median_unter_stimme_db": 8.0,
  "sfx_haupt_lautestes_unter_stimme_db": 7.4,
@@ -18,10 +18,10 @@
  },
  "musik_unter_stimme_lu_soll": 32.0,
  "sprache_abstand_db": {
-  "median": 30.2,
+  "median": 30.1,
   "p5": 5.1,
-  "anteil_unter_6db": 0.059,
-  "band_1_4khz_median": 30.6,
-  "band_1_4khz_p5": 0.9
+  "anteil_unter_6db": 0.06,
+  "band_1_4khz_median": 30.5,
+  "band_1_4khz_p5": 0.8
  }
 }

@@ -16,10 +16,12 @@ function credits(c, ks) {
   var rc = l.sourceRectAtTime(0, false);
   l.anchorPoint.setValue([rc.left + rc.width, rc.top + rc.height]);
   l.position.setValue([1872, 1062]); l.opacity.setValue(85);
-  var hl = addFx(l, "ADBE Drop Shadow", "Lesehof");   // heller (bzw. dunkler) Hof: lesbar auch ueber Purpur-Flaechen und Fotos
-  if (hl) { setP(hl, ["Shadow Color"], dunkel ? [0.08, 0.07, 0.06] : [0.97, 0.95, 0.91]); setP(hl, ["Opacity"], 220); setP(hl, ["Distance"], 0); setP(hl, ["Softness"], 10); }
-  if (rc.width > 960) l.scale.setValue([96000 / rc.width, 96000 / rc.width]);
-  l.moveToBeginning();
+  var sk = rc.width > 960 ? 960 / rc.width : 1;
+  if (sk < 1) l.scale.setValue([sk * 100, sk * 100]);
+  var pw = Math.round(rc.width * sk + 26), ph = Math.round(rc.height * sk + 12);
+  var pl = solid(c, "FIX Bildquelle Hof", dunkel ? "#1E1B17" : "#F4F0E6", pw, ph);   // RC 30.11.: auf Karten/Purpur unlesbar -> Plaettchen
+  pl.position.setValue([1872 - rc.width * sk / 2, 1062 - rc.height * sk / 2]); pl.opacity.setValue(72);
+  pl.moveToBeginning(); l.moveToBeginning();
 }
 
 // Papiergrund statt Collage: vorgerendertes Vox-Papier (tex/papier-hell.jpg bzw. papier-dunkel.jpg, 110 %: Faser, Halftone, Raster, Vignette),
