@@ -1,4 +1,4 @@
-// ===================== Szenen: Short 29.11.2026 "Das kurzsichtige Teleskop" (hubble) =====================
+// ===================== Szenen: Short 29.11.2026 "Das kurzsichtige Fernrohr im All" (hubble) =====================
 // Stil wie penicillin 28.11. (enno): Tint-Collage-Hintergrund Schwarz/Weiss im Wechsel (schichten), Vordergrund MITTIG (Szenen-x 470 + ABZ_DX 70 = 540),
 // Bildquelle senkrecht links (credits), Untertitel von uns im Master (main_hubble.jsx).
 // Neu 29.11. (Auftrag nach dem Pruefer 28.11.): Vordergrund fast ueberall AUSGESCHNITTENE Objekte (o-*.png, NASA, rembg) bzw. eigene Grafiken (f-*.png);
@@ -37,7 +37,7 @@ function aWind(c, A, t0, haupt) {   // Luft: drei Bleistift-Wellen ueber das Obj
 B.hook = function (c, k) {
   schichten(c, "hook");
   var A = objekt(c, "o-hubble.png", 470, 680, 500, -6, 0.0, "drop", { dy: 130, dur: 0.28 });
-  ende(aKreis(c, A, "Teleskop", A.P("koerper"), 260, 380, bis(c, k.teleskop - 0.04, f2s(9)), YEL, 9), k.kurz - 0.12);
+  ende(aKreis(c, A, "Teleskop", A.P("koerper"), 260, 380, bis(c, k.fernrohr - 0.04, f2s(9)), YEL, 9), k.kurz - 0.12);
   var T = kindObjekt(c, A, "f-sehtafel.png", [740, 560], 210, 6, bis(c, k.kurz - 0.06, f2s(9)), true); if (T) T.l.name = "Grafik Sehtafel";
   focusHunt(c, Math.min(k.kurz + 0.10, c.duration - 0.72), true);
   credits(c, ["o-hubble.png", "f-sehtafel.png"]);
@@ -48,20 +48,20 @@ B.hook = function (c, k) {
 B.start = function (c, k) {
   schichten(c, "start");
   var A = objekt(c, "o-shuttle.png", 470, 660, 430, 3, 0.0, "slide", { von: "unten" });
-  vTipp(c, A, "24.04.1990", px(A, 0.50, 1.01), bis(c, k.jahr + 0.06, 10 / 12), { cps: 12, size: 48, rot: -2 });
   var H = kindObjekt(c, A, "o-hubble.png", [190, 470], 150, -14, bis(c, k.hubble - 0.06, f2s(9)));
   if (H) aPfeil(c, A, "in den Orbiter", S(A, [270, 560]), [A.P("orbiter")[0] - 40, A.P("orbiter")[1] - 60], -0.35, bis(c, k.hubble + 0.30, f2s(12)), f2s(12), YEL, 10, true);
+  vTipp(c, A, "24.04.1990", px(A, 0.50, 1.01), bis(c, k.schaerf - 0.10, 10 / 12), { cps: 12, size: 48, rot: -2 });   // neue Info: Starttag (gesprochen wird kein Datum mehr)
   credits(c, ["o-shuttle.png"]);
-  var cam = kamera(c, 103); punchAt(cam, k.shuttle - 0.02, 1.04);
+  var cam = kamera(c, 103); punchAt(cam, k.weltall - 0.02, 1.04);
   voxSauce(c, "archiv");
 };
 // ---------- 3 Ohne die stoerende Luft der Erde: Erde ploppt, Luft-Wellen ueber der Atmosphaere, Hubble schwebt darueber, Ringe = scharf ----------
 B.luft = function (c, k) {
   schichten(c, "luft", { ut: 52 });
   var A = objekt(c, "o-erde.png", 470, 800, 580, 0, 0.0, "pop", { prot: -8 });
+  var H = kindObjekt(c, A, "o-hubble.png", [760, 470], 170, 12, bis(c, k.oben - 0.06, f2s(9)));
+  if (H) for (var i = 0; i < 2; i++) { var r = aRing(c, H, H.P("ende"), bis(c, k.oben + 0.30, 0.6) + i * 0.18, MARK, 170, 0.55); if (i === 0) voxTag(r, "ringe"); }
   aWind(c, A, bis(c, k.luft - 0.04, 0.6), true);
-  var H = kindObjekt(c, A, "o-hubble.png", [760, 470], 170, 12, bis(c, k.soll - 0.06, f2s(9)));
-  if (H) for (var i = 0; i < 2; i++) { var r = aRing(c, H, H.P("ende"), bis(c, k.schaerf - 0.04, 0.6) + i * 0.18, MARK, 170, 0.55); if (i === 0) voxTag(r, "ringe"); }
   credits(c, ["o-erde.png", "o-hubble.png"]);
   kamera(c, 103);
   voxSauce(c, "archiv");
@@ -70,7 +70,7 @@ B.luft = function (c, k) {
 B.unscharf = function (c, k) {
   schichten(c, "unscharf", { ut: 52 });
   var A = abz(c, "p-m100-alt.jpg", 470, 690, 560, -2, 0.0, "pop", { prot: 4 });
-  aStapel(c, A, 2, [bis(c, k.ersten - 0.10, f2s(9)), bis(c, k.bilder - 0.06, f2s(9))], 26, -22, true);
+  aStapel(c, A, 2, [bis(c, k.ersten - 0.10, f2s(9)), bis(c, k.fotos - 0.06, f2s(9))], 26, -22, true);
   aKreis(c, A, "Kern", A.P("kern"), 150, 140, bis(c, k.verschw - 0.06, f2s(9)), LRED, 10);
   credits(c, ["p-m100-alt.jpg"]);
   kamera(c, 102);
@@ -80,8 +80,8 @@ B.unscharf = function (c, k) {
 B.spiegel = function (c, k) {
   schichten(c, "spiegel");
   var A = objekt(c, "o-spiegel.png", 470, 660, 700, -2, 0.0, "slam"); voxTag(A.l, "slam");   // dumpfer Schlag beim Aufknallen
-  glanz(A.l, Math.min(k.haupt - 0.10, c.duration - 1.2), 0.7, A.iw, A.ih);
-  vZahl(c, A, "2,4 m", S(A, [300, 1060]), 110, bis(c, k.haupt - 0.04, 0.5), { cps: 10, rot: -3 });
+  glanz(A.l, Math.min(k.licht - 0.10, c.duration - 1.2), 0.7, A.iw, A.ih);   // Glanz auf Licht
+  vZahl(c, A, "2,4 m", S(A, [300, 1060]), 110, bis(c, k.spiegel - 0.04, 0.5), { cps: 10, rot: -3 });
   aKreis(c, A, "Rand", A.P("rand_ell"), 510, 118, bis(c, k.rand - 0.04, f2s(9)), LRED, 10, true);
   credits(c, ["o-spiegel.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.falsch - 0.02, 1.04);
@@ -92,10 +92,9 @@ B.haar = function (c, k) {
   schichten(c, "haar");
   var A = objekt(c, "f-haar.png", 470, 640, 820, -3, 0.0, "slide", { von: "rechts", schweben: 0.6 }); A.l.name = "Grafik Haar";
   var o = A.P("oben"), u = A.P("unten");
-  aMass(c, A, "Haar", [o[0] + 150, o[1] - 4], [u[0] + 150, u[1] + 4], bis(c, k.winzig - 0.06, f2s(9)), CREAM, true);
+  aMass(c, A, "Haar", [o[0] + 150, o[1] - 4], [u[0] + 150, u[1] + 4], 0.10, CREAM, true);   // 30.11.: Szene nur noch ein kurzer Satz
   aStrich(c, A, "Fuenfzigstel", [[o[0] - 300, o[1] + 6], [o[0] + 60, o[1] + 4]], bis(c, k.fuenfzig - 0.04, f2s(9)), LRED, 6, f2s(7));
-  vTipp(c, A, "2,2 µm", px(A, 0.30, 1.05), bis(c, k.haares - 0.02, 6 / 12), { cps: 12, size: 52, rot: 2 });
-  focusHunt(c, bis(c, k.unscharf, 0.4), true);
+  vTipp(c, A, "2,2 µm", px(A, 0.30, 1.05), bis(c, k.fuenfzig + 0.30, 6 / 12), { cps: 12, size: 52, rot: 2 });
   credits(c, ["f-haar.png"]);
   var cam = kamera(c, 104); punchAt(cam, k.fuenfzig - 0.02, 1.04); voxTag(cam, "punch");
   voxSauce(c, "grafik");
@@ -114,8 +113,8 @@ B.brille = function (c, k) {
   schichten(c, "brille", { ut: 52 });
   var A = objekt(c, "o-hubble.png", 470, 720, 470, 10, 0.0, "pop", { prot: -6 });
   var Sp = kindObjekt(c, A, "o-spiegel.png", [800, 480], 250, -6, bis(c, k.spiegel - 0.04, f2s(9))); if (Sp) Sp.l.name = "Freisteller o-spiegel.png klein";
-  if (Sp) ende(aKreuz(c, Sp, "Tausch", [Sp.iw * 0.08, Sp.ih * 0.10, Sp.iw * 0.92, Sp.ih * 0.90], bis(c, k.nicht - 0.02, f2s(9)), LRED), k.brille - 0.30);
-  vTipp(c, A, "COSTAR", px(A, 0.50, 1.00), bis(c, k.ingenieure + 0.10, 6 / 12), { cps: 12, size: 50, rot: 3 });
+  if (Sp) ende(aKreuz(c, Sp, "Tausch", [Sp.iw * 0.08, Sp.ih * 0.10, Sp.iw * 0.92, Sp.ih * 0.90], bis(c, k.unmoeglich - 0.02, f2s(9)), LRED), k.brille - 0.30);
+  vTipp(c, A, "COSTAR", px(A, 0.50, 1.00), bis(c, k.nasa + 0.10, 6 / 12), { cps: 12, size: 50, rot: 3 });
   aBrille(c, A, A.P("ende"), 120, bis(c, k.brille - 0.04, f2s(12)), YEL, true);
   credits(c, ["o-hubble.png", "o-spiegel.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.brille - 0.02, 1.05);
@@ -124,47 +123,46 @@ B.brille = function (c, k) {
 // ---------- 9 Dezember 1993, sieben Astronauten: Crew faellt ins Bild, Missionsname getippt, ueber jedem Kopf ploppt ein Punkt ----------
 B.mission = function (c, k) {
   schichten(c, "mission");
-  var A = objekt(c, "o-crew.png", 470, 680, 700, 2, 0.0, "drop", { dy: 120, dur: 0.28, schweben: 0.7 });
-  vTipp(c, A, "STS-61", px(A, 0.50, -0.06), bis(c, k.jahr + 0.04, 6 / 12), { cps: 12, size: 54, rot: -2 });
+  var A = objekt(c, "o-crew.png", 470, 700, 640, 2, 0.0, "drop", { dy: 120, dur: 0.28, schweben: 0.7 });
+  vTipp(c, A, "STS-61", px(A, 0.50, -0.06), bis(c, k.spaeter - 0.20, 6 / 12), { cps: 12, size: 54, rot: -2 });   // neue Info: Missionsname
   var Z = [], T = [], t0 = bis(c, k.sieben - 0.04, 6 * 0.07 + f2s(9));
   for (var i = 1; i <= 7; i++) { var p = A.P("p" + i); Z.push([p[0], p[1] - 105]); T.push(t0 + (i - 1) * 0.07); }
   aPunkte(c, A, "Astronaut", null, Z, T, 14, null, null, true);
-  credits(c, ["o-crew.png"]);
-  var cam = kamera(c, 103); punchAt(cam, k.hubble - 0.02, 1.04);
-  voxSauce(c, "archiv");
-};
-// ---------- 10 Fuenf Weltraumspaziergaenge: Astronaut (COSTAR-Einbau) treibt von links herein, Strichliste mit 5 Strichen, Kreis um die Hand bei "Korrektur" ----------
-B.eva = function (c, k) {
-  schichten(c, "eva");
-  var A = objekt(c, "o-astronaut.png", 400, 700, 420, -4, 0.0, "slide", { von: "links" });
-  var T = [], t0 = bis(c, k.fuenf - 0.04, 4 * 0.09 + f2s(5));
-  for (var i = 0; i < 5; i++) T.push(t0 + i * 0.09);
-  aStriche(c, A, S(A, [700, 470]), 5, T, CREAM, true);
-  aKreis(c, A, "Hand", A.P("hand"), 110, 110, bis(c, k.korrektur - 0.04, f2s(9)), YEL, 9);
-  credits(c, ["o-astronaut.png"]);
-  kamera(c, 103);
+  var As = kindObjekt(c, A, "o-astronaut.png", [800, 520], 160, 10, bis(c, k.setzen - 0.06, f2s(9)));   // 30.11.: Einbau (frueher Szene eva) als Kind-Sticker
+  credits(c, ["o-crew.png", "o-astronaut.png"]);
+  var cam = kamera(c, 103); punchAt(cam, k.astro - 0.02, 1.04);
   voxSauce(c, "archiv");
 };
 // ---------- 11 Danach gestochen scharf: M100 vorher liegt da, ein Wisch deckt M100 nachher (WFPC2) auf, gruener Haken ----------
 B.scharf = function (c, k) {
   schichten(c, "scharf", { ut: 52 });
   var A = abz(c, "p-m100-alt.jpg", 470, 700, 600, 2, 0.0, null);
-  var Wn = aWisch(c, A, "p-m100-neu.jpg", bis(c, k.bilder - 0.10, 0.45), 0.45, true);
+  var Wn = aWisch(c, A, "p-m100-neu.jpg", bis(c, k.ploetzlich - 0.06, 0.45), 0.45, true);
   var hk = aHaken(c, A, "Scharf", A.P("kern"), 1.6, bis(c, k.scharf - 0.04, f2s(6) + 0.1), GRUEN); if (Wn && hk) hk.moveBefore(Wn.l);   // Haken ueber dem neuen Bild
   credits(c, ["p-m100-alt.jpg"]);
-  var cam = kamera(c, 103); punchAt(cam, k.gestochen - 0.02, 1.04);
+  kamera(c, 103);   // 30.11.: Szene nur 1,7 s, Punch biss sich mit dem Kamera-Ausklang
   voxSauce(c, "archiv");
 };
 // ---------- 12 Bis heute beruehmte Fotos: Saeulen der Schoepfung ploppen mit Kamera-Blitz, Deep Field und Carina ploppen als Abzuege dazu (leuchten) ----------
 B.heute = function (c, k) {
   schichten(c, "heute", { ut: 52 });
   var A = abz(c, "p-saeulen.jpg", 470, 690, 430, -3, 0.0, "pop", { prot: 5 });
-  aBlitz(c, A, bis(c, k.hubble - 0.04, f2s(9)), true);
+  aBlitz(c, A, bis(c, k.dort - 0.04, f2s(9)), true);
   var D1 = kindBild(c, A, "p-deepfield.jpg", [250, 980], 300, -8), D2 = kindBild(c, A, "p-carina.jpg", [700, 420], 300, 7);
   if (D1) { popIn(D1.l, bis(c, k.beruehmt - 0.06, f2s(9)), -10); voxTag(D1.l, "sticker"); leuchten(D1.l, CREAM, 18); }
   if (D2) { popIn(D2.l, bis(c, k.fotos - 0.06, f2s(9)), 8); voxTag(D2.l, "sticker"); }
   credits(c, ["p-saeulen.jpg", "p-deepfield.jpg", "p-carina.jpg"]);
   kamera(c, 103);
+  voxSauce(c, "archiv");
+};
+// ---------- 12b Loop (30.11.): "Nicht schlecht fuer ein kurzsichtiges Fernrohr": Hubble rutscht von rechts rein, Sehtafel vom Anfang ploppt (Rueckbezug zum Hook), gelbe Brille, Punch ----------
+B.loop = function (c, k) {
+  schichten(c, "loop", { ut: 52 });
+  var A = objekt(c, "o-hubble.png", 470, 700, 470, -8, 0.0, "slide", { von: "rechts" });
+  var T = kindObjekt(c, A, "f-sehtafel.png", [760, 560], 200, 7, bis(c, k.schlecht - 0.06, f2s(9))); if (T) T.l.name = "Grafik Sehtafel Loop";
+  aBrille(c, A, A.P("ende"), 120, bis(c, k.kurz - 0.04, f2s(12)), YEL, true);
+  credits(c, ["o-hubble.png", "f-sehtafel.png"]);
+  var cam = kamera(c, 103); punchAt(cam, k.fernrohr - 0.02, 1.05); voxTag(cam, "punch");
   voxSauce(c, "archiv");
 };
 // ---------- 13 Schluss: Logo gross im Bleistiftkreis, Folgen-Knopf mittig, "In der Bio" getippt mit Schatten ----------

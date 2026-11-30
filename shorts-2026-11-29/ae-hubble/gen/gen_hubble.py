@@ -30,21 +30,21 @@ S = []
 def sc(id, start, **k): S.append((id, start, k))
 f = find
 C = findC
-J1990 = ['neunzehnhundertneunzig', '1990', '1990.', '1990:']; J1993 = ['neunzehnhundertdreiundneunzig', '1993']
-i_april = C('April'); i_ohne = C('Ohne'); i_doch = C(['Doch', 'doch']); i_grund = C('Der', i_doch); i_fehler = f('Fehler') - 1
-i_folge = C('Folge'); i_den = C('Den', i_folge); i_dez = C('Dezember'); i_in = C('In', i_dez); i_danach = C('Danach'); i_bis = C('Bis'); i_du = C('Du')
-sc('hook', 0, teleskop=f('Teleskop'), all=f('All'), kurz=f('kurzsichtig'))
-sc('start', i_april, jahr=f(J1990), hubble=f('Hubble', i_april), shuttle=f('Shuttle'))
-sc('luft', i_ohne, luft=f('Luft'), erde=f('Erde', i_ohne), soll=f('soll'), schaerf=f('schärfsten'), weltall=f('Weltall'))
-sc('unscharf', i_doch, ersten=f('ersten'), bilder=f('Bilder', i_doch), verschw=f('verschwommen'))
-sc('spiegel', i_grund, grund=f('Grund'), haupt=f('Hauptspiegel'), rand=f('Rand'), falsch=f('falsch'), geschl=f('geschliffen'))
-sc('haar', i_fehler, winzig=f('winzig'), fuenfzig=f('Fünfzigstel'), haares=f('Haares'), aber=f('Aber'), alles=f('alles', i_fehler), unscharf=f('unscharf', i_fehler))
+# 30.11.: neuer Block nach den neuen Skript-Regeln (14-skripte-neu-2026-11-30.md): kurzer Hook, keine Jahreszahlen gesprochen, Loop-Satz am Ende
+i_es = C('Es'); i_denn = C('Denn'); i_dann = C('Dann'); i_schuld = C('Schuld'); i_um = C('Um')
+i_folge = C('Folge'); i_einen = C('Einen', i_folge); i_drei = C('Drei'); i_und2 = C('Und', i_drei); i_seit = C('Seitdem'); i_nicht = C('Nicht', i_seit); i_du = C('Du')
+sc('hook', 0, fernrohr=f('Fernrohr'), all=f('All'), kurz=f('kurzsichtig'))
+sc('start', i_es, hubble=f('Hubble', i_es), schaerf=f('schärfsten', i_es), weltall=f('Weltall', i_es))
+sc('luft', i_denn, oben=f('oben', i_denn), luft=f('Luft', i_denn), bild=f('Bild', i_denn), verwackelt=f('verwackelt'))
+sc('unscharf', i_dann, ersten=f('ersten', i_dann), fotos=f('Fotos', i_dann), verschw=f('verschwommen'))
+sc('spiegel', i_schuld, spiegel=f('Spiegel', i_schuld), licht=f('Licht', i_schuld), rand=f('Rand', i_schuld), falsch=f('falsch', i_schuld), geschl=f('geschliffen', i_schuld))
+sc('haar', i_um, fuenfzig=f('Fünfzigstel', i_um), haares=f('Haaresbreite', i_um))
 sc('folge', i_folge, schlauer=f('schlauer'))
-sc('brille', i_den, spiegel=f('Spiegel', i_den), all=f('All', i_den), nicht=f('nicht', i_den), ingenieure=f('Ingenieure'), teleskop=f('Teleskop', i_den), brille=f('Brille'))
-sc('mission', i_dez, jahr=f(J1993), sieben=f(['sieben', '7']), astro=f('Astronauten'), hubble=f('Hubble', i_dez))
-sc('eva', i_in, fuenf=f(['fünf', '5'], i_in), spazier=f('Weltraumspaziergängen'), korrektur=f('Korrektur'))
-sc('scharf', i_danach, bilder=f('Bilder', i_danach), gestochen=f('gestochen'), scharf=f('scharf', i_danach))
-sc('heute', i_bis, hubble=f('Hubble', i_bis), beruehmt=f('berühmtesten'), fotos=f('Fotos'), weltall=f('Weltalls'))
+sc('brille', i_einen, spiegel=f('Spiegel', i_einen), unmoeglich=f('unmöglich', i_einen), nasa=f('NASA', i_einen), fernrohr=f('Fernrohr', i_einen), brille=f('Brille', i_einen))
+sc('mission', i_drei, spaeter=f('später', i_drei), sieben=f(['sieben', '7'], i_drei), astro=f('Astronauten', i_drei), setzen=f('setzen', i_drei), ein=f('ein.', i_drei))
+sc('scharf', i_und2, ploetzlich=f('plötzlich', i_und2), gestochen=f('gestochen', i_und2), scharf=f('scharf', i_und2))
+sc('heute', i_seit, dort=f('dort', i_seit), beruehmt=f('berühmtesten', i_seit), fotos=f('Fotos', i_seit), weltall=f('Weltall', i_seit))
+sc('loop', i_nicht, schlecht=f('schlecht', i_nicht), kurz=f('kurzsichtiges', i_nicht), fernrohr=f('Fernrohr', i_nicht))
 sc('outro', i_du, allgemein=f('Allgemeinwissen'), bio=f('Bio'), folgen=f('Folgen', f('Bio')))
 SIDS = [x[0] for x in S]
 
@@ -74,8 +74,8 @@ for n, sid in enumerate(SIDS):
 MODE['outro'] = 'schwarz'   # Schluss wie bei Apollo dunkel (Logo-Kreis + "In der Bio" hell, Lehre Runde 2)
 THEMEN = {'hook': ['solar', 'roboter', 'deep'], 'start': ['start', 'shuttle', 'roboter'], 'luft': ['erde', 'arme', 'solar'],
           'unscharf': ['m100', 'deep', 'hubble'], 'spiegel': ['schleifen', 'polieren', 'spiegel'], 'haar': ['polieren', 'm100', 'schleifen'],
-          'folge': ['bucht', 'arme', 'solar'], 'brille': ['hubble', 'costar', 'spiegel'], 'mission': ['crew', 'start', 'bucht'],
-          'eva': ['eva', 'costar', 'arme'], 'scharf': ['m100', 'solar', 'eva'], 'heute': ['saeulen', 'carina', 'deep'], 'outro': ['deep', 'hubble', 'saeulen']}
+          'folge': ['bucht', 'arme', 'solar'], 'brille': ['hubble', 'costar', 'spiegel'], 'mission': ['crew', 'eva', 'costar'],
+          'scharf': ['m100', 'solar', 'eva'], 'heute': ['saeulen', 'carina', 'deep'], 'loop': ['hubble', 'solar', 'deep'], 'outro': ['deep', 'hubble', 'saeulen']}
 TINT = {'schwarz': ('#111111', '#615E59'), 'weiss': ('#A9A6A0', '#F4F1EA')}
 LAGEN = [   # (x, y, Breite, Drehung) in Bildschirm-Koordinaten; bewusst ueber den Rand angeschnitten
     [(250, 330, 1050, -14), (840, 1080, 1000, 11), (330, 1700, 1100, -5)],
@@ -110,7 +110,7 @@ D = {'title': TITLE, 'key': KEY, 'end': END, 'scenes': scenes, 'words': UTW,
      'schicht': SCHICHT, 'bilder': BILDER, 'alpha': {k: v['alpha'] for k, v in BILDER.items() if 'alpha' in v}, 'ki': KI,
      'credits': {k: v['kurz'] for k, v in cred.items()}, 'audio': ['audio/hubble_mix.wav']}
 base = PC_BASE if '--cloud' not in sys.argv else os.path.abspath(ROOT).replace('\\', '/') + '/'
-head = ('// Short 29.11.2026 "Das kurzsichtige Teleskop" (key hubble), lebendiger Vox (Sticker schweben), Tint-Collage-Hintergruende Schwarz/Weiss, Untertitel von uns (After Effects 2023, 25 fps)\n'
+head = ('// Short 29.11.2026 "Das kurzsichtige Fernrohr im All" (key hubble), lebendiger Vox (Sticker schweben), Tint-Collage-Hintergruende Schwarz/Weiss, Untertitel von uns (After Effects 2023, 25 fps)\n'
         '// erzeugt von gen/gen_hubble.py, nicht von Hand aendern. Lauf ueber die Bridge: node edit-tools\\ae.mjs <diese Datei> 900000\n'
         'var BASE = %s;\nvar FPS = %d, W = 1080, H = 1920;\nvar D = %s;\n') % (json.dumps(base), FPS, json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 libs = ''.join(open(os.path.join(ROOT, 'jsx', f), encoding='utf-8').read() + '\n' for f in ('vox_lib.jsx', 'vox_plus.jsx', 'grund_lib.jsx', 'bitcoin_lib.jsx', 'hubble_lib.jsx', 'scenes_hubble.jsx', 'main_hubble.jsx'))

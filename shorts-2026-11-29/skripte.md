@@ -10,7 +10,31 @@ Routine (ein Short pro Tag). Stil ab 28.11.: Vox-Texte (Schreibmaschine auf Papi
 
 **Spannung:** Ein Teleskop im All sieht verschwommen. Twist: Der Fehler ist nur ein Fünfzigstel eines Haares dick. Payoff: Astronauten setzen ihm im All eine Brille auf, seitdem macht es die berühmtesten Weltraumfotos.
 
-### ElevenLabs-Block (Eleven v4, Remix-Stimme, ganzen Block einfügen)
+### ElevenLabs-Block NEU 30.11. (nach den neuen Skript-Regeln `14-skripte-neu-2026-11-30.md`, Eleven v4, Remix-Stimme, ganzen Block einfügen)
+
+```
+[calm, relaxed, very fast pace] Die NASA schießt ein riesiges Fernrohr ins All.
+Und es ist kurzsichtig.
+Es heißt Hubble und soll die schärfsten Bilder vom Weltall machen.
+Denn da oben gibt es keine Luft, die das Bild verwackelt.
+[relaxed, very fast pace] Dann kommen die ersten Fotos.
+Alles verschwommen.
+Schuld ist sein großer Spiegel, der das Licht der Sterne einfängt.
+Er ist am Rand falsch geschliffen.
+Um ein Fünfzigstel einer Haaresbreite.
+[calm, very fast pace] Folge, um schlauer zu werden.
+Einen neuen Spiegel einbauen? Im All unmöglich.
+Also baut die NASA dem Fernrohr eine Brille.
+Drei Jahre später fliegen sieben Astronauten hoch und setzen sie ein.
+[relaxed, very fast pace] Und plötzlich sieht Hubble gestochen scharf.
+Seitdem kommen von dort einige der berühmtesten Fotos vom Weltall.
+Nicht schlecht für ein kurzsichtiges Fernrohr.
+[calm, very fast pace] Du willst dein Allgemeinwissen verbessern? In der Bio findest du ganze Folgen von uns.
+```
+
+Rund 130 Wörter (111 Inhalt), ultra schnell etwa 35 Sekunden. Was neu ist: kurzer Hook mit Bruch, „Fernrohr“ statt „Teleskop“, keine Jahreszahlen mehr im Gesprochenen, kurze Sätze dazwischen, der letzte Satz zeigt zurück auf den Hook. Bitte die bessere von 2 Versionen nehmen, hier hochladen und „Audio da“ schreiben.
+
+<details><summary>Alte Fassung 28.11. (ersetzt)</summary>
 
 ```
 [calm, relaxed, very fast pace] Dieses Teleskop flog ins All und war kurzsichtig.
@@ -30,9 +54,10 @@ Bis heute macht Hubble einige der berühmtesten Fotos des Weltalls.
 [calm, very fast pace] Du willst dein Allgemeinwissen verbessern? In der Bio findest du ganze Folgen von uns.
 ```
 
-Rund 128 Wörter, ultra schnell gesprochen etwa 35–40 Sekunden. Bitte die bessere von 2 Versionen nehmen, hier hochladen und „Audio da“ schreiben.
+</details>
 
-**Titel:** Das kurzsichtige Teleskop · **Beschreibung:** 1990 startet Hubble ins All, doch die Bilder sind unscharf. Der Spiegel ist um ein Fünfzigstel eines Haares falsch geschliffen. 1993 bauen Astronauten ihm im All eine Brille ein. #weltall #hubble #nasa #allgemeinwissen #wissen
+
+**Titel:** Das kurzsichtige Fernrohr im All · **Beschreibung:** 1990 startet Hubble ins All, doch die Bilder sind unscharf. Der Spiegel ist um ein Fünfzigstel eines Haares falsch geschliffen. 1993 bauen Astronauten ihm im All eine Brille ein. #weltall #hubble #nasa #allgemeinwissen #wissen
 
 **Quellen (jeder Fakt mindestens zweimal):**
 - Start 24.04.1990 mit dem Space Shuttle Discovery (STS-31): [Wikipedia en: Hubble Space Telescope](https://en.wikipedia.org/wiki/Hubble_Space_Telescope), [Wikipedia de: Hubble-Weltraumteleskop](https://de.wikipedia.org/wiki/Hubble-Weltraumteleskop), NASA STS-31.

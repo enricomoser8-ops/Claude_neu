@@ -1,6 +1,6 @@
 # Vox-Plan Hubble (Short 29.11.2026, Schluessel `hubble`)
 
-**Zeiten = PLATZHALTER** (3,6 Woerter/s, 128 Woerter, Master 36,76 s). Nach der Stimme kommen sie aus der ASR.
+**30.11.: auf den neuen Skript-Block umgestellt** (Regeln `../../../14-skripte-neu-2026-11-30.md`): Szene eva entfaellt (Astronaut jetzt Kind-Sticker in mission), neue Szene loop vor dem Outro. **Zeiten = PLATZHALTER** (3,6 Woerter/s, 130 Woerter, Master 37,32 s). Nach der Stimme kommen sie aus der ASR.
 
 **Regeln:** Geraete an echten Bildpunkten (`data/bilder.json`), >= 2 Geraetearten je Szene, genau 1 Hauptgeraet (nie zweimal hintereinander gleich), ein Fokus zur Zeit, alles >= 8 Frames vor dem Schnitt fertig, Text nur neue Info im Vox-Stil mit Tastenanschlag, Sticker schweben weiter, kein Aufbau doppelt.
 
@@ -15,7 +15,7 @@
 | 7 | folge | 17,08-18,28 | weiss | p-bucht | Parallaxe | Parallaxe | Folgen-Knopf -> Gefolgt |
 | 8 | brille | 18,28-22,40 | weiss | o-hubble + o-spiegel klein | pop + Kind-Sticker | gelbe Bleistift-Brille aufs Teleskop | rotes Kreuz ueber den Spiegel („geht nicht“), getippt COSTAR, Punch |
 | 9 | mission | 22,40-25,12 | schwarz | o-crew | drop | 7 Punkte ueber den Koepfen | getippt STS-61, Punch |
-| 10 | eva | 25,12-27,40 | schwarz | o-astronaut | Stop-Motion von links | Strichliste mit 5 Strichen | gelber Kreis um die Hand („Korrektur“) |
 | 11 | scharf | 27,40-29,00 | weiss | p-m100-alt -> p-m100-neu | liegt schon da | Wisch-Reveal (Linear Wipe + Bleistiftkante) | gruener Haken, Punch |
 | 12 | heute | 29,00-31,88 | weiss | p-saeulen + p-deepfield + p-carina | pop, 2 Kinder ploppen | Kamera-Blitz | 2 Sticker-Abzuege, Glow aufs Deep Field |
+| 12b | loop | 30,52-32,24 | weiss | o-hubble + f-sehtafel | Stop-Motion von rechts | gelbe Bleistift-Brille | Sehtafel-Sticker (Rueckbezug zum Hook), Punch |
 | 13 | outro | 31,88-36,76 | schwarz | logo | pop | Logo | Bleistiftkreis, Folgen-Knopf, „In der Bio“ getippt |

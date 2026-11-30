@@ -1,4 +1,4 @@
-# Short 29.11.2026: "Das kurzsichtige Teleskop" (Schluessel `hubble`)
+# Short 29.11.2026: "Das kurzsichtige Fernrohr im All" (Schluessel `hubble`)
 
 **Podcast:** „Allgemeinwissen klar und deutlich“ · **Format:** 9:16 · 1080x1920 · 25 fps · **Skript:** `../skripte.md` (ElevenLabs-Block, schneller Block ohne Pausen)
 
@@ -15,7 +15,9 @@ Kopie von `../../2026-11-27/ae-penicillin` (Stand 28.11. mit allen PC-Fixes vom 
 
 **PC-Fixes 28.11. (Render frei penicillin), hier und in ae-penicillin eingearbeitet:** aCalloutF-Feder <= 0,35 x Radius, vTipp-Streifen rc.width + 2 x size, Kreise erst nach dem Tippen, Pfeilziele aufs Objekt, Callout 70 %, Outro-Knopf y 1050 / „In der Bio“ y 1235, Mausklick -8 dB, Medaille/Metall-Pop -> Muenze, direkt nachfolgende Pop-Hits -> leises Papier (neu: nur bei <= 6 Frames Abstand), einzelnes „?“ ohne Anschlag (TIPPSTUMM).
 
-**Stand 28.11.:** Stimme fehlt. Zeiten sind PLATZHALTER (3,6 Woerter/s, 128 Woerter, Master 36,76 s). Mock: 0 Fehler / 0 ABGESCHNITTEN / 0 KNAPP, alle Geometrie-Pruefungen 0, VIELFALT ok (23 Geraetearten), TIPPTON 39 Anschlaege geprueft. Musik und SFX sind auf die Platzhalter gerechnet, die Mischung wartet auf die Stimme.
+**Stand 30.11.:** Paket auf den NEUEN Skript-Block (enno 30.11., Regeln `../../14-skripte-neu-2026-11-30.md`) umgestellt: 13 Szenen hook, start, luft, unscharf, spiegel, haar, folge, brille, mission (mit Astronaut-Sticker), scharf, heute, loop, outro; Platzhalter 130 Woerter, Master 37,32 s; Mock 0/0/0, alle Pruefungen 0, TIPPTON 39 Anschlaege; Vorschau out/vorschau_v2.jpg.
+
+**Stand 28.11. (alt):** Stimme fehlt. Zeiten sind PLATZHALTER (3,6 Woerter/s, 128 Woerter, Master 36,76 s). Mock: 0 Fehler / 0 ABGESCHNITTEN / 0 KNAPP, alle Geometrie-Pruefungen 0, VIELFALT ok (23 Geraetearten), TIPPTON 39 Anschlaege geprueft. Musik und SFX sind auf die Platzhalter gerechnet, die Mischung wartet auf die Stimme.
 
 ## Wenn das Audio da ist
 
@@ -40,7 +42,7 @@ Ziel ist das offene **`C:\Users\Enrico\Videos\Kurzvideos.aep`**. Der Build erset
 
 ## Szenen (13)
 
-hook, start, luft, unscharf, spiegel, haar, folge, brille, mission, eva, scharf, heute, outro. Tabelle: `vox-plan.md`.
+hook, start, luft, unscharf, spiegel, haar, folge, brille, mission, scharf, heute, loop, outro. Tabelle: `vox-plan.md`.
 
 ## Bilder
 
