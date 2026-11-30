@@ -2712,7 +2712,7 @@ B.k7_liste = function (c, k) {
   var z = function (n) { return A.S([620, 160 + (n - 1) * 140]); };
   kWelt(c, [[0, [960, 540], 100],
     [k.teppich - 0.7, z(1), 116], [k.schlange - 0.6, z(2), 116], [k.schoenheit - 0.6, z(3), 116],
-    [k.gebildete - 0.9, z(4), 116], [k.plutarch - 0.6, plus(z(5), 0, -30), 116], [k.jahre - 0.6, plus(z(6), 0, -30), 116],   // etwas hoeher: Zeilen liegen ganz im Bild oder ganz draussen (nicht angeschnitten)
+    [k.gebildete - 0.9, z(4), 116], [k.plutarch - 0.6, plus(z(5), 0, -90), 116], [k.jahre - 0.6, plus(z(6), 0, -125), 116],   // etwas hoeher: Zeilen liegen ganz im Bild oder ganz draussen (nicht angeschnitten)
     [Math.min(k.rom + 1.4, c.duration - 2.2), [1290, 500], 100]], 0.8);
   voxSauce(c, "grafik");
 };
