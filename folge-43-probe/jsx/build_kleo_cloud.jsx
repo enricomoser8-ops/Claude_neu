@@ -1923,6 +1923,7 @@ function vTipp(c, A, s, p, t0, opt) {
   var tinte = addFx(t, "ADBE Turbulent Displace", "Tinte"); if (tinte) { setP(tinte, ["Amount"], 6); setP(tinte, ["Size"], 2); }
   anheften(A, r, p); t.moveBefore(r);
   r.rotation.setValue(-A.rot + rot);
+  if (opt.fertig) { r.inPoint = 0; t.inPoint = 0; t.name = "Fertig " + s; t.comment = "TIPPSTUMM"; return { r: r, t: t, w: w, h: h, size: size }; }   // steht schon (Fortsetzung aus der Szene davor), kein Tippen
   var s0 = 100 / A.s, tk = t0 - f2s(3);
   keys(r.scale, [tk, tk + f2s(2), tk + f2s(3)], [[s0 * 1.2, s0 * 1.2], [s0 * 0.97, s0 * 0.97], [s0, s0]], [[10, 10], [60, 60], [80, 80]]);
   r.inPoint = tk; t.inPoint = tk;
@@ -2413,7 +2414,7 @@ function stapelBilder(c, k, an) {   // gleiche Anordnung in stakkato und wahr (w
     out.push(X);
   }
   // die Schlange als Bleistift-Zeichnung (enno: hoechstens 3 Bilder je Szene)
-  out.push(an ? vTipp(c, A, "Schlange", S(A, [1290, 760]), bis(c, k.schlange - 0.06, 8 / 12), { size: 54, rot: 3 }) : null);   // Pruefer 30.11.: gezeichnete Kobra -> getippter Streifen
+  out.push(vTipp(c, A, "Schlange", S(A, [1290, 760]), an ? bis(c, k.schlange - 0.06, 8 / 12) : 0.0, { size: 54, rot: 3, fertig: !an }));   // wahr: Streifen bleibt stehen (RC: sonst nur 0,3 s sichtbar)   // Pruefer 30.11.: gezeichnete Kobra -> getippter Streifen
   return out;
 }
 B.stakkato = function (c, k) {
@@ -2432,7 +2433,7 @@ B.wahr = function (c, k) {
   if (X[2]) aHaken(c, X[2], "wahr 2", X[2].P("haken"), 1.4, bis(c, k.wahr + 0.22, 0.5), GRUEN);   // Antonius ist genauso echt
   var pr = A.P("paar_r");
   aLupe(c, A, A.P("paar"), A.P("lupe_b"), 150, 1.6, bis(c, k.genau - 0.1, 1.2), bis(c, k.heute - 0.2, 0.6), true);   // zuerst: sonst liegt die Lupe UNTER dem grauen Callout (RC 30.11.: graue leere Scheibe)
-  aCalloutF(c, A, "Legende", A.P("paar"), pr[0], pr[1], bis(c, k.legende - 0.04, 0.6), 62, MYTHOS);
+  aCalloutF(c, A, "Legende", A.P("paar"), pr[0], pr[1], bis(c, k.legende - 0.04, 0.6), 74, MYTHOS);
   credits(c, ["p-waterhouse.jpg", "o-caesar.png", "o-antonius.png"]);
   kamera(c, 102);
   voxSauce(c, "archiv");

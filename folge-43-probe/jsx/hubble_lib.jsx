@@ -323,6 +323,7 @@ function vTipp(c, A, s, p, t0, opt) {
   var tinte = addFx(t, "ADBE Turbulent Displace", "Tinte"); if (tinte) { setP(tinte, ["Amount"], 6); setP(tinte, ["Size"], 2); }
   anheften(A, r, p); t.moveBefore(r);
   r.rotation.setValue(-A.rot + rot);
+  if (opt.fertig) { r.inPoint = 0; t.inPoint = 0; t.name = "Fertig " + s; t.comment = "TIPPSTUMM"; return { r: r, t: t, w: w, h: h, size: size }; }   // steht schon (Fortsetzung aus der Szene davor), kein Tippen
   var s0 = 100 / A.s, tk = t0 - f2s(3);
   keys(r.scale, [tk, tk + f2s(2), tk + f2s(3)], [[s0 * 1.2, s0 * 1.2], [s0 * 0.97, s0 * 0.97], [s0, s0]], [[10, 10], [60, 60], [80, 80]]);
   r.inPoint = tk; t.inPoint = tk;
