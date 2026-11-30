@@ -15,7 +15,7 @@ REL = {
     'o-muenze.png': {'mitte': (0.50, 0.50), 'zahl': (1.02, 0.15), 'frage': (1.25, 0.45)},
     'o-buste.png': {'mitte': (0.50, 0.50), 'kopf': (0.50, 0.35), 'kopf_r': (0.36, 0.30)},
     'p-gerome.jpg': {'teppich': (0.62, 0.807), 'teppich_r': (0.29, 0.13), 'jahr': (0.80, 0.08)},   # Ausschnitt Caesar + Teppich (angesehen 30.11.)
-    'p-waterhouse.jpg': {'jahr': (0.84, 0.95), 'paar': (0.28, 0.22), 'paar_r': (0.17, 0.12), 'lupe_b': (0.45, 0.56)},   # Gesicht / Goldguertel
+    'p-waterhouse.jpg': {'jahr': (0.84, 0.95), 'paar': (0.47, 0.30), 'paar_r': (0.13, 0.09), 'lupe_b': (0.50, 0.645)},   # Gesicht / Goldguertel
     'p-actium.jpg': {'schiff': (0.52, 0.58), 'schiff_r': (0.17, 0.12), 'jahr': (0.90, 0.92)},   # Galeere Mitte (angesehen 30.11.)
     'o-augustus.png': {'mitte': (0.50, 0.50)},
     'o-antonius.png': {'mitte': (0.50, 0.50)},
