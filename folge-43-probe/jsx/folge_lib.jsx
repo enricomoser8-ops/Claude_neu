@@ -3,7 +3,7 @@
 // enno 30.11.: Folgen bekommen den normalen Vox-Papiergrund wie Chris Moran (keine Bild-Collagen), keine Untertitel,
 // Farben nach Bedeutung (nicht alles orange), rundes Logo unten links (88/996, 84 px), Bildquelle klein unten rechts.
 CX = 960; SCY = 540; FCY = 540; ABZ_DX = 0; ABZ_DY = 0;
-var LAPIS = "#1F5FA8", TUERKIS = "#1E9C9C", PURPUR = "#7A2850", GOLD = "#C9A227", MYTHOS = "#8A8273", GRAPHIT = "#2A2826", HELLBLAU = "#8FC3E8";
+var KNOPF_FARBE = null; var LAPIS = "#1F5FA8", TUERKIS = "#1E9C9C", PURPUR = "#7A2850", GOLD = "#C9A227", MYTHOS = "#8A8273", GRAPHIT = "#2A2826", HELLBLAU = "#8FC3E8";
 
 // Bildquelle: eine Zeile unten rechts, rechtsbuendig, klein, lesbar auf hellem und dunklem Papier
 function credits(c, ks) {

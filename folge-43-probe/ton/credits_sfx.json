@@ -11,7 +11,7 @@
   },
   {
    "datei": "ton/sfx_enno/pop_real.wav",
-   "einsaetze": 11,
+   "einsaetze": 10,
    "art": "echte Aufnahme (ennos eigene SFX, shorts-wissen/sfx)",
    "titel": "pop_real.wav",
    "autor": "enno",
@@ -19,7 +19,7 @@
   },
   {
    "datei": "ton/sfx_enno/typing.wav",
-   "einsaetze": 72,
+   "einsaetze": 80,
    "art": "echte Aufnahme (ennos eigene SFX, shorts-wissen/sfx)",
    "titel": "typing.wav",
    "autor": "enno",
@@ -77,7 +77,7 @@
   },
   {
    "datei": "ton/sfx_real/paper_2.mp3",
-   "einsaetze": 2,
+   "einsaetze": 3,
    "art": "echte Aufnahme (Freesound)",
    "titel": "paper slide.wav",
    "autor": "semccab",
@@ -137,7 +137,7 @@
   },
   {
    "datei": "ton/sfx_real/pencil_2.mp3",
-   "einsaetze": 6,
+   "einsaetze": 5,
    "art": "echte Aufnahme (Freesound)",
    "titel": "Pencil Writing on Paper",
    "autor": "elliotlp",
@@ -147,7 +147,7 @@
   },
   {
    "datei": "ton/sfx_real/pencil_3.mp3",
-   "einsaetze": 6,
+   "einsaetze": 5,
    "art": "echte Aufnahme (Freesound)",
    "titel": "pencil scribble",
    "autor": "odilonmarcenaro",

@@ -199,9 +199,9 @@ function kiPlatz(c, name, x, y, w, h, rot, t0, mode) {
 // ---------- Folgen-Knopf (wie vox_plus), Mauszeiger startet innerhalb der Sicherheitszone ----------
 function followBtn(c, x, y, tIn, tClick, sz, kurz) {   // kurz: schnellere Pop- und Klick-Federung fuer sehr kurze Szenen (ultra schnelle Stimme)
   sz = sz || 1; var P1 = f2s(kurz ? 3 : 5), P2 = f2s(kurz ? 5 : 9), K2 = f2s(kurz ? 1 : 2), K3 = f2s(kurz ? 4 : 6);
-  var btn = shape(c, "FIX Folgen-Knopf"), gb = grp(btn); rectG(gb, 320 * sz, 100 * sz, 0, 0, 50 * sz); var bfill = fill(gb, RED);
+  var btn = shape(c, "FIX Folgen-Knopf"), gb = grp(btn); rectG(gb, 320 * sz, 100 * sz, 0, 0, 50 * sz); var bfill = fill(gb, KNOPF_FARBE || RED);
   btn.position.setValue([x, y]);
-  keys(bfill.property("ADBE Vector Fill Color"), [tClick - f2s(1), tClick], [rgb(RED), rgb("#6B655B")], 50);
+  keys(bfill.property("ADBE Vector Fill Color"), [tClick - f2s(1), tClick], [rgb(KNOPF_FARBE || RED), rgb("#6B655B")], 50);
   var b1 = txt(c, "+ Folgen", F_SANS_B, 48 * sz, "#FFFFFF", [x, y + 17 * sz]); b1.name = "FIX Folgen 1";
   var b2 = txt(c, "Gefolgt", F_SANS_B, 48 * sz, "#FFFFFF", [x, y + 17 * sz]); b2.name = "FIX Folgen 2";
   var zen = function (b) { var r = b.sourceRectAtTime(tIn, false); b.anchorPoint.setValue([r.left + r.width / 2, 0]); b.position.setValue([x, y + 17 * sz]); };

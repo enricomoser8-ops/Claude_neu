@@ -534,20 +534,20 @@
    "rolle": null,
    "grund": "Dauerbewegung/Text: kein eigener Ton",
    "what": "Abzug p-nilmosaik.jpg",
-   "t": 7,
+   "t": 7.82,
    "t1": 8.52,
    "hits": [
-    7
+    7.82
    ],
    "steps": null,
    "scene_end": 13.2,
-   "f": 175,
-   "f_sicht": 175,
-   "t_sicht": 7,
+   "f": 196,
+   "f_sicht": 196,
+   "t_sicht": 7.84,
    "f1_sicht": 215,
    "t1_sicht": 8.6,
    "hits_sicht": [
-    7
+    7.84
    ],
    "f_ende": 328
   },
@@ -1369,20 +1369,20 @@
    "rolle": null,
    "grund": "Dauerbewegung/Text: kein eigener Ton",
    "what": "Tipp Kleopatra VII.",
-   "t": 48.22,
-   "t1": 48.22,
+   "t": 47.67,
+   "t1": 47.67,
    "hits": [
-    48.22
+    47.67
    ],
    "steps": null,
    "scene_end": 50.28,
-   "f": 1206,
-   "f_sicht": 1207,
-   "t_sicht": 48.28,
-   "f1_sicht": 1207,
-   "t1_sicht": 48.28,
+   "f": 1192,
+   "f_sicht": 1194,
+   "t_sicht": 47.76,
+   "f1_sicht": 1194,
+   "t1_sicht": 47.76,
    "hits_sicht": [
-    48.28
+    47.76
    ],
    "f_ende": 1255
   },
@@ -1396,20 +1396,20 @@
    "rolle": "paper",
    "grund": "Nebenton (leiser, 28.11.)",
    "what": "Etikett Flaeche Kleopatra VII.",
-   "t": 48.22,
-   "t1": 48.34,
+   "t": 47.67,
+   "t1": 47.79,
    "hits": [
-    48.22
+    47.67
    ],
    "steps": null,
    "scene_end": 50.28,
-   "f": 1206,
-   "f_sicht": 1207,
-   "t_sicht": 48.28,
-   "f1_sicht": 1211,
-   "t1_sicht": 48.44,
+   "f": 1192,
+   "f_sicht": 1194,
+   "t_sicht": 47.76,
+   "f1_sicht": 1196,
+   "t1_sicht": 47.84,
    "hits_sicht": [
-    48.28
+    47.76
    ],
    "f_ende": 1255
   },
@@ -1418,44 +1418,44 @@
    "scene": "name",
    "what": "Tipp Kleopatra VII.",
    "text": "Kleopatra VII.",
-   "t": 48.423,
-   "t0_comp": 2.18,
+   "t": 47.873,
+   "t0_comp": 1.63,
    "cps": 12,
    "tasten_f": [
+    1198,
+    1200,
+    1203,
+    1205,
+    1207,
+    1209,
+    1211,
     1213,
     1215,
-    1217,
     1219,
     1221,
     1223,
-    1225,
-    1228,
-    1230,
-    1234,
-    1236,
-    1238,
-    1240
+    1225
    ],
    "tasten_t": [
+    47.92,
+    48,
+    48.12,
+    48.2,
+    48.28,
+    48.36,
+    48.44,
     48.52,
     48.6,
-    48.68,
     48.76,
     48.84,
     48.92,
-    49,
-    49.12,
-    49.2,
-    49.36,
-    49.44,
-    49.52,
-    49.6
+    49
    ],
    "zeichen": "KleopatraVII.",
    "scene_end": 50.28,
-   "f": 1211,
-   "f_sicht": 1213,
-   "t_sicht": 48.52,
+   "f": 1197,
+   "f_sicht": 1198,
+   "t_sicht": 47.92,
    "f_ende": 1255
   },
   {
@@ -1491,33 +1491,6 @@
    "t1_sicht": 55.36,
    "hits_sicht": [
     50.36
-   ],
-   "f_ende": 1380
-  },
-  {
-   "typ": "geraet",
-   "scene": "verjagt",
-   "art": "sticker",
-   "haupt": false,
-   "ton": false,
-   "ton2": true,
-   "rolle": "pop",
-   "grund": "Nebenton (leiser, 28.11.)",
-   "what": "Freisteller o-muenze.png",
-   "t": 50.4,
-   "t1": 50.76,
-   "hits": [
-    50.4
-   ],
-   "steps": null,
-   "scene_end": 55.28,
-   "f": 1260,
-   "f_sicht": 1261,
-   "t_sicht": 50.44,
-   "f1_sicht": 1271,
-   "t1_sicht": 50.84,
-   "hits_sicht": [
-    50.44
    ],
    "f_ende": 1380
   },
@@ -2100,6 +2073,35 @@
   {
    "typ": "geraet",
    "scene": "stakkato",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche Schlange",
+   "t": 74.74,
+   "t1": 77.58,
+   "hits": [
+    77.46,
+    74.74
+   ],
+   "steps": null,
+   "scene_end": 78.64,
+   "f": 1868,
+   "f_sicht": 1869,
+   "t_sicht": 74.76,
+   "f1_sicht": 1940,
+   "t1_sicht": 77.6,
+   "hits_sicht": [
+    77.52,
+    74.76
+   ],
+   "f_ende": 1964
+  },
+  {
+   "typ": "geraet",
+   "scene": "stakkato",
    "art": "zahl",
    "haupt": false,
    "ton": false,
@@ -2119,33 +2121,6 @@
    "t_sicht": 74.76,
    "f1_sicht": 1869,
    "t1_sicht": 74.76,
-   "hits_sicht": [
-    74.76
-   ],
-   "f_ende": 1964
-  },
-  {
-   "typ": "geraet",
-   "scene": "stakkato",
-   "art": "streifen",
-   "haupt": false,
-   "ton": false,
-   "ton2": true,
-   "rolle": "paper",
-   "grund": "Nebenton (leiser, 28.11.)",
-   "what": "Etikett Flaeche Zahl 1888",
-   "t": 74.74,
-   "t1": 74.86,
-   "hits": [
-    74.74
-   ],
-   "steps": null,
-   "scene_end": 78.64,
-   "f": 1868,
-   "f_sicht": 1869,
-   "t_sicht": 74.76,
-   "f1_sicht": 1873,
-   "t1_sicht": 74.92,
    "hits_sicht": [
     74.76
    ],
@@ -2210,28 +2185,63 @@
   {
    "typ": "geraet",
    "scene": "stakkato",
-   "art": "schlange",
+   "art": "tipp",
    "haupt": false,
    "ton": false,
-   "ton2": true,
-   "rolle": "pencil",
-   "grund": "Nebenton (leiser, 28.11.)",
-   "what": "Strich Schlange",
-   "t": 77.58,
-   "t1": 77.94,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Tipp Schlange",
+   "t": 77.46,
+   "t1": 77.46,
    "hits": [
-    77.58
+    77.46
    ],
    "steps": null,
    "scene_end": 78.64,
-   "f": 1940,
-   "f_sicht": 1940,
-   "t_sicht": 77.6,
-   "f1_sicht": 1950,
-   "t1_sicht": 78,
+   "f": 1936,
+   "f_sicht": 1938,
+   "t_sicht": 77.52,
+   "f1_sicht": 1938,
+   "t1_sicht": 77.52,
    "hits_sicht": [
-    77.6
+    77.52
    ],
+   "f_ende": 1964
+  },
+  {
+   "typ": "tipp",
+   "scene": "stakkato",
+   "what": "Tipp Schlange",
+   "text": "Schlange",
+   "t": 77.663,
+   "t0_comp": 3.62,
+   "cps": 12,
+   "tasten_f": [
+    1942,
+    1944,
+    1946,
+    1948,
+    1950,
+    1953,
+    1955,
+    1957
+   ],
+   "tasten_t": [
+    77.68,
+    77.76,
+    77.84,
+    77.92,
+    78,
+    78.12,
+    78.2,
+    78.28
+   ],
+   "zeichen": "Schlange",
+   "scene_end": 78.64,
+   "f": 1942,
+   "f_sicht": 1942,
+   "t_sicht": 77.68,
    "f_ende": 1964
   },
   {
@@ -2246,33 +2256,6 @@
   {
    "typ": "geraet",
    "scene": "wahr",
-   "art": "schlange",
-   "haupt": false,
-   "ton": false,
-   "ton2": true,
-   "rolle": "pencil",
-   "grund": "Nebenton (leiser, 28.11.)",
-   "what": "Strich Schlange",
-   "t": 78.64,
-   "t1": 79,
-   "hits": [
-    78.64
-   ],
-   "steps": null,
-   "scene_end": 84.56,
-   "f": 1966,
-   "f_sicht": 1967,
-   "t_sicht": 78.68,
-   "f1_sicht": 1975,
-   "t1_sicht": 79,
-   "hits_sicht": [
-    78.68
-   ],
-   "f_ende": 2112
-  },
-  {
-   "typ": "geraet",
-   "scene": "wahr",
    "art": "haken",
    "haupt": false,
    "ton": false,
@@ -2281,19 +2264,21 @@
    "grund": "Nebenton (leiser, 28.11.)",
    "what": "Haken wahr",
    "t": 79.86,
-   "t1": 80.1,
+   "t1": 80.36,
    "hits": [
-    79.86
+    79.86,
+    80.12
    ],
    "steps": null,
    "scene_end": 84.56,
    "f": 1997,
    "f_sicht": 1998,
    "t_sicht": 79.92,
-   "f1_sicht": 2005,
-   "t1_sicht": 80.2,
+   "f1_sicht": 2011,
+   "t1_sicht": 80.44,
    "hits_sicht": [
-    79.92
+    79.92,
+    80.2
    ],
    "f_ende": 2112
   },
@@ -2444,6 +2429,33 @@
   {
    "typ": "geraet",
    "scene": "actium",
+   "art": "kreis",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Kreis Galeere",
+   "t": 85.45,
+   "t1": 85.81,
+   "hits": [
+    85.45
+   ],
+   "steps": null,
+   "scene_end": 86.72,
+   "f": 2136,
+   "f_sicht": 2138,
+   "t_sicht": 85.52,
+   "f1_sicht": 2146,
+   "t1_sicht": 85.84,
+   "hits_sicht": [
+    85.52
+   ],
+   "f_ende": 2166
+  },
+  {
+   "typ": "geraet",
+   "scene": "actium",
    "art": "ringe",
    "haupt": true,
    "ton": true,
@@ -2465,33 +2477,6 @@
    "t1_sicht": 86.36,
    "hits_sicht": [
     85.84
-   ],
-   "f_ende": 2166
-  },
-  {
-   "typ": "geraet",
-   "scene": "actium",
-   "art": "kreis",
-   "haupt": false,
-   "ton": false,
-   "ton2": true,
-   "rolle": "pencil",
-   "grund": "Nebenton (leiser, 28.11.)",
-   "what": "Kreis Galeere",
-   "t": 86,
-   "t1": 86.36,
-   "hits": [
-    86
-   ],
-   "steps": null,
-   "scene_end": 86.72,
-   "f": 2150,
-   "f_sicht": 2150,
-   "t_sicht": 86,
-   "f1_sicht": 2161,
-   "t1_sicht": 86.44,
-   "hits_sicht": [
-    86
    ],
    "f_ende": 2166
   },

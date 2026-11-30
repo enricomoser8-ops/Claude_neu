@@ -84,6 +84,7 @@ function aDurch(c, A, T, p, t0, color, haupt) {
   var hw = (T.w / 2 + 24) / A.s;
   var l = aStrich(c, A, "durch " + T.t.name, [[p[0] - hw, p[1] + 3 / A.s], [p[0], p[1] - 2 / A.s], [p[0] + hw, p[1] - 3 / A.s]], t0, color || MYTHOS, 10, f2s(8), haupt);
   l.comment = "ZIEL:" + T.t.name + "|strich;" + String(l.comment || "");
+  l.moveToBeginning();   // Pruefer 30.11.: Strich lag HINTER dem Streifen (nur Stummel sichtbar)
   return l;
 }
 // eigene Mittelmeer-Karte bildfuellend (Abzug ohne Schatten, keine eigene Fahrt: die Kamera faehrt)
@@ -128,7 +129,7 @@ B.jahr = function (c, k) {
 // ---------- 3 boot: Nilmosaik, wird Nacht (Belichtung sinkt), Kreis ums Boot, Pfeil zum Palast ----------
 B.boot = function (c, k) {
   schichten(c, "boot");
-  var A = abz(c, "p-nilmosaik.jpg", 960, 530, wFit("p-nilmosaik.jpg", 1400, 840), -1.5, 0.0, "pop", { prot: 3, fahrt: 106 });
+  var A = abz(c, "p-nilmosaik.jpg", 960, 530, wFit("p-nilmosaik.jpg", 1400, 840), -1.5, 0.0, null, { fahrt: 106 });   // steht ab dem Schnitt (kein leeres Pop-Bild)
   aNacht(A, bis(c, k.dunkel - 0.1, 0.8), 0.7, -1.3, true);
   var b = A.P("boot"), r = A.P("boot_r");
   aKreis(c, A, "Boot", b, r[0], r[1], bis(c, k.boot - 0.04, f2s(9)), CREAM, 9);
@@ -140,10 +141,10 @@ B.boot = function (c, k) {
 // ---------- 4 apollo: leerer Rahmen faellt (kein Bild erhalten), Name getippt, zweiter Rahmen mit Bleistift-? ----------
 B.apollo = function (c, k) {
   schichten(c, "apollo");
-  var A = objekt(c, "f-rahmen.png", 640, 520, 380, -2, 0.05, "drop", { dy: 140, dur: 0.3 });
-  kindObjekt(c, A, "f-silhouette.png", [640, 505], 250, 0, bis(c, k.mann - 0.06, 1.0));   // grauer Umriss: ein Mann, von dem es kein Bild gibt
+  var A = objekt(c, "f-rahmen.png", 640, 520, 470, -2, 0.05, "drop", { dy: 140, dur: 0.3 });
+  kindObjekt(c, A, "f-silhouette.png", [640, 500], 310, 0, bis(c, k.mann - 0.06, 1.0));   // grauer Umriss: ein Mann, von dem es kein Bild gibt
   vTipp(c, A, "Apollodoros", A.P("unten"), bis(c, k.apollo, 11 / 12), { size: 44, rot: -2, haupt: true });
-  var R = kindObjekt(c, A, "f-rahmen.png", [1280, 520], 340, 3, bis(c, k.gestalt - 0.1, 0.9));
+  var R = kindObjekt(c, A, "f-rahmen.png", [1300, 520], 420, 3, bis(c, k.gestalt - 0.1, 0.9));
   if (R) aFrage(c, R, R.P("mitte"), 200, bis(c, k.versteckt - 0.2, 0.6), GRAPHIT);
   credits(c, ["f-rahmen.png"]);
   kamera(c, 103);
@@ -166,7 +167,7 @@ B.weg = function (c, k) {
   schichten(c, "weg");
   var A = abz(c, "p-alexandria-plan.jpg", 960, 530, wFit("p-alexandria-plan.jpg", 1560, 860), 1.5, 0.0, "slide", { von: "unten", fahrt: 105 });
   aBahn(c, A, "Weg zum Palast", A.P("hafen"), A.P("palast"), 0.18, bis(c, k.schulter - 0.2, 1.2), bis(c, k.tor + 0.3, 0.3), LAPIS, 13, true);   // RC-Pruefung 30.11.: INK war im Stich unsichtbar
-  aPunkte(c, A, "Wache", null, [A.P("wache1"), A.P("wache2")], [bis(c, k.wachen - 0.1, 0.6), bis(c, k.wachen + 0.08, 0.5)], 21, [PURPUR, PURPUR], null);
+  aPunkte(c, A, "Wache", null, [A.P("wache1"), A.P("wache2")], [bis(c, k.wachen - 0.1, 0.6), bis(c, k.wachen + 0.08, 0.5)], 21, [GRAPHIT, GRAPHIT], null);
   var fr = A.P("fokus_r");
   aFokus(c, A, [A.P("hafen"), A.P("palast")], [bis(c, Math.max(0.5, k.tor - 1.1), 1.4), bis(c, k.tor, 0.8)], fr[0], fr[1], bis(c, k.tor + 0.75, 0.3));
   credits(c, ["p-alexandria-plan.jpg"]);
@@ -218,7 +219,7 @@ B.name = function (c, k) {
   var A = kindObjekt(c, R, "o-buste.png", [960, 505], 290, 0, bis(c, k.kleo - 0.04, 1.4), true);
   if (A) {
     glanz(A.l, bis(c, k.kleo + 0.5, 1.2), 0.8, A.iw, A.ih);
-    vTipp(c, R, "Kleopatra VII.", [R.P("unten")[0], R.P("unten")[1] + 52], bis(c, k.kleo + 0.9, 14 / 12), { size: 46, rot: -2 });
+    vTipp(c, R, "Kleopatra VII.", [R.P("unten")[0], R.P("unten")[1] + 52], bis(c, k.kleo + 0.35, 14 / 12), { size: 46, rot: -2 });
   }
   credits(c, ["o-buste.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.kleo - 0.02, 1.05); voxTag(cam, "punch");
@@ -228,10 +229,9 @@ B.name = function (c, k) {
 B.verjagt = function (c, k) {
   schichten(c, "verjagt");
   var A = karte(c), al = A.P("alexandria");
-  kindObjekt(c, A, "o-muenze.png", A.S(A.P("muenze_ost")), 130, -6, 0.12);
   aBahn(c, A, "zurueck nach Alexandria", A.P("askalon"), A.P("alex_ost"), 0.25, bis(c, k.palast - 0.3, 1.4), bis(c, k.schmuggeln + 0.8, 0.4), LAPIS, 8, true);
-  aKreuz(c, A, "Thron", [al[0] - 55, al[1] - 55, al[0] + 55, al[1] + 55], bis(c, k.thron - 0.1, 0.6), MYTHOS);
-  credits(c, ["k-karte-mittelmeer.png", "o-muenze.png"]);
+  aKreuz(c, A, "Thron", [al[0] - 55, al[1] - 55, al[0] + 55, al[1] + 55], bis(c, k.thron - 0.1, 0.6), RED);   // Thron verloren = Verlust (Rot)
+  credits(c, ["k-karte-mittelmeer.png"]);
   kameraFahrt(c, A, A.P("ost_mitte"), A.P("ost_mitte"), 0.0, c.duration, 186, 194);
   voxSauce(c, "grafik");
 };
@@ -293,7 +293,7 @@ function stapelBilder(c, k, an) {   // gleiche Anordnung in stakkato und wahr (w
     out.push(X);
   }
   // die Schlange als Bleistift-Zeichnung (enno: hoechstens 3 Bilder je Szene)
-  out.push(an ? aSchlange(c, A, S(A, [1290, 800]), 380, bis(c, k.schlange - 0.06, 0.6), GRAPHIT) : null);
+  out.push(an ? vTipp(c, A, "Schlange", S(A, [1290, 760]), bis(c, k.schlange - 0.06, 8 / 12), { size: 54, rot: 3 }) : null);   // Pruefer 30.11.: gezeichnete Kobra -> getippter Streifen
   return out;
 }
 B.stakkato = function (c, k) {
@@ -308,11 +308,11 @@ B.stakkato = function (c, k) {
 B.wahr = function (c, k) {
   schichten(c, "wahr");
   var X = stapelBilder(c, k, false), A = X[0], K = X[1];
-  aSchlange(c, A, S(A, [1290, 800]), 380, 0.0, GRAPHIT);
   if (K) aHaken(c, K, "wahr", K.P("haken"), 1.4, bis(c, k.wahr - 0.04, 0.5), GRUEN);
+  if (X[2]) aHaken(c, X[2], "wahr 2", X[2].P("haken"), 1.4, bis(c, k.wahr + 0.22, 0.5), GRUEN);   // Antonius ist genauso echt
   var pr = A.P("paar_r");
   aLupe(c, A, A.P("paar"), A.P("lupe_b"), 150, 1.6, bis(c, k.genau - 0.1, 1.2), bis(c, k.heute - 0.2, 0.6), true);   // zuerst: sonst liegt die Lupe UNTER dem grauen Callout (RC 30.11.: graue leere Scheibe)
-  aCalloutF(c, A, "Legende", A.P("paar"), pr[0], pr[1], bis(c, k.legende - 0.04, 0.6), 45, MYTHOS);
+  aCalloutF(c, A, "Legende", A.P("paar"), pr[0], pr[1], bis(c, k.legende - 0.04, 0.6), 62, MYTHOS);
   credits(c, ["p-waterhouse.jpg", "o-caesar.png", "o-antonius.png"]);
   kamera(c, 102);
   voxSauce(c, "archiv");
@@ -323,7 +323,7 @@ B.actium = function (c, k) {
   var A = abz(c, "p-actium.jpg", 960, 530, wFit("p-actium.jpg", 1380, 800), -1, 0.0, "slam", { fahrt: 106 });
   vZahl(c, A, "1672", A.P("jahr"), 52, bis(c, 0.25, 0.4), { cps: 10, rot: 2 });
   var r = aRing(c, A, A.P("schiff"), bis(c, k.see - 0.04, 0.6), CREAM, 520, 0.5); voxTag(r, "ringe", true);
-  var sr = A.P("schiff_r"); aKreis(c, A, "Galeere", A.P("schiff"), sr[0], sr[1], bis(c, k.see + 0.1, f2s(9)), CREAM, 9);
+  var sr = A.P("schiff_r"); aKreis(c, A, "Galeere", A.P("schiff"), sr[0], sr[1], bis(c, k.see - 0.45, f2s(9)), CREAM, 9);
   focusHunt(c, 0.08, true);
   credits(c, ["p-actium.jpg"]);
   kamera(c, 103);
@@ -375,7 +375,7 @@ B.wunsch = function (c, k) {
   schichten(c, "wunsch");
   var A = objekt(c, "f-blase.png", 960, 540, 760, -2, 0.05, "pop", { prot: -5 });
   aPunkte(c, A, "Tippen", null, [A.P("p1"), A.P("p2"), A.P("p3")], [bis(c, 0.4, 1.2), bis(c, 0.55, 1.1), bis(c, 0.7, 1.0)], 22, [GRAPHIT, GRAPHIT, GRAPHIT], null, true);
-  aHerz(c, A, A.P("oben_r"), 120, bis(c, k.danke - 0.04, 0.6), LRED);
+  aHerz(c, A, A.P("oben_r"), 120, bis(c, k.danke - 0.04, 0.6), GOLD);   // Rot nur fuer Verlust
   aRing(c, A, A.P("mitte"), bis(c, k.kommentare - 0.04, 0.6), LAPIS, 900, 0.5);
   kamera(c, 102);
   voxSauce(c, "grafik");
@@ -394,7 +394,7 @@ B.plattformen = function (c, k) {
   schichten(c, "plattformen");
   var A = objekt(c, "f-handy-kleo.png", 960, 540, 300, -2, 0.05, "slide", { von: "unten", schweben: 0.5 });
   var L1 = kindObjekt(c, A, "f-logos-sy.png", [590, 540], 200, -4, bis(c, k.spotify - 0.06, 2), true);
-  if (L1) aRing(c, L1, L1.P("logo2"), bis(c, k.youtube - 0.04, 0.6), LRED, 360, 0.5);
+  if (L1) aRing(c, L1, L1.P("logo2"), bis(c, k.youtube - 0.04, 0.6), LAPIS, 360, 0.5);
   aRing(c, A, A.P("mitte"), bis(c, k.video - 0.04, 0.6), LAPIS, 700, 0.5);
   kindObjekt(c, A, "f-logos-social.png", [1340, 540], 170, 3, bis(c, k.anderen + 0.1, 1.6));
   aKreis(c, A, "Shorts", A.P("mitte"), A.iw * 0.62, A.ih * 0.56, bis(c, k.shorts - 0.04, f2s(9)), LAPIS, 9);
@@ -406,7 +406,7 @@ B.plattformen = function (c, k) {
 B.folgen = function (c, k) {
   schichten(c, "folgen");
   var A = objekt(c, "logo-rund.png", 960, 380, 420, 0, 0.05, "pop", { prot: -6 });
-  followBtn(c, 960, 720, 0.3, k.folgt, 1.1);
+  KNOPF_FARBE = LAPIS; followBtn(c, 960, 720, 0.3, k.folgt, 1.1); KNOPF_FARBE = null;   // Rot nur fuer Verlust
   aPfeil(c, A, "zum Knopf", A.P("pfeil"), S(A, [1150, 700]), -0.35, bis(c, k.folgt - 0.6, 0.5), 0.4, GRAPHIT, 9);
   var r = aRing(c, A, [A.iw / 2, A.ih / 2], bis(c, k.podcast, 0.6), GOLD, 700, 0.5); voxTag(r, "ringe", true);
   glanz(A.l, bis(c, k.verpasst, 1.2), 0.8, A.iw, A.ih);
