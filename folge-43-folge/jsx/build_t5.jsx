@@ -2887,7 +2887,7 @@ B.k5_caesarion = function (c, k) {
   schichten(c, "k5_caesarion");
   var A = abz(c, "p-dendera.jpg", 960, 520, wFit("p-dendera.jpg", 1300, 820), -1, 0.05, "slide", { von: "unten", fahrt: 105 });
   aKreis(c, A, "Caesarion", F(A, 0.33, 0.55), A.iw * 0.10, A.ih * 0.30, bis(c, k.caesarion, f2s(9)), LAPIS, 10, true);
-  vZahl(c, A, "17 Jahre", F(A, 0.62, 0.12), 56, bis(c, k.siebzehn - 0.2, 0.8), { cps: 10, rot: -2 });
+  vZahl(c, A, "17 Jahre", F(A, 0.84, 0.07), 56, bis(c, k.siebzehn - 0.2, 0.8), { cps: 10, rot: -2 });
   credits(c, ["p-dendera.jpg"]);
   kamera(c, 102);
   voxSauce(c, "archiv");

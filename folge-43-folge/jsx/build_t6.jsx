@@ -2582,7 +2582,7 @@ B.k6_titel = function (c, k) {
 B.k6_andere = function (c, k) {
   schichten(c, "k6_andere");
   var A = objekt(c, "f-quellen.png", 960, 540, 1600, -1, 0.05, "slide", { von: "unten", schweben: 0.3 });
-  aKreis(c, A, "Tod", A.P("tod"), 80, 80, bis(c, k.aufgeschrieben - 0.04, f2s(9)), LAPIS, 9);
+  aKreis(c, A, "Tod", A.P("tod"), 60, 60, bis(c, k.aufgeschrieben - 0.04, f2s(9)), LAPIS, 9);
   vTipp(c, A, "Römer und Griechen", plus(A.P("mitte"), 0, -330), bis(c, k.roemer - 0.1, 18 / 12), { size: 46, rot: -2 });
   aMass(c, A, "spaeter", A.P("tod_u"), A.P("dio_u"), bis(c, k.jahrzehnte - 0.1, 0.8), GRAPHIT, true);
   vZahl(c, A, "100+ Jahre", plus(A.P("mitte"), 0, 290), 52, bis(c, k.hundert - 0.1, 1.0), { cps: 10, rot: 2 });
@@ -2691,7 +2691,7 @@ B.k6_bueste = function (c, k) {
 B.k6_tempel = function (c, k) {
   schichten(c, "k6_tempel");
   var A = abz(c, "p-dendera.jpg", 960, 520, wFit("p-dendera.jpg", 1300, 820), 1, 0.05, "slide", { von: "rechts", fahrt: 105 });
-  vTipp(c, A, "Dendera", F(A, 0.70, 0.10), bis(c, k.dendera - 0.1, 7 / 12), { size: 52, rot: -2 });
+  vTipp(c, A, "Dendera", F(A, 0.84, 0.07), bis(c, k.dendera - 0.1, 7 / 12), { size: 52, rot: -2 });
   aRing(c, A, F(A, 0.5, 0.5), bis(c, k.tempel, 0.6), GOLD, 900, 0.5);
   aKreis(c, A, "Caesarion", F(A, 0.33, 0.55), A.iw * 0.10, A.ih * 0.30, bis(c, k.caesarion - 0.04, f2s(9)), LAPIS, 10, true);
   credits(c, ["p-dendera.jpg"]);

@@ -2703,7 +2703,7 @@ B.k1_griechisch = function (c, k) {
   schichten(c, "k1_griechisch");
   var A = abz(c, "p-rosetta.jpg", 960, 530, wFit("p-rosetta.jpg", 900, 880), 1.5, 0.0, null, { fahrt: 104 });
   aRechteck(c, A, "Griechisch", FB(A, 0.10, 0.60, 0.93, 0.93), bis(c, k.griechisch - 0.06, f2s(9)), LAPIS, true);
-  vTipp(c, A, "Griechisch", F(A, 1.08, 0.76), bis(c, k.griechisch + 0.15, 10 / 12), { size: 44, rot: -3 });
+  vTipp(c, A, "Griechisch", F(A, 1.25, 0.76), bis(c, k.griechisch + 0.15, 10 / 12), { size: 44, rot: -3 });
   aKreuz(c, A, "Hieroglyphen", FB(A, 0.42, 0.04, 0.80, 0.22), bis(c, k.aegyptisch - 0.04, 0.5), MYTHOS);
   credits(c, ["p-rosetta.jpg"]);
   kamera(c, 103);
@@ -2836,7 +2836,7 @@ B.k1_koenigin = function (c, k) {
   vZahl(c, A, "18", A.P("zahl"), 120, bis(c, k.achtzehn, 0.3), { cps: 10, rot: 4, haupt: true });
   glanz(A.l, bis(c, k.koenigin, 1.0), 0.8, A.iw, A.ih);
   var Z = kindObjekt(c, A, "f-silhouette.png", [1420, 560], 260, 3, bis(c, k.allein - 0.1, 1.0));
-  if (Z) aFrage(c, Z, plus(Z.P("mitte"), 0, -30), 160, bis(c, k.allein + 0.35, 0.6), GRAPHIT);
+  if (Z) aFrage(c, Z, plus(Z.P("mitte"), 380, -160), 160, bis(c, k.allein + 0.35, 0.6), GRAPHIT);
   credits(c, ["o-muenze.png"]);
   kamera(c, 103);
   voxSauce(c, "archiv");

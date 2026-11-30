@@ -2593,7 +2593,7 @@ B.k3_buendel = function (c, k) {
 B.k3_plutarch = function (c, k) {
   schichten(c, "k3_plutarch");
   var A = abz(c, "p-plutarch.jpg", 820, 540, wFit("p-plutarch.jpg", 1200, 820), -1.5, 0.05, "slide", { von: "unten", fahrt: 105 });
-  vTipp(c, A, "Plutarch", plus(A.P("tipp"), 260, 10), bis(c, k.plutarch, 8 / 12), { size: 46, rot: -3 });
+  vTipp(c, A, "Plutarch", plus(A.P("tipp"), 260, -100), bis(c, k.plutarch, 8 / 12), { size: 46, rot: -3 });
   var a = A.P("bettsack"), e = A.P("bettsack_ende"), zh = A.P("zeile_h")[1];
   aMarker(c, A, "Bettsack", a[0], e[0], a[1], zh, bis(c, k.sack - 0.1, 0.7), GOLD, true);
   kindObjekt(c, A, "p-gerome.jpg", [1560, 520], 340, 4, bis(c, k.daemmerung - 0.2, 1.2));
