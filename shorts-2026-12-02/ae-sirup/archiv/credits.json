@@ -45,6 +45,14 @@
   "roh": "archiv/roh/enr-1919-974.jpg",
   "geprueft": "angesehen 01.12.2026"
  },
+ "p-becken.jpg": {
+  "kurz": "Foto: Library of Congress (HABS)",
+  "lizenz": "Library of Congress, Prints & Photographs Division, Historic American Buildings Survey; \"No known restrictions on images made by the U.S. Government\" (gemeinfrei)",
+  "quelle": "https://www.loc.gov/item/md0917/",
+  "motiv": "Historic American Buildings Survey MD-329-3: Schwimmhalle der U.S. Naval Academy (McDonough Hall, Annapolis), Becken mit Bahnen und Schwimmern",
+  "roh": "archiv/roh/habs-md0917-084422.jpg",
+  "geprueft": "angesehen 01.12.2026"
+ },
  "o-plan.png": {
   "kurz": "Zeichnung: Engineering News-Record 1919",
   "lizenz": "Engineering News-Record Bd. 82 (15.05.1919) S. 974-975, B. S. Brown; Scan Boston Public Library / archive.org (engineeringnewsr1919brow); US-Veroeffentlichung 1919, gemeinfrei",
@@ -171,14 +179,6 @@
   "quelle": "https://www.loc.gov/item/ma0258/",
   "motiv": "Dreistoeckiges Holz-Mietshaus (Triple Decker), 1667 Cambridge Street, Cambridge MA (rembg + Polygon, Dachkanten vermessen, ohne Nachbarhaus und Muelltonnen)",
   "roh": "archiv/roh/habs-ma0258-079997.jpg",
-  "geprueft": "angesehen 01.12.2026, Raender in voller Groesse"
- },
- "o-becken.png": {
-  "kurz": "Foto: Library of Congress (HABS)",
-  "lizenz": "Library of Congress, Prints & Photographs Division, Historic American Buildings Survey; \"No known restrictions on images made by the U.S. Government\" (gemeinfrei)",
-  "quelle": "https://www.loc.gov/item/hi0523/",
-  "motiv": "Leeres Freibad-Becken mit Leiter, U.S. Naval Base Pearl Harbor (Polygon von Hand, mit Beckenrand)",
-  "roh": "archiv/roh/habs-hi0523-333615.jpg",
   "geprueft": "angesehen 01.12.2026, Raender in voller Groesse"
  },
  "o-tank.png": {

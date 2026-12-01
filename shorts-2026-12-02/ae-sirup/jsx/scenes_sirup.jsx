@@ -2,7 +2,7 @@
 // Stil wie hubble 29./30.11. (enno): Tint-Collage-Hintergrund Schwarz/Weiss im Wechsel (schichten), Vordergrund MITTIG (Szenen-x 470 + ABZ_DX 70 = 540),
 // Bildquelle senkrecht links (credits), Untertitel von uns im Master (main_sirup.jsx).
 // Vordergrund ueberwiegend Sticker, KEINE selbst gezeichneten Gegenstaende (enno 13.11./21.11.): echte Freisteller (o-rotkreuz LOC 1919,
-// o-haus HABS Cambridge MA, o-becken HABS Pearl Harbor), Papier-Sticker aus ENR 1919 (o-plan, o-rechnung, o-name) und zwei KI-Sticker
+// o-haus HABS Cambridge MA, p-becken Schwimmhalle HABS Annapolis als Abzug), Papier-Sticker aus ENR 1919 (o-plan, o-rechnung, o-name) und zwei KI-Sticker
 // (ElevenLabs: o-tank-braun + entsaettigte Kopie o-tank, o-welle). Lecks = gezeichnete Tropfen-Geraete (aTropfen). Rechteck-Abzuege nur, wo das Foto selbst die Aussage ist:
 // zerstoerte Strasse (Hook), Tankwrack (ENR 1919), Hochbahn (Folgen-Szene), Nietzeichnung (ENR 1919), Strasse klein im Loop (Rueckbezug).
 // Sticker SCHWEBEN nach dem Auftritt weiter (schweben() in sirup_lib.jsx), Kind-Sticker mit eigener Frequenz (Parallaxe).
@@ -69,19 +69,19 @@ B.tank = function (c, k) {
 // ---------- 3 Mehr als drei olympische Becken: ein Becken ploppt, zwei stapeln sich dazu, Menge als Serifenzahl ----------
 B.menge = function (c, k) {
   schichten(c, "menge", { ut: 52 });
-  var A = objekt(c, "o-becken.png", 470, 560, 620, -3, 0.0, "pop", { prot: 5 }); A.l.name = "Freisteller Becken 1";
-  vZahl(c, A, "8,7 Mio. L", S(A, [470, 860]), 100, 0.12, { cps: 14, rot: -3, haupt: true });   // neue Info: 8,7 Millionen Liter (2,3 Mio. Gallonen)
-  var B2 = kindObjekt(c, A, "o-becken.png", [330, 760], 340, 6, bis(c, k.drei - 0.04, f2s(9))); if (B2) B2.l.name = "Freisteller Becken 2";
-  var B3 = kindObjekt(c, A, "o-becken.png", [640, 400], 300, -8, bis(c, k.olymp - 0.04, f2s(9))); if (B3) B3.l.name = "Freisteller Becken 3";
-  credits(c, ["o-becken.png"]);
+  var A = objekt(c, "p-becken.jpg", 470, 560, 600, -3, 0.0, "pop", { prot: 5 }); A.l.name = "Abzug Becken 1";   // echtes Foto: Schwimmhalle Naval Academy (HABS), Bahnen sichtbar
+  vZahl(c, A, "8,7 Mio. L", S(A, [470, 1000]), 100, 0.12, { cps: 14, rot: -3, haupt: true });   // neue Info: 8,7 Millionen Liter (2,3 Mio. Gallonen)
+  var B2 = kindObjekt(c, A, "p-becken.jpg", [330, 770], 400, 6, bis(c, k.drei - 0.04, f2s(9))); if (B2) B2.l.name = "Abzug Becken 2";
+  var B3 = kindObjekt(c, A, "p-becken.jpg", [630, 380], 380, -7, bis(c, k.olymp - 0.04, f2s(9))); if (B3) B3.l.name = "Abzug Becken 3";
+  credits(c, ["p-becken.jpg"]);
   kamera(c, 102);
   voxSauce(c, "grafik");
 };
 // ---------- 4 So hoch wie ein Haus, schneller als ein Mensch: Welle rutscht von links rein, Haus ploppt daneben, Bemassung, 56 km/h, Tempo-Striche ----------
 B.welle = function (c, k) {
   schichten(c, "welle");
-  var A = objekt(c, "o-welle.png", 380, 640, 520, 0, 0.0, "slide", { von: "links", schweben: 0.7 }); A.l.name = "Freisteller Welle";
-  var Hs = kindObjekt(c, A, "o-haus.png", [760, 650], 190, 0, bis(c, k.haus - 0.06, f2s(9)));   // Haus etwa so hoch wie die Welle
+  var A = objekt(c, "o-welle.png", 275, 660, 510, 0, 0.0, "slide", { von: "links", schweben: 0.7 }); A.l.name = "Freisteller Welle";
+  var Hs = kindObjekt(c, A, "o-haus.png", [710, 580], 280, 0, bis(c, k.haus - 0.06, f2s(9)));   // Haus neben der Welle, etwas hoeher als sie, Unterkanten gleich
   if (Hs) ende(aMass(c, Hs, "Haushoehe", [Hs.iw + 30, Hs.P("dach")[1]], [Hs.iw + 30, Hs.P("boden")[1]], bis(c, k.hoch, f2s(8)), CREAM, true), k.schneller - 0.12);
   vZahl(c, A, "56 km/h", S(A, [430, 1000]), 96, bis(c, k.schneller - 0.02, 0.8), { cps: 12, rot: 3 });   // neue Info: Tempo der Welle (35 mph)
   aWind(c, A, bis(c, k.rennen - 0.06, 0.6), false);

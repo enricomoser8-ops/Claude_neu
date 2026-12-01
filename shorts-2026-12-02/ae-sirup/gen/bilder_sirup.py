@@ -79,6 +79,7 @@ CRED = {   # Rohdatei -> (kurz, lizenz, quelle, motiv)
     'enr-1919-974.jpg': ('Zeichnung: Engineering News-Record 1919', ENR, 'https://archive.org/details/engineeringnewsr1919brow/page/n1195', 'Fig. 1 Lageplan, Fig. 2 Nietverbindungen des Tanks'),
     'habs-ma0258-079997.jpg': ('Foto: Library of Congress (HABS)', HABS, 'https://www.loc.gov/item/ma0258/', 'Historic American Buildings Survey MA-879: Mietshaus 1667 Cambridge Street, Cambridge MA, Rueckseite mit Laubengaengen'),
     'habs-hi0523-333615.jpg': ('Foto: Library of Congress (HABS)', HABS, 'https://www.loc.gov/item/hi0523/', 'Historic American Buildings Survey HI-340: Freibad der U.S. Naval Base Pearl Harbor, leeres Becken mit Leiter'),
+    'habs-md0917-084422.jpg': ('Foto: Library of Congress (HABS)', HABS, 'https://www.loc.gov/item/md0917/', 'Historic American Buildings Survey MD-329-3: Schwimmhalle der U.S. Naval Academy (McDonough Hall, Annapolis), Becken mit Bahnen und Schwimmern'),
     'ki-elevenlabs-tank.png': ('KI-Bild (ElevenLabs)', KI, 'ElevenLabs Flow D4K0L0AvzFMKmJlVBKPI, Generation BxIp9EjFnc4yAVPxSvDz', 'Genieteter Stahltank im Stil von 1919 (Symbolbild, nicht der echte Tank)'),
     'ki-elevenlabs-welle.png': ('KI-Bild (ElevenLabs)', KI, 'ElevenLabs Flow D4K0L0AvzFMKmJlVBKPI, Generation 6SlwUhsDEVZcWPuK8gHR', 'Welle aus dunklem Sirup (Symbolbild)'),
 }
@@ -94,6 +95,7 @@ def alles():
     ab('hochbahn', R('bca-9800-018-054.jpg'), (0.0, 0.0, 0.915, 1.0), 680, {'bleche': (0.63, 0.65), 'mitte': (0.45, 0.5)}, warm=0.4); merk('p-hochbahn.jpg', 'bca-9800-018-054.jpg')
     ab('wrack', R('enr-1919-975.jpg'), F4, 560, {'dach': (0.20, 0.70), 'mitte': (0.27, 0.72)}, warm=0.3); merk('p-wrack.jpg', 'enr-1919-975.jpg')
     ab('nieten', R('enr-1919-974.jpg'), FIG2, 560, {'naht': (0.64, 0.55), 'mitte': (0.75, 0.53)}, warm=0.2); merk('p-nieten.jpg', 'enr-1919-974.jpg')
+    ab('becken', R('habs-md0917-084422.jpg'), (0.01, 0.53, 0.76, 0.955), 760, {'bahnen': (0.30, 0.78), 'mitte': (0.38, 0.75)}, warm=0.3); merk('p-becken.jpg', 'habs-md0917-084422.jpg')   # 3x gestaffelt in menge
     # ---------- Papier-Sticker aus ENR 1919 (Regeln-Szene): Lageplan Fig. 1, Rechnung S. 975, Verfasserzeile S. 974 ----------
     papier('plan', R('enr-1919-974.jpg'), (0.07, 0.594, 0.505, 0.902), 760, {'tank': (0.2825, 0.80)}, seed=12); merk('o-plan.png', 'enr-1919-974.jpg')
     papier('rechnung', R('enr-1919-975.jpg'), (0.045, 0.862, 0.495, 0.906), 820, {'rechnung': (0.355, 0.8735)}, seed=13); merk('o-rechnung.png', 'enr-1919-975.jpg')
