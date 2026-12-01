@@ -43,7 +43,7 @@ const ROLLE = { kreis: 'pencil', formen: 'pencil', pfeil: 'pencil', bahn: 'penci
   marker: 'marker', strich: 'pencil', muenze: 'coin', blitz: 'shutter', wind: 'wind',   // 27.11. (wright): neue Geraete
   nadel: 'tap', sticker: 'pop', streifen: 'paper', tipp: null, zahl: null };   // 28.11. (enno): Sticker ploppen, Papierstreifen klatscht; Text = Tastenanschlaege (eigene Ereignisse 'tipp')
 ROLLE.ringe = 'tap';
-Object.assign(ROLLE, { brille: 'pencil', mass: 'pencil', striche: 'pencil', wisch: 'wisch' });   // 29.11. (sirup): neue Geraete   // 28.11.: Ringe um den Schimmel = weiche Taps je Ring (kein Funkrauschen, das passte zu Apollo)
+Object.assign(ROLLE, { brille: 'pencil', mass: 'pencil', striche: 'pencil', wisch: 'wisch', tropfen: 'pencil' });   // 01.12. (sirup): Tropfen = gezeichnete Lecks   // 29.11. (sirup): neue Geraete   // 28.11.: Ringe um den Schimmel = weiche Taps je Ring (kein Funkrauschen, das passte zu Apollo)
 const DAUER = new Set(['parallax', 'fokus', 'punch']);   // Dauerbewegung: kein eigener Ton
 
 const EV = [], SZ = [];
@@ -64,7 +64,7 @@ scenes.forEach((S, si) => {
       t0 = a0; t1 = a1;
     } else if (art === 'zaehler') steps = steps12(off + t0, off + t1);   // Odometer: rollt 12 Bilder/s
     if (art === 'stapel' || art === 'punkte') steps = null;
-    if (art === 'kreis' || art === 'formen' || art === 'pfeil' || art === 'bahn' || art === 'haken' || art === 'kreuz' || art === 'strich' || art === 'wind' || art === 'marker') {   // Strich: Trim-Keys
+    if (art === 'kreis' || art === 'formen' || art === 'pfeil' || art === 'bahn' || art === 'haken' || art === 'kreuz' || art === 'strich' || art === 'wind' || art === 'marker' || art === 'tropfen') {   // Strich: Trim-Keys
       const tk = P.filter(p => /Trim End/.test(p.n)).flatMap(p => p.k.map(k => k.t)); if (tk.length) { t0 = Math.min(...tk); t1 = Math.max(...tk); }
     }
     if (art === 'callout') { t0 = L.inPoint; t1 = L.inPoint + 0.2; }

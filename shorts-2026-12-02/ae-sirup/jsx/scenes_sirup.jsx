@@ -1,8 +1,9 @@
 // ===================== Szenen: Short 02.12.2026 "Die Flutwelle aus Sirup" (sirup) =====================
 // Stil wie hubble 29./30.11. (enno): Tint-Collage-Hintergrund Schwarz/Weiss im Wechsel (schichten), Vordergrund MITTIG (Szenen-x 470 + ABZ_DX 70 = 540),
 // Bildquelle senkrecht links (credits), Untertitel von uns im Master (main_sirup.jsx).
-// Vordergrund ueberwiegend Sticker: eigene Vektorgrafiken (f-*.png: Tank grau / mit Lecks / braun, Welle, Haus, Becken, Farbeimer, Bauplan)
-// und der freigestellte Rotkreuz-Wagen (o-rotkreuz.png, LOC 1919). Rechteck-Abzuege nur, wo das Foto selbst die Aussage ist:
+// Vordergrund ueberwiegend Sticker, KEINE selbst gezeichneten Gegenstaende (enno 13.11./21.11.): echte Freisteller (o-rotkreuz LOC 1919,
+// o-haus HABS Cambridge MA, o-becken HABS Pearl Harbor), Papier-Sticker aus ENR 1919 (o-plan, o-rechnung, o-name) und zwei KI-Sticker
+// (ElevenLabs: o-tank-braun + entsaettigte Kopie o-tank, o-welle). Lecks = gezeichnete Tropfen-Geraete (aTropfen). Rechteck-Abzuege nur, wo das Foto selbst die Aussage ist:
 // zerstoerte Strasse (Hook), Tankwrack (ENR 1919), Hochbahn (Folgen-Szene), Nietzeichnung (ENR 1919), Strasse klein im Loop (Rueckbezug).
 // Sticker SCHWEBEN nach dem Auftritt weiter (schweben() in sirup_lib.jsx), Kind-Sticker mit eigener Frequenz (Parallaxe).
 // Text nur mit neuer Info: 15.01.1919, 8,7 Mio. L, 56 km/h, Purity Distilling (Firmenname) - Schreibmaschine/Serifenzahl mit Tastenanschlag.
@@ -21,6 +22,16 @@ function aBlitz(c, A, t0, haupt) {   // Kamera-Blitz auf dem Foto: weisse Flaech
   l.inPoint = t0; l.outPoint = t0 + f2s(8 + MIN_STAND + 1);
   return voxTag(l, "blitz", haupt);
 }
+var SIRUP = "#7A3B12";
+function aTropfen(c, A, name, p, len, t0, haupt) {   // Leck: Bleistift-Rinnsal (Bildpixel von A) laeuft von der Naht nach unten, Tropfen am Ende
+  var k = 1 / A.s, P = [], n = 6;
+  for (var j = 0; j <= n; j++) P.push([p[0] + Math.sin(j * 1.7 + p[0]) * 4 * k, p[1] + len * k * j / n]);
+  var e = P[n], r = 9 * k;
+  var dr = line2([[e[0], e[1] - r * 0.2], [e[0] + r, e[1] + r], [e[0], e[1] + r * 2], [e[0] - r, e[1] + r]], true);
+  var l = pencil(c, "Tropfen " + name, [line2(P), dr], SIRUP, 8 * k, t0, f2s(7));
+  anAbz(A, l); l.inPoint = t0; boilSkal(l, k);
+  return voxTag(l, "tropfen", haupt);
+}
 function aWind(c, A, t0, haupt) {   // Tempo-Linien: drei Bleistift-Wellen vor dem Objekt her, das Objekt ruckt kurz
   var W0 = A.iw, H0 = A.ih, out = [];
   for (var i = 0; i < 3; i++) {
@@ -38,43 +49,43 @@ B.hook = function (c, k) {
   schichten(c, "hook");
   var A = abz(c, "p-strasse.jpg", 470, 660, 720, -3, 0.0, "drop", { dy: 130, dur: 0.28 });
   ende(aKreis(c, A, "Truemmer", A.P("sirup"), 230, 120, bis(c, k.stadt - 0.04, f2s(9)), YEL, 9, true), k.sirup - 0.10);
-  var W = kindObjekt(c, A, "f-welle.png", [700, 470], 330, 4, bis(c, k.sirup - 0.06, f2s(9))); if (W) W.l.name = "Grafik Welle Hook";
+  var W = kindObjekt(c, A, "o-welle.png", [700, 470], 330, 4, bis(c, k.sirup - 0.06, f2s(9))); if (W) W.l.name = "Freisteller Welle Hook";
   focusHunt(c, Math.min(k.flut - 0.10, c.duration - 0.72), true);
-  credits(c, ["p-strasse.jpg", "f-welle.png"]);
+  credits(c, ["p-strasse.jpg", "o-welle.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.sirup - 0.02, 1.04); voxTag(cam, "punch");
   voxSauce(c, "archiv");
 };
 // ---------- 2 Boston: der Tank rutscht von unten rein, Datum getippt, beim "platzt" knallt das echte Wrackfoto (ENR 1919) mit Blitz dazu ----------
 B.tank = function (c, k) {
   schichten(c, "tank");
-  var A = objekt(c, "f-tank.png", 470, 640, 560, 2, 0.0, "slide", { von: "unten" }); A.l.name = "Grafik Tank";
+  var A = objekt(c, "o-tank.png", 470, 640, 680, 2, 0.0, "slide", { von: "unten" }); A.l.name = "Freisteller Tank";
   vTipp(c, A, "15.01.1919", px(A, 0.50, 1.04), bis(c, k.boston - 0.04, 10 / 12), { cps: 12, size: 50, rot: -2 });   // neue Info: Tag des Unglücks
   var Wr = kindBild(c, A, "p-wrack.jpg", [690, 420], 330, 7);
   if (Wr) { popIn(Wr.l, bis(c, k.platzt - 0.04, f2s(9)), 10); voxTag(Wr.l, "sticker", true); aBlitz(c, Wr, bis(c, k.platzt + 0.02, f2s(9))); }
-  credits(c, ["f-tank.png", "p-wrack.jpg"]);
+  credits(c, ["o-tank.png", "p-wrack.jpg"]);
   var cam = kamera(c, 103); punchAt(cam, k.zucker - 0.02, 1.04);
   voxSauce(c, "archiv");
 };
 // ---------- 3 Mehr als drei olympische Becken: ein Becken ploppt, zwei stapeln sich dazu, Menge als Serifenzahl ----------
 B.menge = function (c, k) {
   schichten(c, "menge", { ut: 52 });
-  var A = objekt(c, "f-becken.png", 470, 560, 520, -3, 0.0, "pop", { prot: 5 }); A.l.name = "Grafik Becken 1";
+  var A = objekt(c, "o-becken.png", 470, 560, 620, -3, 0.0, "pop", { prot: 5 }); A.l.name = "Freisteller Becken 1";
   vZahl(c, A, "8,7 Mio. L", S(A, [470, 860]), 100, 0.12, { cps: 14, rot: -3, haupt: true });   // neue Info: 8,7 Millionen Liter (2,3 Mio. Gallonen)
-  var B2 = kindObjekt(c, A, "f-becken.png", [330, 760], 340, 6, bis(c, k.drei - 0.04, f2s(9))); if (B2) B2.l.name = "Grafik Becken 2";
-  var B3 = kindObjekt(c, A, "f-becken.png", [640, 400], 300, -8, bis(c, k.olymp - 0.04, f2s(9))); if (B3) B3.l.name = "Grafik Becken 3";
-  credits(c, ["f-becken.png"]);
+  var B2 = kindObjekt(c, A, "o-becken.png", [330, 760], 340, 6, bis(c, k.drei - 0.04, f2s(9))); if (B2) B2.l.name = "Freisteller Becken 2";
+  var B3 = kindObjekt(c, A, "o-becken.png", [640, 400], 300, -8, bis(c, k.olymp - 0.04, f2s(9))); if (B3) B3.l.name = "Freisteller Becken 3";
+  credits(c, ["o-becken.png"]);
   kamera(c, 102);
   voxSauce(c, "grafik");
 };
 // ---------- 4 So hoch wie ein Haus, schneller als ein Mensch: Welle rutscht von links rein, Haus ploppt daneben, Bemassung, 56 km/h, Tempo-Striche ----------
 B.welle = function (c, k) {
   schichten(c, "welle");
-  var A = objekt(c, "f-welle.png", 380, 640, 520, 0, 0.0, "slide", { von: "links", schweben: 0.7 }); A.l.name = "Grafik Welle";
-  var Hs = kindObjekt(c, A, "f-haus.png", [730, 662], 240, 0, bis(c, k.haus - 0.06, f2s(9)));
+  var A = objekt(c, "o-welle.png", 380, 640, 520, 0, 0.0, "slide", { von: "links", schweben: 0.7 }); A.l.name = "Freisteller Welle";
+  var Hs = kindObjekt(c, A, "o-haus.png", [760, 650], 190, 0, bis(c, k.haus - 0.06, f2s(9)));   // Haus etwa so hoch wie die Welle
   if (Hs) ende(aMass(c, Hs, "Haushoehe", [Hs.iw + 30, Hs.P("dach")[1]], [Hs.iw + 30, Hs.P("boden")[1]], bis(c, k.hoch, f2s(8)), CREAM, true), k.schneller - 0.12);
   vZahl(c, A, "56 km/h", S(A, [430, 1000]), 96, bis(c, k.schneller - 0.02, 0.8), { cps: 12, rot: 3 });   // neue Info: Tempo der Welle (35 mph)
   aWind(c, A, bis(c, k.rennen - 0.06, 0.6), false);
-  credits(c, ["f-welle.png", "f-haus.png"]);
+  credits(c, ["o-welle.png", "o-haus.png"]);
   kamera(c, 103);
   voxSauce(c, "grafik");
 };
@@ -99,57 +110,62 @@ B.folge = function (c, k) {
 // ---------- 7 Warum platzt so ein Tank? Schlecht gebaut: Tank ploppt, die echte Nietzeichnung (ENR 1919) ploppt daneben, rotes Kreuz drueber ----------
 B.warum = function (c, k) {
   schichten(c, "warum");
-  var A = objekt(c, "f-tank.png", 470, 600, 520, -4, 0.0, "pop", { prot: 6 }); A.l.name = "Grafik Tank Warum";
+  var A = objekt(c, "o-tank.png", 470, 600, 640, -4, 0.0, "pop", { prot: 6 }); A.l.name = "Freisteller Tank Warum";
   var N = kindBild(c, A, "p-nieten.jpg", [640, 860], 340, 6);
   if (N) { popIn(N.l, bis(c, k.anfang - 0.06, f2s(9)), -8); voxTag(N.l, "sticker");
     aKreuz(c, N, "Nieten", [N.iw * 0.10, N.ih * 0.12, N.iw * 0.90, N.ih * 0.88], bis(c, k.schlecht - 0.02, f2s(9)), LRED, true); }
   var rg = aRing(c, A, A.P("mitte"), bis(c, k.tank - 0.04, 0.6), MARK, 260, 0.55); voxTag(rg, "ringe");
-  credits(c, ["f-tank.png", "p-nieten.jpg"]);
+  credits(c, ["o-tank.png", "p-nieten.jpg"]);
   var cam = kamera(c, 103); punchAt(cam, k.warum - 0.02, 1.04);
   voxSauce(c, "grafik");
 };
-// ---------- 8 Der Sirup lief schon vorher aus den Ritzen: Tank mit Lecks rutscht von rechts rein, Pfeil auf das groesste Leck, dann Kreis um ein zweites ----------
+// ---------- 8 Der Sirup lief schon vorher aus den Ritzen: Tank rutscht von rechts rein, Sirup rinnt aus drei Naehten (Tropfen), Pfeil auf das groesste Leck, dann Kreis um ein zweites ----------
 B.leck = function (c, k) {
   schichten(c, "leck");
-  var A = objekt(c, "f-tank-leck.png", 470, 640, 580, 3, 0.0, "slide", { von: "rechts" }); A.l.name = "Grafik Tank Leck";
+  var A = objekt(c, "o-tank.png", 470, 640, 700, 3, 0.0, "slide", { von: "rechts" }); A.l.name = "Freisteller Tank Leck";
+  var tl = bis(c, k.lief - 0.10, f2s(9));
+  aTropfen(c, A, "Leck 3", A.P("leck3"), 70, tl); aTropfen(c, A, "Leck 1", A.P("leck1"), 55, tl + 0.08); aTropfen(c, A, "Leck 2", A.P("leck2"), 60, tl + 0.16);
   var p3 = A.P("leck3");
   ende(aPfeil(c, A, "Leck", [p3[0] + 60, p3[1] - 330], [p3[0] + 6, p3[1] - 50], 0.30, bis(c, k.lief - 0.04, f2s(12)), f2s(12), YEL, 10, true), k.ritzen - 0.12);
   aKreis(c, A, "Ritze", A.P("leck1"), 120, 150, bis(c, k.ritzen - 0.04, f2s(9)), LRED, 10);
-  credits(c, ["f-tank-leck.png"]);
+  credits(c, ["o-tank.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.vorher - 0.02, 1.03); voxTag(cam, "punch");
   voxSauce(c, "grafik");
 };
-// ---------- 9 Die Firma malt ihn braun an: Firmenname getippt, Farbeimer ploppt, Wisch deckt den braunen Tank auf (Lecks weg) ----------
+// ---------- 9 Die Firma malt ihn braun an: Tank mit rinnenden Lecks, Firmenname getippt, Wisch deckt den braun gestrichenen Tank auf (Tropfen weg, wo der Wisch drueber ist) ----------
 B.firma = function (c, k) {
   schichten(c, "firma", { ut: 52 });
-  var A = objekt(c, "f-tank-leck.png", 470, 600, 560, -2, 0.0, "pop", { prot: -5 }); A.l.name = "Grafik Tank Firma";
+  var A = objekt(c, "o-tank.png", 470, 600, 680, -2, 0.0, "pop", { prot: -5 }); A.l.name = "Freisteller Tank Firma";
   var T = vTipp(c, A, "Purity Distilling", px(A, 0.50, -0.02), bis(c, k.firma - 0.04, 17 / 12), { cps: 12, size: 46, rot: 2 });   // neue Info: Name der Firma
-  var E = kindObjekt(c, A, "f-eimer.png", [700, 800], 210, 8, bis(c, k.sie - 0.04, f2s(9)));
-  aWisch(c, A, "f-tank-braun.png", bis(c, k.braun - 0.04, 0.5), 0.50, true);
-  credits(c, ["f-tank-leck.png", "f-eimer.png"]);
+  var tw = bis(c, k.braun - 0.04, 0.5), dw = 0.50, lk = ["leck1", "leck2", "leck3"], ln = [55, 60, 70];
+  for (var i = 0; i < 3; i++) { var q = A.P(lk[i]); var tr = aTropfen(c, A, "Firma " + (i + 1), q, ln[i], bis(c, k.sie - 0.10 + i * 0.06, f2s(9)));
+    if (tr) tr.outPoint = Math.max(tr.inPoint + f2s(MIN_STAND + 10), tw + dw * q[0] / A.iw); }   // verschwindet, wenn die Wisch-Kante drueber ist
+  aWisch(c, A, "o-tank-braun.png", tw, dw, true);
+  credits(c, ["o-tank.png", "o-tank-braun.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.lecks - 0.02, 1.04);
   voxSauce(c, "grafik");
 };
-// ---------- 10 Neue Regeln: Bauplan faellt ins Bild, Kreis um die Berechnung, gruener Haken an die Unterschrift, Bauplan bekommt einen Glanz ----------
+// ---------- 10 Neue Regeln: echter Lageplan aus dem Gutachten (ENR 1919) faellt ins Bild und glaenzt, die echte Rechnung ploppt mit Kreis, Verfasserzeile mit gruenem Haken ----------
 B.regeln = function (c, k) {
   schichten(c, "regeln");
-  var A = objekt(c, "f-bauplan.png", 470, 640, 560, 3, 0.0, "drop", { dy: 140, dur: 0.30 }); A.l.name = "Grafik Bauplan";
+  var A = objekt(c, "o-plan.png", 470, 570, 560, 3, 0.0, "drop", { dy: 140, dur: 0.30 }); A.l.name = "Freisteller Lageplan";
   glanz(A.l, Math.min(k.regeln - 0.10, c.duration - 1.2), 0.7, A.iw, A.ih);
-  ende(aKreis(c, A, "Berechnung", A.P("rechnung"), 380, 140, bis(c, k.bauplan + 0.06, f2s(9)), YEL, 10), k.unterschrift - 0.10);
-  aHaken(c, A, "Unterschrift", A.P("unterschrift"), 1.5, bis(c, k.unterschrift - 0.02, f2s(6) + 0.1), GRUEN, true);
-  credits(c, ["f-bauplan.png"]);
+  var Rc = kindObjekt(c, A, "o-rechnung.png", [470, 880], 560, -2, bis(c, k.bauplan - 0.04, f2s(9)));
+  if (Rc) ende(aKreis(c, Rc, "Berechnung", Rc.P("rechnung"), 330, 70, bis(c, k.bauplan + 0.24, f2s(9)), YEL, 10), k.unterschrift - 0.10);
+  var Nm = kindObjekt(c, A, "o-name.png", [600, 370], 380, 3, bis(c, k.unterschrift - 0.12, f2s(9)));
+  if (Nm) aHaken(c, Nm, "Unterschrift", [Nm.iw * 0.90, Nm.ih * 0.40], 1.3, bis(c, k.unterschrift + 0.06, f2s(6) + 0.1), GRUEN, true);
+  credits(c, ["o-plan.png", "o-rechnung.png", "o-name.png"]);
   var cam = kamera(c, 103); punchAt(cam, k.abgegeben - 0.02, 1.04); voxTag(cam, "punch");
   voxSauce(c, "grafik");
 };
-// ---------- 11 Loop: "Alles wegen eines Tanks, den man lieber anmalte": die Strasse vom Anfang ploppt klein, brauner Tank rutscht rein, Kreis, Farbeimer ----------
+// ---------- 11 Loop: "Alles wegen eines Tanks, den man lieber anmalte": die Strasse vom Anfang ploppt klein, der braun gestrichene Tank rutscht rein, Kreis ----------
 B.loop = function (c, k) {
   schichten(c, "loop", { ut: 52 });
-  var A = objekt(c, "f-tank-braun.png", 470, 700, 560, -3, 0.0, "slide", { von: "rechts" }); A.l.name = "Grafik Tank Loop";
+  var A = objekt(c, "o-tank-braun.png", 470, 700, 680, -3, 0.0, "slide", { von: "rechts" }); A.l.name = "Freisteller Tank Loop";
   var St = kindBild(c, A, "p-strasse.jpg", [330, 470], 330, -7);   // Rueckbezug zum Hook: die zerstoerte Strasse
   if (St) { popIn(St.l, 0.10, -10); voxTag(St.l, "sticker"); }
   ende(aKreis(c, A, "Tank", A.P("mitte"), 520, 380, bis(c, k.tanks - 0.04, f2s(9)), YEL, 10, true), k.anmalte - 0.12);
-  kindObjekt(c, A, "f-eimer.png", [700, 830], 200, -6, bis(c, k.anmalte - 0.04, f2s(9)));
-  credits(c, ["f-tank-braun.png", "p-strasse.jpg", "f-eimer.png"]);
+  credits(c, ["o-tank-braun.png", "p-strasse.jpg"]);
   var cam = kamera(c, 103); punchAt(cam, k.reparierte - 0.02, 1.05); voxTag(cam, "punch");
   voxSauce(c, "grafik");
 };

@@ -141,7 +141,7 @@
    "ton2": true,
    "rolle": "pop",
    "grund": "Nebenton (leiser, 28.11.)",
-   "what": "Grafik Welle Hook",
+   "what": "Freisteller Welle Hook",
    "t": 2.36,
    "t1": 2.72,
    "hits": [
@@ -420,7 +420,7 @@
    "ton2": true,
    "rolle": "pop",
    "grund": "Nebenton (leiser, 28.11.)",
-   "what": "Grafik Becken 2",
+   "what": "Freisteller Becken 2",
    "t": 6.995,
    "t1": 7.577,
    "hits": [
@@ -485,7 +485,7 @@
    "ton2": true,
    "rolle": "pop",
    "grund": "Nebenton (leiser, 28.11.)",
-   "what": "Freisteller f-haus.png",
+   "what": "Freisteller o-haus.png",
    "t": 10.011,
    "t1": 10.371,
    "hits": [
@@ -763,7 +763,7 @@
    "ton2": true,
    "rolle": "tap",
    "grund": "Nebenton (leiser, 28.11.)",
-   "what": "Ring f-tank.png",
+   "what": "Ring o-tank.png",
    "t": 15.783,
    "t1": 16.333,
    "hits": [
@@ -868,6 +868,37 @@
    "t1_sicht": 19.84,
    "hits_sicht": [
     17.76
+   ],
+   "f_ende": 493
+  },
+  {
+   "typ": "geraet",
+   "scene": "leck",
+   "art": "tropfen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Tropfen Leck 3",
+   "t": 18.238,
+   "t1": 18.678,
+   "hits": [
+    18.238,
+    18.318,
+    18.398
+   ],
+   "steps": null,
+   "scene_end": 19.8,
+   "f": 456,
+   "f_sicht": 457,
+   "t_sicht": 18.28,
+   "f1_sicht": 469,
+   "t1_sicht": 18.76,
+   "hits_sicht": [
+    18.28,
+    18.36,
+    18.44
    ],
    "f_ende": 493
   },
@@ -1042,27 +1073,31 @@
   {
    "typ": "geraet",
    "scene": "firma",
-   "art": "sticker",
+   "art": "tropfen",
    "haupt": false,
    "ton": false,
    "ton2": true,
-   "rolle": "pop",
+   "rolle": "pencil",
    "grund": "Nebenton (leiser, 28.11.)",
-   "what": "Freisteller f-eimer.png",
-   "t": 22.121,
-   "t1": 22.481,
+   "what": "Tropfen Firma 1",
+   "t": 22.061,
+   "t1": 22.461,
    "hits": [
-    22.121
+    22.061,
+    22.121,
+    22.181
    ],
    "steps": null,
    "scene_end": 24.84,
-   "f": 553,
-   "f_sicht": 555,
-   "t_sicht": 22.2,
+   "f": 552,
+   "f_sicht": 553,
+   "t_sicht": 22.12,
    "f1_sicht": 563,
    "t1_sicht": 22.52,
    "hits_sicht": [
-    22.2
+    22.12,
+    22.2,
+    22.28
    ],
    "f_ende": 619
   },
@@ -1132,6 +1167,35 @@
   {
    "typ": "geraet",
    "scene": "regeln",
+   "art": "sticker",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pop",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Freisteller o-rechnung.png",
+   "t": 28.017,
+   "t1": 29.482,
+   "hits": [
+    28.017,
+    29.122
+   ],
+   "steps": null,
+   "scene_end": 30.44,
+   "f": 700,
+   "f_sicht": 703,
+   "t_sicht": 28.12,
+   "f1_sicht": 738,
+   "t1_sicht": 29.52,
+   "hits_sicht": [
+    28.12,
+    29.2
+   ],
+   "f_ende": 759
+  },
+  {
+   "typ": "geraet",
+   "scene": "regeln",
    "art": "kreis",
    "haupt": false,
    "ton": false,
@@ -1139,20 +1203,20 @@
    "rolle": "pencil",
    "grund": "Nebenton (leiser, 28.11.)",
    "what": "Kreis Berechnung",
-   "t": 28.117,
-   "t1": 28.477,
+   "t": 28.297,
+   "t1": 28.657,
    "hits": [
-    28.117
+    28.297
    ],
    "steps": null,
    "scene_end": 30.44,
-   "f": 703,
-   "f_sicht": 705,
-   "t_sicht": 28.2,
-   "f1_sicht": 713,
-   "t1_sicht": 28.52,
+   "f": 707,
+   "f_sicht": 709,
+   "t_sicht": 28.36,
+   "f1_sicht": 717,
+   "t1_sicht": 28.68,
    "hits_sicht": [
-    28.2
+    28.36
    ],
    "f_ende": 759
   },
@@ -1166,20 +1230,20 @@
    "rolle": "pencil",
    "grund": "Hauptgeraet der Szene",
    "what": "Haken Unterschrift",
-   "t": 29.222,
-   "t1": 29.462,
+   "t": 29.302,
+   "t1": 29.542,
    "hits": [
-    29.222
+    29.302
    ],
    "steps": null,
    "scene_end": 30.44,
-   "f": 731,
-   "f_sicht": 732,
-   "t_sicht": 29.28,
-   "f1_sicht": 738,
-   "t1_sicht": 29.52,
+   "f": 733,
+   "f_sicht": 734,
+   "t_sicht": 29.36,
+   "f1_sicht": 740,
+   "t1_sicht": 29.6,
    "hits_sicht": [
-    29.28
+    29.36
    ],
    "f_ende": 759
   },
@@ -1230,21 +1294,19 @@
    "grund": "Nebenton (leiser, 28.11.)",
    "what": "Abzug p-strasse.jpg",
    "t": 30.54,
-   "t1": 32.776,
+   "t1": 30.9,
    "hits": [
-    30.54,
-    32.416
+    30.54
    ],
    "steps": null,
    "scene_end": 33.56,
    "f": 764,
    "f_sicht": 765,
    "t_sicht": 30.6,
-   "f1_sicht": 821,
-   "t1_sicht": 32.84,
+   "f1_sicht": 773,
+   "t1_sicht": 30.92,
    "hits_sicht": [
-    30.6,
-    32.44
+    30.6
    ],
    "f_ende": 837
   },

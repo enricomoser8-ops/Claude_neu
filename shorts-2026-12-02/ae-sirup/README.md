@@ -6,13 +6,13 @@ Kopie des Pakets `../../2026-11-29/ae-hubble` (Git e3f5c82, mit allen PC-Fixes v
 
 **Stil (enno 25./26./28.11., Memory feedback-shorts-lebendiger-vox)**
 - Hintergrund je Szene: Precomp `BG <szene>` mit 3 Graustufen-Archivbildern (`archiv/g-*.png`) + Tint + Grunge, SCHWARZ/WEISS im Wechsel je 2 Szenen (Outro schwarz).
-- Vordergrund MITTIG (x 540), ueberwiegend **Sticker**: eigene Vektorgrafiken (Tank grau / mit Lecks / braun, Welle, Haus, Becken, Farbeimer, Bauplan) und der freigestellte Rotkreuz-Wagen von 1919. Rechteck-Fotos nur, wo das Foto selbst die Aussage ist (zerstoerte Strasse, Tankwrack, Hochbahn, Nietzeichnung).
+- Vordergrund MITTIG (x 540), ueberwiegend **Sticker**, KEINE selbst gezeichneten Gegenstaende (enno 13.11./21.11.): echte Freisteller (Rotkreuz-Wagen 1919, Haus, Schwimmbecken), Papier-Sticker aus dem ENR-Gutachten 1919 (Lageplan, Rechnung, Verfasserzeile) und zwei KI-Sticker (Tank, Sirupwelle). Gezeichnet sind nur Vox-Geraete (Kreise, Pfeile, Tropfen an den Lecks, Haken). Rechteck-Fotos nur, wo das Foto selbst die Aussage ist (zerstoerte Strasse, Tankwrack, Hochbahn, Nietzeichnung).
 - Sticker schweben nach dem Auftritt weiter (`schweben()` in `jsx/sirup_lib.jsx`).
 - **Text nur mit neuer Info**, Schreibmaschine (`vTipp`) oder Serifenzahl (`vZahl`), jeder Buchstabe mit Tastenanschlag: 15.01.1919, 8,7 Mio. L, 56 km/h, Purity Distilling.
 - Erstes Bild = die zerstoerte Strasse, Loop-Szene am Ende mit dem braun angemalten Tank und der Strasse vom Anfang.
-- Kein roter Stempel (enno), daher hat der Bauplan nur Haken + Kreis.
+- Kein roter Stempel (enno). Kein Farbeimer: kein brauchbares gemeinfreies Foto gefunden, das Anmalen zeigt nur der Wisch.
 
-**Stand 01.12.:** Stimme fehlt. Zeiten sind PLATZHALTER (3,6 Woerter/s, 135 Woerter, Master 38,68 s). Mock: 0 Fehler / 0 ABGESCHNITTEN / 0 KNAPP, alle Geometrie-Pruefungen 0 (inkl. FOKUS, PFEIL, VIELFALT 18 Geraetearten, TIPPTON 47 Anschlaege). Musik und SFX sind auf die Platzhalter gerechnet, die Mischung wartet auf die Stimme. Vorschau: `out/vorschau_v1.jpg` (PIL-Naeherung aus dem Mock, ein Bild je Szene).
+**Stand 01.12. (v2, Vektorgrafiken ersetzt):** Stimme fehlt. Zeiten sind PLATZHALTER (3,6 Woerter/s, 135 Woerter, Master 38,68 s). Mock: 0 Fehler / 0 ABGESCHNITTEN / 0 KNAPP, alle Geometrie-Pruefungen 0 (inkl. FOKUS, PFEIL, VIELFALT 19 Geraetearten, TIPPTON 47 Anschlaege). Musik und SFX sind auf die Platzhalter gerechnet, die Mischung wartet auf die Stimme. Vorschau: `out/vorschau_v2.jpg` (v1 = alter Stand mit Vektorgrafiken) (PIL-Naeherung aus dem Mock, ein Bild je Szene).
 
 ## Wenn das Audio da ist
 
@@ -41,16 +41,19 @@ hook, tank, menge, welle, opfer, folge, warum, leck, firma, regeln, loop, outro.
 
 ## Bilder
 
-**Keine KI-Bilder** (0 ElevenLabs-Credits). `python3 gen/bilder_sirup.py` (Abzuege, eigene Grafiken, Collage, credits.json), DANACH `python3 -I gen/freistellen_sirup.py` (rembg-Sticker, traegt sich in bilder.json + credits.json ein).
+**2 KI-Bilder** (ElevenLabs gpt-image-2.5-sunburst, je 190 Credits, zusammen 380; Schaetzung vorher je 190). `python3 gen/bilder_sirup.py` (Abzuege, Papier-Sticker, Collage, credits.json), DANACH `python3 -I gen/freistellen_sirup.py` (Freisteller, traegt sich in bilder.json + credits.json ein).
 - Echte Fotos, gemeinfrei (Rohdateien `archiv/roh/`, Nachweise in `archiv/credits.json`):
   - `loc-anrc-14968.jpg`: Library of Congress, American National Red Cross Collection, „Boston, Mass. Boston molasses explosion“, https://www.loc.gov/item/2017679979/ („No known restrictions on publication“, Master-TIFF). -> p-strasse, o-rotkreuz (rembg + Dach-Polygon von Hand), Collage strasse/truemmer/wagen/gleise.
   - `bca-9800-018-054.jpg`: City of Boston Archives 9800-018-054, „The Boston Elevated Railway after the Molasses Flood, January 1919“, ueber archive.org `historic-boston-early-photographs` (Public Domain Mark). -> p-hochbahn, Collage hochbahn.
   - `enr-1919-974.jpg` / `enr-1919-975.jpg`: Engineering News-Record Bd. 82, 15.05.1919, S. 974-975 (B. S. Brown, „Details of the Failure of a 90-Foot Molasses Tank“), Scan der Boston Public Library auf archive.org `engineeringnewsr1919brow`; US-Veroeffentlichung 1919 = gemeinfrei. -> p-wrack (Fig. 4), p-nieten (Fig. 2), Collage stuetze/dach/mantel/bleche/lageplan/nieten.
-- Eigene Vektorgrafiken (`gen/bilder_sirup.py`): f-tank, f-tank-leck, f-tank-braun (gleiche Silhouette fuer den Wisch), f-welle, f-haus, f-becken, f-eimer, f-bauplan.
+  - `habs-ma0258-079997.jpg`: Library of Congress, Historic American Buildings Survey MA-879, Mietshaus („Triple Decker“) 1667 Cambridge Street, Cambridge MA, https://www.loc.gov/item/ma0258/ („No known restrictions on images made by the U.S. Government“). -> o-haus (rembg + Polygon, Dachkanten per Helligkeitsprofil vermessen; oben schneidet der Filmrand die Dachecke ab).
+  - `habs-hi0523-333615.jpg`: Library of Congress, HABS HI-340, Freibad der U.S. Naval Base Pearl Harbor, https://www.loc.gov/item/hi0523/ (wie oben). -> o-becken (Polygon von Hand: Becken + Rand + Leiter), 3 Kopien in `menge`.
+  - ENR S. 974/975 auch als Papier-Sticker: o-plan (Fig. 1 Lageplan), o-rechnung („90 x 48.83 x 90/2 = 198,000 lb.“), o-name („By Burtis S. Brown, Consulting Engineer“, gruener Haken).
+- KI-Bilder (Nachweis „KI-Bild (ElevenLabs)“ in credits.json und in der senkrechten Quelle): `ki-elevenlabs-tank.png` -> o-tank-braun (rembg) und o-tank (entsaettigte Kopie, gleiche Silhouette fuer den Wisch); `ki-elevenlabs-welle.png` -> o-welle. Ein gemeinfreies Foto des intakten Purity-Tanks war nicht erreichbar, von der Welle gibt es keins.
 - Fakten im Bild: 15.01.1919 (Britannica, Boston.gov, ENR 1919), 8,7 Mio. L = 2,3 Mio. Gallonen (ENR 1919 „2,300,000 gal.“, Boston.gov/Britannica), 56 km/h = 35 mph (Britannica, Boston.gov), Purity Distilling Company als Betreiber (ENR 1919, Britannica).
 
 ## Ton (`ton/`)
 
-- SFX wie hubble (Chris Moran): Bleistift bei Kreis/Kreuz/Haken/Pfeil/Bemassung/Tempo-Strichen, Pop bei Stickern (enno pop_real), Papier bei Streifen, Tastenanschlag je Buchstabe (ennos typing.wav), Ausloeser beim Blitz, Filzstift beim Callout, leiser Whoosh beim Wisch, Tap bei Ringen/Logo, Klick beim Folgen-Knopf, tiefer Whoosh als J-Cut vor jedem Schnitt. Quellen: `ton/credits_sfx.json`.
+- SFX wie hubble (Chris Moran): Bleistift bei Kreis/Kreuz/Haken/Pfeil/Bemassung/Tempo-Strichen/Tropfen, Pop bei Stickern (enno pop_real), Papier bei Streifen, Tastenanschlag je Buchstabe (ennos typing.wav), Ausloeser beim Blitz, Filzstift beim Callout, leiser Whoosh beim Wisch, Tap bei Ringen/Logo, Klick beim Folgen-Knopf, tiefer Whoosh als J-Cut vor jedem Schnitt. Quellen: `ton/credits_sfx.json`.
 - Musik: eigene Komposition `ton/music_sirup.py`, **B-Dur 108 bpm** (apollo D 100, wright F 96, penicillin G 92, hubble A 104). Zonen: Funken bei menge/welle, leise bei opfer/folge, voll ab warum (Funken beim braunen Anmalen), Schluss-Akkord auf „folgen“.
 - earshot-Pruefung der Musik steht noch aus.

@@ -101,7 +101,7 @@
 {
 "f": 61,
 "kind": "sfx",
-"id": "Sticker ploppt: Grafik Welle Hook",
+"id": "Sticker ploppt: Freisteller Welle Hook",
 "t": 2.44,
 "start": 2.44,
 "db": -9.0,
@@ -200,7 +200,7 @@
 {
 "f": 175,
 "kind": "sfx",
-"id": "Sticker ploppt: Grafik Becken 2",
+"id": "Sticker ploppt: Freisteller Becken 2",
 "t": 7.0,
 "start": 7.0,
 "db": -9.0,
@@ -211,7 +211,7 @@
 {
 "f": 182,
 "kind": "sfx",
-"id": "Sticker ploppt: Grafik Becken 2",
+"id": "Sticker ploppt: Freisteller Becken 2",
 "t": 7.28,
 "start": 7.28,
 "db": -9.0,
@@ -244,7 +244,7 @@
 {
 "f": 253,
 "kind": "sfx",
-"id": "Sticker ploppt: Freisteller f-haus.png",
+"id": "Sticker ploppt: Freisteller o-haus.png",
 "t": 10.12,
 "start": 10.12,
 "db": -9.0,
@@ -343,7 +343,7 @@
 {
 "f": 396,
 "kind": "sfx",
-"id": "Tap je Einsatz (ringe): Ring f-tank.png",
+"id": "Tap je Einsatz (ringe): Ring o-tank.png",
 "t": 15.84,
 "start": 15.84,
 "db": -13,
@@ -385,13 +385,24 @@
 "bis_f": null
 },
 {
+"f": 457,
+"kind": "sfx",
+"id": "Bleistift (tropfen): Tropfen Leck 3",
+"t": 18.28,
+"start": 18.28,
+"db": -12,
+"src": "real:pencil_4.mp3",
+"event_f_sicht": 457,
+"bis_f": 493
+},
+{
 "f": 459,
 "kind": "sfx",
 "id": "Bleistift (pfeil): Pfeil Leck",
 "t": 18.36,
 "start": 18.36,
 "db": -6,
-"src": "real:pencil_4.mp3",
+"src": "real:pencil_1.mp3",
 "event_f_sicht": 459,
 "bis_f": 493
 },
@@ -402,7 +413,7 @@
 "t": 19.12,
 "start": 19.12,
 "db": -12,
-"src": "real:pencil_1.mp3",
+"src": "real:pencil_2.mp3",
 "event_f_sicht": 478,
 "bis_f": 493
 },
@@ -440,14 +451,14 @@
 "bis_f": 619
 },
 {
-"f": 555,
+"f": 553,
 "kind": "sfx",
-"id": "Sticker ploppt: Freisteller f-eimer.png",
-"t": 22.2,
-"start": 22.2,
-"db": -9.0,
-"src": "enno:pop_real.wav",
-"event_f_sicht": 555,
+"id": "Bleistift (tropfen): Tropfen Firma 1",
+"t": 22.12,
+"start": 22.12,
+"db": -12,
+"src": "real:pencil_3.mp3",
+"event_f_sicht": 553,
 "bis_f": 619
 },
 {
@@ -473,25 +484,47 @@
 "bis_f": null
 },
 {
-"f": 705,
+"f": 703,
 "kind": "sfx",
-"id": "Bleistift (kreis): Kreis Berechnung",
-"t": 28.2,
-"start": 28.2,
-"db": -12,
-"src": "real:pencil_2.mp3",
-"event_f_sicht": 705,
+"id": "Sticker ploppt: Freisteller o-rechnung.png",
+"t": 28.12,
+"start": 28.12,
+"db": -9.0,
+"src": "enno:pop_real.wav",
+"event_f_sicht": 703,
 "bis_f": 759
 },
 {
-"f": 732,
+"f": 730,
+"kind": "sfx",
+"id": "Sticker ploppt: Freisteller o-rechnung.png",
+"t": 29.2,
+"start": 29.2,
+"db": -9.0,
+"src": "enno:pop_real.wav",
+"event_f_sicht": 730,
+"bis_f": 759
+},
+{
+"f": 709,
+"kind": "sfx",
+"id": "Bleistift (kreis): Kreis Berechnung",
+"t": 28.36,
+"start": 28.36,
+"db": -12,
+"src": "real:pencil_4.mp3",
+"event_f_sicht": 709,
+"bis_f": 759
+},
+{
+"f": 734,
 "kind": "sfx",
 "id": "Bleistift-Strich (haken): Haken Unterschrift",
-"t": 29.28,
-"start": 29.28,
+"t": 29.36,
+"start": 29.36,
 "db": -5,
-"src": "real:pencil_3.mp3",
-"event_f_sicht": 732,
+"src": "real:pencil_1.mp3",
+"event_f_sicht": 734,
 "bis_f": 759
 },
 {
@@ -517,24 +550,13 @@
 "bis_f": 837
 },
 {
-"f": 811,
-"kind": "sfx",
-"id": "Sticker ploppt: Abzug p-strasse.jpg",
-"t": 32.44,
-"start": 32.44,
-"db": -9.0,
-"src": "enno:pop_real.wav",
-"event_f_sicht": 811,
-"bis_f": 837
-},
-{
 "f": 788,
 "kind": "sfx",
 "id": "Bleistift (kreis): Kreis Tank",
 "t": 31.52,
 "start": 31.52,
 "db": -6,
-"src": "real:pencil_4.mp3",
+"src": "real:pencil_2.mp3",
 "event_f_sicht": 788,
 "bis_f": 837
 },
@@ -567,7 +589,7 @@
 "t": 33.92,
 "start": 33.92,
 "db": -12,
-"src": "real:pencil_1.mp3",
+"src": "real:pencil_3.mp3",
 "event_f_sicht": 848,
 "bis_f": 965
 },
@@ -831,14 +853,19 @@
 "src": "real:whoosh_4.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
 },
 {
+"t": 18.28,
+"db": -12,
+"src": "real:pencil_4.mp3"
+},
+{
 "t": 18.36,
 "db": -6,
-"src": "real:pencil_4.mp3"
+"src": "real:pencil_1.mp3"
 },
 {
 "t": 19.12,
 "db": -12,
-"src": "real:pencil_1.mp3"
+"src": "real:pencil_2.mp3"
 },
 {
 "t": 19.84,
@@ -931,9 +958,9 @@
 "src": "enno:typing.wav"
 },
 {
-"t": 22.2,
-"db": -9.0,
-"src": "enno:pop_real.wav"
+"t": 22.12,
+"db": -12,
+"src": "real:pencil_3.mp3"
 },
 {
 "t": 22.84,
@@ -946,14 +973,24 @@
 "src": "real:whoosh_3.mp3 (Rate 0.8, Tiefpass 2.5 kHz)"
 },
 {
-"t": 28.2,
-"db": -12,
-"src": "real:pencil_2.mp3"
+"t": 28.12,
+"db": -9.0,
+"src": "enno:pop_real.wav"
 },
 {
-"t": 29.28,
+"t": 29.2,
+"db": -9.0,
+"src": "enno:pop_real.wav"
+},
+{
+"t": 28.36,
+"db": -12,
+"src": "real:pencil_4.mp3"
+},
+{
+"t": 29.36,
 "db": -5,
-"src": "real:pencil_3.mp3"
+"src": "real:pencil_1.mp3"
 },
 {
 "t": 30.52,
@@ -966,14 +1003,9 @@
 "src": "enno:pop_real.wav"
 },
 {
-"t": 32.44,
-"db": -9.0,
-"src": "enno:pop_real.wav"
-},
-{
 "t": 31.52,
 "db": -6,
-"src": "real:pencil_4.mp3"
+"src": "real:pencil_2.mp3"
 },
 {
 "t": 33.6,
@@ -988,7 +1020,7 @@
 {
 "t": 33.92,
 "db": -12,
-"src": "real:pencil_1.mp3"
+"src": "real:pencil_3.mp3"
 },
 {
 "t": 35.2,
