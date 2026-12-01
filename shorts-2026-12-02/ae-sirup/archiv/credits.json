@@ -1,0 +1,200 @@
+{
+ "logo.png": {
+  "kurz": "",
+  "lizenz": "eigene Grafik",
+  "quelle": "",
+  "motiv": "",
+  "geprueft": "angesehen 26.11.2026"
+ },
+ "logo-ecke.png": {
+  "kurz": "",
+  "lizenz": "eigene Grafik",
+  "quelle": "",
+  "motiv": "",
+  "geprueft": "angesehen 26.11.2026"
+ },
+ "p-strasse.jpg": {
+  "kurz": "Foto: Library of Congress",
+  "lizenz": "Library of Congress, Prints & Photographs Division, American National Red Cross Collection; \"No known restrictions on publication\" (gemeinfrei)",
+  "quelle": "https://www.loc.gov/item/2017679979/",
+  "motiv": "Boston nach der Sirupflut, Januar 1919: Commercial Street, Truemmer, Rotkreuz-Wagen, Hochbahn",
+  "roh": "archiv/roh/loc-anrc-14968.jpg",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "p-hochbahn.jpg": {
+  "kurz": "Foto: City of Boston Archives",
+  "lizenz": "City of Boston Archives 9800-018-054, ueber archive.org (historic-boston-early-photographs), Public Domain Mark",
+  "quelle": "https://archive.org/details/historic-boston-early-photographs",
+  "motiv": "Hochbahn (Boston Elevated Railway) nach der Sirupflut, Januar 1919, Tankbleche unter den Traegern",
+  "roh": "archiv/roh/bca-9800-018-054.jpg",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "p-wrack.jpg": {
+  "kurz": "Foto: Engineering News-Record 1919",
+  "lizenz": "Engineering News-Record Bd. 82 (15.05.1919) S. 974-975, B. S. Brown; Scan Boston Public Library / archive.org (engineeringnewsr1919brow); US-Veroeffentlichung 1919, gemeinfrei",
+  "quelle": "https://archive.org/details/engineeringnewsr1919brow/page/n1196",
+  "motiv": "Fig. 3-6: abgescherte Hochbahn-Stuetze, Tankdach und Tankboden, Tankbleche um die Stuetzen",
+  "roh": "archiv/roh/enr-1919-975.jpg",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "p-nieten.jpg": {
+  "kurz": "Zeichnung: Engineering News-Record 1919",
+  "lizenz": "Engineering News-Record Bd. 82 (15.05.1919) S. 974-975, B. S. Brown; Scan Boston Public Library / archive.org (engineeringnewsr1919brow); US-Veroeffentlichung 1919, gemeinfrei",
+  "quelle": "https://archive.org/details/engineeringnewsr1919brow/page/n1195",
+  "motiv": "Fig. 1 Lageplan, Fig. 2 Nietverbindungen des Tanks",
+  "roh": "archiv/roh/enr-1919-974.jpg",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "g-strasse.png": {
+  "kurz": "Foto: Library of Congress",
+  "lizenz": "Library of Congress, Prints & Photographs Division, American National Red Cross Collection; \"No known restrictions on publication\" (gemeinfrei)",
+  "quelle": "https://www.loc.gov/item/2017679979/",
+  "motiv": "Boston nach der Sirupflut, Januar 1919: Commercial Street, Truemmer, Rotkreuz-Wagen, Hochbahn",
+  "roh": "archiv/roh/loc-anrc-14968.jpg",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "g-truemmer.png": {
+  "kurz": "Foto: Library of Congress",
+  "lizenz": "Library of Congress, Prints & Photographs Division, American National Red Cross Collection; \"No known restrictions on publication\" (gemeinfrei)",
+  "quelle": "https://www.loc.gov/item/2017679979/",
+  "motiv": "Boston nach der Sirupflut, Januar 1919: Commercial Street, Truemmer, Rotkreuz-Wagen, Hochbahn",
+  "roh": "archiv/roh/loc-anrc-14968.jpg",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "g-wagen.png": {
+  "kurz": "Foto: Library of Congress",
+  "lizenz": "Library of Congress, Prints & Photographs Division, American National Red Cross Collection; \"No known restrictions on publication\" (gemeinfrei)",
+  "quelle": "https://www.loc.gov/item/2017679979/",
+  "motiv": "Boston nach der Sirupflut, Januar 1919: Commercial Street, Truemmer, Rotkreuz-Wagen, Hochbahn",
+  "roh": "archiv/roh/loc-anrc-14968.jpg",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "g-gleise.png": {
+  "kurz": "Foto: Library of Congress",
+  "lizenz": "Library of Congress, Prints & Photographs Division, American National Red Cross Collection; \"No known restrictions on publication\" (gemeinfrei)",
+  "quelle": "https://www.loc.gov/item/2017679979/",
+  "motiv": "Boston nach der Sirupflut, Januar 1919: Commercial Street, Truemmer, Rotkreuz-Wagen, Hochbahn",
+  "roh": "archiv/roh/loc-anrc-14968.jpg",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "g-hochbahn.png": {
+  "kurz": "Foto: City of Boston Archives",
+  "lizenz": "City of Boston Archives 9800-018-054, ueber archive.org (historic-boston-early-photographs), Public Domain Mark",
+  "quelle": "https://archive.org/details/historic-boston-early-photographs",
+  "motiv": "Hochbahn (Boston Elevated Railway) nach der Sirupflut, Januar 1919, Tankbleche unter den Traegern",
+  "roh": "archiv/roh/bca-9800-018-054.jpg",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "g-stuetze.png": {
+  "kurz": "Foto: Engineering News-Record 1919",
+  "lizenz": "Engineering News-Record Bd. 82 (15.05.1919) S. 974-975, B. S. Brown; Scan Boston Public Library / archive.org (engineeringnewsr1919brow); US-Veroeffentlichung 1919, gemeinfrei",
+  "quelle": "https://archive.org/details/engineeringnewsr1919brow/page/n1196",
+  "motiv": "Fig. 3-6: abgescherte Hochbahn-Stuetze, Tankdach und Tankboden, Tankbleche um die Stuetzen",
+  "roh": "archiv/roh/enr-1919-975.jpg",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "g-dach.png": {
+  "kurz": "Foto: Engineering News-Record 1919",
+  "lizenz": "Engineering News-Record Bd. 82 (15.05.1919) S. 974-975, B. S. Brown; Scan Boston Public Library / archive.org (engineeringnewsr1919brow); US-Veroeffentlichung 1919, gemeinfrei",
+  "quelle": "https://archive.org/details/engineeringnewsr1919brow/page/n1196",
+  "motiv": "Fig. 3-6: abgescherte Hochbahn-Stuetze, Tankdach und Tankboden, Tankbleche um die Stuetzen",
+  "roh": "archiv/roh/enr-1919-975.jpg",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "g-mantel.png": {
+  "kurz": "Foto: Engineering News-Record 1919",
+  "lizenz": "Engineering News-Record Bd. 82 (15.05.1919) S. 974-975, B. S. Brown; Scan Boston Public Library / archive.org (engineeringnewsr1919brow); US-Veroeffentlichung 1919, gemeinfrei",
+  "quelle": "https://archive.org/details/engineeringnewsr1919brow/page/n1196",
+  "motiv": "Fig. 3-6: abgescherte Hochbahn-Stuetze, Tankdach und Tankboden, Tankbleche um die Stuetzen",
+  "roh": "archiv/roh/enr-1919-975.jpg",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "g-bleche.png": {
+  "kurz": "Foto: Engineering News-Record 1919",
+  "lizenz": "Engineering News-Record Bd. 82 (15.05.1919) S. 974-975, B. S. Brown; Scan Boston Public Library / archive.org (engineeringnewsr1919brow); US-Veroeffentlichung 1919, gemeinfrei",
+  "quelle": "https://archive.org/details/engineeringnewsr1919brow/page/n1196",
+  "motiv": "Fig. 3-6: abgescherte Hochbahn-Stuetze, Tankdach und Tankboden, Tankbleche um die Stuetzen",
+  "roh": "archiv/roh/enr-1919-975.jpg",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "g-lageplan.png": {
+  "kurz": "Zeichnung: Engineering News-Record 1919",
+  "lizenz": "Engineering News-Record Bd. 82 (15.05.1919) S. 974-975, B. S. Brown; Scan Boston Public Library / archive.org (engineeringnewsr1919brow); US-Veroeffentlichung 1919, gemeinfrei",
+  "quelle": "https://archive.org/details/engineeringnewsr1919brow/page/n1195",
+  "motiv": "Fig. 1 Lageplan, Fig. 2 Nietverbindungen des Tanks",
+  "roh": "archiv/roh/enr-1919-974.jpg",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "g-nieten.png": {
+  "kurz": "Zeichnung: Engineering News-Record 1919",
+  "lizenz": "Engineering News-Record Bd. 82 (15.05.1919) S. 974-975, B. S. Brown; Scan Boston Public Library / archive.org (engineeringnewsr1919brow); US-Veroeffentlichung 1919, gemeinfrei",
+  "quelle": "https://archive.org/details/engineeringnewsr1919brow/page/n1195",
+  "motiv": "Fig. 1 Lageplan, Fig. 2 Nietverbindungen des Tanks",
+  "roh": "archiv/roh/enr-1919-974.jpg",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "f-tank.png": {
+  "kurz": "",
+  "lizenz": "eigene Grafik",
+  "quelle": "gen/bilder_sirup.py",
+  "motiv": "Sirup-Tank, Seitenansicht (eigene Vektorgrafik)",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "f-tank-leck.png": {
+  "kurz": "",
+  "lizenz": "eigene Grafik",
+  "quelle": "gen/bilder_sirup.py",
+  "motiv": "Sirup-Tank mit Lecks an den Naehten (eigene Vektorgrafik)",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "f-tank-braun.png": {
+  "kurz": "",
+  "lizenz": "eigene Grafik",
+  "quelle": "gen/bilder_sirup.py",
+  "motiv": "Sirup-Tank braun angemalt (eigene Vektorgrafik)",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "f-eimer.png": {
+  "kurz": "",
+  "lizenz": "eigene Grafik",
+  "quelle": "gen/bilder_sirup.py",
+  "motiv": "Farbeimer mit Pinsel (eigene Vektorgrafik)",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "f-becken.png": {
+  "kurz": "",
+  "lizenz": "eigene Grafik",
+  "quelle": "gen/bilder_sirup.py",
+  "motiv": "Olympisches Schwimmbecken von oben (eigene Vektorgrafik)",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "f-welle.png": {
+  "kurz": "",
+  "lizenz": "eigene Grafik",
+  "quelle": "gen/bilder_sirup.py",
+  "motiv": "Sirupwelle (eigene Vektorgrafik)",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "f-haus.png": {
+  "kurz": "",
+  "lizenz": "eigene Grafik",
+  "quelle": "gen/bilder_sirup.py",
+  "motiv": "Dreistoeckiges Holzhaus (eigene Vektorgrafik)",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "f-bauplan.png": {
+  "kurz": "",
+  "lizenz": "eigene Grafik",
+  "quelle": "gen/bilder_sirup.py",
+  "motiv": "Bauplan (Blaupause) mit Berechnung und Unterschrift (eigene Vektorgrafik)",
+  "geprueft": "angesehen 01.12.2026"
+ },
+ "o-rotkreuz.png": {
+  "kurz": "Foto: Library of Congress",
+  "lizenz": "Library of Congress, Prints & Photographs Division, American National Red Cross Collection; \"No known restrictions on publication\" (gemeinfrei)",
+  "quelle": "https://www.loc.gov/item/2017679979/",
+  "motiv": "Rotkreuz-Krankenwagen mit Helferin und Helfer auf der Commercial Street (freigestellt mit rembg, Dach von Hand ergaenzt, weisse Kontur)",
+  "roh": "archiv/roh/loc-anrc-14968.jpg",
+  "geprueft": "angesehen 01.12.2026, Raender in voller Groesse"
+ }
+}
