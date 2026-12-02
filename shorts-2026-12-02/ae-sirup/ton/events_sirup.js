@@ -81,19 +81,20 @@ scenes.forEach((S, si) => {
   }
   // gleiche Art mehrfach (Stapel-Kopien, Punkte, Ringe): zu einem Ereignis zusammenfassen, Anschlaege = Einsaetze
   const grp = {};
-  for (const d of dev) { const k = d.art; if (!grp[k]) grp[k] = Object.assign({}, d, { hits: [d.t] }); else { grp[k].hits.push(d.t); grp[k].t = Math.min(grp[k].t, d.t); grp[k].t1 = Math.max(grp[k].t1, d.t1); grp[k].haupt = grp[k].haupt || d.haupt; } }
+  for (const d of dev) { const k = d.art; if (!grp[k]) grp[k] = Object.assign({}, d, { hits: [d.t], spans: [[d.t, d.t1]] }); else { grp[k].hits.push(d.t); grp[k].spans.push([d.t, d.t1]); grp[k].t = Math.min(grp[k].t, d.t); grp[k].t1 = Math.max(grp[k].t1, d.t1); grp[k].haupt = grp[k].haupt || d.haupt; } }
   const G = Object.values(grp).sort((a, b) => a.t - b.t);
   let main = G.find(d => d.haupt), grund = 'Hauptgeraet der Szene';
   if (!main || DAUER.has(main.art) || !ROLLE[main.art]) { const alt = G.find(d => !DAUER.has(d.art) && ROLLE[d.art]); grund = 'Hauptgeraet ' + (main ? main.art : '-') + ' ist Dauerbewegung, naechstes klares Ereignis'; main = alt; }
   // 28.11. (enno: "mehr Vox-Soundeffekte, die wirklich stimmen"): jedes weitere klare Ereignis mit eigener Rolle bekommt einen leiseren Nebenton (ton2)
   for (const d of G) EV.push({ typ: 'geraet', scene: sid, art: d.art, haupt: d.haupt, ton: d === main, ton2: d !== main && !DAUER.has(d.art) && !!ROLLE[d.art], rolle: d === main ? ROLLE[d.art] : (ROLLE[d.art] || null), grund: d === main ? grund : (ROLLE[d.art] && !DAUER.has(d.art) ? 'Nebenton (leiser, 28.11.)' : 'Dauerbewegung/Text: kein eigener Ton'),
-    what: d.name, t: d.t, t1: d.t1, hits: d.hits.map(r3), steps: d.steps, scene_end: r3(end) });
+    what: d.name, t: d.t, t1: d.t1, hits: d.hits.map(r3), spans: d.spans.map(a => a.map(r3)), steps: d.steps, scene_end: r3(end) });
   SZ.push({ id: sid, start: r3(off), end: r3(end), ton: main ? main.art : null });
 });
 for (const e of EV) {
   e.f = fr(e.t); e.f_sicht = fSicht(e.t); e.t_sicht = r3(e.f_sicht / FPS);
   if (e.t1 !== undefined) { e.f1_sicht = fSicht(e.t1); e.t1_sicht = r3(e.f1_sicht / FPS); }
   if (e.hits) e.hits_sicht = e.hits.map(t => r3(fSicht(t) / FPS));
+  if (e.spans) e.spans_f = e.spans.map(a => [fSicht(a[0]), fSicht(a[1])]);   // 02.12. (enno 01.12.): je gezeichnetem Strich eigenes Intervall
   if (e.steps) e.steps_sicht = e.steps.map(t => r3(fSicht(t - 1e-4) / FPS));
   if (e.scene_end !== undefined) e.f_ende = fr(e.scene_end) - 2;
 }

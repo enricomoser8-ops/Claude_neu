@@ -12,7 +12,9 @@ Kopie des Pakets `../../2026-11-29/ae-hubble` (Git e3f5c82, mit allen PC-Fixes v
 - Erstes Bild = die zerstoerte Strasse, Loop-Szene am Ende mit dem braun angemalten Tank und der Strasse vom Anfang.
 - Kein roter Stempel (enno). Kein Farbeimer: kein brauchbares gemeinfreies Foto gefunden, das Anmalen zeigt nur der Wisch.
 
-**Stand 01.12. (v3, Vektorgrafiken ersetzt, Becken/Haus/Tank nachgebessert):** Stimme fehlt. Zeiten sind PLATZHALTER (3,6 Woerter/s, 135 Woerter, Master 38,68 s). Mock: 0 Fehler / 0 ABGESCHNITTEN / 0 KNAPP, alle Geometrie-Pruefungen 0 (inkl. FOKUS, PFEIL, VIELFALT 19 Geraetearten, TIPPTON 47 Anschlaege). Musik und SFX sind auf die Platzhalter gerechnet, die Mischung wartet auf die Stimme. Vorschau: `out/vorschau_v3.jpg` (v1 = Vektorgrafiken, v2 = Becken-Dreiecke) (PIL-Naeherung aus dem Mock, ein Bild je Szene).
+**Stand 02.12. (v4, echte Stimme):** ennos Aufnahme 40,41 s (`../audio-sirup/voice.mp3`), Master 41,04 s. enno hat den Mitte-Aufruf beim Sprechen hinter „...damit man die Lecks nicht sieht.“ verschoben: Szene `folge` steht jetzt zwischen `firma` und `regeln` (gen_sirup.py, Anker in Sprech-Reihenfolge; words_sirup.py gleicht die Skript-Schreibweise per difflib an, nicht mehr positionsweise). Mock: 0 Fehler / 0 ABGESCHNITTEN / 0 KNAPP, alle Pruefungen 0 (TIPPTON 47 Anschlaege). Stift-Toene nur auf den sichtbar wachsenden Strichen (je Ebene eigenes Trim-Intervall, hoechstens 0,9 s; enno 01.12.). Musik jetzt 118 bpm (108 las earshot als „sad“). Mix -14,0 LUFS, TP -1,3, Musik 14,5 LU unter der Stimme. Vorschau: `out/vorschau_v4.jpg` (Szenenende, echte Zeiten).
+
+Szenen (s): hook 0-3,32 · tank -7,04 · menge -9,48 · welle -13,20 · opfer -14,84 · warum -18,24 · leck -20,20 · firma -25,20 · folge -26,80 · regeln -32,96 · loop -36,12 · outro -41,04.
 
 ## Wenn das Audio da ist
 
@@ -55,5 +57,5 @@ hook, tank, menge, welle, opfer, folge, warum, leck, firma, regeln, loop, outro.
 ## Ton (`ton/`)
 
 - SFX wie hubble (Chris Moran): Bleistift bei Kreis/Kreuz/Haken/Pfeil/Bemassung/Tempo-Strichen/Tropfen, Pop bei Stickern (enno pop_real), Papier bei Streifen, Tastenanschlag je Buchstabe (ennos typing.wav), Ausloeser beim Blitz, Filzstift beim Callout, leiser Whoosh beim Wisch, Tap bei Ringen/Logo, Klick beim Folgen-Knopf, tiefer Whoosh als J-Cut vor jedem Schnitt. Quellen: `ton/credits_sfx.json`.
-- Musik: eigene Komposition `ton/music_sirup.py`, **B-Dur 108 bpm** (apollo D 100, wright F 96, penicillin G 92, hubble A 104). Zonen: Funken bei menge/welle, leise bei opfer/folge, voll ab warum (Funken beim braunen Anmalen), Schluss-Akkord auf „folgen“.
-- earshot-Pruefung der Musik steht noch aus.
+- Musik: eigene Komposition `ton/music_sirup.py`, **B-Dur 118 bpm** (02.12., vorher 108) (apollo D 100, wright F 96, penicillin G 92, hubble A 104). Zonen: Funken bei menge/welle, leise bei opfer und folge, sonst voll ab warum (Funken beim braunen Anmalen), Schluss-Akkord auf „folgen“.
+- earshot 02.12.: Musik „uplifting and hopeful“ (z 2,3) + „celebratory and joyful“ (2,2), „sad“ 2,1 (kein Treffer); Mix: 98 % der 48 SFX-Ereignisse innerhalb 100 ms an einem Einsatz, Median 24 ms. Der Wind-Whoosh bei 12,28 s ist leise (nur Pegelanstieg).

@@ -1,12 +1,14 @@
 # Eigene Musik fuer den Short 02.12.2026 "Die Flutwelle aus Sirup" (sirup): hell, DUR, zuegig.
 # Gleiche Besetzung wie penicillin/hubble (Gitarre Wechselbass + Ukulele-Schlag, Shaker, Floete, Glockenspiel-Funken), neue Tonart + Tempo:
-#   B-Dur, 108 bpm (apollo D 100, wright F 96, penicillin G 92, hubble A 104), reine Dur-Dreiklaenge B - Es - B - F | B - Es - F - B.
+#   B-Dur, 118 bpm (02.12.: 108 las earshot mit der echten Stimme-Laenge als 'sad' z 2,2; 118 = uplifting + joyful, sad 2,1) (apollo D 100, wright F 96, penicillin G 92, hubble A 104), reine Dur-Dreiklaenge B - Es - B - F | B - Es - F - B.
 #   Umsetzung: alle Tonhoehen der G-Dur-Vorlage +3 Halbtoene (TR), Tempo per BPM.
 # Dramaturgie nach data/timeline.json:
 #   hook .. tank:       Gitarre + Floete Motiv 1
 #   menge .. welle:     + Glockenspiel-Funken (die Menge, die Welle)
-#   opfer .. folge:     leise: nur Gitarre (leiser, ohne Shaker), keine Floete (21 Tote, ruhig)
-#   warum .. loop:      voll, Floete Motiv 2, Besen, Funken beim braunen Anmalen
+#   opfer:              leise: nur Gitarre (leiser, ohne Shaker), keine Floete (21 Tote, ruhig)
+#   warum .. firma:     voll, Floete Motiv 2, Besen, Funken beim braunen Anmalen
+#   folge:              leise (Mitte-Aufruf, 02.12. von enno hinter firma verschoben)
+#   regeln .. loop:     voll
 #   outro:              Gitarre + Floete, Schluss B-Dur auf "folgen"
 # earshot: Stimmung muss 'uplifting/joyful' lesen, 'sad' nicht unter den Stimmungs-Treffern (Pruefung in README).
 # Stellschrauben per Umgebung: BPM, TR, RW (Hall), PADG, GB, FLG, GLK, STRUM=0, SHAK=0
@@ -24,10 +26,11 @@ TL = json.load(open(os.path.join(HERE, '..', 'data', 'timeline.json')))
 SC = {s['id']: s for s in TL['scenes']}
 DUR0 = TL['end']; DUR = A.laenge or DUR0; SK = DUR / DUR0
 N = ns(DUR)
-BPM = float(os.environ.get('BPM', '108')); TR = int(os.environ.get('TR', '3')); PADG = float(os.environ.get('PADG', '0')); RW = float(os.environ.get('RW', '0.25')); GB = float(os.environ.get('GB', '0.3'))
+BPM = float(os.environ.get('BPM', '118')); TR = int(os.environ.get('TR', '3')); PADG = float(os.environ.get('PADG', '0')); RW = float(os.environ.get('RW', '0.25')); GB = float(os.environ.get('GB', '0.3'))
 Q = 60 / BPM; E8 = Q / 2; BAR = 4 * Q; F = lambda m: I.m2f(m + TR); R = rng(212)
 T = lambda t: t * SK
 Z = [(T(SC['menge']['start']), 'funken'), (T(SC['opfer']['start']), 'leise'), (T(SC['warum']['start']), 'voll'),
+     (T(SC['folge']['start']), 'leise'), (T(SC['regeln']['start']), 'voll'),   # 02.12.: Mitte-Aufruf steht nach firma (enno hat ihn verschoben)
      (T(SC['outro']['start']), 'grund')]
 T_NOB = T(SC['firma']['k']['braun'])
 T_END = min(T(SC['outro']['k']['folgen']) + 0.1, DUR - 2.6)

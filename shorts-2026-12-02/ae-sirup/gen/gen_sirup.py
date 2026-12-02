@@ -31,20 +31,22 @@ def sc(id, start, **k): S.append((id, start, k))
 f = find
 C = findC
 # 01.12.: Block 02.12. Sirupflut (Regeln 14-skripte-neu-2026-11-30.md), 12 Szenen
-i_in = C('In'); i_mehr = C('Mehr', i_in); i_die = C('Die', i_mehr); i_21 = C(['Einundzwanzig', '21'], i_die); i_folge = C('Folge')
-i_aber2 = C('Aber', i_folge); i_der = C('Der', i_aber2); i_und = C('Und', i_der); i_nach = C('Nach', i_und); i_alles = C('Alles', i_nach); i_du = C('Du')
+i_in = C('In'); i_mehr = C('Mehr', i_in); i_die = C('Die', i_mehr); i_21 = C(['Einundzwanzig', '21'], i_die)
+# 02.12.: enno hat den Mitte-Aufruf beim Sprechen hinter "...die Lecks nicht sieht." verschoben -> Szene folge steht zwischen firma und regeln
+i_aber2 = C('Aber', i_21); i_der = C('Der', i_aber2); i_und = C('Und', i_der); i_folge = C('Folge', i_und); i_nach = C('Nach', i_folge); i_alles = C('Alles', i_nach); i_du = C('Du')
 sc('hook', 0, flut=f('Flutwelle'), stadt=f('Stadt'), aber=f('Aber'), sirup=f('Sirup'))
 sc('tank', i_in, boston=f('Boston', i_in), platzt=f('platzt', i_in), riesig=f('riesiger', i_in), zucker=f('Zuckersirup', i_in))
 sc('menge', i_mehr, drei=f(['drei', '3'], i_mehr), olymp=f('olympische', i_mehr), becken=f('Schwimmbecken', i_mehr))
 sc('welle', i_die, welle=f('Welle', i_die), hoch=f('hoch', i_die), haus=f('Haus', i_die), schneller=f('schneller', i_die), rennen=f('rennen', i_die))
 sc('opfer', i_21, menschen=f('Menschen', i_21), sterben=f('sterben', i_21))
-sc('folge', i_folge, schlauer=f('schlauer'))
 sc('warum', i_aber2, warum=f('warum', i_aber2), tank=f('Tank', i_aber2), anfang=f('Anfang', i_aber2), schlecht=f('schlecht', i_aber2), gebaut=f('gebaut', i_aber2))
 sc('leck', i_der, lief=f('lief', i_der), vorher=f('vorher', i_der), ritzen=f('Ritzen', i_der))
 sc('firma', i_und, firma=f('Firma', i_und), repariert=f('repariert', i_und), sie=C('Sie', i_und), braun=f('braun', i_und), angemalt=f('angemalt', i_und), lecks=f('Lecks', i_und), sieht=f('sieht', i_und))
+sc('folge', i_folge, schlauer=f('schlauer'))
 sc('regeln', i_nach, unglueck=f('Unglück', i_nach), regeln=f('Regeln', i_nach), bauplan=f('Bauplan', i_nach), berechnung=f('Berechnung', i_nach), unterschrift=f('Unterschrift', i_nach), abgegeben=f('abgegeben', i_nach))
 sc('loop', i_alles, tanks=f('Tanks', i_alles), lieber=f('lieber', i_alles), anmalte=f('anmalte', i_alles), reparierte=f('reparierte', i_alles))
 sc('outro', i_du, allgemein=f('Allgemeinwissen'), bio=f('Bio'), folgen=f('Folgen', f('Bio')))
+assert [x[1] for x in S] == sorted(x[1] for x in S), 'Szenen nicht in Sprech-Reihenfolge'
 SIDS = [x[0] for x in S]
 
 T = json.load(open(os.path.join(ROOT, 'data', 'words.json'), encoding='utf-8'))
@@ -72,7 +74,7 @@ for n, sid in enumerate(SIDS):
     MODE[sid] = 'schwarz' if (n // 2) % 2 == 0 else 'weiss'
 MODE['outro'] = 'schwarz'   # Schluss wie bei Apollo dunkel (Logo-Kreis + "In der Bio" hell, Lehre Runde 2)
 THEMEN = {'hook': ['strasse', 'truemmer', 'hochbahn'], 'tank': ['dach', 'lageplan', 'mantel'], 'menge': ['wagen', 'gleise', 'truemmer'],
-          'welle': ['strasse', 'bleche', 'stuetze'], 'opfer': ['wagen', 'hochbahn', 'gleise'], 'folge': ['hochbahn', 'mantel', 'bleche'],
+          'welle': ['strasse', 'bleche', 'stuetze'], 'opfer': ['wagen', 'hochbahn', 'gleise'], 'folge': ['hochbahn', 'stuetze', 'truemmer'],
           'warum': ['nieten', 'lageplan', 'dach'], 'leck': ['mantel', 'nieten', 'stuetze'], 'firma': ['lageplan', 'bleche', 'dach'],
           'regeln': ['lageplan', 'nieten', 'gleise'], 'loop': ['strasse', 'dach', 'truemmer'], 'outro': ['hochbahn', 'strasse', 'mantel']}
 TINT = {'schwarz': ('#111111', '#615E59'), 'weiss': ('#A9A6A0', '#F4F1EA')}

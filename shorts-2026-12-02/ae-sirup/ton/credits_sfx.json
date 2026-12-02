@@ -11,7 +11,7 @@
   },
   {
    "datei": "ton/sfx_enno/pop_real.wav",
-   "einsaetze": 9,
+   "einsaetze": 8,
    "art": "echte Aufnahme (ennos eigene SFX, shorts-wissen/sfx)",
    "titel": "pop_real.wav",
    "autor": "enno",
@@ -73,6 +73,16 @@
    "autor": "BenjaminNelan",
    "lizenz": "CC0 1.0",
    "url": "https://freesound.org/people/BenjaminNelan/sounds/353125",
+   "namensnennung": null
+  },
+  {
+   "datei": "ton/sfx_real/paper_5.mp3",
+   "einsaetze": 1,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "Newspaper On Table",
+   "autor": "Gammelsmurfen778",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/Gammelsmurfen778/sounds/473982",
    "namensnennung": null
   },
   {

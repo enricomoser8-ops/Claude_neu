@@ -225,13 +225,20 @@ for e in E:
                 else: oneshot('paper', h, -13, pside, 'Papierstreifen klatscht hin: ' + w, h, maxlen=0.22)
         in_scene(go2, fe); continue
     def go():
-        if rolle == 'pencil':
-            if art == 'kreuz' or art == 'haken':
-                stroke('pencil', f0, min(f1, fe - 4), -5, pside, 'Bleistift-Strich (%s): %s' % (art, w), f0)
-            else:
-                stroke('pencil', f0, min(f1, fe - 4), -6, pside, 'Bleistift (%s): %s' % (art, w), f0)
-        elif rolle == 'marker':
-            stroke('marker', f0, min(max(f1, f0 + 6), fe - 4), -4, pside, 'Filzstift-Hervorhebung (%s): %s' % (art, w), f0)
+        if rolle in ('pencil', 'marker'):
+            # 02.12. (enno 01.12., Memory feedback-sfx-striche-genau): Stift-Ton NUR auf den sichtbar wachsenden Strichen,
+            # je Ebene ihr eigenes Trim-Intervall (keine Klammer ueber Luecken), hoechstens 0,9 s je Strich.
+            sp = sorted(e.get('spans_f') or [[f0, f1]]); iv = []
+            for a, b in sp:
+                if iv and a <= iv[-1][1] + 1: iv[-1][1] = max(iv[-1][1], b)
+                else: iv.append([a, b])
+            for a, b in iv:
+                if a > fe - 6: continue
+                if rolle == 'marker': b = max(b, a + 5)
+                b = min(b, a + int(0.9 * FPS) - 2, fe - 4)
+                if b - a < 2: b = a + 2
+                stroke(rolle, a, b, (-5 if art in ('kreuz', 'haken') else -6) if rolle == 'pencil' else -4, pside,
+                       ('Bleistift (%s): %s' if rolle == 'pencil' else 'Filzstift (%s): %s') % (art, w), a)
         elif rolle == 'tick':
             fr = [int(round(t * FPS)) for t in (e.get('steps_sicht') or [])]
             if not fr: fr = [int(round(t * FPS)) for t in e.get('hits_sicht', [])] if art == 'stapel' else steps12(f0, f1)

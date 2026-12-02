@@ -1,0 +1,50 @@
+[
+ {
+  "art": "replace",
+  "skript": "Sirup.",
+  "gesprochen": "Syrup.",
+  "zeit": 2.51
+ },
+ {
+  "art": "replace",
+  "skript": "Zuckersirup.",
+  "gesprochen": "Zuckersyrup.",
+  "zeit": 6.23
+ },
+ {
+  "art": "replace",
+  "skript": "Schwimmbecken",
+  "gesprochen": "Schwimmbäcken",
+  "zeit": 8.53
+ },
+ {
+  "art": "replace",
+  "skript": "Einundzwanzig",
+  "gesprochen": "21",
+  "zeit": 13.25
+ },
+ {
+  "art": "delete",
+  "skript": "Folge, um schlauer zu werden.",
+  "gesprochen": "",
+  "zeit": 14.91
+ },
+ {
+  "art": "replace",
+  "skript": "Sirup",
+  "gesprochen": "Syrup",
+  "zeit": 18.39
+ },
+ {
+  "art": "replace",
+  "skript": "Lecks",
+  "gesprochen": "Lex",
+  "zeit": 24.39
+ },
+ {
+  "art": "insert",
+  "skript": "",
+  "gesprochen": "Folge, um schlauer zu werden.",
+  "zeit": 25.29
+ }
+]

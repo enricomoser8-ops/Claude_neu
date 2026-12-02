@@ -82,13 +82,22 @@ def asr():
     print('Abweichungen Skript -> gesprochen:'); [print('  %-8s %6.2f s  "%s" -> "%s"' % (d['art'], d['zeit'], d['skript'], d['gesprochen'])) for d in diff]
     # 26.11.: stimmen Wortzahl und Woerter (bis auf Jahreszahlen/Gross-Klein/Satzzeichen) ueberein, Skript-Schreibweise uebernehmen
     # (Untertitel + Anker sauber), Jahreszahlen als Ziffern wie in der ASR.
-    if len(W) == len(SP):
-        Wn = []
-        for a, b in zip(W, SP):
-            if re.search(r'\d', b) and not re.search(r'\d', a): Wn.append(b)   # Ziffern der ASR behalten
-            else: Wn.append(a)
-        for w, a in zip(words, Wn): w['w'] = a
-        SP = Wn; print('Wortzahl gleich: Skript-Schreibweise uebernommen')
+    # 02.12.: enno hat den Mitte-Aufruf beim Sprechen verschoben -> nicht positionsweise, sondern per difflib angleichen:
+    # gleiche/ersetzte Bloecke gleicher Laenge -> Skript-Schreibweise (Ziffern der ASR bleiben), eingefuegte Woerter
+    # -> Skript-Wort aus einem geloeschten Block mit gleicher Normalform (verschobener Satz), sonst ASR-Wort.
+    ops = difflib.SequenceMatcher(None, A, B, autojunk=False).get_opcodes()
+    pool = [(i, W[i]) for tag, i1, i2, j1, j2 in ops if tag in ('delete', 'replace') and (i2 - i1) != (j2 - j1) for i in range(i1, i2)]
+    Wn = list(SP)
+    def nimm(a, b): return b if (re.search(r'\d', b) and not re.search(r'\d', a)) else a
+    for tag, i1, i2, j1, j2 in ops:
+        if tag in ('equal', 'replace') and (i2 - i1) == (j2 - j1):
+            for k in range(j2 - j1): Wn[j1 + k] = nimm(W[i1 + k], SP[j1 + k])
+        elif tag in ('insert', 'replace'):
+            for j in range(j1, j2):
+                for n, (i, a) in enumerate(pool):
+                    if norm(a) == B[j]: Wn[j] = a; pool.pop(n); break
+    for w, a in zip(words, Wn): w['w'] = a
+    SP = Wn; print('Skript-Schreibweise per Abgleich uebernommen (%d Woerter)' % len(SP))
     W = SP
     return W, words, dur
 
