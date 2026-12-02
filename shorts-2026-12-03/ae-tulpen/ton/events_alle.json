@@ -1,0 +1,2303 @@
+{
+ "fps": 25,
+ "end": 37.88,
+ "quelle": "node ton/events_tulpen.js (aemock-Trockenlauf von jsx/build_tulpen_cloud.jsx)",
+ "hinweis": "ton=true: dieses Ereignis bekommt den einzigen Ton der Szene. f_sicht/t_sicht = erster sichtbarer Frame im Master (Posterize 12). f_ende = letzter Frame, den ein Ton der Szene erreichen darf.",
+ "szenen": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 3.08,
+   "ton": "kreis"
+  },
+  {
+   "id": "selten",
+   "start": 3.08,
+   "end": 5.16,
+   "ton": "lupe"
+  },
+  {
+   "id": "preis",
+   "start": 5.16,
+   "end": 9.08,
+   "ton": "ringe"
+  },
+  {
+   "id": "wirtshaus",
+   "start": 9.08,
+   "end": 10.68,
+   "ton": "callout"
+  },
+  {
+   "id": "winter",
+   "start": 10.68,
+   "end": 13.08,
+   "ton": "pfeil"
+  },
+  {
+   "id": "zettel",
+   "start": 13.08,
+   "end": 16.28,
+   "ton": "wind"
+  },
+  {
+   "id": "folge",
+   "start": 16.28,
+   "end": 17.56,
+   "ton": "klick"
+  },
+  {
+   "id": "auktion",
+   "start": 17.56,
+   "end": 21.4,
+   "ton": "pfeil"
+  },
+  {
+   "id": "mythos",
+   "start": 21.4,
+   "end": 23.68,
+   "ton": "kreis"
+  },
+  {
+   "id": "akten",
+   "start": 23.68,
+   "end": 29.32,
+   "ton": "lupe"
+  },
+  {
+   "id": "loop",
+   "start": 29.32,
+   "end": 32.88,
+   "ton": "kreis"
+  },
+  {
+   "id": "outro",
+   "start": 32.88,
+   "end": 37.88,
+   "ton": "logo"
+  }
+ ],
+ "events": [
+  {
+   "typ": "geraet",
+   "scene": "hook",
+   "art": "punch",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Kamera",
+   "t": 0,
+   "t1": 3.08,
+   "hits": [
+    0
+   ],
+   "spans": [
+    [
+     0,
+     3.08
+    ]
+   ],
+   "steps": null,
+   "scene_end": 3.08,
+   "f": 0,
+   "f_sicht": 0,
+   "t_sicht": 0,
+   "f1_sicht": 78,
+   "t1_sicht": 3.12,
+   "hits_sicht": [
+    0
+   ],
+   "spans_f": [
+    [
+     0,
+     78
+    ]
+   ],
+   "f_ende": 75
+  },
+  {
+   "typ": "geraet",
+   "scene": "hook",
+   "art": "kreis",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "pencil",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Kreis Bluete",
+   "t": 0.389,
+   "t1": 0.749,
+   "hits": [
+    0.389
+   ],
+   "spans": [
+    [
+     0.389,
+     0.749
+    ]
+   ],
+   "steps": null,
+   "scene_end": 3.08,
+   "f": 10,
+   "f_sicht": 11,
+   "t_sicht": 0.44,
+   "f1_sicht": 19,
+   "t1_sicht": 0.76,
+   "hits_sicht": [
+    0.44
+   ],
+   "spans_f": [
+    [
+     11,
+     19
+    ]
+   ],
+   "f_ende": 75
+  },
+  {
+   "typ": "geraet",
+   "scene": "hook",
+   "art": "sticker",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pop",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Freisteller Haus Hook",
+   "t": 1.509,
+   "t1": 1.869,
+   "hits": [
+    1.509
+   ],
+   "spans": [
+    [
+     1.509,
+     1.869
+    ]
+   ],
+   "steps": null,
+   "scene_end": 3.08,
+   "f": 38,
+   "f_sicht": 40,
+   "t_sicht": 1.6,
+   "f1_sicht": 48,
+   "t1_sicht": 1.92,
+   "hits_sicht": [
+    1.6
+   ],
+   "spans_f": [
+    [
+     40,
+     48
+    ]
+   ],
+   "f_ende": 75
+  },
+  {
+   "typ": "geraet",
+   "scene": "hook",
+   "art": "zahl",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Zahl 5.000 Gulden",
+   "t": 1.743,
+   "t1": 1.743,
+   "hits": [
+    1.743
+   ],
+   "spans": [
+    [
+     1.743,
+     1.743
+    ]
+   ],
+   "steps": null,
+   "scene_end": 3.08,
+   "f": 44,
+   "f_sicht": 44,
+   "t_sicht": 1.76,
+   "f1_sicht": 44,
+   "t1_sicht": 1.76,
+   "hits_sicht": [
+    1.76
+   ],
+   "spans_f": [
+    [
+     44,
+     44
+    ]
+   ],
+   "f_ende": 75
+  },
+  {
+   "typ": "geraet",
+   "scene": "hook",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche Zahl 5.000 Gulden",
+   "t": 1.743,
+   "t1": 1.863,
+   "hits": [
+    1.743
+   ],
+   "spans": [
+    [
+     1.743,
+     1.863
+    ]
+   ],
+   "steps": null,
+   "scene_end": 3.08,
+   "f": 44,
+   "f_sicht": 44,
+   "t_sicht": 1.76,
+   "f1_sicht": 48,
+   "t1_sicht": 1.92,
+   "hits_sicht": [
+    1.76
+   ],
+   "spans_f": [
+    [
+     44,
+     48
+    ]
+   ],
+   "f_ende": 75
+  },
+  {
+   "typ": "tipp",
+   "scene": "hook",
+   "what": "Zahl 5.000 Gulden",
+   "text": "5.000 Gulden",
+   "t": 1.934,
+   "t0_comp": 1.863,
+   "cps": 14,
+   "tasten_f": [
+    50,
+    53,
+    55,
+    57,
+    61,
+    63,
+    65,
+    67,
+    69
+   ],
+   "tasten_t": [
+    2,
+    2.12,
+    2.2,
+    2.28,
+    2.44,
+    2.52,
+    2.6,
+    2.68,
+    2.76
+   ],
+   "zeichen": "5.00Gulen",
+   "scene_end": 3.08,
+   "f": 48,
+   "f_sicht": 50,
+   "t_sicht": 2,
+   "f_ende": 75
+  },
+  {
+   "typ": "cut",
+   "scene": "selten",
+   "t": 3.08,
+   "what": "Schnitt auf selten",
+   "f": 77,
+   "f_sicht": 78,
+   "t_sicht": 3.12
+  },
+  {
+   "typ": "geraet",
+   "scene": "selten",
+   "art": "punch",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Kamera",
+   "t": 3.08,
+   "t1": 5.16,
+   "hits": [
+    3.08
+   ],
+   "spans": [
+    [
+     3.08,
+     5.16
+    ]
+   ],
+   "steps": null,
+   "scene_end": 5.16,
+   "f": 77,
+   "f_sicht": 78,
+   "t_sicht": 3.12,
+   "f1_sicht": 130,
+   "t1_sicht": 5.2,
+   "hits_sicht": [
+    3.12
+   ],
+   "spans_f": [
+    [
+     78,
+     130
+    ]
+   ],
+   "f_ende": 127
+  },
+  {
+   "typ": "geraet",
+   "scene": "selten",
+   "art": "tipp",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Tipp um 1640",
+   "t": 3.672,
+   "t1": 3.672,
+   "hits": [
+    3.672
+   ],
+   "spans": [
+    [
+     3.672,
+     3.672
+    ]
+   ],
+   "steps": null,
+   "scene_end": 5.16,
+   "f": 92,
+   "f_sicht": 94,
+   "t_sicht": 3.76,
+   "f1_sicht": 94,
+   "t1_sicht": 3.76,
+   "hits_sicht": [
+    3.76
+   ],
+   "spans_f": [
+    [
+     94,
+     94
+    ]
+   ],
+   "f_ende": 127
+  },
+  {
+   "typ": "geraet",
+   "scene": "selten",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche um 1640",
+   "t": 3.672,
+   "t1": 3.792,
+   "hits": [
+    3.672
+   ],
+   "spans": [
+    [
+     3.672,
+     3.792
+    ]
+   ],
+   "steps": null,
+   "scene_end": 5.16,
+   "f": 92,
+   "f_sicht": 94,
+   "t_sicht": 3.76,
+   "f1_sicht": 96,
+   "t1_sicht": 3.84,
+   "hits_sicht": [
+    3.76
+   ],
+   "spans_f": [
+    [
+     94,
+     96
+    ]
+   ],
+   "f_ende": 127
+  },
+  {
+   "typ": "tipp",
+   "scene": "selten",
+   "what": "Tipp um 1640",
+   "text": "um 1640",
+   "t": 3.863,
+   "t0_comp": 0.712,
+   "cps": 14,
+   "tasten_f": [
+    98,
+    100,
+    103,
+    105,
+    107,
+    109
+   ],
+   "tasten_t": [
+    3.92,
+    4,
+    4.12,
+    4.2,
+    4.28,
+    4.36
+   ],
+   "zeichen": "um1640",
+   "scene_end": 5.16,
+   "f": 97,
+   "f_sicht": 98,
+   "t_sicht": 3.92,
+   "f_ende": 127
+  },
+  {
+   "typ": "geraet",
+   "scene": "selten",
+   "art": "lupe",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "paper",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Lupe Bild p-tulpenbuch.jpg",
+   "t": 4.2,
+   "t1": 4.8,
+   "hits": [
+    4.2
+   ],
+   "spans": [
+    [
+     4.2,
+     4.8
+    ]
+   ],
+   "steps": null,
+   "scene_end": 5.16,
+   "f": 105,
+   "f_sicht": 107,
+   "t_sicht": 4.28,
+   "f1_sicht": 121,
+   "t1_sicht": 4.84,
+   "hits_sicht": [
+    4.28
+   ],
+   "spans_f": [
+    [
+     107,
+     121
+    ]
+   ],
+   "f_ende": 127
+  },
+  {
+   "typ": "cut",
+   "scene": "preis",
+   "t": 5.16,
+   "what": "Schnitt auf preis",
+   "f": 129,
+   "f_sicht": 130,
+   "t_sicht": 5.2
+  },
+  {
+   "typ": "geraet",
+   "scene": "preis",
+   "art": "punch",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Kamera",
+   "t": 5.16,
+   "t1": 9.08,
+   "hits": [
+    5.16
+   ],
+   "spans": [
+    [
+     5.16,
+     9.08
+    ]
+   ],
+   "steps": null,
+   "scene_end": 9.08,
+   "f": 129,
+   "f_sicht": 130,
+   "t_sicht": 5.2,
+   "f1_sicht": 228,
+   "t1_sicht": 9.12,
+   "hits_sicht": [
+    5.2
+   ],
+   "spans_f": [
+    [
+     130,
+     228
+    ]
+   ],
+   "f_ende": 225
+  },
+  {
+   "typ": "geraet",
+   "scene": "preis",
+   "art": "ringe",
+   "haupt": false,
+   "ton": true,
+   "ton2": false,
+   "rolle": "tap",
+   "grund": "Hauptgeraet tipp ist Dauerbewegung, naechstes klares Ereignis",
+   "what": "Ring o-tulpe2.png",
+   "t": 6.228,
+   "t1": 6.728,
+   "hits": [
+    6.228
+   ],
+   "spans": [
+    [
+     6.228,
+     6.728
+    ]
+   ],
+   "steps": null,
+   "scene_end": 9.08,
+   "f": 156,
+   "f_sicht": 157,
+   "t_sicht": 6.28,
+   "f1_sicht": 169,
+   "t1_sicht": 6.76,
+   "hits_sicht": [
+    6.28
+   ],
+   "spans_f": [
+    [
+     157,
+     169
+    ]
+   ],
+   "f_ende": 225
+  },
+  {
+   "typ": "geraet",
+   "scene": "preis",
+   "art": "sticker",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pop",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Abzug Zimmermann",
+   "t": 7.658,
+   "t1": 8.018,
+   "hits": [
+    7.658
+   ],
+   "spans": [
+    [
+     7.658,
+     8.018
+    ]
+   ],
+   "steps": null,
+   "scene_end": 9.08,
+   "f": 191,
+   "f_sicht": 192,
+   "t_sicht": 7.68,
+   "f1_sicht": 203,
+   "t1_sicht": 8.12,
+   "hits_sicht": [
+    7.68
+   ],
+   "spans_f": [
+    [
+     192,
+     203
+    ]
+   ],
+   "f_ende": 225
+  },
+  {
+   "typ": "geraet",
+   "scene": "preis",
+   "art": "tipp",
+   "haupt": true,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Tipp Zimmermann, 1694",
+   "t": 7.711,
+   "t1": 7.711,
+   "hits": [
+    7.711
+   ],
+   "spans": [
+    [
+     7.711,
+     7.711
+    ]
+   ],
+   "steps": null,
+   "scene_end": 9.08,
+   "f": 193,
+   "f_sicht": 194,
+   "t_sicht": 7.76,
+   "f1_sicht": 194,
+   "t1_sicht": 7.76,
+   "hits_sicht": [
+    7.76
+   ],
+   "spans_f": [
+    [
+     194,
+     194
+    ]
+   ],
+   "f_ende": 225
+  },
+  {
+   "typ": "geraet",
+   "scene": "preis",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche Zimmermann, 1694",
+   "t": 7.711,
+   "t1": 7.831,
+   "hits": [
+    7.711
+   ],
+   "spans": [
+    [
+     7.711,
+     7.831
+    ]
+   ],
+   "steps": null,
+   "scene_end": 9.08,
+   "f": 193,
+   "f_sicht": 194,
+   "t_sicht": 7.76,
+   "f1_sicht": 196,
+   "t1_sicht": 7.84,
+   "hits_sicht": [
+    7.76
+   ],
+   "spans_f": [
+    [
+     194,
+     196
+    ]
+   ],
+   "f_ende": 225
+  },
+  {
+   "typ": "tipp",
+   "scene": "preis",
+   "what": "Tipp Zimmermann, 1694",
+   "text": "Zimmermann, 1694",
+   "t": 7.887,
+   "t0_comp": 2.671,
+   "cps": 18,
+   "tasten_f": [
+    198,
+    200,
+    203,
+    205,
+    207,
+    209,
+    211,
+    213,
+    215,
+    217,
+    219
+   ],
+   "tasten_t": [
+    7.92,
+    8,
+    8.12,
+    8.2,
+    8.28,
+    8.36,
+    8.44,
+    8.52,
+    8.6,
+    8.68,
+    8.76
+   ],
+   "zeichen": "Zimeman,164",
+   "scene_end": 9.08,
+   "f": 197,
+   "f_sicht": 198,
+   "t_sicht": 7.92,
+   "f_ende": 225
+  },
+  {
+   "typ": "cut",
+   "scene": "wirtshaus",
+   "t": 9.08,
+   "what": "Schnitt auf wirtshaus",
+   "f": 227,
+   "f_sicht": 228,
+   "t_sicht": 9.12
+  },
+  {
+   "typ": "geraet",
+   "scene": "wirtshaus",
+   "art": "punch",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Kamera",
+   "t": 9.08,
+   "t1": 10.68,
+   "hits": [
+    9.08
+   ],
+   "spans": [
+    [
+     9.08,
+     10.68
+    ]
+   ],
+   "steps": null,
+   "scene_end": 10.68,
+   "f": 227,
+   "f_sicht": 228,
+   "t_sicht": 9.12,
+   "f1_sicht": 269,
+   "t1_sicht": 10.76,
+   "hits_sicht": [
+    9.12
+   ],
+   "spans_f": [
+    [
+     228,
+     269
+    ]
+   ],
+   "f_ende": 265
+  },
+  {
+   "typ": "geraet",
+   "scene": "wirtshaus",
+   "art": "callout",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "marker",
+   "grund": "Hauptgeraet der Szene",
+   "what": "FIX Callout Trinker",
+   "t": 9.776,
+   "t1": 9.976,
+   "hits": [
+    9.776
+   ],
+   "spans": [
+    [
+     9.776,
+     9.976
+    ]
+   ],
+   "steps": null,
+   "scene_end": 10.68,
+   "f": 244,
+   "f_sicht": 246,
+   "t_sicht": 9.84,
+   "f1_sicht": 250,
+   "t1_sicht": 10,
+   "hits_sicht": [
+    9.84
+   ],
+   "spans_f": [
+    [
+     246,
+     250
+    ]
+   ],
+   "f_ende": 265
+  },
+  {
+   "typ": "cut",
+   "scene": "winter",
+   "t": 10.68,
+   "what": "Schnitt auf winter",
+   "f": 267,
+   "f_sicht": 269,
+   "t_sicht": 10.76
+  },
+  {
+   "typ": "geraet",
+   "scene": "winter",
+   "art": "tipp",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Tipp Winter 1636/37",
+   "t": 10.866,
+   "t1": 10.866,
+   "hits": [
+    10.866
+   ],
+   "spans": [
+    [
+     10.866,
+     10.866
+    ]
+   ],
+   "steps": null,
+   "scene_end": 13.08,
+   "f": 272,
+   "f_sicht": 273,
+   "t_sicht": 10.92,
+   "f1_sicht": 273,
+   "t1_sicht": 10.92,
+   "hits_sicht": [
+    10.92
+   ],
+   "spans_f": [
+    [
+     273,
+     273
+    ]
+   ],
+   "f_ende": 325
+  },
+  {
+   "typ": "geraet",
+   "scene": "winter",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche Winter 1636/37",
+   "t": 10.866,
+   "t1": 10.986,
+   "hits": [
+    10.866
+   ],
+   "spans": [
+    [
+     10.866,
+     10.986
+    ]
+   ],
+   "steps": null,
+   "scene_end": 13.08,
+   "f": 272,
+   "f_sicht": 273,
+   "t_sicht": 10.92,
+   "f1_sicht": 275,
+   "t1_sicht": 11,
+   "hits_sicht": [
+    10.92
+   ],
+   "spans_f": [
+    [
+     273,
+     275
+    ]
+   ],
+   "f_ende": 325
+  },
+  {
+   "typ": "tipp",
+   "scene": "winter",
+   "what": "Tipp Winter 1636/37",
+   "text": "Winter 1636/37",
+   "t": 11.048,
+   "t0_comp": 0.306,
+   "cps": 16,
+   "tasten_f": [
+    278,
+    280,
+    282,
+    284,
+    286,
+    288,
+    290,
+    292,
+    294,
+    296,
+    298
+   ],
+   "tasten_t": [
+    11.12,
+    11.2,
+    11.28,
+    11.36,
+    11.44,
+    11.52,
+    11.6,
+    11.68,
+    11.76,
+    11.84,
+    11.92
+   ],
+   "zeichen": "Winer163637",
+   "scene_end": 13.08,
+   "f": 276,
+   "f_sicht": 278,
+   "t_sicht": 11.12,
+   "f_ende": 325
+  },
+  {
+   "typ": "geraet",
+   "scene": "winter",
+   "art": "sticker",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pop",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Freisteller Zwiebel",
+   "t": 11.622,
+   "t1": 11.982,
+   "hits": [
+    11.622
+   ],
+   "spans": [
+    [
+     11.622,
+     11.982
+    ]
+   ],
+   "steps": null,
+   "scene_end": 13.08,
+   "f": 291,
+   "f_sicht": 292,
+   "t_sicht": 11.68,
+   "f1_sicht": 300,
+   "t1_sicht": 12,
+   "hits_sicht": [
+    11.68
+   ],
+   "spans_f": [
+    [
+     292,
+     300
+    ]
+   ],
+   "f_ende": 325
+  },
+  {
+   "typ": "geraet",
+   "scene": "winter",
+   "art": "pfeil",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "pencil",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Pfeil Zwiebel",
+   "t": 12.082,
+   "t1": 12.562,
+   "hits": [
+    12.082
+   ],
+   "spans": [
+    [
+     12.082,
+     12.562
+    ]
+   ],
+   "steps": null,
+   "scene_end": 13.08,
+   "f": 302,
+   "f_sicht": 303,
+   "t_sicht": 12.12,
+   "f1_sicht": 315,
+   "t1_sicht": 12.6,
+   "hits_sicht": [
+    12.12
+   ],
+   "spans_f": [
+    [
+     303,
+     315
+    ]
+   ],
+   "f_ende": 325
+  },
+  {
+   "typ": "cut",
+   "scene": "zettel",
+   "t": 13.08,
+   "what": "Schnitt auf zettel",
+   "f": 327,
+   "f_sicht": 328,
+   "t_sicht": 13.12
+  },
+  {
+   "typ": "geraet",
+   "scene": "zettel",
+   "art": "punch",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Kamera",
+   "t": 13.08,
+   "t1": 16.28,
+   "hits": [
+    13.08
+   ],
+   "spans": [
+    [
+     13.08,
+     16.28
+    ]
+   ],
+   "steps": null,
+   "scene_end": 16.28,
+   "f": 327,
+   "f_sicht": 328,
+   "t_sicht": 13.12,
+   "f1_sicht": 409,
+   "t1_sicht": 16.36,
+   "hits_sicht": [
+    13.12
+   ],
+   "spans_f": [
+    [
+     328,
+     409
+    ]
+   ],
+   "f_ende": 405
+  },
+  {
+   "typ": "geraet",
+   "scene": "zettel",
+   "art": "kreis",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Kreis Titel",
+   "t": 14.987,
+   "t1": 15.347,
+   "hits": [
+    14.987
+   ],
+   "spans": [
+    [
+     14.987,
+     15.347
+    ]
+   ],
+   "steps": null,
+   "scene_end": 16.28,
+   "f": 375,
+   "f_sicht": 375,
+   "t_sicht": 15,
+   "f1_sicht": 386,
+   "t1_sicht": 15.44,
+   "hits_sicht": [
+    15
+   ],
+   "spans_f": [
+    [
+     375,
+     386
+    ]
+   ],
+   "f_ende": 405
+  },
+  {
+   "typ": "geraet",
+   "scene": "zettel",
+   "art": "wind",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "wind",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Strich Wind 1",
+   "t": 15.32,
+   "t1": 15.76,
+   "hits": [
+    15.32,
+    15.4,
+    15.48
+   ],
+   "spans": [
+    [
+     15.32,
+     15.6
+    ],
+    [
+     15.4,
+     15.68
+    ],
+    [
+     15.48,
+     15.76
+    ]
+   ],
+   "steps": null,
+   "scene_end": 16.28,
+   "f": 383,
+   "f_sicht": 384,
+   "t_sicht": 15.36,
+   "f1_sicht": 396,
+   "t1_sicht": 15.84,
+   "hits_sicht": [
+    15.36,
+    15.44,
+    15.52
+   ],
+   "spans_f": [
+    [
+     384,
+     392
+    ],
+    [
+     386,
+     394
+    ],
+    [
+     388,
+     396
+    ]
+   ],
+   "f_ende": 405
+  },
+  {
+   "typ": "cut",
+   "scene": "folge",
+   "t": 16.28,
+   "what": "Schnitt auf folge",
+   "f": 407,
+   "f_sicht": 409,
+   "t_sicht": 16.36
+  },
+  {
+   "typ": "geraet",
+   "scene": "folge",
+   "art": "parallax",
+   "haupt": true,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Abzug p-jaar.jpg",
+   "t": 16.28,
+   "t1": 16.28,
+   "hits": [
+    16.28
+   ],
+   "spans": [
+    [
+     16.28,
+     16.28
+    ]
+   ],
+   "steps": null,
+   "scene_end": 17.56,
+   "f": 407,
+   "f_sicht": 409,
+   "t_sicht": 16.36,
+   "f1_sicht": 409,
+   "t1_sicht": 16.36,
+   "hits_sicht": [
+    16.36
+   ],
+   "spans_f": [
+    [
+     409,
+     409
+    ]
+   ],
+   "f_ende": 437
+  },
+  {
+   "typ": "geraet",
+   "scene": "folge",
+   "art": "klick",
+   "haupt": false,
+   "ton": true,
+   "ton2": false,
+   "rolle": "click",
+   "grund": "Hauptgeraet parallax ist Dauerbewegung, naechstes klares Ereignis",
+   "what": "FIX Folgen-Knopf",
+   "t": 17.08,
+   "t1": 17.08,
+   "hits": [
+    17.08
+   ],
+   "spans": [
+    [
+     17.08,
+     17.08
+    ]
+   ],
+   "steps": null,
+   "scene_end": 17.56,
+   "f": 427,
+   "f_sicht": 428,
+   "t_sicht": 17.12,
+   "f1_sicht": 428,
+   "t1_sicht": 17.12,
+   "hits_sicht": [
+    17.12
+   ],
+   "spans_f": [
+    [
+     428,
+     428
+    ]
+   ],
+   "f_ende": 437
+  },
+  {
+   "typ": "cut",
+   "scene": "auktion",
+   "t": 17.56,
+   "what": "Schnitt auf auktion",
+   "f": 439,
+   "f_sicht": 440,
+   "t_sicht": 17.6
+  },
+  {
+   "typ": "geraet",
+   "scene": "auktion",
+   "art": "punch",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Kamera",
+   "t": 17.56,
+   "t1": 21.4,
+   "hits": [
+    17.56
+   ],
+   "spans": [
+    [
+     17.56,
+     21.4
+    ]
+   ],
+   "steps": null,
+   "scene_end": 21.4,
+   "f": 439,
+   "f_sicht": 440,
+   "t_sicht": 17.6,
+   "f1_sicht": 536,
+   "t1_sicht": 21.44,
+   "hits_sicht": [
+    17.6
+   ],
+   "spans_f": [
+    [
+     440,
+     536
+    ]
+   ],
+   "f_ende": 533
+  },
+  {
+   "typ": "geraet",
+   "scene": "auktion",
+   "art": "tipp",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Tipp Haarlem, 3.2.1637",
+   "t": 18.172,
+   "t1": 18.172,
+   "hits": [
+    18.172
+   ],
+   "spans": [
+    [
+     18.172,
+     18.172
+    ]
+   ],
+   "steps": null,
+   "scene_end": 21.4,
+   "f": 454,
+   "f_sicht": 457,
+   "t_sicht": 18.28,
+   "f1_sicht": 457,
+   "t1_sicht": 18.28,
+   "hits_sicht": [
+    18.28
+   ],
+   "spans_f": [
+    [
+     457,
+     457
+    ]
+   ],
+   "f_ende": 533
+  },
+  {
+   "typ": "geraet",
+   "scene": "auktion",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche Haarlem, 3.2.1637",
+   "t": 18.172,
+   "t1": 18.292,
+   "hits": [
+    18.172
+   ],
+   "spans": [
+    [
+     18.172,
+     18.292
+    ]
+   ],
+   "steps": null,
+   "scene_end": 21.4,
+   "f": 454,
+   "f_sicht": 457,
+   "t_sicht": 18.28,
+   "f1_sicht": 459,
+   "t1_sicht": 18.36,
+   "hits_sicht": [
+    18.28
+   ],
+   "spans_f": [
+    [
+     457,
+     459
+    ]
+   ],
+   "f_ende": 533
+  },
+  {
+   "typ": "tipp",
+   "scene": "auktion",
+   "what": "Tipp Haarlem, 3.2.1637",
+   "text": "Haarlem, 3.2.1637",
+   "t": 18.348,
+   "t0_comp": 0.732,
+   "cps": 18,
+   "tasten_f": [
+    461,
+    463,
+    465,
+    467,
+    469,
+    473,
+    475,
+    478,
+    480,
+    482
+   ],
+   "tasten_t": [
+    18.44,
+    18.52,
+    18.6,
+    18.68,
+    18.76,
+    18.92,
+    19,
+    19.12,
+    19.2,
+    19.28
+   ],
+   "zeichen": "Harem32.63",
+   "scene_end": 21.4,
+   "f": 459,
+   "f_sicht": 461,
+   "t_sicht": 18.44,
+   "f_ende": 533
+  },
+  {
+   "typ": "geraet",
+   "scene": "auktion",
+   "art": "kreis",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Kreis Haarlem",
+   "t": 19.628,
+   "t1": 19.988,
+   "hits": [
+    19.628
+   ],
+   "spans": [
+    [
+     19.628,
+     19.988
+    ]
+   ],
+   "steps": null,
+   "scene_end": 21.4,
+   "f": 491,
+   "f_sicht": 492,
+   "t_sicht": 19.68,
+   "f1_sicht": 500,
+   "t1_sicht": 20,
+   "hits_sicht": [
+    19.68
+   ],
+   "spans_f": [
+    [
+     492,
+     500
+    ]
+   ],
+   "f_ende": 533
+  },
+  {
+   "typ": "geraet",
+   "scene": "auktion",
+   "art": "pfeil",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "pencil",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Pfeil Absturz",
+   "t": 20.592,
+   "t1": 21.032,
+   "hits": [
+    20.592
+   ],
+   "spans": [
+    [
+     20.592,
+     21.032
+    ]
+   ],
+   "steps": null,
+   "scene_end": 21.4,
+   "f": 515,
+   "f_sicht": 517,
+   "t_sicht": 20.68,
+   "f1_sicht": 528,
+   "t1_sicht": 21.12,
+   "hits_sicht": [
+    20.68
+   ],
+   "spans_f": [
+    [
+     517,
+     528
+    ]
+   ],
+   "f_ende": 533
+  },
+  {
+   "typ": "cut",
+   "scene": "mythos",
+   "t": 21.4,
+   "what": "Schnitt auf mythos",
+   "f": 535,
+   "f_sicht": 536,
+   "t_sicht": 21.44
+  },
+  {
+   "typ": "geraet",
+   "scene": "mythos",
+   "art": "tipp",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Tipp Charles Mackay, 1841",
+   "t": 21.34,
+   "t1": 21.34,
+   "hits": [
+    21.34
+   ],
+   "spans": [
+    [
+     21.34,
+     21.34
+    ]
+   ],
+   "steps": null,
+   "scene_end": 23.68,
+   "f": 534,
+   "f_sicht": 536,
+   "t_sicht": 21.44,
+   "f1_sicht": 536,
+   "t1_sicht": 21.44,
+   "hits_sicht": [
+    21.44
+   ],
+   "spans_f": [
+    [
+     536,
+     536
+    ]
+   ],
+   "f_ende": 590
+  },
+  {
+   "typ": "geraet",
+   "scene": "mythos",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche Charles Mackay, 1841",
+   "t": 21.34,
+   "t1": 21.46,
+   "hits": [
+    21.34
+   ],
+   "spans": [
+    [
+     21.34,
+     21.46
+    ]
+   ],
+   "steps": null,
+   "scene_end": 23.68,
+   "f": 534,
+   "f_sicht": 536,
+   "t_sicht": 21.44,
+   "f1_sicht": 538,
+   "t1_sicht": 21.52,
+   "hits_sicht": [
+    21.44
+   ],
+   "spans_f": [
+    [
+     536,
+     538
+    ]
+   ],
+   "f_ende": 590
+  },
+  {
+   "typ": "geraet",
+   "scene": "mythos",
+   "art": "punch",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Kamera",
+   "t": 21.4,
+   "t1": 23.68,
+   "hits": [
+    21.4
+   ],
+   "spans": [
+    [
+     21.4,
+     23.68
+    ]
+   ],
+   "steps": null,
+   "scene_end": 23.68,
+   "f": 535,
+   "f_sicht": 536,
+   "t_sicht": 21.44,
+   "f1_sicht": 594,
+   "t1_sicht": 23.76,
+   "hits_sicht": [
+    21.44
+   ],
+   "spans_f": [
+    [
+     536,
+     594
+    ]
+   ],
+   "f_ende": 590
+  },
+  {
+   "typ": "tipp",
+   "scene": "mythos",
+   "what": "Tipp Charles Mackay, 1841",
+   "text": "Charles Mackay, 1841",
+   "t": 21.505,
+   "t0_comp": 0.06,
+   "cps": 22,
+   "tasten_f": [
+    540,
+    542,
+    544,
+    546,
+    548,
+    550,
+    553,
+    555,
+    557,
+    559,
+    561
+   ],
+   "tasten_t": [
+    21.6,
+    21.68,
+    21.76,
+    21.84,
+    21.92,
+    22,
+    22.12,
+    22.2,
+    22.28,
+    22.36,
+    22.44
+   ],
+   "zeichen": "CalsMcky181",
+   "scene_end": 23.68,
+   "f": 538,
+   "f_sicht": 540,
+   "t_sicht": 21.6,
+   "f_ende": 590
+  },
+  {
+   "typ": "geraet",
+   "scene": "mythos",
+   "art": "kreis",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "pencil",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Kreis Narrenkappe",
+   "t": 22.372,
+   "t1": 22.732,
+   "hits": [
+    22.372
+   ],
+   "spans": [
+    [
+     22.372,
+     22.732
+    ]
+   ],
+   "steps": null,
+   "scene_end": 23.68,
+   "f": 559,
+   "f_sicht": 561,
+   "t_sicht": 22.44,
+   "f1_sicht": 569,
+   "t1_sicht": 22.76,
+   "hits_sicht": [
+    22.44
+   ],
+   "spans_f": [
+    [
+     561,
+     569
+    ]
+   ],
+   "f_ende": 590
+  },
+  {
+   "typ": "cut",
+   "scene": "akten",
+   "t": 23.68,
+   "what": "Schnitt auf akten",
+   "f": 592,
+   "f_sicht": 594,
+   "t_sicht": 23.76
+  },
+  {
+   "typ": "geraet",
+   "scene": "akten",
+   "art": "punch",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Kamera",
+   "t": 23.68,
+   "t1": 29.32,
+   "hits": [
+    23.68
+   ],
+   "spans": [
+    [
+     23.68,
+     29.32
+    ]
+   ],
+   "steps": null,
+   "scene_end": 29.32,
+   "f": 592,
+   "f_sicht": 594,
+   "t_sicht": 23.76,
+   "f1_sicht": 734,
+   "t1_sicht": 29.36,
+   "hits_sicht": [
+    23.76
+   ],
+   "spans_f": [
+    [
+     594,
+     734
+    ]
+   ],
+   "f_ende": 731
+  },
+  {
+   "typ": "geraet",
+   "scene": "akten",
+   "art": "tipp",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Tipp Anne Goldgar, 2007",
+   "t": 24.202,
+   "t1": 24.202,
+   "hits": [
+    24.202
+   ],
+   "spans": [
+    [
+     24.202,
+     24.202
+    ]
+   ],
+   "steps": null,
+   "scene_end": 29.32,
+   "f": 605,
+   "f_sicht": 607,
+   "t_sicht": 24.28,
+   "f1_sicht": 607,
+   "t1_sicht": 24.28,
+   "hits_sicht": [
+    24.28
+   ],
+   "spans_f": [
+    [
+     607,
+     607
+    ]
+   ],
+   "f_ende": 731
+  },
+  {
+   "typ": "geraet",
+   "scene": "akten",
+   "art": "streifen",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "paper",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Etikett Flaeche Anne Goldgar, 2007",
+   "t": 24.202,
+   "t1": 24.322,
+   "hits": [
+    24.202
+   ],
+   "spans": [
+    [
+     24.202,
+     24.322
+    ]
+   ],
+   "steps": null,
+   "scene_end": 29.32,
+   "f": 605,
+   "f_sicht": 607,
+   "t_sicht": 24.28,
+   "f1_sicht": 609,
+   "t1_sicht": 24.36,
+   "hits_sicht": [
+    24.28
+   ],
+   "spans_f": [
+    [
+     607,
+     609
+    ]
+   ],
+   "f_ende": 731
+  },
+  {
+   "typ": "tipp",
+   "scene": "akten",
+   "what": "Tipp Anne Goldgar, 2007",
+   "text": "Anne Goldgar, 2007",
+   "t": 24.378,
+   "t0_comp": 0.642,
+   "cps": 18,
+   "tasten_f": [
+    611,
+    613,
+    615,
+    617,
+    619,
+    621,
+    623,
+    625,
+    628,
+    630,
+    632,
+    634
+   ],
+   "tasten_t": [
+    24.44,
+    24.52,
+    24.6,
+    24.68,
+    24.76,
+    24.84,
+    24.92,
+    25,
+    25.12,
+    25.2,
+    25.28,
+    25.36
+   ],
+   "zeichen": "AneGolga,200",
+   "scene_end": 29.32,
+   "f": 609,
+   "f_sicht": 611,
+   "t_sicht": 24.44,
+   "f_ende": 731
+  },
+  {
+   "typ": "geraet",
+   "scene": "akten",
+   "art": "lupe",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "paper",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Lupe Bild p-akte.jpg",
+   "t": 25.634,
+   "t1": 26.734,
+   "hits": [
+    25.634
+   ],
+   "spans": [
+    [
+     25.634,
+     26.734
+    ]
+   ],
+   "steps": null,
+   "scene_end": 29.32,
+   "f": 641,
+   "f_sicht": 642,
+   "t_sicht": 25.68,
+   "f1_sicht": 669,
+   "t1_sicht": 26.76,
+   "hits_sicht": [
+    25.68
+   ],
+   "spans_f": [
+    [
+     642,
+     669
+    ]
+   ],
+   "f_ende": 731
+  },
+  {
+   "typ": "geraet",
+   "scene": "akten",
+   "art": "sticker",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pop",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Abzug Gecks-kap klein",
+   "t": 27.294,
+   "t1": 27.654,
+   "hits": [
+    27.294
+   ],
+   "spans": [
+    [
+     27.294,
+     27.654
+    ]
+   ],
+   "steps": null,
+   "scene_end": 29.32,
+   "f": 682,
+   "f_sicht": 684,
+   "t_sicht": 27.36,
+   "f1_sicht": 692,
+   "t1_sicht": 27.68,
+   "hits_sicht": [
+    27.36
+   ],
+   "spans_f": [
+    [
+     684,
+     692
+    ]
+   ],
+   "f_ende": 731
+  },
+  {
+   "typ": "geraet",
+   "scene": "akten",
+   "art": "kreuz",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Kreuz Pleite",
+   "t": 28.552,
+   "t1": 28.832,
+   "hits": [
+    28.552
+   ],
+   "spans": [
+    [
+     28.552,
+     28.832
+    ]
+   ],
+   "steps": null,
+   "scene_end": 29.32,
+   "f": 714,
+   "f_sicht": 715,
+   "t_sicht": 28.6,
+   "f1_sicht": 721,
+   "t1_sicht": 28.84,
+   "hits_sicht": [
+    28.6
+   ],
+   "spans_f": [
+    [
+     715,
+     721
+    ]
+   ],
+   "f_ende": 731
+  },
+  {
+   "typ": "cut",
+   "scene": "loop",
+   "t": 29.32,
+   "what": "Schnitt auf loop",
+   "f": 733,
+   "f_sicht": 734,
+   "t_sicht": 29.36
+  },
+  {
+   "typ": "geraet",
+   "scene": "loop",
+   "art": "punch",
+   "haupt": false,
+   "ton": false,
+   "ton2": false,
+   "rolle": null,
+   "grund": "Dauerbewegung/Text: kein eigener Ton",
+   "what": "Kamera",
+   "t": 29.32,
+   "t1": 32.88,
+   "hits": [
+    29.32
+   ],
+   "spans": [
+    [
+     29.32,
+     32.88
+    ]
+   ],
+   "steps": null,
+   "scene_end": 32.88,
+   "f": 733,
+   "f_sicht": 734,
+   "t_sicht": 29.36,
+   "f1_sicht": 823,
+   "t1_sicht": 32.92,
+   "hits_sicht": [
+    29.36
+   ],
+   "spans_f": [
+    [
+     734,
+     823
+    ]
+   ],
+   "f_ende": 820
+  },
+  {
+   "typ": "geraet",
+   "scene": "loop",
+   "art": "kreis",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "pencil",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Kreis Bluete Loop",
+   "t": 29.575,
+   "t1": 29.935,
+   "hits": [
+    29.575
+   ],
+   "spans": [
+    [
+     29.575,
+     29.935
+    ]
+   ],
+   "steps": null,
+   "scene_end": 32.88,
+   "f": 739,
+   "f_sicht": 740,
+   "t_sicht": 29.6,
+   "f1_sicht": 750,
+   "t1_sicht": 30,
+   "hits_sicht": [
+    29.6
+   ],
+   "spans_f": [
+    [
+     740,
+     750
+    ]
+   ],
+   "f_ende": 820
+  },
+  {
+   "typ": "geraet",
+   "scene": "loop",
+   "art": "sticker",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pop",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Abzug Akte klein",
+   "t": 31.431,
+   "t1": 31.791,
+   "hits": [
+    31.431
+   ],
+   "spans": [
+    [
+     31.431,
+     31.791
+    ]
+   ],
+   "steps": null,
+   "scene_end": 32.88,
+   "f": 786,
+   "f_sicht": 788,
+   "t_sicht": 31.52,
+   "f1_sicht": 796,
+   "t1_sicht": 31.84,
+   "hits_sicht": [
+    31.52
+   ],
+   "spans_f": [
+    [
+     788,
+     796
+    ]
+   ],
+   "f_ende": 820
+  },
+  {
+   "typ": "cut",
+   "scene": "outro",
+   "t": 32.88,
+   "what": "Schnitt auf outro",
+   "f": 822,
+   "f_sicht": 823,
+   "t_sicht": 32.92
+  },
+  {
+   "typ": "geraet",
+   "scene": "outro",
+   "art": "logo",
+   "haupt": true,
+   "ton": true,
+   "ton2": false,
+   "rolle": "tap",
+   "grund": "Hauptgeraet der Szene",
+   "what": "Abzug logo.png",
+   "t": 32.96,
+   "t1": 33.32,
+   "hits": [
+    32.96
+   ],
+   "spans": [
+    [
+     32.96,
+     33.32
+    ]
+   ],
+   "steps": null,
+   "scene_end": 37.88,
+   "f": 824,
+   "f_sicht": 825,
+   "t_sicht": 33,
+   "f1_sicht": 834,
+   "t1_sicht": 33.36,
+   "hits_sicht": [
+    33
+   ],
+   "spans_f": [
+    [
+     825,
+     834
+    ]
+   ],
+   "f_ende": 945
+  },
+  {
+   "typ": "geraet",
+   "scene": "outro",
+   "art": "kreis",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "pencil",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "Kreis Logo",
+   "t": 33.18,
+   "t1": 33.54,
+   "hits": [
+    33.18
+   ],
+   "spans": [
+    [
+     33.18,
+     33.54
+    ]
+   ],
+   "steps": null,
+   "scene_end": 37.88,
+   "f": 830,
+   "f_sicht": 832,
+   "t_sicht": 33.28,
+   "f1_sicht": 840,
+   "t1_sicht": 33.6,
+   "hits_sicht": [
+    33.28
+   ],
+   "spans_f": [
+    [
+     832,
+     840
+    ]
+   ],
+   "f_ende": 945
+  },
+  {
+   "typ": "geraet",
+   "scene": "outro",
+   "art": "klick",
+   "haupt": false,
+   "ton": false,
+   "ton2": true,
+   "rolle": "click",
+   "grund": "Nebenton (leiser, 28.11.)",
+   "what": "FIX Folgen-Knopf",
+   "t": 34.379,
+   "t1": 34.379,
+   "hits": [
+    34.379
+   ],
+   "spans": [
+    [
+     34.379,
+     34.379
+    ]
+   ],
+   "steps": null,
+   "scene_end": 37.88,
+   "f": 859,
+   "f_sicht": 861,
+   "t_sicht": 34.44,
+   "f1_sicht": 861,
+   "t1_sicht": 34.44,
+   "hits_sicht": [
+    34.44
+   ],
+   "spans_f": [
+    [
+     861,
+     861
+    ]
+   ],
+   "f_ende": 945
+  },
+  {
+   "typ": "tipp",
+   "scene": "outro",
+   "what": "Text In der Bio",
+   "text": "In der Bio",
+   "t": 34.79,
+   "t0_comp": 1.827,
+   "cps": 12,
+   "tasten_f": [
+    871,
+    873,
+    878,
+    880,
+    882,
+    886,
+    888,
+    890
+   ],
+   "tasten_t": [
+    34.84,
+    34.92,
+    35.12,
+    35.2,
+    35.28,
+    35.44,
+    35.52,
+    35.6
+   ],
+   "zeichen": "InderBio",
+   "scene_end": 37.88,
+   "f": 870,
+   "f_sicht": 871,
+   "t_sicht": 34.84,
+   "f_ende": 945
+  }
+ ]
+}

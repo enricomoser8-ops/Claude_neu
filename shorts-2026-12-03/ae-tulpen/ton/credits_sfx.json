@@ -1,0 +1,189 @@
+{
+ "stand": "automatisch von ton/sfx_tulpen.py",
+ "dateien": [
+  {
+   "datei": "ton/sfx_enno/click_real.wav",
+   "einsaetze": 2,
+   "art": "echte Aufnahme (ennos eigene SFX, shorts-wissen/sfx)",
+   "titel": "click_real.wav",
+   "autor": "enno",
+   "lizenz": "eigen"
+  },
+  {
+   "datei": "ton/sfx_enno/pop_real.wav",
+   "einsaetze": 5,
+   "art": "echte Aufnahme (ennos eigene SFX, shorts-wissen/sfx)",
+   "titel": "pop_real.wav",
+   "autor": "enno",
+   "lizenz": "eigen"
+  },
+  {
+   "datei": "ton/sfx_enno/typing.wav",
+   "einsaetze": 78,
+   "art": "echte Aufnahme (ennos eigene SFX, shorts-wissen/sfx)",
+   "titel": "typing.wav",
+   "autor": "enno",
+   "lizenz": "eigen"
+  },
+  {
+   "datei": "ton/sfx_real/marker_1.mp3",
+   "einsaetze": 1,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "Marker Writing on Paper.aif",
+   "autor": "ftpalad",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/ftpalad/sounds/119926",
+   "namensnennung": null
+  },
+  {
+   "datei": "ton/sfx_real/paper_1.mp3",
+   "einsaetze": 2,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "Paper slide",
+   "autor": "Kingofgamers_cz",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/Kingofgamers_cz/sounds/352914",
+   "namensnennung": null
+  },
+  {
+   "datei": "ton/sfx_real/paper_2.mp3",
+   "einsaetze": 2,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "paper slide.wav",
+   "autor": "semccab",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/semccab/sounds/154403",
+   "namensnennung": null
+  },
+  {
+   "datei": "ton/sfx_real/paper_3.mp3",
+   "einsaetze": 2,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "Sliding Envelope.wav",
+   "autor": "MTJohnson",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/MTJohnson/sounds/444431",
+   "namensnennung": null
+  },
+  {
+   "datei": "ton/sfx_real/paper_4.mp3",
+   "einsaetze": 1,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "Paper Rustle",
+   "autor": "BenjaminNelan",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/BenjaminNelan/sounds/353125",
+   "namensnennung": null
+  },
+  {
+   "datei": "ton/sfx_real/paper_5.mp3",
+   "einsaetze": 1,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "Newspaper On Table",
+   "autor": "Gammelsmurfen778",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/Gammelsmurfen778/sounds/473982",
+   "namensnennung": null
+  },
+  {
+   "datei": "ton/sfx_real/paper_6.mp3",
+   "einsaetze": 1,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "HOUSE PAPER Newspaper Open 01",
+   "autor": "leonelmail",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/leonelmail/sounds/508168",
+   "namensnennung": null
+  },
+  {
+   "datei": "ton/sfx_real/pencil_1.mp3",
+   "einsaetze": 3,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "Underlining Stroke on Paper",
+   "autor": "zembacraftworks",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/zembacraftworks/sounds/428338",
+   "namensnennung": null
+  },
+  {
+   "datei": "ton/sfx_real/pencil_2.mp3",
+   "einsaetze": 2,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "Pencil Writing on Paper",
+   "autor": "elliotlp",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/elliotlp/sounds/277312",
+   "namensnennung": null
+  },
+  {
+   "datei": "ton/sfx_real/pencil_3.mp3",
+   "einsaetze": 2,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "pencil scribble",
+   "autor": "odilonmarcenaro",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/odilonmarcenaro/sounds/615052",
+   "namensnennung": null
+  },
+  {
+   "datei": "ton/sfx_real/pencil_4.mp3",
+   "einsaetze": 2,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "Pencil Scribbling.aif",
+   "autor": "esperri",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/esperri/sounds/119144",
+   "namensnennung": null
+  },
+  {
+   "datei": "ton/sfx_real/tap_1.mp3",
+   "einsaetze": 2,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "Thump.mp3",
+   "autor": "mpuffenbarger",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/mpuffenbarger/sounds/683031",
+   "namensnennung": null
+  },
+  {
+   "datei": "ton/sfx_real/whoosh_1.mp3",
+   "einsaetze": 3,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "Deep Whoosh #1",
+   "autor": "Kinoton",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/Kinoton/sounds/351256",
+   "namensnennung": null
+  },
+  {
+   "datei": "ton/sfx_real/whoosh_2.mp3",
+   "einsaetze": 3,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "Deep Whoosh #5",
+   "autor": "Kinoton",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/Kinoton/sounds/558827",
+   "namensnennung": null
+  },
+  {
+   "datei": "ton/sfx_real/whoosh_3.mp3",
+   "einsaetze": 3,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "Deep Whoosh #6",
+   "autor": "Kinoton",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/Kinoton/sounds/558826",
+   "namensnennung": null
+  },
+  {
+   "datei": "ton/sfx_real/whoosh_4.mp3",
+   "einsaetze": 3,
+   "art": "echte Aufnahme (Freesound)",
+   "titel": "whoosh_short_low.wav",
+   "autor": "DJT4NN3R",
+   "lizenz": "CC0 1.0",
+   "url": "https://freesound.org/people/DJT4NN3R/sounds/449992",
+   "namensnennung": null
+  }
+ ]
+}

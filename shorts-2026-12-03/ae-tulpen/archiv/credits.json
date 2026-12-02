@@ -1,0 +1,208 @@
+{
+ "logo.png": {
+  "kurz": "",
+  "lizenz": "eigene Grafik",
+  "quelle": "",
+  "motiv": "",
+  "geprueft": "angesehen 26.11.2026"
+ },
+ "logo-ecke.png": {
+  "kurz": "",
+  "lizenz": "eigene Grafik",
+  "quelle": "",
+  "motiv": "",
+  "geprueft": "angesehen 26.11.2026"
+ },
+ "p-tulpenbuch.jpg": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200142727",
+  "motiv": "Jacob Marrel, Blatt aus einem Tulpenbuch, um 1640 (RP-T-1967-86)",
+  "roh": "archiv/roh/rk-marrel-tulpenboek.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "p-timmerman.jpg": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200223584",
+  "motiv": "Jan Luyken, Der Zimmermann (Het Menselyk Bedryf), Amsterdam 1694 (RP-P-1936-458)",
+  "roh": "archiv/roh/rk-luyken-timmerman.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "p-herberg.jpg": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200127809",
+  "motiv": "Adriaen van Ostade, Zwei Raucher und ein Trinker im Wirtshaus, Haarlem 1647 (RP-P-OB-12.662)",
+  "roh": "archiv/roh/rk-ostade-herberg.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "p-winter.jpg": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200108163",
+  "motiv": "Hendrick Avercamp, Winterlandschaft mit Eislaeufern, um 1608 (SK-A-1718)",
+  "roh": "archiv/roh/rk-avercamp-winter.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "p-malle.jpg": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200475627",
+  "motiv": "Flora's Mallewagen, 1637, Spottblatt auf den Tulpenhandel, zugeschrieben Crispijn van de Passe d. J. (RP-P-OB-77.710)",
+  "roh": "archiv/roh/rk-mallewagen.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "p-gecks.jpg": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200499435",
+  "motiv": "Floraes Gecks-kap, 1637, Spottblatt: Tulpenhaendler unter einer Narrenkappe, anonym (RP-P-OB-81.404)",
+  "roh": "archiv/roh/rk-gecks-kap.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "p-akte.jpg": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200688986",
+  "motiv": "Notarielle Akte zum Nachlass von Anna van der Does, Amsterdam, 16.12.1677 (RP-D-2017-2291)",
+  "roh": "archiv/roh/rk-akte-anna.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "p-jaar.jpg": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200309132",
+  "motiv": "In 't Jaar 1637, Tulpenhaendler vor Haeusern, anonym, um 1789 bis 1810 (RP-T-00-1720)",
+  "roh": "archiv/roh/rk-jaar1637.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "o-zettel.png": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200499436",
+  "motiv": "Textblatt zu Flora's Mallewagen, 1637, anonym (RP-P-OB-77.710A)",
+  "roh": "archiv/roh/rk-mallewagen-tekst.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "o-zwiebel.png": {
+  "kurz": "Bild: Hortus Floridus 1614",
+  "lizenz": "Crispijn de Passe d. J., Hortus Floridus, Arnhem 1614; Scan Getty Research Institute ueber archive.org (hortusfloridusin00pass), gemeinfrei",
+  "quelle": "https://archive.org/details/hortusfloridusin00pass/page/n66",
+  "motiv": "Tulipa Bononiensis mit Zwiebel, Kupferstich",
+  "roh": "archiv/roh/ia-passe-hortus-n66.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "g-gecks.png": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200499435",
+  "motiv": "Floraes Gecks-kap, 1637, Spottblatt: Tulpenhaendler unter einer Narrenkappe, anonym (RP-P-OB-81.404)",
+  "roh": "archiv/roh/rk-gecks-kap.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "g-malle.png": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200475627",
+  "motiv": "Flora's Mallewagen, 1637, Spottblatt auf den Tulpenhandel, zugeschrieben Crispijn van de Passe d. J. (RP-P-OB-77.710)",
+  "roh": "archiv/roh/rk-mallewagen.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "g-tekst.png": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200499436",
+  "motiv": "Textblatt zu Flora's Mallewagen, 1637, anonym (RP-P-OB-77.710A)",
+  "roh": "archiv/roh/rk-mallewagen-tekst.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "g-herberg.png": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200127809",
+  "motiv": "Adriaen van Ostade, Zwei Raucher und ein Trinker im Wirtshaus, Haarlem 1647 (RP-P-OB-12.662)",
+  "roh": "archiv/roh/rk-ostade-herberg.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "g-winter.png": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200108163",
+  "motiv": "Hendrick Avercamp, Winterlandschaft mit Eislaeufern, um 1608 (SK-A-1718)",
+  "roh": "archiv/roh/rk-avercamp-winter.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "g-jaar.png": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200309132",
+  "motiv": "In 't Jaar 1637, Tulpenhaendler vor Haeusern, anonym, um 1789 bis 1810 (RP-T-00-1720)",
+  "roh": "archiv/roh/rk-jaar1637.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "g-hortus.png": {
+  "kurz": "Bild: Hortus Floridus 1614",
+  "lizenz": "Crispijn de Passe d. J., Hortus Floridus, Arnhem 1614; Scan Getty Research Institute ueber archive.org (hortusfloridusin00pass), gemeinfrei",
+  "quelle": "https://archive.org/details/hortusfloridusin00pass/page/n68",
+  "motiv": "Tulpe, Kupferstich",
+  "roh": "archiv/roh/ia-passe-hortus-n68.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "g-akte.png": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200688986",
+  "motiv": "Notarielle Akte zum Nachlass von Anna van der Does, Amsterdam, 16.12.1677 (RP-D-2017-2291)",
+  "roh": "archiv/roh/rk-akte-anna.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "g-timmerman.png": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200223584",
+  "motiv": "Jan Luyken, Der Zimmermann (Het Menselyk Bedryf), Amsterdam 1694 (RP-P-1936-458)",
+  "roh": "archiv/roh/rk-luyken-timmerman.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "g-tulpenbuch.png": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200142727",
+  "motiv": "Jacob Marrel, Blatt aus einem Tulpenbuch, um 1640 (RP-T-1967-86)",
+  "roh": "archiv/roh/rk-marrel-tulpenboek.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "g-bartolotti.png": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200603871",
+  "motiv": "Isaac Gosschalk, Huis Bartolotti an der Herengracht 170-172, Amsterdam, 1862 (RP-T-1942-164-5(R))",
+  "roh": "archiv/roh/rk-bartolotti.jpg",
+  "geprueft": "angesehen 02.12.2026"
+ },
+ "o-tulpe.png": {
+  "kurz": "Bild: The Met",
+  "lizenz": "The Metropolitan Museum of Art, Open Access, CC0 (Public Domain)",
+  "quelle": "https://www.metmuseum.org/art/collection/search/337769",
+  "motiv": "Jacob Marrel, Tulpe \"Joncker\" aus einem Tulpenbuch, um 1635 bis 1645 (freigestellt mit rembg, weisse Kontur)",
+  "roh": "archiv/roh/met-marrel-vier-tulpen.jpg",
+  "geprueft": "angesehen 02.12.2026, Raender in voller Groesse"
+ },
+ "o-tulpe2.png": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200142727",
+  "motiv": "Jacob Marrel, Tulpe \"S. Petter\" aus einem Tulpenbuch, um 1640 (freigestellt mit rembg, weisse Kontur)",
+  "roh": "archiv/roh/rk-marrel-tulpenboek.jpg",
+  "geprueft": "angesehen 02.12.2026, Raender in voller Groesse"
+ },
+ "o-haus.png": {
+  "kurz": "Bild: Rijksmuseum",
+  "lizenz": "Rijksmuseum Amsterdam, Public Domain / CC0 (Linked Art API data.rijksmuseum.nl)",
+  "quelle": "https://id.rijksmuseum.nl/200603871",
+  "motiv": "Isaac Gosschalk, Fassade des Huis Bartolotti (Kaufmannshaus von 1617), Herengracht Amsterdam, Aquarell 1862 (Polygon nach Ansehen, weisse Kontur)",
+  "roh": "archiv/roh/rk-bartolotti.jpg",
+  "geprueft": "angesehen 02.12.2026, Raender in voller Groesse"
+ }
+}
