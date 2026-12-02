@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from dsp import SR, read_wav, write_wav, integrated, peq, true_peak
 from scipy.signal import resample_poly
 from scipy.ndimage import minimum_filter1d
-MU = float(sys.argv[1]) if len(sys.argv) > 1 else 14.5
+MU = float(sys.argv[1]) if len(sys.argv) > 1 else 16.5  # enno 02.12.: Musik leiser (vorher 14.5)
 SU = float(sys.argv[2]) if len(sys.argv) > 2 else 8.0
 PK = float(sys.argv[3]) if len(sys.argv) > 3 else -8.0
 ROOT = os.path.join(HERE, '..')

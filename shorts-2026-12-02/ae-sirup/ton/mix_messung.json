@@ -4,8 +4,8 @@
  "dauer_s": 41.04,
  "sr": 48000,
  "stimme_lufs": -14.3,
- "musik_lufs": -28.8,
- "stimme_minus_musik_lu": 14.5,
+ "musik_lufs": -30.8,
+ "stimme_minus_musik_lu": 16.5,
  "sfx_lufs": -24.8,
  "stimme_spitzen_dbfs_50ms": -19.6,
  "sfx_haupt_median_unter_stimme_db": 8.0,
@@ -16,12 +16,12 @@
   "q": 0.3,
   "gain_db": -8.0
  },
- "musik_unter_stimme_lu_soll": 14.5,
+ "musik_unter_stimme_lu_soll": 16.5,
  "sprache_abstand_db": {
-  "median": 13.6,
-  "p5": 4.5,
-  "anteil_unter_6db": 0.087,
-  "band_1_4khz_median": 11.9,
-  "band_1_4khz_p5": -3.4
+  "median": 15.3,
+  "p5": 5.4,
+  "anteil_unter_6db": 0.062,
+  "band_1_4khz_median": 13.8,
+  "band_1_4khz_p5": -2.9
  }
 }
