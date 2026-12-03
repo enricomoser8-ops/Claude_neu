@@ -1,0 +1,9 @@
+# grosse, jederzeit neu erzeugbare Dateien (Film, Zwischenbilder, Einzel-Stems)
+out/*
+!out/kontaktblatt_kleosack_final.jpg
+frames/
+ton/stem_*.wav
+ton/sfx.wav
+ton/paper_stem.wav
+ton/paper.wav
+__pycache__/

@@ -1,0 +1,26 @@
+[
+ {
+  "art": "replace",
+  "skript": "Kleopatra",
+  "gesprochen": "Cleopatra",
+  "zeit": 0
+ },
+ {
+  "art": "replace",
+  "skript": "dazuerfunden.",
+  "gesprochen": "dazu erfunden.",
+  "zeit": 36.17
+ },
+ {
+  "art": "delete",
+  "skript": "Ein Sack.",
+  "gesprochen": "",
+  "zeit": 38.92
+ },
+ {
+  "art": "replace",
+  "skript": "Wie Kleopatras Geschichte mit einer Schlange endet, die es vielleicht nie gab,",
+  "gesprochen": "Wer Cleopatra und Caesar wirklich waren,",
+  "zeit": 40.59
+ }
+]
