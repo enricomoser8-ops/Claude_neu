@@ -1,0 +1,12 @@
+# grosse, jederzeit neu erzeugbare Dateien (Film, Standbilder, Stems, Mix, ennos Sounds)
+out/*
+!out/kontaktblatt_stills.jpg
+frames/
+audio/
+ton/enno/
+ton/music_enno.wav
+ton/stem_*.wav
+ton/sfx.wav
+ton/paper_stem.wav
+ton/paper.wav
+__pycache__/

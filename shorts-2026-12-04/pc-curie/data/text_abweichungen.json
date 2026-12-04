@@ -1,0 +1,32 @@
+[
+ {
+  "art": "replace",
+  "skript": "hundert",
+  "gesprochen": "100",
+  "zeit": 4.23
+ },
+ {
+  "art": "replace",
+  "skript": "neunzehnhundert",
+  "gesprochen": "1900",
+  "zeit": 7.25
+ },
+ {
+  "art": "replace",
+  "skript": "Unsichtbarem.",
+  "gesprochen": "Unsichtbaren.",
+  "zeit": 10.99
+ },
+ {
+  "art": "replace",
+  "skript": "neunzehnhundertvierunddreißig,",
+  "gesprochen": "1934,",
+  "zeit": 36.29
+ },
+ {
+  "art": "delete",
+  "skript": "Würdest du so ein Heft aufschlagen?",
+  "gesprochen": "",
+  "zeit": 45.89
+ }
+]

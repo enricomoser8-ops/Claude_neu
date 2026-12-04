@@ -1,0 +1,18 @@
+{
+ "datei": "audio/curie_mix.wav",
+ "probe_ohne_stimme": false,
+ "lufs": -14.01,
+ "true_peak_dbtp": -1.5,
+ "dauer_s": 50.91,
+ "musik_unter_stimme_lu_soll": 3.0,
+ "musik_lufs": -26.4,
+ "stimme_lufs": -23.4,
+ "stimme_spitzen_dbfs": -20.8,
+ "sfx_unter_stimm_spitzen_db": {
+  "ding": -4,
+  "riser": -13,
+  "ausloeser": -8,
+  "ausloeser_schnitte": -11,
+  "papier": -11
+ }
+}
