@@ -1,7 +1,7 @@
 {
  "datei": "audio/kleosack_mix.wav",
  "probe_ohne_stimme": false,
- "lufs": -14.05,
+ "lufs": -14.08,
  "true_peak_dbtp": -1.5,
  "dauer_s": 45.45,
  "musik_unter_stimme_lu_soll": 3.0,
@@ -12,6 +12,7 @@
   "ding": -4,
   "riser": -13,
   "ausloeser": -8,
+  "ausloeser_schnitte": -11,
   "papier": -11
  }
 }

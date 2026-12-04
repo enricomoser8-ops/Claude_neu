@@ -13,7 +13,7 @@
    "quelle": "enno",
    "start": 0.0,
    "t": 3.14,
-   "dur": 3.14,
+   "dur": 3.06,
    "db": -13
   },
   {
@@ -23,6 +23,17 @@
    "t": 3.14,
    "dur": 0.36,
    "db": -8
+  },
+  {
+   "name": "ausloeser_schnitte",
+   "quelle": "enno",
+   "t": [
+    13.16,
+    20.52,
+    26.78,
+    38.89
+   ],
+   "db": -11
   },
   {
    "name": "papier",
