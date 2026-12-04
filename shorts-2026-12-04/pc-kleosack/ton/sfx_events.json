@@ -2,26 +2,26 @@
  "events": [
   {
    "name": "ding",
-   "bank": "notify/m4",
-   "start": 0,
+   "quelle": "enno",
+   "start": 0.0,
    "t": 0,
-   "dur": 1.8,
+   "dur": 2.823,
    "db": -4
   },
   {
    "name": "riser",
-   "bank": "riser/tension",
-   "start": 0.5,
+   "quelle": "enno",
+   "start": 0.0,
    "t": 3.14,
-   "dur": 2.64,
+   "dur": 3.14,
    "db": -13
   },
   {
    "name": "ausloeser",
-   "bank": "shutter/dslr",
-   "start": 3.1,
+   "quelle": "enno",
+   "start": 3.079,
    "t": 3.14,
-   "dur": 0.242,
+   "dur": 0.36,
    "db": -8
   },
   {

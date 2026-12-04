@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from dsp import SR, read_wav, write_wav, integrated, peq, true_peak, bp
 from scipy.signal import resample_poly
 from scipy.ndimage import minimum_filter1d
-ap = argparse.ArgumentParser(); ap.add_argument('--probe', action='store_true'); ap.add_argument('--mu', type=float, default=16.5); A = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--probe', action='store_true'); ap.add_argument('--mu', type=float, default=16.5); ap.add_argument('--musik', default=None); A = ap.parse_args()
 ROOT = os.path.join(HERE, '..')
 TL = json.load(open(os.path.join(ROOT, 'data', 'timeline.json')))
 N = int(round(TL['end'] * SR))
@@ -34,7 +34,7 @@ if A.probe:
 else:
     if not os.path.exists(VP): sys.exit('audio/kleosack_voice.wav fehlt: erst Stimme (README: asr -> words --asr -> timeline). Fuer die Probe: --probe')
     voice = rd(VP); Lv = integrated(voice); V_REF = db(np.percentile(rms50(voice)[speak], 95))
-mus = rd(os.path.join(HERE, 'music_kleosack.wav'))
+mus = rd(A.musik if A.musik else os.path.join(HERE, 'music_kleosack.wav'))
 # --- Musik: Pocket + Ducking + Pegel ---
 mus = np.vstack([peq(mus[0], 1900, -8.0, 0.3), peq(mus[1], 1900, -8.0, 0.3)])
 ctrl = 1000; act = np.zeros(int(N / SR * ctrl) + 2)

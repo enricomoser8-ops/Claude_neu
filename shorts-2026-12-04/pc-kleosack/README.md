@@ -53,3 +53,9 @@ beeindruckt (rundes Schild mit "!" über Caesar, er stellt sich neben sie) · te
 frage (offener Sack + rundes "?"-Schild) · cta (Kleopatra und Caesar poppen auf ihren Namen auf, Podcast-Logo, Schild "Link in der Bio").
 
 Gesprochen (Aufnahme 03.12.) weicht vom Skript ab: ohne "Ein Sack.", Schluss "Wer Kleopatra und Caesar wirklich waren, hörst du in unserem Podcast. Link in der Bio." (keine Schlangen-Zeile). `timeline_kleosack.py` sucht die Sätze über ihre ersten Wörter, `words_kleosack.py --asr` korrigiert ASR-Namen (Cleopatra -> Kleopatra) und schiebt Wortanfänge, die Whisper in eine Pause legt, auf den Einsatz.
+
+## Runde 2 (enno 04.12.): seine Sounds
+enno wollte GENAU die Sounds aus Alex' Video: Ding, Riser, erster Kamera-Auslöser und als Musik "Golden Brown (slowed)" von Anfang an.
+Dateien: `ton/enno/` (Kopie in `shorts-wissen/sounds-enno/`). Statt Schritt 4:
+`python3 ton/sfx_enno.py && python3 ton/mix_kleosack.py --musik ton/music_enno.wav`, dann Ton ins fertige Video legen
+(`ffmpeg -i out/kleosack_final.mp4 -i audio/kleosack_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k`). Papiergeräusche aus dem Skill bleiben.

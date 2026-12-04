@@ -1,0 +1,34 @@
+{
+ "events": [
+  {
+   "name": "ding",
+   "bank": "notify/m4",
+   "start": 0,
+   "t": 0,
+   "dur": 1.8,
+   "db": -4
+  },
+  {
+   "name": "riser",
+   "bank": "riser/tension",
+   "start": 0.5,
+   "t": 3.14,
+   "dur": 2.64,
+   "db": -13
+  },
+  {
+   "name": "ausloeser",
+   "bank": "shutter/dslr",
+   "start": 3.1,
+   "t": 3.14,
+   "dur": 0.242,
+   "db": -8
+  },
+  {
+   "name": "papier",
+   "bank": "papercraft paper-sound",
+   "n": 28,
+   "db": -11
+  }
+ ]
+}
