@@ -1,0 +1,45 @@
+{
+ "events": [
+  {
+   "name": "ding",
+   "quelle": "enno",
+   "start": 0.0,
+   "t": 0.12,
+   "dur": 2.943,
+   "db": -4
+  },
+  {
+   "name": "riser",
+   "quelle": "enno",
+   "start": 0.0,
+   "t": 3.421,
+   "dur": 3.341,
+   "db": -13
+  },
+  {
+   "name": "ausloeser",
+   "quelle": "enno",
+   "start": 3.36,
+   "t": 3.421,
+   "dur": 0.36,
+   "db": -8
+  },
+  {
+   "name": "ausloeser_schnitte",
+   "quelle": "enno",
+   "t": [
+    6.598,
+    13.292,
+    27.432,
+    34.054
+   ],
+   "db": -11
+  },
+  {
+   "name": "papier",
+   "quelle": "papercraft paper-sound",
+   "n": 39,
+   "db": -11
+  }
+ ]
+}
