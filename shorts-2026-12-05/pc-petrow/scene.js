@@ -230,8 +230,17 @@ function flagPiece(kind, poleLeft) {
       P.draw((g) => { g.fillStyle = '#f4f0e6'; for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) { g.beginPath(); g.arc(cx0 + 0.16 + c * 0.25, 4.45 + r * 0.25, 0.05, 0, 7); g.fill(); } });
     } else {
       P.layer((g) => { g.fillRect(fx0 + 0.04, 3.44, fw - 0.08, 1.92); }, C.red, { lip: 0.8, shadow: 1 });
-      const sx = poleLeft ? fx0 + 0.55 : fx0 + fw - 0.55;
-      P.layer((g) => { const cy = 4.95, R = 0.3, r = 0.12; g.beginPath(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r : R; g.lineTo(sx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } g.closePath(); g.fill(); }, C.sun, { lip: 0.4 });
+      // Soviet flag: plain red, in the hoist corner (next to the pole) a small yellow hammer and sickle with a yellow-outlined
+      // star above it. The pole of this flag is on the right (it faces the US flag), so the hoist corner is top right.
+      const cx = poleLeft ? fx0 + 0.6 : fx0 + fw - 0.6, cy = 4.72, Y = '#f2c230';
+      P.draw((g) => { g.save(); g.strokeStyle = Y; g.fillStyle = Y; g.lineCap = 'round'; g.lineJoin = 'round';
+        g.lineWidth = 0.085; g.beginPath(); g.arc(cx + 0.03, cy + 0.02, 0.22, 0.2 * Math.PI, -1.15 * Math.PI, true); g.stroke();   // sickle blade
+        g.lineWidth = 0.1; g.beginPath(); g.moveTo(cx - 0.17, cy - 0.16); g.lineTo(cx - 0.29, cy - 0.28); g.stroke();                 // sickle handle
+        g.lineWidth = 0.075; g.beginPath(); g.moveTo(cx + 0.24, cy - 0.26); g.lineTo(cx - 0.08, cy + 0.08); g.stroke();                // hammer handle
+        g.translate(cx - 0.1, cy + 0.1); g.rotate(Math.PI / 4); g.fillRect(-0.16, -0.06, 0.32, 0.12); g.restore();                     // hammer head
+        g.save(); g.strokeStyle = Y; g.lineWidth = 0.035; g.lineJoin = 'miter'; g.beginPath();
+        for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 0.05 : 0.13; g.lineTo(cx + Math.cos(a) * rr, cy + 0.47 + Math.sin(a) * rr); }
+        g.closePath(); g.stroke(); g.restore(); });
     } };
   return [pts, paint];
 }
