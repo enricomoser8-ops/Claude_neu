@@ -78,9 +78,9 @@ H.printGround(({ g, ppu, X, Z, rnd: r, washes, torn }) => {
 
 // ---------------------------------------------------------------- prints
 const plain = (c) => (P) => { P.gradient(P2.shade(c, 0.08), P2.shade(c, -0.1), 0.5); P.felt(0.5); P.innerShade(P2.shade(c, -0.5), { alpha: 0.25, blurPx: 6 }); };
-const lettered = (txt, { col = C.ink, size = 0.5, y = 0.5, x = 0.5, font = 'Georgia, serif', weight = 'bold' } = {}) => (P) => P.draw((g) => {
+const lettered = (txt, { col = C.ink, size = 0.5, y = 0.5, x = 0.5, font = 'Georgia, serif', weight = 'bold', maxW = 0.86 } = {}) => (P) => P.draw((g) => {
   const { box } = P; g.save(); g.translate(box.x0 + box.w * x, box.y0 + box.h * y); g.scale(1, -1);
-  g.font = `${weight} ${size}px ${font}`; { const mw = g.measureText(txt).width, lim = box.w * 0.86; if (mw > lim) g.font = `${weight} ${size * lim / mw}px ${font}`; } g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(txt, 0, 0); g.restore();
+  g.font = `${weight} ${size}px ${font}`; { const mw = g.measureText(txt).width, lim = box.w * maxW; if (mw > lim) g.font = `${weight} ${size * lim / mw}px ${font}`; } g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(txt, 0, 0); g.restore();
 });
 const card = (pts, paint, opts = {}) => makeCard(pts, { paint, paper: H.paper, thickness: 0.05, edgeWidth: 0.035, pxPerUnit: 90, seed: 500 + Math.floor(rnd() * 400), back: 'kraft', ...opts });
 
@@ -213,7 +213,7 @@ const jarPiece = (label, col) => {
     gg.fillStyle = ink(col, 'print'); D.rect(gg, -0.5, 1.85, 1.0, 0.75, 0.12);                                       // the glowing salt
     gg.fillStyle = ink('#f4ecd8', 'print'); D.rect(gg, -0.56, 2.66, 1.12, 0.42, 0.05);                                  // label
   }, { w: 2.0, h: 3.8, name: 'glas ' + label });
-  return [pts, (P) => { paint(P); lettered(label, { size: 0.27, y: 2.87 / 3.8, col: C.ink })(P); P.glow((g) => { g.globalAlpha = 0.95; g.fillRect(-0.5, 1.85, 1.0, 0.75); g.globalAlpha = 0.35; g.fillRect(-0.6, 1.75, 1.2, 1.55); }); }];
+  return [pts, (P) => { paint(P); lettered(label, { size: 0.27, y: 2.87 / 3.8, col: C.ink, maxW: 0.48 })(P); P.glow((g) => { g.globalAlpha = 0.95; g.fillRect(-0.5, 1.85, 1.0, 0.75); g.globalAlpha = 0.35; g.fillRect(-0.6, 1.75, 1.2, 1.55); }); }];
 };
 // Marie at a standing desk, writing in a notebook with bare hands
 const pultPiece = () => P2.drawnPiece((gg, ink) => {
