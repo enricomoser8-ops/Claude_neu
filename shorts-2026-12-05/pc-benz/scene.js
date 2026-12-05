@@ -17,7 +17,7 @@
 // LENS    fov 26 (kurze Seite), Pitch 18-26, Scharfband um die Figuren, max Blur 12 px.
 // FORMAT  1080x1920, 30 fps, Laenge aus timeline.json (+2 s Vorlauf, in dem die Welt hochklappt: nicht aufgenommen).
 // GROUND  Papier; Pflaster in Mannheim und Pforzheim, Landstrasse zwischen Feldern, Apotheken-Fliesen, helles Feld am Schluss.
-// MOTION  Welt steht beim ersten Bild; Requisiten poppen auf den Stichwoertern auf; der Wagen faehrt (hook, soehne, ankunft).
+// MOTION  Welt + Hauptfiguren stehen beim Schnitt schon; nur 1-2 neue Dinge pro Satz poppen auf ihrem Stichwort auf (enno 05.12.); der Wagen faehrt (hook, soehne, ankunft).
 // LIFE    Staub im Licht, Wolkenschatten.
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { makeCard, boxFold } from 'papercraft/lib/paperkit-3d.js';
@@ -463,24 +463,26 @@ H.cue(0.05, () => {
 const pre = (h, id, until = id) => [h, S0(id) - 0.6, S0(id), S1(until)];        // stands silently when the shot opens
 const pop = (h, id, key, lead = LEAD, until = id) => [h, V(id, key, lead), 0, S1(until)];   // pops on its word
 const STAGED = [
+  // enno 05.12.: not everything pops. Figures and setting already stand at the cut; only what the voice newly brings in pops on its word.
   [H_carHook, null, 0, S1('hook')], pop(H_eins, 'hook', 'autofahrt'), pop(H_nameB, 'hook', 'frau'),
   pre(H_carl, 'mann'), pop(H_qMann, 'mann', 'nichts'),
-  pre(H_carl2, 'beweisen'), pop(H_carB, 'beweisen', 'auto'), pop(H_kauf, 'beweisen', 'niemand'),
-  pre(H_carL, 'leute'), pop(H_p1, 'leute', 'leute'), pop(H_p2, 'leute', 'leute', LEAD - 0.15), pop(H_burst, 'leute', 'laut'),
-  ...SMOKE.map((h, i) => pop(h, 'leute', 'stinkig', LEAD - i * 0.12)),
-  pre(H_carLos, 'los'), pop(H_berthaLos, 'los', 'bertha'), pop(H_pst, 'los', 'heimlich'),
+  pre(H_carl2, 'beweisen'), pre(H_carB, 'beweisen'), pop(H_kauf, 'beweisen', 'niemand'),
+  pre(H_carL, 'leute'), pre(H_p1, 'leute'), pre(H_p2, 'leute'), pop(H_burst, 'leute', 'laut'),
+  ...SMOKE.map((h) => pre(h, 'leute')),
+  pre(H_carLos, 'los'), pre(H_berthaLos, 'los'), pop(H_pst, 'los', 'heimlich'),
   pre(H_carS, 'soehne'), ...DUST.map((h) => pre(h, 'soehne')), pop(H_100, 'soehne', 'hundert'),
-  pre(H_carT, 'tanken'), pop(H_pump, 'tanken', 'tankstellen', LEAD + 0.2), pop(H_cross, 'tanken', 'tankstellen', LEAD - 0.1),
-  pre(H_apoSign, 'apotheke'), pre(H_berthaA, 'apotheke'), pop(H_bottle, 'apotheke', 'sprit'), pop(H_apoMann, 'apotheke', 'apotheke'),
+  pre(H_carT, 'tanken'), pre(H_pump, 'tanken'), pop(H_cross, 'tanken', 'tankstellen', LEAD - 0.1),
+  pre(H_apoSign, 'apotheke'), pre(H_berthaA, 'apotheke'), pre(H_bottle, 'apotheke'), pre(H_apoMann, 'apotheke'),
   ...BUBBLES.map((h, i) => pop(h, 'apotheke', 'putzmittel', LEAD - i * 0.12)),
-  pre(H_pipe, 'leitung', 'hutnadel'), pop(H_clog, 'leitung', 'verstopft', LEAD, 'hutnadel'), pop(H_warn, 'leitung', 'verstopft', LEAD - 0.15),
-  pre(H_berthaH, 'hutnadel'), pop(H_pin, 'hutnadel', 'hutnadel'), ...DROPS.map((h, i) => pop(h, 'hutnadel', 'frei', LEAD - 0.25 - i * 0.12)),
+  pre(H_pipe, 'leitung', 'hutnadel'), [H_clog, S0('leitung') - 0.6, S0('leitung'), S1('hutnadel')], pop(H_warn, 'leitung', 'verstopft', LEAD - 0.15),
+  pre(H_berthaH, 'hutnadel'), pop(H_pin, 'hutnadel', 'hutnadel'),
+  ...DROPS.map((h) => [h, S0('hutnadel') - 0.6, V('hutnadel', 'frei', -0.05), S1('hutnadel')]),   // stand silently, shown when the clog is out
   pre(H_cable, 'kabel'), [H_spark, S0('kabel') - 0.6, S0('kabel'), V('kabel', 'strumpfband', -0.15)], pre(H_berthaK, 'kabel'), pop(H_garter, 'kabel', 'strumpfband'),
-  pre(H_wheel, 'bremsen'), pop(H_block, 'bremsen', 'bremsen'), pop(H_schuster, 'bremsen', 'schuster'), pop(H_leder, 'bremsen', 'leder'),
+  pre(H_wheel, 'bremsen'), pre(H_block, 'bremsen'), pre(H_schuster, 'bremsen'), pop(H_leder, 'bremsen', 'leder'),
   pre(H_pfz, 'ankunft'), pre(H_carA, 'ankunft'), pop(H_tele, 'ankunft', 'telegramm'),
-  ...CROWD.map((h) => pre(h, 'reden')), ...SAY.map((h, i) => pop(h, 'reden', 'reden', LEAD - i * 0.14)), pop(H_carR, 'reden', 'auto'),
+  ...CROWD.map((h) => pre(h, 'reden')), ...SAY.map((h, i) => pop(h, 'reden', 'reden', LEAD - i * 0.14)), pre(H_carR, 'reden'),
   ...(SC.frage ? [pre(H_carF, 'frage'), pop(H_frage, 'frage', 'getraut')] : []),   // the question is optional
-  [H_berthaZ, V('cta', 'auto', LEAD + 0.25), 0, S1('cta') + 1], [H_carZ, V('cta', 'auto', LEAD), 0, S1('cta') + 1],
+  [H_berthaZ, S0('cta') - 0.6, S0('cta'), S1('cta') + 1], [H_carZ, S0('cta') - 0.6, S0('cta'), S1('cta') + 1],
   [H_logo, V('cta', 'podcast', LEAD + 0.1), 0, S1('cta') + 1], [H_bio, V('cta', 'link', LEAD), 0, S1('cta') + 1],
 ];
 for (const s of STAGED) s[0]._vis0 = Math.min(s[0]._vis0 ?? 1e9, s[2] || s[1] || 0);

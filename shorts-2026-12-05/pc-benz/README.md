@@ -5,6 +5,13 @@ Skript: `/mnt/project-files/podcast/shorts-wissen/tage/2026-12-05/skripte.md`, A
 = ElevenLabs-Text). `gen/words_benz.py` sucht `../skripte.md`, dann diesen Pfad, sonst die Kopie `data/sprechblock.txt`.
 Stimme (kommt morgen von enno): `tage/2026-12-05/audio-benz/voice.mp3`.
 
+## Stand (05.12., echte Stimme)
+
+Stimme da (47,7 s), ASR + Wortzeiten + Zeitplan gemacht: Ende 47,92 s, Folgen-Animation 22,95-24,45 s. enno 05.12.: nicht alles
+muss hochklappen -> Figuren und Kulisse stehen beim Schnitt schon, nur 1-2 neue Dinge pro Satz poppen auf (22 statt 41
+Aufklapp-Geräusche). Papiergeräusche, ennos Sounds und `audio/benz_mix.wav` fertig (-14,1 LUFS, TP -1,5 dBTP). Es fehlt nur noch
+der Film auf dem PC (Abschnitt 2) und compose.
+
 ## Stand (Abend 04.12.)
 
 Vorbereitet mit PLATZHALTER-Zeiten (3,6 Wörter/s, 151 Wörter, 42,6 s): Welt, 16 Szenen, Standbilder geprüft

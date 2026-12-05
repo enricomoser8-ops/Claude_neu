@@ -13,6 +13,8 @@ for s in TL['scenes']:
     if only and s['id'] not in only: continue
     a, b = s['start'], s['end']
     picks.append((s['id'], min(b - 0.05, a + 0.25))); picks.append((s['id'], max(a + 0.3, b - 0.12)))
+    for xt in os.environ.get('EXTRA_T', '').split(','):
+        if xt and a <= float(xt) < b: picks.append((s['id'], float(xt)))
 srv = serve(); port = srv.server_address[1]; tiles = []
 font = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Bold.otf', 18)
 os.makedirs(os.path.join(ROOT, 'out', 'stills'), exist_ok=True)

@@ -1,0 +1,32 @@
+[
+ {
+  "art": "replace",
+  "skript": "Carl",
+  "gesprochen": "Karl",
+  "zeit": 8.04
+ },
+ {
+  "art": "replace",
+  "skript": "achtzehnhundertachtundachtzig",
+  "gesprochen": "1888",
+  "zeit": 15.28
+ },
+ {
+  "art": "replace",
+  "skript": "hundert Kilometer",
+  "gesprochen": "100 km",
+  "zeit": 19.52
+ },
+ {
+  "art": "replace",
+  "skript": "Bertha",
+  "gesprochen": "Werter",
+  "zeit": 27.2
+ },
+ {
+  "art": "replace",
+  "skript": "reden",
+  "gesprochen": "regnen",
+  "zeit": 38.34
+ }
+]

@@ -19,7 +19,7 @@ SZENEN = [
     ('beweisen', ['denn', 'sie'],          {'beweisen': 'beweisen', 'carl': 'carl', 'auto': 'auto', 'niemand': 'niemand'}),
     ('leute',    ['die', 'leute'],         {'leute': 'leute', 'laut': 'laut', 'stinkig': 'stinkig'}),
     ('los',      ['also', 'schnappt'],     {'bertha': 'bertha', 'heimlich': 'heimlich', 'auto': 'auto'}),
-    ('soehne',   ['mit', 'ihren'],         {'soehne': 'söhnen', 'faehrt': 'fährt', 'hundert': 'hundert'}),
+    ('soehne',   ['mit', 'ihren'],         {'soehne': 'söhnen', 'faehrt': 'fährt', 'hundert': '100'}),
     ('tanken',   ['aber', 'es'],           {'tankstellen': 'tankstellen'}),
     ('apotheke', ['den', 'sprit'],         {'sprit': 'sprit', 'apotheke': 'apotheke', 'putzmittel': 'putzmittel'}),
     ('leitung',  ['dann', 'ist'],          {'leitung': 'leitung', 'verstopft': 'verstopft'}),
