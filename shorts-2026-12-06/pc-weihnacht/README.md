@@ -110,9 +110,9 @@ singen (Totale; Schild "Stille Nacht" auf "Stille", Noten über den Briten auf "
 klettern (je ein Deutscher und ein Brite klettern mit leeren, erhobenen Händen heraus und gehen aufeinander zu) ·
 hand (Weihnachtsmorgen, hell: beide gehen aufeinander zu, die Hände treffen sich auf "Hand"; Folgen-Animation unten über den
 Sandsäcken, die Figuren stehen darüber) · tauschen (Deutscher mit Brot; Zigaretten auf "Zigaretten", Knöpfe auf "Knöpfe") ·
-fussball (vier Spieler, der Lederball springt) · generaele (Hauptquartier, zwei wütende Generäle am Kartentisch; "!!" auf "wütend") ·
+fussball (drei Spieler nah, der Lederball springt) · generaele (Hauptquartier, zwei wütende Generäle am Kartentisch; "!!" auf "wütend") ·
 verboten (Kalender "1915" auf "Jahr", Schild "Verboten!" auf "verboten") · nie (Nacht, die leere Brustwehr, ein Kerzenbaum; Stern auf
-"Weihnachten") · frage (britischer Graben, Leiter an der Brustwehr, ein Brite von hinten; "?" auf "getraut") ·
+"Weihnachten") · frage (ein Brite von hinten am Grabenrand schaut hinüber zu den deutschen Kerzenbäumen; "?" auf "getraut") ·
 cta (Deutscher und Brite nebeneinander, Kerzenbaum, Podcast-Logo auf "Podcast", "Link in der Bio" auf "Link").
 
 ## Aufbau

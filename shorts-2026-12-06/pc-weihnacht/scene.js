@@ -44,8 +44,8 @@ const C = {
   wood: '#8f6a44', woodD: '#5e4430', cream: '#f6efe0', blue: '#1f3a7a', wall: '#8a7a62', planks: '#a08660',
 };
 // night at the front: blue-grey, little saturation, warm candle pools (lamp), lit candles/notes/star (glow)
-const NIGHTW = { ...MOODS.night, key: '#b8c6e0', ki: 1.3, fill: '#5e6e8c', fi: 0.62, sky: '#2e3a56', skyG: '#151a24', leak: '#3a3040', glow: 1.7, lamp: 5.5,
-  post: { ...MOODS.night.post, exposure: 0.93, tint: [1.0, 0.99, 1.0], saturation: 0.86, haze: '#121a2a', vignetteColor: '#0a0d14', shadowTint: '#1a2030' } };
+const NIGHTW = { ...MOODS.night, key: '#c4d0e8', ki: 2.1, fill: '#8494b4', fi: 1.05, sky: '#44526e', skyG: '#202634', leak: '#4a4458', glow: 1.7, lamp: 5.0, wrap: 0.5,
+  post: { ...MOODS.night.post, exposure: 1.06, tint: [0.96, 0.99, 1.05], hazeAmount: 0.6, vignette: 0.08, shadowLift: 0.07, tint: [1.0, 0.99, 1.0], saturation: 0.86, haze: '#121a2a', vignetteColor: '#0a0d14', shadowTint: '#1a2030' } };
 // Christmas morning: cold, bright, pale
 const FROST = { key: '#eef2fa', ki: 2.7, fill: '#c4d0e4', fi: 1.0, sky: '#dfe5ec', skyG: '#9aa4b0', si: 0.7, leak: '#7a8494', glow: 0.5,
   post: { exposure: 1.0, tint: [0.98, 1.0, 1.03], saturation: 0.84, haze: '#d8dee6' } };
@@ -315,8 +315,6 @@ const calPaint = (P) => { plain('#7a5a36')(P);
 const starPts = P2.fromDrawing((g) => { D.rect(g, -0.06, 0, 0.12, 1.58); D.poly(g, starPoly(0, 1.75, 0.62, 0.27)); }, { w: 1.4, h: 2.45, name: 'stern' });
 const starPaint = (P) => { plain('#7a5a36')(P); P.layer((g) => { g.beginPath(); starPoly(0, 1.75, 0.58, 0.25).forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); }, '#f2cc50', { lip: 1, shadow: 1 });
   P.glow((g) => { g.globalAlpha = 0.85; g.beginPath(); starPoly(0, 1.75, 0.58, 0.25).forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); }); };
-const ladderPaint = (P) => { plain('#3a3026')(P); P.layer((g) => { g.fillRect(-0.5, 0, 0.13, 3.0); g.fillRect(0.37, 0, 0.13, 3.0); for (let y = 0.35; y < 2.9; y += 0.5) g.fillRect(-0.45, y, 0.9, 0.11); }, C.wood, { lip: 1, shadow: 1 }); };
-const ladderPts = P2.fromDrawing((g) => { D.rect(g, -0.5, 0, 0.13, 3.0); D.rect(g, 0.37, 0, 0.13, 3.0); for (let y = 0.35; y < 2.9; y += 0.5) D.rect(g, -0.45, y, 0.9, 0.11); }, { w: 1.2, h: 3.1, name: 'leiter' });
 // a speech bubble on a stick
 const bubbleSay = (txt, w = 2.3) => { const h = 1.25, post = 0.5;
   const pts = P2.fromDrawing((g) => { D.rect(g, -0.07, 0, 0.14, post + 0.2); D.ell(g, 0, post + h / 2 + 0.15, w / 2, h / 2); D.poly(g, [[-0.35, post + 0.3], [0.1, post + 0.3], [-0.5, 0.15]]); }, { w: w + 0.3, h: post + h + 0.4, name: 'sprechblase' });
@@ -376,7 +374,7 @@ const H_year = sign(['Dezember 1914'], { w: 4.6, h: 1.3, post: 1.7, size: 0.72, 
 const H_flagDE = piece(flagPts(1), flagDE(1), -3.3, GZ - 0.5, 0, { res: 1.4 });
 const H_flagUK = piece(flagPts(-1), flagUK(-1), 3.2, BZ + 0.45, 0, { res: 1.4 });
 // niemandsland: the sign
-const H_nml = sign(['Niemandsland'], { w: 4.6, h: 1.25, post: 1.4, size: 0.72, col: '#ece6d8', accent: '#5a5a5a' }, 0, -2.0, 0);
+const H_nml = sign(['Niemandsland'], { w: 4.0, h: 1.2, post: 1.4, size: 0.7, col: '#ece6d8', accent: '#5a5a5a' }, 0, -2.0, 0);
 // baeume: "Heiligabend", two candle trees on the German parapet (lamps: warm pools at night)
 const H_heilig = sign(['Heiligabend'], { w: 3.4, h: 1.0, post: 4.25, size: 0.58, accent: C.red }, 0.1, GZ - 1.5, 0);
 const TREES = [-0.8, 0.85].map((dx, i) => { const h = piece(...treePiece(1.75, 'baum ' + i), ...G_AT(dx, 0.3), 0, { res: 1.6 }); H.glowing(h.group); return h; });
@@ -387,7 +385,7 @@ const H_stille = sign(['Stille Nacht'], { w: 3.4, h: 1.15, post: 4.3, size: 0.66
 const H_notesB = piece(...notesPiece('#f6e8b8'), 0.2, BZ + 0.45, 0, { res: 1.4 }); H.glowing(H_notesB.group); H_notesB.lift = 2.5;
 // klettern: one German and one Briton climb out, hands open and empty
 const H_kG = stand(german('Deutscher klettert', { face: 'smile', pose: { l: 'up', r: 'up' } }), ...G_AT(1.6), 0, { h: 4.3 });
-const H_kB = stand(brit('Brite klettert', { back: true, pose: { l: 'up', r: 'up' } }), ...B_AT(-1.6), 0, { h: 4.3 });
+const H_kB = stand(brit('Brite klettert', { back: true, pose: { l: 'up', r: 'up' } }), ...B_AT(1.6), 0, { h: 4.3 });
 // hand (Christmas morning): they walk toward each other and shake hands in the middle
 const H_hG = stand(german('Deutscher Hand', { face: 'smile', stash: true, wide: true, pose: { r: 'out' } }), -1.95, HZ, 0.08, { h: 4.3 });
 const H_hB = stand(brit('Brite Hand', { face: 'smile', wide: true, pose: { l: 'out' } }), 1.95, HZ + 0.12, -0.08, { h: 4.3 });
@@ -397,9 +395,9 @@ const H_tB = stand(brit('Brite tauscht', { face: 'smile', stash: true, wide: tru
 const H_cig = piece(cigPts, cigPaint, -0.1, HZ + 0.4, 0.0, { res: 1.6, scale: 1.3 }); H_cig.lift = 0.3;
 const H_btn = piece(btnPts, btnPaint, 0.42, HZ + 0.55, 0.0, { res: 1.6, scale: 1.3 }); H_btn.lift = 0.55;
 // fussball: four players, the leather ball bounces between them
-const FB = [[german('Spieler 1', { face: 'smile', pose: { l: 'up', r: 'down' } }), -2.6, HZ - 1.2, 0.12], [german('Spieler 2', { face: 'smile', stash: true }), -1.15, HZ + 0.3, 0.06],
-  [brit('Spieler 3', { face: 'smile' }), 1.15, HZ + 0.2, -0.06], [brit('Spieler 4', { face: 'smile', stash: true, pose: { l: 'down', r: 'up' } }), 2.6, HZ - 1.2, -0.12]].map(([f, x, z, y]) => stand(f, x, z, y, { h: 4.3 }));
-const H_ball = piece(ballPts, ballPaint, 0, HZ + 1.0, 0, { res: 1.8, scale: 1.35 });
+const FB = [[german('Spieler 1', { face: 'smile', stash: true }), -1.25, HZ + 0.3, 0.06], [brit('Spieler 2', { face: 'smile' }), 1.25, HZ + 0.2, -0.06],
+  [brit('Spieler 3', { face: 'smile', stash: true, pose: { l: 'up', r: 'up' } }), 0.15, HZ - 1.9, 0]].map(([f, x, z, y]) => stand(f, x, z, y, { h: 4.3 }));
+const H_ball = piece(ballPts, ballPaint, 0, HZ + 1.1, 0, { res: 1.8, scale: 1.5 });
 // generaele + verboten: two furious generals behind the map table; "!!", the 1915 calendar, "Verboten!"
 const H_genDE = stand(general('General DE', { de: true, pose: { l: 'fist', r: 'down' } }), HQ.x - 1.5, HQ.z - 0.7, 0.06, { h: 4.3 });
 const H_genGB = stand(general('General GB', { de: false, pose: { l: 'down', r: 'fist' } }), HQ.x + 1.5, HQ.z - 0.7, -0.06, { h: 4.3 });
@@ -409,9 +407,8 @@ const H_verb = sign(['Verboten!'], { w: 3.4, h: 1.15, post: 0.55, size: 0.66, co
 // nie: the empty German parapet at night, one tree still burning; a star on "Weihnachten"
 const H_star = piece(starPts, starPaint, ...G_AT(-0.8, 0.1), 0, { res: 1.6 }); H.glowing(H_star.group); H_star.lift = 2.3;
 // frage: the British parapet, a ladder leaning on it, a soldier; "?"
-const H_ladder = piece(ladderPts, ladderPaint, ...B_AT(-0.7, 0.3), 0, { res: 1.4 });
-const H_fB = stand(brit('Brite Frage', { back: true }), ...B_AT(0.85), 0, { h: 4.3 });
-const H_frage = disc('?', 0.75, 3.7, '#1f4f7a', ...B_AT(-0.35, 0.1), 0, { res: 1.4 });
+const H_fB = stand(brit('Brite Frage', { back: true }), ...B_AT(-0.9, 0.7), 0, { h: 4.3 });
+const H_frage = disc('?', 0.62, 3.6, '#1f4f7a', ...B_AT(-1.7, -0.3), 0, { res: 1.4 });
 // cta: a German and a Briton side by side, a candle tree between them, the podcast logo, "Link in der Bio"
 const H_zG = stand(german('Deutscher Ende', { face: 'smile', stash: true }), END.x - 2.4, END.z + 1.0, 0.06, { h: 4.3 });
 const H_zB = stand(brit('Brite Ende', { face: 'smile' }), END.x + 2.4, END.z + 1.0, -0.06, { h: 4.3 });
@@ -453,15 +450,15 @@ const STAGED = [
   ...GS.map((h) => also(h, 'singen')), ...BN.map((h) => also(h, 'singen')), also(H_notesG, 'singen'),
   pop(H_stille, 'singen', 'stille'), pop(H_notesB, 'singen', 'zurueck'),
   also(H_flagDE, 'singen', 'klettern'), also(H_flagUK, 'singen', 'klettern'),
-  ...GN.slice(0, 2).map((h) => also(h, 'klettern')), ...BN.slice(1).map((h) => also(h, 'klettern')), pre(H_kG, 'klettern'), pre(H_kB, 'klettern'),
-  also(H_nml, 'klettern', 'hand'),
+  ...GN.slice(0, 2).map((h) => also(h, 'klettern')), ...BN.slice(0, 2).map((h) => also(h, 'klettern')), pre(H_kG, 'klettern'), pre(H_kB, 'klettern'),
+  also(H_nml, 'klettern'),
   pre(H_hG, 'hand'), pre(H_hB, 'hand'),
   pre(H_tG, 'tauschen'), pre(H_tB, 'tauschen'), pop(H_cig, 'tauschen', 'zigaretten'), pop(H_btn, 'tauschen', 'knoepfe'),
   ...FB.map((h) => pre(h, 'fussball')), pre(H_ball, 'fussball'),
   pre(H_genDE, 'generaele', 'verboten'), pre(H_genGB, 'generaele', 'verboten'), pop(H_burst, 'generaele', 'wuetend'),
   pop(H_1915, 'verboten', 'jahr'), pop(H_verb, 'verboten', 'verboten'),
   also(TREES[0], 'nie'), pop(H_star, 'nie', 'weihnachten'),
-  ...(SC.frage ? [pre(H_ladder, 'frage'), pre(H_fB, 'frage'), pop(H_frage, 'frage', 'getraut')] : []),   // the question is optional
+  ...(SC.frage ? [pre(H_fB, 'frage'), pop(H_frage, 'frage', 'getraut'), also(TREES[0], 'frage'), also(TREES[1], 'frage'), ...GN.map((h) => also(h, 'frage'))] : []),   // the question is optional
   [H_zG, S0('cta') - 0.6, S0('cta'), S1('cta') + 1], [H_zB, S0('cta') - 0.6, S0('cta'), S1('cta') + 1], [H_zTree, S0('cta') - 0.6, S0('cta'), S1('cta') + 1],
   [H_logo, V('cta', 'podcast', LEAD + 0.1), 0, S1('cta') + 1], [H_bio, V('cta', 'link', LEAD), 0, S1('cta') + 1],
 ];
@@ -477,7 +474,7 @@ const lin = (a, b, t) => Math.min(1, Math.max(0, (t - a) / (b - a)));
 const place = (h, dx = 0, dz = 0, dy = 0) => { h.group.position.set(h.base[0] + dx, dy + 0.02, h.base[1] + dz); };
 const hop = (t, a, d = 0.42, hgt = 0.45) => (t > a && t < a + d ? Math.sin((t - a) / d * Math.PI) * hgt : 0);
 // lamps: candle pools only where a lit tree stands in the shot, with a soft flicker
-const lampOn = (tag, t) => (tag === 'baeume' ? (t >= V('baeume', 'baeume', LEAD) && t < S1('klettern')) || (t >= S0('nie') && t < S1('nie')) : t >= S0('cta'));
+const lampOn = (tag, t) => (tag === 'baeume' ? (t >= V('baeume', 'baeume', LEAD) && t < S1('klettern')) || (t >= S0('nie') && t < S1('nie')) || (SC.frage && t >= S0('frage') && t < S1('frage')) : t >= S0('cta'));
 H.onStep((t, dt) => {
   for (const [h, spans] of VIS) h.group.visible = spans.some(([a, b]) => t >= a - 0.001 && t < b);
   for (const h of ALL) if (!VIS.has(h)) h.group.visible = false;   // pieces of a dropped scene
@@ -490,15 +487,17 @@ H.onStep((t, dt) => {
   // klettern: up over the sandbags, a step forward, down onto the frozen ground; both walk toward the middle
   { const a = V('klettern', 'klettern', 0.1), s = (k) => ease(a + k[0], a + k[1], t);
     const up = s([0, 0.45]), fw = s([0.45, 1.25]), dn = s([1.0, 1.4]), mid = s([1.3, 2.6]);
-    place(H_kG, -0.5 * mid, 1.7 * fw + 1.0 * mid, 1.45 * up - 1.45 * dn);
-    place(H_kB, 0.5 * mid, -1.8 * fw - 1.0 * mid, 1.45 * up - 1.45 * dn); }
+    place(H_kG, 0, 1.7 * fw + 1.0 * mid, 1.45 * up - 1.45 * dn);
+    place(H_kB, 0, -1.8 * fw - 1.0 * mid, 1.45 * up - 1.45 * dn); }
+  // the sign steps aside in klettern (both climbers come out on the right), stays in the middle in niemandsland
+  place(H_nml, t >= S0('klettern') && t < S1('klettern') ? -1.9 : 0);
   // hand: they walk toward each other (a little hop per step) and the hands meet on "Hand"
   { const m = ease(S0('hand') + 0.15, V('hand', 'hand', 0.05), t), st = m < 1 ? 0.06 * Math.abs(Math.sin(t * 9)) : 0;
     place(H_hG, 0.65 * m, 0, st); place(H_hB, -0.65 * m, 0, st); }
   // tauschen: the swapped things float at hand height
   place(H_cig, 0, 0, H_cig.lift + 0.05 * Math.sin(t * 2.2)); place(H_btn, 0, 0, H_btn.lift + 0.05 * Math.sin(t * 2.6 + 1));
   // fussball: the ball bounces from side to side, the players hop
-  { const u = (t - S0('fussball')) * 1.4; const x = 1.0 * Math.sin(u * Math.PI * 0.5); place(H_ball, x, 0, 0.9 * Math.abs(Math.sin(u * Math.PI)));
+  { const u = (t - S0('fussball')) * 1.4; const x = 0.2 * Math.sin(u * Math.PI * 0.5); place(H_ball, x, 0, 0.8 * Math.abs(Math.sin(u * Math.PI)));
     for (const [i, h] of FB.entries()) place(h, 0, 0, 0.12 * Math.max(0, Math.sin(t * 6 + i * 1.7))); }
   // generals: shaking with anger after "wuetend"; the burst over the table
   { const k = t > V('generaele', 'wuetend', 0.05) ? 1 : 0, sh = 0.04 * k * Math.sin(t * 31);
@@ -520,11 +519,11 @@ const SHOTS = [
   ['klettern',     [0, 1.9, -0.6], 0.0, 24, 28.5, 27.5, 'nightw'],
   ['hand',         [0, 1.1, HZ - 0.2], 0.0, 22, 18.0, 17.0, 'frost'],
   ['tauschen',     [0, 2.0, HZ], 0.0, 20, 14.5, 14.0, 'frost'],
-  ['fussball',     [0, 1.9, HZ - 0.3], 0.0, 24, 27.0, 26.0, 'frost'],
+  ['fussball',     [0, 1.8, HZ - 0.3], 0.0, 20, 16.5, 15.8, 'frost'],
   ['generaele',    [HQ.x, 2.6, HQ.z - 0.4], 0.0, 20, 18.5, 17.5, 'day'],
   ['verboten',     [HQ.x, 2.8, HQ.z - 0.4], 0.02, 20, 19.5, 18.5, 'day'],
   ['nie',          [-0.8, 2.4, GZ], 0.03, 20, 12.5, 11.8, 'nightw'],
-  ['frage',        [0.2, 2.4, BZ + 0.6], -0.03, 20, 15.5, 14.5, 'nightw'],
+  ['frage',        [-0.5, 2.2, -0.6], 0.06, 16, 19.0, 18.2, 'nightw'],
   ['cta',          [END.x, 3.6, END.z + 0.6], 0.0, 24, 26.0, 25.0, 'nightw'],
 ];
 const SHOT = SHOTS.filter((r) => SC[r[0]]).map(([id, tgt, az, pitch, d0, d1, mood]) => ({ id, tgt, az, pitch, d0, d1, mood, a: S0(id), b: S1(id) }));
@@ -551,6 +550,6 @@ H.setCameraController((t, dt, ctx) => {
 H.onRestart(() => { moodNow = null; });
 H.start();
 window.__NAMED = { GS, GN, BN, H_notesG, H_year, H_flagDE, H_flagUK, H_nml, H_heilig, TREES, H_stille, H_notesB, H_kG, H_kB, H_hG, H_hB, H_tG, H_tB, H_cig, H_btn,
-  FB, H_ball, H_genDE, H_genGB, H_burst, H_1915, H_verb, H_star, H_ladder, H_fB, H_frage, H_zG, H_zB, H_zTree, H_logo, H_bio };
+  FB, H_ball, H_genDE, H_genGB, H_burst, H_1915, H_verb, H_star, H_fB, H_frage, H_zG, H_zB, H_zTree, H_logo, H_bio };
 window.__CAM3 = H.camera; window.__THREE = THREE;
 window.__cam = cam; window.__TL = TL; window.__SHOT = SHOT;
