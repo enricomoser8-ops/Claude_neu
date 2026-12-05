@@ -489,7 +489,7 @@ life.reset(LIFE0); H.onRestart(() => life.reset(LIFE0));
 
 // ---------------------------------------------------------------- choreography
 const LEAD = 0.12;
-const FIRST = [H_writer];
+const FIRST = [H_writer, H_riderA];
 H.cue(0.05, () => {
   const ords = WORLD.map((h) => h.order), lo = Math.min(...ords), hi = Math.max(...ords);
   WORLD.forEach((h) => H.fold(h, true, 0.02 + ((hi - h.order) / Math.max(1e-6, hi - lo)) * 0.9 + h.jit));
@@ -499,31 +499,36 @@ H.cue(0.05, () => {
 // [handle, cue (film time, null = stands from the pre-roll), visible from, visible until]
 const pre = (h, id, until = id) => [h, S0(id) - 0.6, S0(id), S1(until)];        // stands silently when the shot opens
 const pop = (h, id, key, lead = LEAD, until = id) => [h, V(id, key, lead), 0, S1(until)];   // pops on its word
+// 05.12. enno: "es muessen nicht die ganze Zeit Figuren oder Objekte hochklappen, sie koennen auch schon stehen" ->
+// main figures and the set already stand at the cut (pre / null), only 1-2 new things per shot pop on their word.
+// quiet(): the piece rises without a paper sound (wire cascade after its first span, sparks).
+const quiet = (e) => { e.quiet = true; return e; };
 const STAGED = [
-  [H_writer, null, 0, S1('hook')], pop(H_riderA, 'hook', 'junge'), pop(H_zehn, 'hook', 'zehn'),
-  pre(H_loco, 'bahn'), pop(H_1860, 'bahn', 'jahr'), pop(H_west, 'bahn', 'westen'), pop(H_nobahn, 'bahn', 'eisenbahn'),
-  pre(H_coach, 'kutsche'), pop(H_wochen, 'kutsche', 'drei'), pop(H_zehn2, 'kutsche', 'unterwegs'),
+  [H_writer, null, 0, S1('hook')], [H_riderA, null, 0, S1('hook')], pop(H_zehn, 'hook', 'zehn'),
+  pre(H_loco, 'bahn'), pre(H_west, 'bahn'), pop(H_1860, 'bahn', 'jahr'), pop(H_nobahn, 'bahn', 'eisenbahn'),
+  pre(H_coach, 'kutsche'), pre(H_zehn2, 'kutsche'), pop(H_wochen, 'kutsche', 'drei'),
   pre(H_riderS, 'start'), pop(H_banner, 'start', 'pony'),
-  pre(H_riderM, 'reiter'), pop(H_km, 'reiter', 'dreitausend'), pop(H_mis, 'reiter', 'missouri'), pop(H_kal, 'reiter', 'kalifornien'),
+  pre(H_riderM, 'reiter'), pre(H_mis, 'reiter'), pre(H_kal, 'reiter'), pop(H_km, 'reiter', 'dreitausend'),
   pre(H_tired, 'wechsel'), pre(H_fresh, 'wechsel'), pre(H_riderJ, 'wechsel'), pop(H_clock, 'wechsel', 'stunden'),
-  pop(H_env, 'preis', 'brief'), pop(H_tag, 'preis', 'dollar'), pop(H_worker, 'preis', 'tagesloehne'),
-  ...H_poles.map((h, i) => i < 4 ? pre(h, 'draht', 'telegraf') : [h, V('draht', 'land', LEAD + 0.25 - (i - 4) * 0.08), 0, S1('telegraf')]),
-  ...WIRES.map((h, i) => i < 3 ? [h, V('draht', 'draht', LEAD + 0.1 - i * 0.12), 0, S1('telegraf')] : [h, V('draht', 'land', LEAD + 0.1 - (i - 3) * 0.08), 0, S1('telegraf')]),
+  pre(H_env, 'preis'), pre(H_worker, 'preis'), pop(H_tag, 'preis', 'dollar'),
+  ...H_poles.map((h) => pre(h, 'draht', 'telegraf')),
+  ...WIRES.map((h, i) => { const e = i < 3 ? [h, V('draht', 'draht', LEAD + 0.1 - i * 0.12), 0, S1('telegraf')] : [h, V('draht', 'land', LEAD + 0.1 - (i - 3) * 0.08), 0, S1('telegraf')]; return (i === 0 || i === 3) ? e : quiet(e); }),
   pre(H_lineman, 'draht'),
-  pre(H_office, 'telegraf'), pre(H_operator, 'telegraf'), pop(H_tel, 'telegraf', 'telegraf'), [H_spark, V('telegraf', 'strom', 0.05), 0, S1('telegraf')], pop(H_sek, 'telegraf', 'sekunden'),
+  pre(H_office, 'telegraf'), pre(H_operator, 'telegraf'), pop(H_tel, 'telegraf', 'telegraf'), quiet([H_spark, V('telegraf', 'strom', 0.05), 0, S1('telegraf')]), pop(H_sek, 'telegraf', 'sekunden'),
   pre(H_riderSad, 'ende'), pre(H_horseSad, 'ende'), pop(H_ende, 'ende', 'ende'), pop(H_mon, 'ende', 'monaten'),
   ...H_poles2.map((h) => pre(h, 'ende', 'arbeitslos')), ...WIRES2.map((h) => pre(h, 'ende', 'arbeitslos')),
-  [H_spark2, V('arbeitslos', 'draht', 0.05), 0, S1('arbeitslos')], pop(H_riderB, 'arbeitslos', 'reiter'), pop(H_riderC, 'arbeitslos', 'reiter', LEAD - 0.15), pop(H_zu, 'arbeitslos', 'arbeitslos'),
+  quiet([H_spark2, V('arbeitslos', 'draht', 0.05), 0, S1('arbeitslos')]), pre(H_riderB, 'arbeitslos'), pre(H_riderC, 'arbeitslos'), pop(H_zu, 'arbeitslos', 'arbeitslos'),
   ...(SC.frage ? [pre(H_riderF, 'frage'), pop(H_frage, 'frage', 'mitgeritten')] : []),   // the question is optional
-  [H_riderZ, S0('cta') + 0.05, 0, S1('cta') + 1], [H_ww, V('cta', 'westen', LEAD), 0, S1('cta') + 1],
+  [H_riderZ, S0('cta') - 0.6, S0('cta'), S1('cta') + 1], [H_ww, S0('cta') - 0.6, S0('cta'), S1('cta') + 1],
   [H_logo, V('cta', 'podcast', LEAD + 0.1), 0, S1('cta') + 1], [H_bio, V('cta', 'link', LEAD), 0, S1('cta') + 1],
 ];
 for (const s of STAGED) s[0]._vis0 = Math.min(s[0]._vis0 ?? 1e9, s[2] || s[1] || 0);
 const CUED = new Set();
-for (const [h, t] of STAGED) if (t != null && !CUED.has(h)) { CUED.add(h); H.cue(t, () => {
+for (const e of STAGED) { const [h, t] = e; if (t != null && !CUED.has(h)) { CUED.add(h); H.cue(t, () => {
   if (t < (h._vis0 ?? 0) - 0.3) { h.onStart = null; h.reset(1); }
+  else if (e.quiet) { h.onStart = null; h.set(1, 0); }
   else H.fold(h, true);
-}); }
+}); } }
 const VIS = new Map(); for (const [h, t, a, b] of STAGED) { const from = a || t || 0; (VIS.get(h) || VIS.set(h, []).get(h)).push([from, b]); }
 VIS.set(H_clerk, [[S0('preis'), S1('preis')]]);
 const ease = (a, b, t) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
@@ -538,14 +543,14 @@ H.onStep((t, dt) => {
   // kutsche: the coach creeps west
   place(H_coach, -0.8 * ease(S0('kutsche'), S1('kutsche'), t));
   // start: on "Express" the rider gallops off to the west
-  { const a = V('start', 'pony', 0.0), u = Math.max(0, t - a); place(H_riderS, -2.6 * u, 0, u > 0 ? bob(t, 9, 0.18) : 0); }
+  { const a = V('start', 'pony', 0.0), u = Math.min(1.0, Math.max(0, t - a)); place(H_riderS, -1.8 * u, 0, u > 0 ? bob(t, 9, 0.18) : 0); }
   // reiter: the small rider runs the route from Missouri to Kalifornien
   { const u = ease(S0('reiter') + 0.25, V('reiter', 'kalifornien', -0.35), t), [x, z] = along(ROUTE, ROUTE_L, 0.07 + 0.86 * u);
     H_riderM.group.position.set(x, 0.02 + (u > 0 && u < 1 ? bob(t, 9, 0.14) : 0), z + 0.15); }
   // wechsel: on "springen" the rider jumps from the tired horse to the fresh one, then they bounce off
   { const a = V('wechsel', 'springen', 0.05), u = ease(a, a + 0.55, t), seat = (2.75 - 1.15) * 0.8;
     const dx = (STATION.x - 2.1) - (STATION.x + 2.1), arc = Math.sin(u * Math.PI) * 1.2;
-    const g = V('wechsel', 'pferd', 0.1), go = Math.min(0.6, Math.max(0, t - g)), gx = -0.8 * go, gb = go > 0 ? bob(t, 9, 0.15) : 0;
+    const g = V('wechsel', 'pferd', 0.1), go = Math.min(0.6, Math.max(0, t - g)), gx = -0.45 * go, gb = go > 0 ? bob(t, 9, 0.15) : 0;
     H_riderJ.group.position.set(H_riderJ.base[0] + dx * u + (u >= 1 ? gx : 0), seat + arc + (u >= 1 ? gb : 0) + 0.02, H_riderJ.base[1]);
     place(H_fresh, gx, 0, gb); }
   // wires hang at the top of the poles

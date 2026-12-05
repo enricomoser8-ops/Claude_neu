@@ -6,6 +6,14 @@ Skript: `../skripte.md`, Abschnitt "## 2) Der Pony Express ..." (der ```-Block =
 `/mnt/project-files/podcast/shorts-wissen/tage/2026-12-05/skripte.md`, `gen/words_pony.py` findet ihn dort auch aus dem Git-Ordner).
 Stimme (kommt noch): `../audio-pony/voice.mp3`.
 
+## Stand (05.12. vormittags, Stimme da)
+
+ennos Stimme (49,8 s) liegt in `../audio-pony/voice.mp3`; ASR, Wortzeiten, Timeline gemacht: Film **50,04 s**, Folgen-Animation 26,69-28,19 s
+(Szene `draht`, Monteur darüber). Neue Regel enno 05.12.: Hauptfiguren und Kulisse stehen beim Schnitt schon, pro Einstellung poppen
+nur 1-2 neue Dinge auf ihrem Wort (18 Papiergeräusche statt 42; Drahtkaskade und Funken klappen leise hoch, `quiet()` in `scene.js`).
+Ton fertig: `audio/pony_mix.wav` (-14,1 LUFS, TP -1,5 dBTP, Musik 3 LU unter der Stimme; Auslöser auf kutsche, preis, ende, cta).
+Es fehlt nur noch: Film auf ennos PC rendern, dann compose.
+
 ## Stand (Vorabend 04.12.)
 
 Fertig mit PLATZHALTER-Zeiten (3,6 Wörter/s, 148 Wörter, 41,8 s): Welt, Figuren, eine Einstellung pro Satz, Standbilder geprüft

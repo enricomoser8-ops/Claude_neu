@@ -110,6 +110,12 @@ def asr():
     KORR = {'Poni': 'Pony', 'Ponny': 'Pony', 'Ponie': 'Pony', 'Expres': 'Express', 'Expresse': 'Express', 'Telegraph': 'Telegraf', 'Telegrafen': 'Telegraf', 'Misouri': 'Missouri', 'Missuri': 'Missouri', 'Mizzouri': 'Missouri', 'Californien': 'Kalifornien'}   # ASR-Schreibweisen der Namen
     for w in words:
         core = w['w'].rstrip('.,?!'); w['w'] = KORR.get(core, core) + w['w'][len(core):]
+    # 05.12.: ASR trennt ein Skriptwort in zwei ("zuging" -> "zu ging") -> wieder zu einem Wort mit gemeinsamer Zeit zusammenfuegen
+    sk = {norm(a): a for a in W}; i = 0
+    while i < len(words) - 1:
+        a, b = words[i], words[i + 1]; m = norm(a['w']) + norm(b['w'])
+        if norm(a['w']) not in sk and m in sk: a['w'] = sk[m]; a['e'] = b['e']; words.pop(i + 1)
+        i += 1
     Wn = [w['w'] for w in words]
     SP = Wn; print('Skript-Schreibweise per Abgleich uebernommen (%d Woerter)' % len(SP))
     W = SP

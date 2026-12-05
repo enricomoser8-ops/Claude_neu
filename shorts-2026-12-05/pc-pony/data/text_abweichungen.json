@@ -1,0 +1,44 @@
+[
+ {
+  "art": "replace",
+  "skript": "zehn",
+  "gesprochen": "10",
+  "zeit": 3.92
+ },
+ {
+  "art": "replace",
+  "skript": "achtzehnhundertsechzig",
+  "gesprochen": "1860",
+  "zeit": 5.34
+ },
+ {
+  "art": "replace",
+  "skript": "dreitausend",
+  "gesprochen": "3000",
+  "zeit": 15.66
+ },
+ {
+  "art": "replace",
+  "skript": "fünf",
+  "gesprochen": "5",
+  "zeit": 23.72
+ },
+ {
+  "art": "replace",
+  "skript": "achtzehn",
+  "gesprochen": "18",
+  "zeit": 38.36
+ },
+ {
+  "art": "replace",
+  "skript": "da mitgeritten?",
+  "gesprochen": "damit geritten?",
+  "zeit": 44.48
+ },
+ {
+  "art": "replace",
+  "skript": "zuging,",
+  "gesprochen": "zu ging,",
+  "zeit": 46.7
+ }
+]
