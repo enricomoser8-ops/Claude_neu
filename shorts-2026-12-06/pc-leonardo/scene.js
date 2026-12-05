@@ -261,30 +261,48 @@ const portraitPaint = (P) => { plain(C.wood)(P); const y0 = 1.92;
 // the Last Supper: a long table with a white cloth, 13 small figures without faces, three windows behind
 const ROBES = ['#6a7a4a', '#c08a3a', '#8a5a7a', '#3f5f7f', '#a0603a', '#5a6a7a', '#7a4a3a', '#4a6a5a', '#b07a4a', '#6a5a8a', '#8a7a4a', '#5a4a6a'];
 const HAIRS = ['#5a3a26', '#8a8078', '#3a2a1e', '#6a4a30', '#a09080', '#4a3020'];
-const supperPiece = (W = 8.4, Hh = 4.0, y0 = 2.0) => P2.drawnPiece((gg, ink) => {
+const supperPiece = (W = 7.2, Hh = 4.3, y0 = 2.0) => P2.drawnPiece((gg, ink) => {
   gg.fillStyle = ink(C.plaster); D.rect(gg, -W / 2 + 0.6, 0, 0.12, y0 + 0.1); D.rect(gg, W / 2 - 0.72, 0, 0.12, y0 + 0.1);
   gg.fillStyle = ink('#9a8a6a'); D.rect(gg, -W / 2, y0, W, Hh, 0.03);
-  gg.fillStyle = ink('#bdb39b'); D.rect(gg, -W / 2 + 0.15, y0 + 0.15, W - 0.3, Hh - 0.3);
-  gg.fillStyle = ink('#6e6656', 'print'); D.rect(gg, -W / 2 + 0.15, y0 + 0.15, 0.9, Hh - 0.3); D.rect(gg, W / 2 - 1.05, y0 + 0.15, 0.9, Hh - 0.3);
-  D.rect(gg, -W / 2 + 0.15, y0 + Hh - 0.62, W - 0.3, 0.47);
-  gg.fillStyle = ink('#8a8270', 'print'); for (let k = 0; k < 3; k++) { D.rect(gg, -W / 2 + 1.35, y0 + 1.6 + k * 0.6, 0.35, 0.4); D.rect(gg, W / 2 - 1.7, y0 + 1.6 + k * 0.6, 0.35, 0.4); }
-  gg.fillStyle = ink(C.sky); D.rect(gg, -0.55, y0 + 1.45, 1.1, 1.5, 0.02); D.ell(gg, 0, y0 + 2.95, 0.55, 0.3); D.rect(gg, -1.7, y0 + 1.6, 0.6, 1.05); D.rect(gg, 1.1, y0 + 1.6, 0.6, 1.05);
-  gg.fillStyle = ink('#9ab07a', 'print'); D.rect(gg, -0.55, y0 + 1.45, 1.1, 0.35); D.rect(gg, -1.7, y0 + 1.6, 0.6, 0.25); D.rect(gg, 1.1, y0 + 1.6, 0.6, 0.25);
-  const xs = [-3.75, -3.2, -2.65, -1.85, -1.3, -0.75, 0.75, 1.3, 1.85, 2.65, 3.2, 3.75].map((x) => x * 0.8);
-  xs.forEach((x, i) => { const lean = [0.05, -0.04, 0.06, -0.05, 0.04, 0.07, -0.07, -0.04, 0.05, -0.06, 0.04, -0.05][i], hy = y0 + 1.82 + (i % 3 === 1 ? 0.08 : 0);
-    gg.fillStyle = ink(ROBES[i]); D.rect(gg, x - 0.24, y0 + 1.0, 0.48, hy - y0 - 1.1, 0.14);
-    gg.fillStyle = ink(C.skin); D.rect(gg, x + lean - 0.05, hy - 0.2, 0.1, 0.12); D.ell(gg, x + lean, hy + 0.02, 0.15, 0.19);
-    gg.fillStyle = ink(HAIRS[i % HAIRS.length]); D.ell(gg, x + lean, hy + 0.15, 0.16, 0.08); });
-  // the figure in the middle, framed by the light of the window: red robe, blue mantle, arms open on the table
-  gg.fillStyle = ink('#a8382e'); D.poly(gg, [[-0.36, y0 + 1.0], [0.36, y0 + 1.0], [0.24, y0 + 1.74], [-0.24, y0 + 1.74]]);
-  gg.fillStyle = ink('#2f4f8a'); D.poly(gg, [[0.05, y0 + 1.0], [0.38, y0 + 1.0], [0.26, y0 + 1.74], [0.08, y0 + 1.6]]);
-  gg.fillStyle = ink('#a8382e'); D.poly(gg, [[-0.24, y0 + 1.66], [-0.32, y0 + 1.58], [-0.62, y0 + 1.12], [-0.5, y0 + 1.06]]); gg.fillStyle = ink('#2f4f8a'); D.poly(gg, [[0.24, y0 + 1.66], [0.32, y0 + 1.58], [0.62, y0 + 1.12], [0.5, y0 + 1.06]]);
-  gg.fillStyle = ink(C.skin); D.ell(gg, -0.58, y0 + 1.08, 0.08, 0.06); D.ell(gg, 0.58, y0 + 1.08, 0.08, 0.06); D.rect(gg, -0.05, y0 + 1.7, 0.1, 0.12); D.ell(gg, 0, y0 + 1.94, 0.14, 0.17);
-  gg.fillStyle = ink('#5a3a26'); D.ell(gg, 0, y0 + 2.04, 0.15, 0.09); D.rect(gg, -0.15, y0 + 1.78, 0.06, 0.26); D.rect(gg, 0.09, y0 + 1.78, 0.06, 0.26);
-  // the table: a long white cloth
-  gg.fillStyle = ink('#f2eee4'); D.rect(gg, -3.55, y0 + 0.3, 7.1, 0.78, 0.03);
-  gg.fillStyle = ink('#cfc8b8', 'print'); for (let x = -3.3; x < 3.5; x += 0.5) D.rect(gg, x, y0 + 0.3, 0.03, 0.62); D.rect(gg, -3.55, y0 + 0.98, 7.1, 0.04);
-  gg.fillStyle = ink('#d8c8a0', 'print'); for (let x = -3.2; x < 3.3; x += 0.58) D.ell(gg, x, y0 + 1.08, 0.12, 0.03);
+  gg.fillStyle = ink('#c4b9a0'); D.rect(gg, -W / 2 + 0.15, y0 + 0.15, W - 0.3, Hh - 0.3);
+  // the room: dark wall hangings left and right, a coffered ceiling band, three windows behind the middle
+  gg.fillStyle = ink('#6e6656', 'print'); D.rect(gg, -W / 2 + 0.15, y0 + 0.15, 0.45, Hh - 0.3); D.rect(gg, W / 2 - 0.6, y0 + 0.15, 0.45, Hh - 0.3);
+  D.rect(gg, -W / 2 + 0.15, y0 + Hh - 0.55, W - 0.3, 0.4);
+  gg.fillStyle = ink(C.sky); D.rect(gg, -0.5, y0 + 1.95, 1.0, 1.35, 0.02); D.ell(gg, 0, y0 + 3.3, 0.5, 0.26); D.rect(gg, -1.55, y0 + 2.1, 0.5, 0.95); D.rect(gg, 1.05, y0 + 2.1, 0.5, 0.95);
+  gg.fillStyle = ink('#9ab07a', 'print'); D.rect(gg, -0.5, y0 + 1.95, 1.0, 0.3); D.rect(gg, -1.55, y0 + 2.1, 0.5, 0.22); D.rect(gg, 1.05, y0 + 2.1, 0.5, 0.22);
+  const T = y0 + 1.15;   // top edge of the table
+  // a seated person behind the table: shoulders, round head with hair, arms resting on the cloth; lean = toward the neighbours
+  const person = (x, lean, robe, hair, { big = 1, up = 0, longHair = false } = {}) => {
+    const sw = 0.25 * big, sh = 0.6 * big + up, hx = x + lean * 1.6, hy = T + sh + 0.22 * big;
+    gg.fillStyle = ink(robe); D.poly(gg, [[x - sw - 0.04, T - 0.2], [x + sw + 0.04, T - 0.2], [x + lean + sw, T + sh - 0.06], [x + lean + sw - 0.08, T + sh + 0.02], [x + lean - sw + 0.08, T + sh + 0.02], [x + lean - sw, T + sh - 0.06]]);
+    gg.fillStyle = ink(C.skin); D.rect(gg, hx - 0.05 * big, T + sh - 0.04, 0.1 * big, 0.12);
+    if (longHair) { gg.fillStyle = ink(hair); D.rect(gg, hx - 0.2 * big, hy - 0.2 * big, 0.4 * big, 0.3 * big, 0.08); }
+    gg.fillStyle = ink(C.skin); D.ell(gg, hx, hy, 0.17 * big, 0.2 * big);
+    gg.fillStyle = ink(hair); D.ell(gg, hx, hy + 0.1 * big, 0.18 * big, 0.11 * big);
+  };
+  // arms on the table (drawn after the cloth): a sleeve from the shoulder down to a hand on the table top
+  const arms = (x, lean, robe, { big = 1, up = 0, spread = 0.2 } = {}) => {
+    const sw = 0.25 * big, sh = 0.6 * big + up;
+    for (const s of [-1, 1]) { const sx = x + lean + s * (sw - 0.04), hx = x + s * (sw + spread * big);
+      gg.fillStyle = ink(robe); D.poly(gg, [[sx - 0.07, T + sh - 0.1], [sx + 0.07, T + sh - 0.1], [hx + 0.08, T + 0.02], [hx - 0.08, T + 0.02]]);
+      gg.fillStyle = ink(C.skin); D.ell(gg, hx, T - 0.01, 0.08 * big, 0.06 * big); }
+  };
+  // twelve, in four groups of three; in each group the outer two lean toward the one in the middle
+  const xs = [-2.86, -2.4, -1.94, -1.4, -0.98, -0.56, 0.56, 0.98, 1.4, 1.94, 2.4, 2.86];
+  const LEAN = [0.07, 0, -0.07, 0.07, 0, -0.06, 0.06, 0, -0.07, 0.07, 0, -0.07];
+  const UP = [0, 0.08, 0.02, -0.02, 0.1, 0, 0, 0.1, -0.02, 0.02, 0.08, 0];
+  xs.forEach((x, i) => person(x, LEAN[i], ROBES[i], HAIRS[i % HAIRS.length], { up: UP[i], longHair: i % 4 === 1 }));
+  // the figure in the middle, a little larger, framed by the light of the window: red robe, blue mantle, long hair
+  person(0, 0, '#a8382e', '#5a3a26', { big: 1.2, up: 0.02, longHair: true });
+  gg.fillStyle = ink('#2f4f8a'); D.poly(gg, [[0.02, T - 0.2], [0.36, T - 0.2], [0.33, T + 0.66], [0.12, T + 0.74]]);
+  // the long white cloth
+  gg.fillStyle = ink('#f2eee4'); D.rect(gg, -3.2, y0 + 0.3, 6.4, T - y0 - 0.3, 0.03);
+  gg.fillStyle = ink('#cfc8b8', 'print'); for (let x = -2.95; x < 3.1; x += 0.45) D.rect(gg, x, y0 + 0.3, 0.03, T - y0 - 0.42); D.rect(gg, -3.2, T - 0.1, 6.4, 0.04);
+  gg.fillStyle = ink('#d8c8a0', 'print'); for (const x of [-2.63, -1.67, -0.77, 0.77, 1.67, 2.63]) D.ell(gg, x, T - 0.02, 0.12, 0.035);
+  gg.fillStyle = ink('#c9a046', 'print'); for (const x of [-2.17, -1.19, 1.19, 2.17]) D.rect(gg, x - 0.04, T - 0.02, 0.08, 0.14);
+  xs.forEach((x, i) => arms(x, LEAN[i], ROBES[i], { up: UP[i], spread: i % 3 === 1 ? 0.12 : 0.2 }));
+  // the middle figure's arms open in a triangle: hands far out on the table
+  arms(0, 0, '#a8382e', { big: 1.2, up: 0.02, spread: 0.42 });
 }, { w: W + 0.2, h: y0 + Hh + 0.1, name: 'abendmahl' });
 
 // ---------------------------------------------------------------- the world (stands before the first frame)
@@ -390,8 +408,8 @@ const H_easel = piece(...easelPiece(), R.x + 1.4, R.z + 1.9, -0.04, { res: 1.3 }
 const H_portrait = piece(portraitPts, portraitPaint, R.x + 1.4, R.z + 2.05, -0.04, { res: 1.6 });
 // abendmahl: the painting on the refectory wall; Leonardo with his brush; the name of the painting
 const H_supper = piece(...supperPiece(), R.x, R.z - 3.9, 0.0, { res: 1.4 });
-const H_leoA = stand(leo('brush'), R.x - 2.2, R.z + 2.6, 0.08, { h: 4.3 });
-const H_nameA = sign(['Das Abendmahl'], { w: 4.2, h: 1.15, post: 0.35, size: 0.58, col: '#f6efe0', accent: C.gold }, R.x + 1.0, R.z + 2.9, 0.0);
+const H_leoA = stand(leo('brush'), R.x - 1.6, R.z + 2.4, 0.08, { h: 4.3 });
+const H_nameA = sign(['Das Abendmahl'], { w: 3.4, h: 1.05, post: 0.35, size: 0.54, col: '#f6efe0', accent: C.gold }, R.x + 0.8, R.z + 2.6, 0.0);
 // frage: Leonardo with his letter, a question mark
 const H_leoF = stand(leo('letter'), S.x - 0.9, S.z + 2.8, 0.04, { h: 4.3 });
 const H_frage = disc('?', 0.95, 3.4, '#1f4f7a', S.x + 1.8, S.z + 2.4, -0.04, { res: 1.4 });
@@ -493,7 +511,7 @@ const SHOTS = [
   ['stelle',    [K.x + 0.0, 3.0, K.z + 1.8], 0.0, 22, 18.0, 17.0, 'day'],
   ['jahre',     [K.x + 0.0, 3.6, K.z + 1.2], 0.02, 21, 20.5, 19.5, 'day'],
   ['maler',     [R.x + 0.0, 2.8, R.z + 2.1], -0.02, 22, 20.5, 19.5, 'day'],
-  ['abendmahl', [R.x + 0.0, 3.6, R.z - 0.8], 0.0, 15, 23.5, 22.5, 'day'],
+  ['abendmahl', [R.x + 0.0, 3.4, R.z - 1.8], 0.0, 12, 21.4, 20.9, 'day'],
   ['frage',     [S.x + 0.4, 2.9, S.z + 2.5], 0.03, 22, 18.0, 17.0, 'day'],
   ['cta',       [E.x - 0.2, 3.6, E.z + 0.8], 0.0, 24, 23.5, 22.5, 'day'],
 ];

@@ -108,7 +108,8 @@ Panzerwagen, Kampfschiff auf ihren Wörtern; Kanone und Panzerwagen leise) · ni
 (der Brief allein, Folgen-Animation unten in der Mitte über dem leeren Briefende, dann die Zeile "Malen kann ich übrigens auch." auf
 "Malen") · stelle (Leonardo mit Brief und der Herzog, grüner Haken auf "Stelle", Leonardo hüpft) · jahre (Leonardo in Mailand,
 "17 Jahre") · maler (Leonardo mit Palette an der Staffelei, das Bildnis erscheint auf "allem") · abendmahl (Refektorium, das Abendmahl
-als langer Tisch mit 13 kleinen Figuren ohne Gesichter auf "Bilder", Schild "Das Abendmahl") · frage (Leonardo mit Brief, "?") ·
+füllt die Bildbreite: langer weißer Tisch, 13 sitzende Figuren ohne Gesichter, Arme auf dem Tisch, vier Dreiergruppen, die Mitte etwas
+größer mit offenen Armen im Dreieck; poppt auf "Bilder", Schild "Das Abendmahl") · frage (Leonardo mit Brief, "?") ·
 cta (Leonardo mit Namensschild, Skizze "Flugmaschine" leise auf "erfunden", Podcast-Logo, "Link in der Bio").
 
 ## Aufbau
