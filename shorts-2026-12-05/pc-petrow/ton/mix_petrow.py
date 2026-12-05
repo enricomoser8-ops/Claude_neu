@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from dsp import SR, read_wav, write_wav, integrated, peq, true_peak, bp
 from scipy.signal import resample_poly
 from scipy.ndimage import minimum_filter1d
-ap = argparse.ArgumentParser(); ap.add_argument('--probe', action='store_true'); ap.add_argument('--mu', type=float, default=16.5); ap.add_argument('--musik', default=None); A = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--probe', action='store_true'); ap.add_argument('--mu', type=float, default=16.5); ap.add_argument('--musik', default=None); ap.add_argument('--ohne-musik', action='store_true'); A = ap.parse_args()   # --ohne-musik: enno 05.12. (Thema zu duester)
 ROOT = os.path.join(HERE, '..')
 TL = json.load(open(os.path.join(ROOT, 'data', 'timeline.json')))
 N = int(round(TL['end'] * SR))
@@ -44,6 +44,7 @@ for i, a in enumerate(act): v += (a - v) * (0.014 if a > v else 0.0022); env[i] 
 envN = np.interp(np.arange(N) / SR, np.arange(len(env)) / ctrl, env)
 mus = mus * (10 ** (-3.0 * envN / 20))[None, :]
 mus = mus * 10 ** ((Lv - A.mu - integrated(mus)) / 20)
+if A.ohne_musik: mus = np.zeros_like(mus)
 # --- SFX-Stems gegen die Stimm-Spitzen ---
 SE = json.load(open(os.path.join(HERE, 'sfx_events.json')))['events']
 sfx = np.zeros((2, N)); rep_sfx = {}
