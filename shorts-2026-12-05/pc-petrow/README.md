@@ -4,6 +4,16 @@ Papierwelt mit dem papercraft-Skill (xikhar/papercraft 30e9aaf), Choreografie in
 Skript: `data/skripte.md` (Kopie von `/mnt/project-files/podcast/shorts-wissen/tage/2026-12-05/skripte.md`, Abschnitt 3,
 "(key petrow)"; der ElevenLabs-Block ist der gesprochene Text). Ändert sich das Skript, die Kopie neu ziehen.
 
+## Stand 05.12. vormittags (MIT Stimme)
+
+- Stimme da (55,5 s): ASR, words --asr, timeline -> 16 Szenen, Film 55,75 s, Folgen-Animation 33,70-35,20 s (Petrow steht darüber).
+- enno 05.12.: nicht alles klappt hoch. Kulisse und Hauptfigur stehen beim Schnitt schon (pre / null), nur 1-2 neue Dinge pro
+  Einstellung poppen auf ihrem Wort: 27 Papiergeräusche statt 39.
+- Nacht-Licht eigene Stimmung `nightb` (blaugrau statt lila Wand).
+- Ton fertig: `audio/petrow_mix.wav` -14,0 LUFS, True Peak -1,5 dBTP; Auslöser auf aufgabe, alarm, fehler, aerger.
+- ACHTUNG: in der Stimme fehlt das letzte Wort "Bio" (endet bei "Link in der", ElevenLabs hat abgeschnitten).
+- Offen: nur noch PC-Film (Schritt 2) und compose (Schritt 3).
+
 ## Stand (Vorbereitung 04.12. abends, noch OHNE Stimme)
 
 - Platzhalter-Zeiten (3,6 Wörter/s, 148 Wörter, 41,8 s) -> `data/words.json` -> `data/timeline.json` (16 Szenen).

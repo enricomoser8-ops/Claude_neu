@@ -1,0 +1,32 @@
+[
+ {
+  "art": "replace",
+  "skript": "neunzehnhundertdreiundachtzig",
+  "gesprochen": "1983",
+  "zeit": 4.43
+ },
+ {
+  "art": "replace",
+  "skript": "Stanislaw Petrow",
+  "gesprochen": "Stanislav Petrov",
+  "zeit": 5.97
+ },
+ {
+  "art": "replace",
+  "skript": "Petrow",
+  "gesprochen": "Petrov",
+  "zeit": 27.39
+ },
+ {
+  "art": "replace",
+  "skript": "Petrow",
+  "gesprochen": "Petrov",
+  "zeit": 32.29
+ },
+ {
+  "art": "delete",
+  "skript": "Bio.",
+  "gesprochen": "",
+  "zeit": 55.03
+ }
+]

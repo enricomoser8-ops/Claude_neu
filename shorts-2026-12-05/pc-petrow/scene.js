@@ -24,7 +24,7 @@ import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { makeCard } from 'papercraft/lib/paperkit-3d.js';
 import { polarCameraPos } from 'papercraft/lib/paper-motion.js';
 import { createLife } from 'papercraft/lib/paper-life.js';
-import { createHarness } from './harness.js';
+import { createHarness, MOODS } from './harness.js';
 
 const TL = await (await fetch('./data/timeline.json', { cache: 'no-store' })).json();
 const LOGO = await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = './data/logo-ecke.png'; });
@@ -42,7 +42,10 @@ const C = {
   red: '#c8322a', usBlue: '#2f4a8a', sky: '#cfe3ee', cloud: '#f8f6f0', sun: '#f2c230', blue: '#2f5f9a', green: '#4f8a4a',
   wood: '#8f6a44', woodD: '#5e4430', paper: '#f4ecd8',
 };
-const H = createHarness({ ground: C.ground, autoOpen: false, roam: true, crossTurn: 30,
+// night for the bunker: darker blue-grey, less saturated (the stock night turned the grey felt wall purple)
+const NIGHTB = { ...MOODS.night, key: '#c4ccd8', ki: 1.35, fill: '#6e7c94', fi: 0.6, sky: '#46546e', skyG: '#1e232c', leak: '#2e3a4e',
+  post: { ...MOODS.night.post, exposure: 0.9, tint: [0.97, 0.99, 1.02], saturation: 0.82, haze: '#141c28', vignetteColor: '#0c1016', shadowTint: '#1a2230' } };
+const H = createHarness({ ground: C.ground, autoOpen: false, roam: true, crossTurn: 30, moods: { ...MOODS, nightb: NIGHTB },
   bounds: { x0: -56, x1: 46, z0: -24, z1: 40 },
   view: { yaw: 0, pitch: 32, dist: 30, target: [0, 1.5, 0] },
   light: { keyDir: [-0.7, 0.75, 0.45], key: '#fff4e2', keyIntensity: 3.0, fill: '#efe6d6', fillIntensity: 0.9, leak: '#8a6a4a', sky: '#f4eee2', ground: '#c8b89a' },
@@ -433,7 +436,7 @@ life.reset(LIFE0); H.onRestart(() => life.reset(LIFE0));
 
 // ---------------------------------------------------------------- choreography
 const LEAD = 0.12;
-const FIRST = [H_globe];
+const FIRST = [H_globe, H_manHook];
 H.cue(0.05, () => {
   const ords = WORLD.map((h) => h.order), lo = Math.min(...ords), hi = Math.max(...ords);
   WORLD.forEach((h) => H.fold(h, true, 0.02 + ((hi - h.order) / Math.max(1e-6, hi - lo)) * 0.9 + h.jit));
@@ -445,22 +448,24 @@ const pop = (h, id, key, lead = LEAD, until = id) => [h, V(id, key, lead), 0, S1
 const at = (h, t, until) => [h, t, 0, until];                                     // pops at a film time
 const nk = SC.raketen.k, b3 = PRE + (nk.noch ?? SC.raketen.start + 1) + 0.38, b4 = b3 + 0.3;
 const STAGED = [
-  [H_globe, null, 0, S1('hook')], pop(H_manHook, 'hook', 'mann'), pop(H_compHook, 'hook', 'computer'),
-  pop(H_1983, 'bunker', 'jahr'), pop(H_petrowT, 'bunker', 'petrow'), pop(H_bun, 'bunker', 'bunker'),
-  pre(H_eye, 'aufgabe'), pop(H_usa, 'aufgabe', 'usa'), pop(H_rocketS, 'aufgabe', 'raketen'), pop(H_su, 'aufgabe', 'sowjet'),
+  // enno 05.12.: not everything folds up. The setting and the main figure already stand at the cut (pre / null),
+  // only what the voice newly brings in pops on its word (1-2 per shot).
+  [H_globe, null, 0, S1('hook')], [H_manHook, null, 0, S1('hook')], pop(H_compHook, 'hook', 'computer'),
+  pre(H_petrowT, 'bunker'), pop(H_1983, 'bunker', 'jahr'), pop(H_bun, 'bunker', 'bunker'),
+  pre(H_eye, 'aufgabe'), pre(H_usa, 'aufgabe'), pre(H_su, 'aufgabe'), pop(H_rocketS, 'aufgabe', 'raketen'),
   pre(H_flagUS, 'feinde'), pre(H_flagSU, 'feinde'), pop(H_kk, 'feinde', 'krieg'),
-  pre(H_petrowA, 'alarm'), pop(H_moon, 'alarm', 'nacht'), pop(H_alarm, 'alarm', 'alarm'),
-  pop(BLIPS[0], 'raketen', 'eine'), pop(BLIPS[1], 'raketen', 'noch'), at(BLIPS[2], b3 - LEAD, S1('raketen')), at(BLIPS[3], b4 - LEAD, S1('raketen')), pop(BLIPS[4], 'raketen', 'fuenf'),
+  pre(H_petrowA, 'alarm'), pre(H_moon, 'alarm'), pop(H_alarm, 'alarm', 'alarm'),
+  pop(BLIPS[0], 'raketen', 'eine'), pop(BLIPS[1], 'raketen', 'noch'), ...BLIPS.slice(2).map((h, i) => pop(h, 'raketen', 'fuenf', LEAD - i * 0.1)),
   pre(H_petrowP, 'weiter'), pre(H_phone, 'weiter'), ...ROCKETS.map((h, i) => pop(h, 'weiter', 'zurueck', LEAD - i * 0.14)),
   pre(H_petrowC, 'zoegert', 'denkt'), pop(H_dots, 'zoegert', 'zoegert'), [H_dots, null, S0('denkt'), V('denkt', 'fuenf', LEAD)], pop(H_big, 'denkt', 'fuenf'),
   pre(H_petrowF, 'fehler'), pop(H_button, 'fehler', 'fehler'),
   pre(H_petrowR, 'recht'), pop(H_check, 'recht', 'recht'),
-  pop(H_sat, 'wolken', 'satellit'), pop(H_sun, 'wolken', 'sonne'), ...CLOUDS.map((h, i) => pop(h, 'wolken', 'wolken', LEAD + 0.1 - i * 0.1)),
+  pre(H_sat, 'wolken'), pre(H_sun, 'wolken'), ...CLOUDS.map((h) => pre(h, 'wolken')),
   ...GLINTS.map((h, i) => [h, V('wolken', 'wolken', -0.25 - i * 0.12), 0, S1('wolken')]), pop(H_fa, 'wolken', 'raketen'),
   pre(H_petrowB, 'belohnt'), pre(H_cert, 'belohnt'), pop(H_x, 'belohnt', 'nicht', 0.45),
-  pre(H_petrowW, 'aerger'), pop(H_grey, 'aerger', 'aerger'), pop(H_stack, 'aerger', 'papier'),
+  pre(H_petrowW, 'aerger'), pre(H_grey, 'aerger'), pop(H_stack, 'aerger', 'papier'),
   ...(SC.frage ? [pre(H_compQ, 'frage'), pop(H_frage, 'frage', 'computer')] : []),   // the question is optional
-  [H_petrowZ, S0('cta') + 0.15, 0, S1('cta') + 1], [H_logo, V('cta', 'podcast', LEAD + 0.1), 0, S1('cta') + 1], [H_bio, V('cta', 'link', LEAD), 0, S1('cta') + 1],
+  [H_petrowZ, S0('cta') - 0.6, S0('cta'), S1('cta') + 1], [H_logo, V('cta', 'podcast', LEAD + 0.1), 0, S1('cta') + 1], [H_bio, V('cta', 'link', LEAD), 0, S1('cta') + 1],
 ];
 for (const s of STAGED) s[0]._vis0 = Math.min(s[0]._vis0 ?? 1e9, s[2] || s[1] || 0);
 const CUED = new Set();
@@ -496,8 +501,8 @@ const SHOTS = [
   ['bunker',  [BUN.x, 2.6, BUN.z + 0.6], 0.03, 23, 21.0, 19.8, 'day'],
   ['aufgabe', [LAND.x, 3.0, LAND.z + 0.6], -0.02, 24, 21.0, 19.8, 'day'],
   ['feinde',  [LAND.x, 3.0, LAND.z + 1.2], 0.03, 23, 21.0, 20.0, 'day'],
-  ['alarm',   [BUN.x, 3.0, BUN.z - 0.2], 0.02, 22, 20.5, 19.3, 'night'],
-  ['raketen', [BUN.x - 0.5, 3.4, BUN.z - 2.4], -0.03, 16, 14.0, 13.0, 'night'],
+  ['alarm',   [BUN.x, 3.0, BUN.z - 0.2], 0.02, 22, 20.5, 19.3, 'nightb'],
+  ['raketen', [BUN.x - 0.5, 3.4, BUN.z - 2.4], -0.03, 16, 14.0, 13.0, 'nightb'],
   ['weiter',  [LAND.x + 0.3, 2.5, LAND.z + 1.0], 0.03, 23, 21.0, 20.0, 'day'],
   ['zoegert', [BUN.x - 0.2, 2.8, BUN.z + 0.9], 0.02, 22, 15.5, 14.7, 'day'],
   ['denkt',   [BUN.x + 0.1, 1.6, BUN.z + 1.0], -0.03, 23, 18.5, 17.5, 'day'],
