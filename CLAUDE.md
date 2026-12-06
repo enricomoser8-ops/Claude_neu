@@ -16,6 +16,7 @@ Der Skill liegt in `.claude/skills/website-bauen/` (unverändert von github.com/
 6. **Kontakt einfach halten:** Telefon und E-Mail als Link. Ein Formular nur, wenn der Vater es ausdrücklich will.
 7. **Nichts erfinden.** Keine Preise, Jahreszahlen, Holzarten oder Leistungen, die er nicht selbst genannt hat.
 8. **Fotos:** Echte Fotos vom Sägewerk und vom Holz liegen in `fotos/` bzw. im Projektordner `/mnt/project-files/saegewerk/fotos/`. Keine Stockfotos ohne Rückfrage.
-9. **Live-Schritte** (Hosting, Domain, Upload) macht enno oder sie passieren nur mit seinem OK.
+9. **Hosting (entschieden 06.12.2026):** Cloudflare Pages, kostenlos, an dieses GitHub-Repo gekoppelt. Die fertige Seite liegt im Ordner `website/` (nur Dateien, die live gehen). Domain: .de bei INWX, Nameserver später auf Cloudflare. Kein PHP: `anfrage.php` und `.htaccess` aus Phase 7 entfallen. Weiterleitungen und Header über `_redirects` und `_headers` von Cloudflare. Formular nur als `mailto:` oder Formulardienst. In Phase 7 den Weg „Ohne MCP“ nehmen, der Upload ist ein Push auf `main`.
+10. **Live-Schritte** (Hosting, Domain, Upload) macht enno oder sie passieren nur mit seinem OK.
 
 Stand und Entscheidungen stehen in `WEBSITE-STATUS.md`, sobald der Skill gestartet wurde.
