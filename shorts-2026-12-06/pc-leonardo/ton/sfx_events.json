@@ -4,23 +4,23 @@
    "name": "ding",
    "quelle": "enno",
    "start": 0.0,
-   "t": 0.12,
-   "dur": 2.943,
+   "t": 0,
+   "dur": 2.823,
    "db": -4
   },
   {
    "name": "riser",
    "quelle": "enno",
    "start": 0.0,
-   "t": 3.115,
-   "dur": 3.035,
+   "t": 3.52,
+   "dur": 3.44,
    "db": -13
   },
   {
    "name": "ausloeser",
    "quelle": "enno",
-   "start": 3.054,
-   "t": 3.115,
+   "start": 3.459,
+   "t": 3.52,
    "dur": 0.36,
    "db": -8
   },
@@ -28,10 +28,10 @@
    "name": "ausloeser_schnitte",
    "quelle": "enno",
    "t": [
-    5.158,
-    12.809,
-    24.909,
-    26.532
+    5.88,
+    15.5,
+    30.14,
+    31.96
    ],
    "db": -11
   },

@@ -112,7 +112,7 @@ def asr():
                 for n, (i, a) in enumerate(pool):
                     if norm(a) == B[j]: Wn[j] = a; pool.pop(n); break
     for w, a in zip(words, Wn): w['w'] = a
-    KORR = {'Sforsa': 'Sforza', 'Sfortza': 'Sforza', 'Forza': 'Sforza', 'Ludoviko': 'Ludovico', 'Ludowico': 'Ludovico', 'Ludowiko': 'Ludovico', 'Leonado': 'Leonardo', 'Mailant': 'Mailand'}   # ASR-Schreibweisen der Namen
+    KORR = {'Sforsa': 'Sforza', 'Sfortza': 'Sforza', 'Forza': 'Sforza', 'Ludoviko': 'Ludovico', 'Ludowico': 'Ludovico', 'Ludowiko': 'Ludovico', 'Leonado': 'Leonardo', 'Mailant': 'Mailand', 'Winci': 'Vinci', 'Vinchi': 'Vinci', 'Wintschi': 'Vinci'}   # ASR-Schreibweisen der Namen
     for w in words:
         core = w['w'].rstrip('.,?!'); w['w'] = KORR.get(core, core) + w['w'][len(core):]
     Wn = [w['w'] for w in words]

@@ -1,0 +1,38 @@
+[
+ {
+  "art": "replace",
+  "skript": "Vinci",
+  "gesprochen": "Winci",
+  "zeit": 4.93
+ },
+ {
+  "art": "replace",
+  "skript": "vierzehnhundertzweiundachtzig",
+  "gesprochen": "1482",
+  "zeit": 6.13
+ },
+ {
+  "art": "replace",
+  "skript": "Ludovico Sforza.",
+  "gesprochen": "Ludovicus Forza.",
+  "zeit": 10.01
+ },
+ {
+  "art": "replace",
+  "skript": "siebzehn",
+  "gesprochen": "17",
+  "zeit": 32.27
+ },
+ {
+  "art": "replace",
+  "skript": "eins",
+  "gesprochen": "eines",
+  "zeit": 37.69
+ },
+ {
+  "art": "replace",
+  "skript": "Abendmahl,",
+  "gesprochen": "Abendmal.",
+  "zeit": 40.03
+ }
+]
