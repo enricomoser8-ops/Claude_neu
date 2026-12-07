@@ -127,3 +127,10 @@ auf "Ägypter", Podcast-Logo, "Link in der Bio").
 | `gen/kontakt_stills_streik.py` | 2 Standbilder pro Szene (`EXTRA_T=21.0` für weitere), Kontaktblatt, Randprüfung jedes sichtbaren Teils gegen den Bildrand |
 | `gen/compose_streik.py`, `gen/kontaktblatt_streik.py` | Zoom-Unschärfe am Anfang, Untertitel, Logo, Folgen-Animation, Ton; Kontaktblatt aus dem fertigen Film |
 | `ton/sfx_enno.py`, `ton/mix_streik.py` | ennos Sounds + Papier-Stem, Endmischung (`--probe`: ohne Stimme, `--ohne-musik`) |
+
+## Zusammensetzen direkt auf ennos PC (seit 07.12.)
+
+`gen/compose_streik.py` laeuft auch unter Windows: Schrift aus `data/fonts/InterDisplay-Bold.otf`, ffmpeg aus dem PATH, Untertitel relativ
+(cwd = out/tmp, `fontsdir`). Dafuer zusaetzlich aufs PC legen: `gen/compose_streik.py`, `data/fonts/InterDisplay-Bold.otf`,
+`audio/streik_mix.wav`. Dann in der RC-Sitzung nach dem Film: `python gen\compose_streik.py` -> `out\streik_final.mp4`
+(vorher einmal pruefen: `python -c "import PIL"` und `ffmpeg -hide_banner -filters` enthaelt `subtitles`).

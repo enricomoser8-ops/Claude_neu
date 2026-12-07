@@ -131,3 +131,10 @@ Keine Fahnen, keine religiösen Zeichen (Kapellenkuppel ohne Kreuz, Palastkuppel
 | `gen/kontakt_stills_elefant.py`, `gen/standbilder_elefant.py` | 2 Standbilder pro Szene (`EXTRA_T=21.0` für weitere), Kontaktblatt, Randprüfung jedes sichtbaren Teils gegen den Bildrand; einzelne Standbilder |
 | `gen/compose_elefant.py`, `gen/kontaktblatt_elefant.py` | Zoom-Unschärfe am Anfang, Untertitel, Logo, Folgen-Animation, Ton; Kontaktblatt aus dem fertigen Film |
 | `ton/sfx_enno.py`, `ton/mix_elefant.py` | ennos Sounds + Papier-Stem, Endmischung (`--probe`: ohne Stimme, `--ohne-musik`) |
+
+## Zusammensetzen direkt auf ennos PC (seit 07.12.)
+
+`gen/compose_elefant.py` laeuft auch unter Windows: Schrift aus `data/fonts/InterDisplay-Bold.otf`, ffmpeg aus dem PATH, Untertitel relativ
+(cwd = out/tmp, `fontsdir`). Dafuer zusaetzlich aufs PC legen: `gen/compose_elefant.py`, `data/fonts/InterDisplay-Bold.otf`,
+`audio/elefant_mix.wav`. Dann in der RC-Sitzung nach dem Film: `python gen\compose_elefant.py` -> `out\elefant_final.mp4`
+(vorher einmal pruefen: `python -c "import PIL"` und `ffmpeg -hide_banner -filters` enthaelt `subtitles`).

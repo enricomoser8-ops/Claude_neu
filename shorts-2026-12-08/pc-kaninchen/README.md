@@ -134,3 +134,10 @@ Keine Flaggen; nur die blau-weiß-rote Kokarde an Napoleons Hut.
 | `gen/kontakt_stills_kaninchen.py` | 2 Standbilder pro Szene (`EXTRA_T=...` für weitere), Kontaktblatt, Randprüfung jedes sichtbaren Teils gegen den Bildrand |
 | `gen/compose_kaninchen.py`, `gen/kontaktblatt_kaninchen.py` | Zoom-Unschärfe am Anfang, Untertitel, Logo, Folgen-Animation, Ton; Kontaktblatt aus dem fertigen Film |
 | `ton/sfx_enno.py`, `ton/mix_kaninchen.py` | ennos Sounds + Papier-Stem, Endmischung (`--probe`: ohne Stimme, `--ohne-musik`) |
+
+## Zusammensetzen direkt auf ennos PC (seit 07.12.)
+
+`gen/compose_kaninchen.py` laeuft auch unter Windows: Schrift aus `data/fonts/InterDisplay-Bold.otf`, ffmpeg aus dem PATH, Untertitel relativ
+(cwd = out/tmp, `fontsdir`). Dafuer zusaetzlich aufs PC legen: `gen/compose_kaninchen.py`, `data/fonts/InterDisplay-Bold.otf`,
+`audio/kaninchen_mix.wav`. Dann in der RC-Sitzung nach dem Film: `python gen\compose_kaninchen.py` -> `out\kaninchen_final.mp4`
+(vorher einmal pruefen: `python -c "import PIL"` und `ffmpeg -hide_banner -filters` enthaelt `subtitles`).

@@ -15,9 +15,11 @@ TL = json.load(open(os.path.join(ROOT, 'data', 'timeline.json'), encoding='utf-8
 W, Hh, FPS = 1080, 1920, 30
 FILM = os.path.join(ROOT, 'out', 'film.mp4')
 AUD = os.path.join(ROOT, 'audio', 'probe_mix.wav' if A.probe else 'streik_mix.wav')
-OUT = A.o or os.path.join(ROOT, 'out', 'probe_platzhalter.mp4' if A.probe else 'streik_final.mp4')
+OUT = os.path.abspath(A.o) if A.o else os.path.join(ROOT, 'out', 'probe_platzhalter.mp4' if A.probe else 'streik_final.mp4')
 TMP = os.path.join(ROOT, 'out', 'tmp'); os.makedirs(TMP, exist_ok=True)
-FONT_B = '/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'
+FONTDIR = os.path.join(ROOT, 'data', 'fonts')   # PC-tauglich (enno 07.12.: Zusammensetzen auch auf dem Windows-PC)
+FONT_B = os.path.join(FONTDIR, 'InterDisplay-Bold.otf')
+if not os.path.exists(FONT_B): FONT_B = '/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'
 if not os.path.exists(FILM): sys.exit('out/film.mp4 fehlt: erst python3 gen/render_streik.py')
 if not os.path.exists(AUD): sys.exit('%s fehlt: erst die Ton-Kette (README)' % os.path.relpath(AUD, ROOT))
 
@@ -111,14 +113,16 @@ fc = ('[0:v]split=6[base][z0][z1][z2][z3][z4];' + ';'.join(zb) + ';' +
       '[base][zm]blend=all_expr=\'A*min(1,T/0.3)+B*(1-min(1,T/0.3))\':enable=\'lt(t,0.3)\'[v1];'
       '[v1][1:v]overlay=38:150[v2];'
       '[2:v]setpts=PTS-STARTPTS+%.3f/TB[fo];[v2][fo]overlay=%d:%d:eof_action=pass:enable=\'between(t,%.3f,%.3f)\'[v3];'
-      '[v3]subtitles=%s[v]' % (t0, FX, FY, t0, t0 + TL['folgen']['dur'], ASS.replace(':', r'\:')))
+      '[v3]subtitles=subs.ass:fontsdir=%s[v]' % (t0, FX, FY, t0, t0 + TL['folgen']['dur'], os.path.relpath(FONTDIR, TMP).replace(os.sep, '/')))   # relativ (cwd=TMP), keine Laufwerks-Doppelpunkte
 # two passes at a fixed bitrate so the file stays under 50 MB (paper grain is expensive for crf)
 DUR = TL['end']
 VKBPS = int((46e6 * 8 / DUR - 192e3) / 1000)
 LOG = os.path.join(os.path.dirname(ASS), 'x264pass')
-base = ['ffmpeg', '-v', 'error', '-y', '-i', FILM, '-i', LOGO, '-framerate', str(FPS), '-i', os.path.join(fdir, 'f%03d.png'), '-i', AUD,
+import shutil
+FF = shutil.which('ffmpeg') or 'ffmpeg'
+base = [FF, '-v', 'error', '-y', '-i', FILM, '-i', LOGO, '-framerate', str(FPS), '-i', os.path.join(fdir, 'f%03d.png'), '-i', AUD,
         '-filter_complex', fc, '-map', '[v]', '-c:v', 'libx264', '-preset', 'slow', '-b:v', '%dk' % VKBPS,
         '-maxrate', '%dk' % int(VKBPS * 1.6), '-bufsize', '%dk' % int(VKBPS * 2), '-pix_fmt', 'yuv420p', '-passlogfile', LOG]
-subprocess.run(base + ['-pass', '1', '-an', '-f', 'mp4', os.devnull], check=True)
-subprocess.run(base + ['-pass', '2', '-map', '3:a', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT], check=True)
+subprocess.run(base + ['-pass', '1', '-an', '-f', 'mp4', os.devnull], check=True, cwd=TMP)
+subprocess.run(base + ['-pass', '2', '-map', '3:a', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT], check=True, cwd=TMP)
 print('fertig:', OUT)
