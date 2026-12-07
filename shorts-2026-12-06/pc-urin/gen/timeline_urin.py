@@ -28,7 +28,7 @@ SZENEN = [
     ('spruch',     ['daher', 'kommt'],       {'spruch': 'spruch', 'geld': 'geld', 'heute': 'heute'}),
     ('frankreich', ['und', 'in'],            {'frankreich': 'frankreich', 'pissoirs': 'pissoirs', 'ihm': 'ihm'}),
     ('frage',      ['würdest', 'du'],        {'fuer': 'für', 'steuer': 'steuer', 'zahlen': 'zahlen'}),
-    ('cta',        ['wie', 'das'],           {'rom': 'rom', 'podcast': 'podcast', 'link': 'link'}),
+    ('cta',        ['wie', 'das'],           {'rom': 'rom', 'podcast': 'podcast|uns', 'link': 'link'}),
 ]
 
 def main():
