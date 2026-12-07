@@ -9,7 +9,7 @@
 //         Feldgrau mit Pickelhaube (Stoffbezug, rote Regimentsnummer, Spitze), Briten in Khaki mit Schirmmuetze von 1914
 //         (kein Stahlhelm: den gibt es erst 1915/16). Kleine Tannenbaeume mit Kerzen auf der deutschen Brustwehr, Noten,
 //         "Stille Nacht", Haendedruck, Tausch (Zigaretten, Brot, Knoepfe), ein Lederfussball, wuetende Generaele, "Verboten!"
-//         und 1915. Fahnen nur: Deutsches Kaiserreich schwarz-weiss-rot, Union Jack. Keine Waffen, keine Verwundeten.
+//         und 1915. Fahnen nur: heutige Deutschlandflagge schwarz-rot-gold (enno 07.12., nicht Kaiserreich), Union Jack. Keine Waffen, keine Verwundeten.
 // SUBJECT pro Satz genau das Gesagte (SHOTS unten). Erstes Bild: deutsche Soldaten singen hinter ihrer Brustwehr.
 // STOCK   Karton, Packpapier; Sandsaecke Jute, Frost weiss.
 // PALETTE Papier #d2cec3, Frostboden #c9c4b6, Schlamm #8a7c66, Sandsack #b39f78, Feldgrau #7a7f68, Khaki #a38f60,
@@ -272,11 +272,11 @@ const notesPiece = (col = '#f2dc8a') => { const [pts, paint] = P2.drawnPiece((gg
     gg.fillStyle = ink(col); for (const [x, y] of NOTES) { D.ell(gg, x, y, 0.17, 0.13); D.rect(gg, x + 0.11, y, 0.06, 0.62); D.poly(gg, [[x + 0.11, y + 0.62], [x + 0.38, y + 0.42], [x + 0.36, y + 0.33], [x + 0.17, y + 0.5]]); }
   }, { w: 2.2, h: 2.9, name: 'noten' });
   return [pts, (P) => { paint(P); P.glow((g) => { g.globalAlpha = 0.55; for (const [x, y] of NOTES) { g.beginPath(); g.ellipse(x, y, 0.17, 0.13, 0, 0, 7); g.fill(); g.fillRect(x + 0.11, y, 0.06, 0.62); } }); }]; };
-// flags: German Empire black-white-red, Union Jack (cloth toward the middle of the frame: dir +1 = right of the pole)
+// flags: today's German flag black-red-gold (enno 07.12.), Union Jack (cloth toward the middle of the frame: dir +1 = right of the pole)
 const FY = 3.55;   // bottom of the cloth: above the helmets
 const flagPts = (dir) => P2.fromDrawing((g) => { D.rect(g, -0.06, 0, 0.12, FY + 1.25); D.ell(g, 0, FY + 1.28, 0.1, 0.1); D.rect(g, dir > 0 ? 0 : -1.7, FY, 1.7, 1.08); }, { w: 3.7, h: FY + 1.45, name: 'flagge' });
 const flagDE = (dir) => (P) => { plain('#6a5038')(P); const x0 = dir > 0 ? 0.06 : -1.7, W = 1.64;
-  P.layer((g) => { g.fillRect(x0, FY + 0.72, W, 0.36); }, '#1a1a1a', { lip: 0.4 }); P.layer((g) => { g.fillRect(x0, FY + 0.36, W, 0.36); }, '#f4f2ec', { lip: 0.4 }); P.layer((g) => { g.fillRect(x0, FY, W, 0.36); }, '#c8302a', { lip: 0.4 }); };
+  P.layer((g) => { g.fillRect(x0, FY + 0.72, W, 0.36); }, '#1a1a1a', { lip: 0.4 }); P.layer((g) => { g.fillRect(x0, FY + 0.36, W, 0.36); }, '#c8302a', { lip: 0.4 }); P.layer((g) => { g.fillRect(x0, FY, W, 0.36); }, '#f2b71c', { lip: 0.4 }); };   // enno 07.12.: heutige Deutschlandflagge schwarz-rot-gold (nicht Kaiserreich)
 const flagUK = (dir) => (P) => { plain('#6a5038')(P); const x0 = dir > 0 ? 0.06 : -1.7, W = 1.64, y0 = FY, Hh = 1.08, cx = x0 + W / 2, cy = y0 + Hh / 2;
   P.layer((g) => { g.fillRect(x0, y0, W, Hh); }, '#1f3a7a', { lip: 0.4 });
   P.draw((g) => { g.save(); g.beginPath(); g.rect(x0, y0, W, Hh); g.clip(); g.lineCap = 'butt';
