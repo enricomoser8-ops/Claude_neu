@@ -1,1 +1,0 @@
-Quelle: https://github.com/Julian-Ivanov/website-bauen, Commit ee7c4cb (Stand 2026-12-06). Unverändert übernommen. Anpassungen fürs Sägewerk stehen in CLAUDE.md im Hauptordner.
