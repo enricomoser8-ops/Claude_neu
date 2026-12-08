@@ -1,0 +1,18 @@
+{
+ "datei": "audio/elefant_mix.wav",
+ "probe_ohne_stimme": false,
+ "lufs": -14.08,
+ "true_peak_dbtp": -1.5,
+ "dauer_s": 45.15,
+ "musik_unter_stimme_lu_soll": 3.0,
+ "musik_lufs": -25.9,
+ "stimme_lufs": -22.9,
+ "stimme_spitzen_dbfs": -20.1,
+ "sfx_unter_stimm_spitzen_db": {
+  "ding": -4,
+  "riser": -13,
+  "ausloeser": -8,
+  "ausloeser_schnitte": -11,
+  "papier": -11
+ }
+}

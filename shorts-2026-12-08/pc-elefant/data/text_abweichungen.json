@@ -1,0 +1,38 @@
+[
+ {
+  "art": "replace",
+  "skript": "tausend",
+  "gesprochen": "1.000",
+  "zeit": 1.97
+ },
+ {
+  "art": "replace",
+  "skript": "Alpen",
+  "gesprochen": "Alten",
+  "zeit": 3.69
+ },
+ {
+  "art": "replace",
+  "skript": "Boten los,",
+  "gesprochen": "botenlos",
+  "zeit": 15.13
+ },
+ {
+  "art": "replace",
+  "skript": "tausend",
+  "gesprochen": "1.000",
+  "zeit": 21.41
+ },
+ {
+  "art": "replace",
+  "skript": "Isaak",
+  "gesprochen": "Isaac",
+  "zeit": 23.51
+ },
+ {
+  "art": "replace",
+  "skript": "achthundertzwei",
+  "gesprochen": "802",
+  "zeit": 31.45
+ }
+]

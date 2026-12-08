@@ -68,6 +68,7 @@ def asr():
     ASR = json.load(open(wj, encoding='utf-8'))
     # enno 25.11.: der GESPROCHENE Text zaehlt (er hat den Text leicht veraendert) -> Woerter + Zeiten direkt aus der ASR,
     # nur Ziffern-Splitter zusammengefuegt ("300 .000" -> "300.000"). Abweichungen zum Skript nur als Bericht (data/text_abweichungen.json).
+    SPLIT = {'Pharaoramsystem': ['Pharao', 'Ramses', 'dem'], 'Pharaoramses': ['Pharao', 'Ramses'], 'Pharaoramsesdem': ['Pharao', 'Ramses', 'dem']}
     W2 = []
     for w in ASR:
         t = w['w'].strip()
@@ -76,6 +77,11 @@ def asr():
             W2[-1]['w'] += t; W2[-1]['e'] = w['e']; continue
         if W2 and re.match(r'^-\w', t):   # 26.11.: ASR trennt "Jumbo -Jets" -> zusammenfuegen
             W2[-1]['w'] += t[1:]; W2[-1]['e'] = w['e']; continue
+        if t.rstrip('.,?!') in SPLIT:   # 08.12.: ASR hat Woerter verschmolzen ("Pharaoramsystem" = Pharao Ramses dem) -> nach Buchstaben aufteilen
+            teile = SPLIT[t.rstrip('.,?!')]; n = sum(len(x) for x in teile); t0 = w['s']
+            for x in teile:
+                t1 = t0 + (w['e'] - w['s']) * len(x) / n; W2.append({'w': x, 's': round(t0, 3), 'e': round(t1, 3)}); t0 = t1
+            continue
         W2.append({'w': t, 's': w['s'], 'e': w['e']})
     words = [{'w': w['w'], 's': round(max(0, w['s'] - OFF), 3), 'e': round(max(w['e'] - OFF, w['s'] - OFF + 0.05), 3)} for w in W2]
     # 03.12.: Whisper legt Wortanfaenge nach Pausen oft zu frueh (in die Stille, z. B. "Caesar" 0,4 s vor dem Einsatz):
