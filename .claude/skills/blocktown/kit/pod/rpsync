@@ -1,0 +1,13 @@
+#!/bin/bash
+# rsync to / from the pod; "POD:" stands for root@HOST: (address in tools/pod/pod.txt).
+#   tools/pod/rpsync -R tools studio.json videos/07-name POD:/workspace/project/
+#   tools/pod/rpsync POD:/workspace/project/renders/07-name/hq/clips/ renders/07-name/hq/clips/
+# Only ONE remote source per command (older rsync versions refuse several). --partial: an interrupted transfer
+# resumes where it stopped. POD_FILE / RUNPOD_KEY as for rp.
+D=$(cd "$(dirname "$0")" && pwd)
+read HOST PORT < "${POD_FILE:-$D/pod.txt}" || { echo "missing pod.txt (one line: IP PORT)"; exit 1; }
+args=()
+for a in "$@"; do args+=("${a//POD:/root@$HOST:}"); done
+exec rsync -az --no-o --no-g --partial --timeout=60 \
+  -e "ssh -o ServerAliveInterval=15 -o ConnectTimeout=20 -o StrictHostKeyChecking=accept-new -i ${RUNPOD_KEY:-$HOME/.ssh/runpod_ed25519} -p $PORT" \
+  "${args[@]}"

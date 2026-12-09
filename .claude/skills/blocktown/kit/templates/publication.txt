@@ -1,0 +1,13 @@
+=== TikTok ===
+Caption (1-2 short lines that add a question, not a summary):
+
+Hashtags (3-5, broad + niche):
+
+Pinned comment (a question that makes people answer, or "Part 2?"):
+
+=== Instagram Reels ===
+Caption:
+
+=== YouTube Shorts ===
+Title (≤ 60 characters):
+Description:
