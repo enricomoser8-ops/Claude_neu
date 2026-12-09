@@ -877,5 +877,5 @@ def seeded(seed):
 
 def look_rot(src, dst):
     """Z rotation (radians) for an object at src to face dst (its front is the local -Y axis)."""
-    d = Vector(dst) - Vector(src)
+    d = Vector(tuple(dst)[:2]) - Vector(tuple(src)[:2])     # xy only: src/dst may be 2D or 3D
     return math.atan2(d.x, -d.y)

@@ -74,6 +74,9 @@ def bicorne(ch, sideways=True, plume=False, gold_edge=False):
     hat = empty(f"{nm}_hat", (0, 0.01 * S, 0.5 * S), ch.neck, ch.coll)
     hat.rotation_euler = (0, 0, 0 if sideways else D(90))
     box(f"{nm}_hatcrown", (0.6 * S, 0.5 * S, 0.16 * S), (0, 0, 0.05 * S), felt, hat, bevel=0.06 * S, coll=ch.coll)
+    if not sideways:                                                 # front to back: fill the gap between the
+        box(f"{nm}_hatfill", (0.9 * S, 0.38 * S, 0.33 * S), (0, 0, 0.19 * S), felt, hat,  # flaps (seen edge-on
+            bevel=0.04 * S, coll=ch.coll)                            # they read as two antennae otherwise)
     for sy in (-1, 1):                                               # the two flaps, front and back
         box(f"{nm}_hatflap{sy}", (0.98 * S, 0.06 * S, 0.3 * S), (0, sy * 0.15 * S, 0.17 * S), felt, hat,
             rot=(D(-sy * 14), 0, 0), bevel=0.025 * S, coll=ch.coll)

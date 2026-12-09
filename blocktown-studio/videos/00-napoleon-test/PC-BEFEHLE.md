@@ -1,11 +1,11 @@
 # Napoleon-Testclip: Befehle für den PC (Windows, PowerShell)
 
-Annahme: das Studio liegt in `C:\Users\Enrico\Claude\blocktown-studio` (Ordner mit `studio.json`).
+Annahme: das Studio liegt in `C:\Users\Enrico\Claude\Podcast-Shorts\blocktown-studio` (Ordner mit `studio.json`).
 Alle Befehle aus diesem Ordner. Blender 4.5 LTS empfohlen; Pfad unten anpassen, falls eine andere Version installiert ist.
 
 ```powershell
-cd C:\Users\Enrico\Claude\blocktown-studio
-$B = "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe"
+cd C:\Users\Enrico\Claude\Podcast-Shorts\blocktown-studio
+$B = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
 & $B --version                                    # Version prüfen
 ```
 
