@@ -20,7 +20,8 @@
   "size": 134,
   "outline": 9,
   "shadow": 4,
-  "font_fallback": "assets/fonts/InterDisplay-Bold.otf"
+  "font_fallback": "assets/fonts/InterDisplay-Bold.otf",
+  "font_fallback_name": "Inter Display"
  },
  "video": {
   "fps": 30,
@@ -30,5 +31,9 @@
   "preset": "slow"
  },
  "music": "assets/sounds/musik_blocktown_enno.mp3",
- "logo": "assets/logo-ecke.png"
+ "logo": "assets/logo-ecke.png",
+ "logo_px": 150,
+ "logo_x": 40,
+ "logo_y": 150,
+ "logo_alpha": 0.85
 }

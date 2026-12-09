@@ -1,0 +1,8 @@
+[
+ {"kind": "birds", "t0": 0.0, "t1": 1.75, "db": -24},
+ {"kind": "hops", "t0": 1.75, "t1": 3.05, "rate": 24, "db": -16},
+ {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": "Kaninchen", "off": 0.05, "db": -10},
+ {"kind": "hops", "t0": 3.4, "t1": 4.4, "rate": 18, "db": -18},
+ {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": 3.78, "db": -12},
+ {"kind": "boing", "t": 3.82, "db": -13}
+]

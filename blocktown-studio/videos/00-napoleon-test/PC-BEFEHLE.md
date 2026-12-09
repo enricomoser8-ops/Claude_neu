@@ -1,7 +1,7 @@
 # Napoleon-Testclip: Befehle für den PC (Windows, PowerShell)
 
 Annahme: das Studio liegt in `C:\Users\Enrico\Claude\Podcast-Shorts\blocktown-studio` (Ordner mit `studio.json`).
-Alle Befehle aus diesem Ordner. Blender 4.5 LTS empfohlen; Pfad unten anpassen, falls eine andere Version installiert ist.
+Alle Befehle aus diesem Ordner. Blender 5.2 ist installiert (Pfad unten).
 
 ```powershell
 cd C:\Users\Enrico\Claude\Podcast-Shorts\blocktown-studio
@@ -37,7 +37,11 @@ python tools/pod/render_local.py videos/00-napoleon-test --blend assets/blender/
 
 ```powershell
 python tools/pod/render_local.py videos/00-napoleon-test --blend assets/blender/tilsit1807.blend --quality final --blender $B
+python tools/montage/join_clips.py videos/00-napoleon-test --quality final
 ```
+
+Ergebnis: `videos/00-napoleon-test/00-napoleon-test_images.mp4` (nur Bild). Ton, Untertitel und Logo macht die Cloud
+(`tools/montage/mix_enno.py` + `assemble.py --video-src ... --audio mix.wav`).
 
 ## Texturen neu erzeugen (nur falls `assets/textures` fehlt; braucht Python mit Pillow und numpy)
 

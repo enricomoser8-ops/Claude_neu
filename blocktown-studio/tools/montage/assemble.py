@@ -101,7 +101,12 @@ def main():
     ap.add_argument("--out", default="", help="output file name (in the video folder)")
     ap.add_argument("--video-src", default="", help="images-only video to reuse (no PNGs needed)")
     ap.add_argument("--end", type=float, default=0.0, help="stop at this time (s), 0.4 s audio fade-out")
+    ap.add_argument("--audio", default="", help="finished mix to use instead of voice + sfx.json (mix_enno.py)")
+    ap.add_argument("--no-logo", action="store_true", help="no studio.json logo in the corner")
     a = ap.parse_args()
+    if not os.path.exists(C.resolve(a.font)) and sub.get("font_fallback") and a.font == sub["font_file"]:
+        a.font, a.font_name = sub["font_fallback"], sub.get("font_fallback_name", "Inter Display")
+        print(f"font {sub['font_file']} missing: using {a.font} ({a.font_name})")
     sub = dict(sub, font_name=a.font_name)
     fps, W, H = int(vid["fps"]), int(vid["w"]), int(vid["h"])
     ff = C.ffmpeg()
@@ -155,7 +160,10 @@ def main():
     tail = f",afade=t=out:st={a.end - 0.4}:d=0.4" if a.end else ""
     filt += "".join(mix) + f"amix=inputs={len(mix)}:normalize=0:dropout_transition=0,alimiter=limit=0.95{tail}[a]"
     audio = os.path.join(work, "audio.wav")
-    run([ff, "-y", "-v", "error"] + inputs + ["-filter_complex", filt, "-map", "[a]", "-t", str(dur), audio])
+    if a.audio:
+        audio = C.resolve(a.audio, vdir)
+    else:
+        run([ff, "-y", "-v", "error"] + inputs + ["-filter_complex", filt, "-map", "[a]", "-t", str(dur), audio])
 
     # 3) picture + subtitles + audio
     vf = "format=yuv420p"
@@ -172,12 +180,22 @@ def main():
            else ["-framerate", str(fps), "-i", os.path.join(seq, "%06d.png")])
     ov_in, vmap = [], ["-map", "0:v", "-vf", vf]
     ovs = C.read_json(os.path.join(vdir, "overlays.json"), [])
-    if ovs:
+    logo = C.resolve(st["logo"]) if st.get("logo") and not a.no_logo else ""
+    if logo and not os.path.exists(logo):
+        print("WARNING: logo not found:", st["logo"])
+        logo = ""
+    if ovs or logo:
         fc, cur = "", "[0:v]"
         for j, o in enumerate(ovs):
             ov_in += ["-framerate", str(fps), "-i", os.path.join(vdir, o["seq"])]
             fc += f"[{2 + j}:v]setpts=PTS+{float(o['t0']):.3f}/TB[o{j}];{cur}[o{j}]overlay=0:0:eof_action=repeat[w{j}];"
             cur = f"[w{j}]"
+        if logo:                                       # our round logo in the top-left corner, slightly see-through
+            lg = st.get("logo_px", 150)
+            ov_in += ["-loop", "1", "-i", logo]
+            fc += (f"[{2 + len(ovs)}:v]scale={lg}:{lg},format=rgba,colorchannelmixer=aa={st.get('logo_alpha', 0.85)}[lg];"
+                   f"{cur}[lg]overlay={st.get('logo_x', 40)}:{st.get('logo_y', 150)}:shortest=1[wl];")
+            cur = "[wl]"
         fc += f"{cur}{vf}[vout]"
         vmap = ["-filter_complex", fc, "-map", "[vout]"]
     run([ff, "-y", "-v", "error"] + src + ["-i", audio] + ov_in + vmap + ["-map", "1:a",
