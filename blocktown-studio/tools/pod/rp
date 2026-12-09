@@ -1,0 +1,8 @@
+#!/bin/bash
+# Runs a command on the pod:  tools/pod/rp "command"
+# Address in tools/pod/pod.txt = one line "IP PORT" (from the pod's "SSH over exposed TCP" line).
+# POD_FILE=tools/pod/pod2.txt to talk to a second pod; RUNPOD_KEY=... for another SSH key.
+D=$(cd "$(dirname "$0")" && pwd)
+read HOST PORT < "${POD_FILE:-$D/pod.txt}" || { echo "missing pod.txt (one line: IP PORT)"; exit 1; }
+exec ssh -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ConnectTimeout=20 \
+  -i "${RUNPOD_KEY:-$HOME/.ssh/runpod_ed25519}" -p "$PORT" "root@$HOST" "$@"

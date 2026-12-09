@@ -1,0 +1,5 @@
+renders/
+assets/blender/
+*.wav
+!videos/00-napoleon-test/voice_test.wav
+__pycache__/
