@@ -126,9 +126,9 @@ def make_napoleon(loc=(0, 0, 0), rot_z=0.0, coll=None, face="proud", name="Napol
 
 def hand_in_coat(ch, f, hold_to=None):
     """Napoleon's pose: right hand slipped into the waistcoat, left arm behind the back, chin up."""
-    ch.pose(f, armR=(-64, 0, 58), armL=(22, 0, -8), neck=(-6, 0, 0))
+    ch.pose(f, armR=(-30, 0, 24), armL=(10, 0, -3), neck=(-6, 0, 0))     # hand flat on the chest, not sticking out
     if hold_to:
-        ch.pose(hold_to, armR=(-62, 0, 58), armL=(20, 0, -8), neck=(-5, 0, 3))
+        ch.pose(hold_to, armR=(-28, 0, 24), armL=(8, 0, -3), neck=(-5, 0, 3))
 
 
 # =============================================================================== Berthier

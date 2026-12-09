@@ -97,8 +97,8 @@ def s01(x):  # Du bist der mächtigste Mann Europas, — fly-in from high above,
     for k in range(10):                                               # rabbits nibbling in front of the cages
         TP.rabbit(f"S1rab{k}", (W.RABBIT_SRC[0] + (k % 5) * 0.9 - 1.8, W.RABBIT_SRC[1] + 3.0 + (k // 5) * 1.1, GZ),
                   D(160 + k * 23), seed=k, face="calm")
-    K.cam_path(x, [(1, (6.0, -72.0, 34.0), (0.0, 14.0, 6.0), 22),
-                   (0.55, (2.6, -24.0, 9.5), (0.0, 3.0, 2.2), 22),
+    K.cam_path(x, [(1, (5.0, -50.0, 20.0), (0.0, 8.0, 3.0), 24),          # lower start: farmland, not an empty plain
+                   (0.55, (2.4, -20.0, 7.5), (0.0, 3.0, 2.0), 22),
                    (n, (0.7, -4.3, 1.85), (0.05, 0.0, 1.5), 26)], ease=False)
     K.fill_light("S1fill", (1.5, -4.0, 2.6), (0.0, 0.0, 1.6), power=220, size=3.0)
     FX.aim_all()
@@ -111,9 +111,11 @@ def s02(x):  # und dann jagen dich Kaninchen — low among the rabbits charging 
     f_k = x.fw("Kaninchen", d=0.75)
     face(napo, x.fw("jagen", d=0.4), "neutral")
     face(napo, f_k, "shock")
-    napo.pose(f_k - 3, armR=(-60, 0, 56), armL=(20, 0, -8), neck=(-6, 0, 0))
-    napo.pose(f_k + 3, armR=(-35, 0, -25), armL=(-35, 0, 25), neck=(8, 0, 0))     # hands fly out of the coat
-    napo.pose(n, armR=(-40, 0, -28), armL=(-40, 0, 28), neck=(10, 0, 0))
+    napo.pose(f_k - 3, armR=(-30, 0, 24), armL=(10, 0, -3), neck=(-6, 0, 0))
+    napo.pose(f_k + 4, armR=(-155, 0, -14), armL=(-155, 0, 14), neck=(10, 0, 0))   # panic: both arms up
+    napo.pose(f_k + 9, armR=(-140, 0, -24), armL=(-165, 0, 8), neck=(12, 0, 4))
+    napo.pose(f_k + 14, armR=(-165, 0, -8), armL=(-140, 0, 24), neck=(12, 0, -4))
+    napo.pose(n, armR=(-150, 0, -16), armL=(-150, 0, 16), neck=(10, 0, 0))
     b, sold = court(n, saluting=False, berthier_face="neutral", sold_face="neutral")
     face(b, f_k + 2, "shock")
     for s in sold[:2]:
@@ -134,7 +136,7 @@ def s03(x):  # in die Flucht. — fast push-in on the shocked face, he spins rou
     meadow()
     n = x.n
     napo = napoleon(n, "scared", pose=False)
-    napo.pose(1, armR=(-40, 0, -28), armL=(-40, 0, 28), neck=(10, 0, 0))
+    napo.pose(1, armR=(-150, 0, -16), armL=(-150, 0, 16), neck=(10, 0, 0))     # same panic arms as shot 2
     f_turn, f_run = x.f(0.4), x.f(0.55)
     face(napo, f_turn, "shock")
     door = W.CARRIAGE_DOOR
@@ -154,9 +156,9 @@ def s03(x):  # in die Flucht. — fast push-in on the shocked face, he spins rou
              hop_frames=6)
     b = TP.make_berthier(W.BERTHIER_SPOT, LR(W.BERTHIER_SPOT, NP), face="shock")
     K.alive([b], 1, n, seed=4, look=False)
-    K.cam_path(x, [(1, (0.45, -3.6, 1.72), (0.0, 0.0, 1.6), 30),
-                   (f_turn, (0.2, -1.9, 1.7), (0.0, 0.0, 1.62), 36),
-                   (n, (1.0, -2.6, 1.55), (2.4, 1.2, 1.25), 30)], ease=False)
+    K.cam_path(x, [(1, (0.55, -4.6, 1.8), (0.0, 0.0, 1.72), 30),          # pulled back: hat stays in frame
+                   (f_turn, (0.3, -3.2, 1.78), (0.0, 0.0, 1.74), 32),
+                   (n, (1.3, -3.8, 1.6), (2.4, 1.2, 1.3), 28)], ease=False)
     K.fill_light("S3fill", (0.8, -2.6, 2.2), (0.0, 0.0, 1.6), power=180, size=2.5)
     FX.aim_all()
 

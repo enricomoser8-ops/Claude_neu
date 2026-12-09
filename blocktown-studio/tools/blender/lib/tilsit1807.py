@@ -527,6 +527,47 @@ def village(coll):
                    s=r.uniform(1.8, 2.6), col=r.choice(["#4A8A3A", "#5A9A4A"]))
 
 
+def south_fields(coll):
+    """Farmland around the fenced meadow (fly-in of shot 1 saw an empty plain): striped fields, hedgerows,
+    trees, hay bales and a farm. Cheap objects only."""
+    r = random.Random(73)
+    cols = ["#D8C060", "#C8A848", "#8AB84A", "#B8C858", "#A8C858", "#C09A50"]
+    tiles = []
+    for gx in range(-4, 4):                                           # 8 x 4 field grid south of the meadow
+        for gy in range(4):
+            x0, y0, w = gx * 20.0 + 10.0, -34.0 - gy * 18.0, 18.5
+            if abs(x0 - TRACK_X) < 10:                                # keep the dirt track free
+                x0, w = 16.5, 13.0
+            tiles.append((x0, y0, w, 16.5))
+    for side in (-1, 1):                                              # fields left and right of the meadow
+        for gy in range(2):
+            tiles.append((side * 44.0, -14.0 + gy * 18.0, 22.0, 16.5))
+    for k, (x0, y0, w, d) in enumerate(tiles):
+        box(f"{P}sfield{k}", (w, d, 0.05), (x0, y0, 0.03 + 0.002 * (k % 5)),
+            mat(r.choice(cols), rough=0.95, noise=0.15, pattern="planks", pscale=r.uniform(1.2, 2.4)), None,
+            bevel=0, coll=coll)
+    n = 0
+    for x0, y0, w, d in tiles:                                        # hedgerows on the north edge of each field
+        if r.random() < 0.35:
+            continue
+        for t in range(int(w // 2.4)):
+            PR.bush(f"{P}hedge{n}", (x0 - w / 2 + 1.2 + t * 2.4, y0 + d / 2 + 0.4, 0.0), coll, s=r.uniform(1.0, 1.4),
+                    seed=n)
+            n += 1
+    for j in range(38):                                               # single trees in the hedges and fields
+        x, y = r.uniform(-80, 80), r.uniform(-100, -24)
+        if abs(x - TRACK_X) < 3 or (abs(x) < 33 and y > -27):
+            continue
+        PR.tree_lo(f"{P}stree{j}", (x, y, 0.0), coll, kind=r.choice(["round", "round", "pine"]),
+                   s=r.uniform(0.9, 1.4), col=r.choice(["#4A8A3A", "#5A9A4A", "#3E8A40", "#62A84A"]))
+    for j in range(16):                                               # hay bales on the fields
+        x0, y0, w, d = tiles[r.randrange(len(tiles))]
+        PR.hay_bale(f"{P}shay{j}", (x0 + r.uniform(-w / 3, w / 3), y0 + r.uniform(-d / 3, d / 3), 0.05),
+                    r.uniform(0, 3.14), coll)
+    for j, (x, y) in enumerate([(-28.0, -40.0), (-33.0, -46.0), (-22.0, -47.0), (30.0, -58.0), (36.0, -52.0)]):
+        PR.far_house(f"{P}farm{j}", (x, y, 0.0), r.uniform(-0.3, 0.3), coll, seed=200 + j)
+
+
 def countryside(coll):
     """Rolling green hills in a ring (East Prussia is flat: no mountains), fields, windmill, far tree rows."""
     r = random.Random(61)
@@ -592,6 +633,7 @@ def build(coll=None):
     hunt(coll)
     carriage(f"{P}carriage", CARRIAGE_POS, 0.0, coll)                 # horses to the south (-Y)
     village(coll)
+    south_fields(coll)
     countryside(coll)
     sky_bits(coll)
     mood("day")
