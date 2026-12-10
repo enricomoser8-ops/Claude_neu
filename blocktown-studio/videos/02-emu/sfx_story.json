@@ -1,44 +1,266 @@
 [
- {"kind": "birds", "t0": 0.0, "t1": 1.9, "db": -24},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": 0.15, "db": -16},
- {"kind": "hops", "t0": 1.95, "t1": 3.3, "rate": 8, "db": -20},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": 2.72, "db": -16},
- {"kind": "birds", "t0": 3.33, "t1": 4.6, "db": -26},
- {"kind": "hops", "t0": 4.6, "t1": 5.96, "rate": 30, "db": -14},
- {"kind": "hops", "t0": 5.97, "t1": 7.35, "rate": 10, "db": -20},
- {"kind": "hops", "t0": 7.37, "t1": 8.58, "rate": 16, "db": -15},
- {"kind": "hops", "t0": 8.7, "t1": 9.4, "rate": 12, "db": -16},
- {"kind": "boing", "t": 9.44, "db": -14},
- {"kind": "birds", "t0": 9.8, "t1": 12.7, "db": -26},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": 10.62, "db": -18},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": 13.42, "db": -14},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": 14.05, "db": -14},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": 15.97, "db": -14},
- {"kind": "file", "file": "assets/sounds/enno/ding.wav", "t": 17.3, "db": -14},
- {"kind": "birds", "t0": 18.23, "t1": 21.5, "db": -24},
- {"kind": "hops", "t0": 19.8, "t1": 21.45, "rate": 6, "db": -22},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": "knallt", "off": 0.05, "db": -24},
- {"kind": "boing", "t": "knallt", "off": 0.2, "db": -16},
- {"kind": "hops", "t0": 22.83, "t1": 24.5, "rate": 32, "db": -14},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": 24.6, "db": -14},
- {"kind": "hops", "t0": 24.55, "t1": 26.3, "rate": 34, "db": -15},
- {"kind": "hops", "t0": 26.6, "t1": 27.2, "rate": 14, "db": -18},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": 27.45, "db": -16},
- {"kind": "hops", "t0": 27.85, "t1": 29.05, "rate": 28, "db": -16},
- {"kind": "boing", "t": 29.5, "db": -15},
- {"kind": "boing", "t": 30.15, "db": -16},
- {"kind": "hops", "t0": 30.75, "t1": 32.0, "rate": 6, "db": -18},
- {"kind": "hops", "t0": 32.1, "t1": 32.9, "rate": 9, "db": -16},
- {"kind": "hops", "t0": 33.45, "t1": 35.1, "rate": 8, "db": -20},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": 35.2, "db": -16},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": 36.4, "db": -18},
- {"kind": "birds", "t0": 37.23, "t1": 38.8, "db": -26},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": 39.07, "db": -14},
- {"kind": "file", "file": "assets/sounds/enno/ding.wav", "t": 39.9, "db": -18},
- {"kind": "hops", "t0": 40.6, "t1": 42.4, "rate": 10, "db": -17},
- {"kind": "hops", "t0": 42.55, "t1": 43.5, "rate": 7, "db": -19},
- {"kind": "file", "file": "assets/sounds/enno/ding.wav", "t": 43.6, "db": -16},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": 44.0, "db": -16},
- {"kind": "boing", "t": 44.4, "db": -14},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": 44.85, "db": -14}
+ {
+  "kind": "birds",
+  "t0": 0.0,
+  "t1": 2.156,
+  "db": -24
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": 0.17,
+  "db": -16
+ },
+ {
+  "kind": "hops",
+  "t0": 2.191,
+  "t1": 4.128,
+  "rate": 8,
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 3.296,
+  "db": -16
+ },
+ {
+  "kind": "birds",
+  "t0": 4.171,
+  "t1": 6.3,
+  "db": -26
+ },
+ {
+  "kind": "hops",
+  "t0": 6.3,
+  "t1": 7.739,
+  "rate": 30,
+  "db": -14
+ },
+ {
+  "kind": "hops",
+  "t0": 7.736,
+  "t1": 9.33,
+  "rate": 10,
+  "db": -20
+ },
+ {
+  "kind": "hops",
+  "t0": 9.353,
+  "t1": 10.592,
+  "rate": 16,
+  "db": -15
+ },
+ {
+  "kind": "hops",
+  "t0": 10.698,
+  "t1": 11.387,
+  "rate": 12,
+  "db": -16
+ },
+ {
+  "kind": "boing",
+  "t": 11.426,
+  "db": -14
+ },
+ {
+  "kind": "birds",
+  "t0": 11.767,
+  "t1": 14.521,
+  "db": -26
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 12.331,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 15.202,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": 15.793,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 18.358,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/enno/ding.wav",
+  "t": 20.015,
+  "db": -14
+ },
+ {
+  "kind": "birds",
+  "t0": 20.965,
+  "t1": 24.177,
+  "db": -24
+ },
+ {
+  "kind": "hops",
+  "t0": 21.986,
+  "t1": 24.112,
+  "rate": 6,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "knallt",
+  "off": 0.05,
+  "db": -24
+ },
+ {
+  "kind": "boing",
+  "t": "knallt",
+  "off": 0.2,
+  "db": -16
+ },
+ {
+  "kind": "hops",
+  "t0": 22.83,
+  "t1": 26.998,
+  "rate": 32,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": 27.11,
+  "db": -14
+ },
+ {
+  "kind": "hops",
+  "t0": 27.053,
+  "t1": 29.07,
+  "rate": 34,
+  "db": -15
+ },
+ {
+  "kind": "hops",
+  "t0": 29.38,
+  "t1": 30.008,
+  "rate": 14,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": 30.27,
+  "db": -16
+ },
+ {
+  "kind": "hops",
+  "t0": 30.689,
+  "t1": 32.243,
+  "rate": 28,
+  "db": -16
+ },
+ {
+  "kind": "boing",
+  "t": 32.723,
+  "db": -15
+ },
+ {
+  "kind": "boing",
+  "t": 33.409,
+  "db": -16
+ },
+ {
+  "kind": "hops",
+  "t0": 34.045,
+  "t1": 35.164,
+  "rate": 6,
+  "db": -18
+ },
+ {
+  "kind": "hops",
+  "t0": 35.258,
+  "t1": 35.87,
+  "rate": 9,
+  "db": -16
+ },
+ {
+  "kind": "hops",
+  "t0": 36.286,
+  "t1": 38.138,
+  "rate": 8,
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": 38.228,
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 39.282,
+  "db": -18
+ },
+ {
+  "kind": "birds",
+  "t0": 37.23,
+  "t1": 41.767,
+  "db": -26
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 42.154,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/enno/ding.wav",
+  "t": 43.344,
+  "db": -18
+ },
+ {
+  "kind": "hops",
+  "t0": 44.347,
+  "t1": 45.759,
+  "rate": 10,
+  "db": -17
+ },
+ {
+  "kind": "hops",
+  "t0": 45.838,
+  "t1": 46.413,
+  "rate": 7,
+  "db": -19
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/enno/ding.wav",
+  "t": 46.473,
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": 46.722,
+  "db": -16
+ },
+ {
+  "kind": "boing",
+  "t": 47.051,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 47.422,
+  "db": -14
+ }
 ]

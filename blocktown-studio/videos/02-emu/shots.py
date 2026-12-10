@@ -112,9 +112,9 @@ CUES = [
     ("lachen über", -0.1),                     # 26 laughing readers
     ("Der Major sagt", -0.35),                 # 27 defeated salute
     ("Emus seien", -0.3),                      # 28 tank bubble
-    ("Folge uns", -0.3),                       # 29 single file
-    ("und schreib", -0.3),                     # 30 chalk board
-    ("Wer hätte", -0.3),                       # 31 champion emu
+    ("Folge, um", -0.3),                       # 29 single file
+    ("Und schreib", -0.3),                     # 30 chalk board
+    ("deine Meinung", -0.3),                       # 31 champion emu
 ]
 
 

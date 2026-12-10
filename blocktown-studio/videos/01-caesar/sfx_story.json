@@ -1,43 +1,280 @@
 [
- {"kind": "birds", "t0": 0.0, "t1": 1.4, "db": -26},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": 0.15, "db": -14},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": "Prozent", "off": 0.05, "db": -12},
- {"kind": "boing", "t": "weiß", "off": 0.05, "db": -16},
- {"kind": "birds", "t0": 2.7, "t1": 4.0, "db": -28},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": "segelt", "off": -0.1, "db": -14},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": "Piraten", "occ": 1, "off": 0.0, "db": -12},
- {"kind": "boing", "t": "Schiff", "off": -0.1, "db": -14},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": "Lösegeld", "off": 0.0, "db": -11},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": "Talente", "off": 0.05, "db": -10},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": "halbe", "off": 0.0, "db": -11},
- {"kind": "boing", "t": "Tonne", "off": 0.1, "db": -12},
- {"kind": "boing", "t": "lacht", "off": 0.0, "db": -15},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": "mehr", "off": 0.0, "db": -16},
- {"kind": "file", "file": "assets/sounds/enno/ding.wav", "t": "fünfzig", "off": 0.0, "db": -12},
- {"kind": "birds", "t0": 15.4, "t1": 17.1, "db": -26},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": "Begleiter", "off": 0.0, "db": -18},
- {"kind": "hops", "t0": 18.45, "t1": 19.35, "rate": 22, "db": -20},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": "Piraten", "occ": 2, "off": -0.3, "db": -12},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": "wird", "off": 0.0, "db": -16},
- {"kind": "hops", "t0": 21.7, "t1": 22.1, "rate": 14, "db": -18},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": "ihnen", "occ": 1, "off": 0.0, "db": -12},
- {"kind": "birds", "t0": 22.7, "t1": 23.9, "db": -26},
- {"kind": "hops", "t0": 23.95, "t1": 25.3, "rate": 8, "db": -14},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": "leise", "off": 0.0, "db": -10},
- {"kind": "boing", "t": "immer", "off": 0.05, "db": -14},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": "lachend", "off": 0.1, "db": -16},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": "alle", "off": 0.0, "db": -9},
- {"kind": "boing", "t": "witzig", "off": 0.0, "db": -12},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": "Fehler", "off": -0.35, "db": -10},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": "frei", "off": 0.0, "db": -14},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": "Schiffe", "off": -0.3, "db": -12},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": "Bande", "off": 0.0, "db": -14},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": "nimmt", "off": 0.0, "db": -13},
- {"kind": "file", "file": "assets/sounds/enno/ding.wav", "t": "zurück", "off": 0.0, "db": -14},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": "Wie", "off": -0.1, "db": -15},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": "jungen", "off": 0.0, "db": -14},
- {"kind": "boing", "t": "Roms", "off": 0.0, "db": -16},
- {"kind": "file", "file": "assets/sounds/whoosh_real.wav", "t": "unserer", "off": -0.2, "db": -12},
- {"kind": "file", "file": "assets/sounds/pop_real.wav", "t": "Link", "off": 0.0, "db": -10},
- {"kind": "file", "file": "assets/sounds/enno/ding.wav", "t": "Bio", "off": 0.1, "db": -16}
+ {
+  "kind": "birds",
+  "t0": 0.0,
+  "t1": 1.306,
+  "db": -26
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": 0.137,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Prozent",
+  "off": 0.05,
+  "db": -12
+ },
+ {
+  "kind": "boing",
+  "t": "weiß",
+  "off": 0.05,
+  "db": -16
+ },
+ {
+  "kind": "birds",
+  "t0": 2.844,
+  "t1": 3.751,
+  "db": -28
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "segelt",
+  "off": -0.1,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "Piraten",
+  "occ": 1,
+  "off": 0.0,
+  "db": -12
+ },
+ {
+  "kind": "boing",
+  "t": "Schiff",
+  "off": -0.1,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Lösegeld",
+  "off": 0.0,
+  "db": -11
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Talente",
+  "off": 0.05,
+  "db": -10
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "halbe",
+  "off": 0.0,
+  "db": -11
+ },
+ {
+  "kind": "boing",
+  "t": "Tonne",
+  "off": 0.1,
+  "db": -12
+ },
+ {
+  "kind": "boing",
+  "t": "lacht",
+  "off": 0.0,
+  "db": -15
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "mehr",
+  "off": 0.0,
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/enno/ding.wav",
+  "t": "fünfzig",
+  "off": 0.0,
+  "db": -12
+ },
+ {
+  "kind": "birds",
+  "t0": 16.168,
+  "t1": 17.946,
+  "db": -26
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "Begleiter",
+  "off": 0.0,
+  "db": -18
+ },
+ {
+  "kind": "hops",
+  "t0": 19.289,
+  "t1": 20.304,
+  "rate": 22,
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Piraten",
+  "occ": 2,
+  "off": -0.3,
+  "db": -12
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "wird",
+  "off": 0.0,
+  "db": -16
+ },
+ {
+  "kind": "hops",
+  "t0": 22.755,
+  "t1": 23.145,
+  "rate": 14,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "ihnen",
+  "occ": 1,
+  "off": 0.0,
+  "db": -12
+ },
+ {
+  "kind": "birds",
+  "t0": 23.701,
+  "t1": 24.608,
+  "db": -26
+ },
+ {
+  "kind": "hops",
+  "t0": 24.65,
+  "t1": 25.966,
+  "rate": 8,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "leise",
+  "off": 0.0,
+  "db": -10
+ },
+ {
+  "kind": "boing",
+  "t": "immer",
+  "off": 0.05,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "lachend",
+  "off": 0.1,
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "alle",
+  "off": 0.0,
+  "db": -9
+ },
+ {
+  "kind": "boing",
+  "t": "witzig",
+  "off": 0.0,
+  "db": -12
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "Fehler",
+  "off": -0.35,
+  "db": -10
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "frei",
+  "off": 0.0,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "Schiffe",
+  "off": -0.3,
+  "db": -12
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Bande",
+  "off": 0.0,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "nimmt",
+  "off": 0.0,
+  "db": -13
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/enno/ding.wav",
+  "t": "zurück",
+  "off": 0.0,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "Wie",
+  "off": -0.1,
+  "db": -15
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "jungen",
+  "off": 0.0,
+  "db": -14
+ },
+ {
+  "kind": "boing",
+  "t": "Roms",
+  "off": 0.0,
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "unserer",
+  "off": -0.2,
+  "db": -12
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Link",
+  "off": 0.0,
+  "db": -10
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/enno/ding.wav",
+  "t": "Bio",
+  "off": 0.1,
+  "db": -16
+ }
 ]
