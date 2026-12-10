@@ -43,6 +43,9 @@ def ass_color(hexcol):
     return f"&H00{h[4:6]}{h[2:4]}{h[0:2]}".upper()        # ASS colours are &HAABBGGRR
 
 
+SHOW = {"neunzehnhundertzweiunddreißig": "1932", "zweiundzwanzig": "22"}   # display forms (script keeps words)
+
+
 def write_ass(words, path, sub, w, h):
     head = f"""[Script Info]
 ScriptType: v4.00+
@@ -65,9 +68,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         txt = re.sub(r"[^\w'\u2019.%-]", "", wd["w"]).strip(".")    # keeps "site.com", "10%", "don't"
         if not txt:
             continue
+        txt = SHOW.get(txt.lower(), txt)       # spelled-out numbers -> digits on screen ("1932")
+        fit = min(1.0, 15.0 / max(len(txt), 1))   # long words shrink so they stay inside the frame
+        pw = pop.replace("fscx72\\fscy72", "fscx%d\\fscy%d" % (72 * fit, 72 * fit)).replace(
+            "fscx114\\fscy114", "fscx%d\\fscy%d" % (114 * fit, 114 * fit)).replace(
+            "fscx100\\fscy100", "fscx%d\\fscy%d" % (100 * fit, 100 * fit))
         t1 = words[i + 1]["t0"] if i + 1 < len(words) else wd["t1"] + 0.3
         t1 = min(t1, wd["t1"] + 0.6)          # a word never lingers through a pause
-        lines.append(f"Dialogue: 0,{ass_time(wd['t0'])},{ass_time(t1)},Word,,0,0,0,,{pop}{txt}")
+        lines.append(f"Dialogue: 0,{ass_time(wd['t0'])},{ass_time(t1)},Word,,0,0,0,,{pw}{txt}")
     with open(path, "w", encoding="utf-8") as f:
         f.write(head + "\n".join(lines) + "\n")
 
