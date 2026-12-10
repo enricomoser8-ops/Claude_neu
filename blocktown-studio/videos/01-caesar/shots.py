@@ -301,6 +301,7 @@ def chest_lift(ch, chest_root, keys):
 # ============================================================================== shots
 def s01(x):  # Nur ein Prozent der Leute — fly-in over the sea onto the merchant ship, Caesar proud at the bow
     setup()
+    K.hide("cp_merchant_fore")                                       # PC 10.12.: fore sail filled the frame
     n = x.n
     merchant_crew(n)
     ca = caesar("proud")
@@ -481,6 +482,7 @@ def s06(x):  # Sie wollen Lösegeld. — the captain rubs his fingers in front o
 
 def s07(x):  # Zwanzig Talente Silber, das — the captain shows ten fingers twice, "20"
     setup()
+    K.hide("cp_merchant_fore")                                       # PC 10.12.: fore sail in front of the lens
     n = x.n
     W.bob("cp_merchant", 1, n, amp=0.6, seed=3)
     cp = capt("laugh")
@@ -1219,7 +1221,7 @@ def s30(x):  # Wie aus diesem frechen — on a Roman ship's bow, the harbour tow
     ca.pose(n, armR=(-154, 0, -6), armL=(-12, 0, 30))
     face(ca, f_p, "smirk")
     legs = []
-    for k, (lx, ly) in enumerate(((-1.15, -2.5), (1.15, -2.3))):
+    for k, (lx, ly) in enumerate(((1.6, -3.6), (1.15, -2.3))):
         lg = CP.make_legionary(f"Leg{k}", k)
         W.on_deck(lg, "cp_roman1", lx, ly, RDECK, D(-15 if k == 0 else 15))
         legs.append(lg)

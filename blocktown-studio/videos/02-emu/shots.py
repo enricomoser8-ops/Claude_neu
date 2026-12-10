@@ -390,6 +390,7 @@ def s07(x):  # fliegen können, — an emu flaps its tiny wings under the windmi
 
 def s08(x):  # so groß sind wie ein Mensch. — a farmer measures himself against an emu on tiptoe
     outdoor(truck=False)
+    K.hide("em_board")                                               # PC 10.12.: board in front of the lens
     n = x.n
     fp, ep = (-9.1, 16.0, GZ), (-7.9, 16.1, GZ)
     cp = (-8.5, 11.6)
