@@ -1,0 +1,452 @@
+[
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": 0.1,
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "sfx/rain.wav",
+  "t": 0.0,
+  "db": -26
+ },
+ {
+  "kind": "file",
+  "file": "sfx/thunder.wav",
+  "t": "Blitz",
+  "db": -8
+ },
+ {
+  "kind": "file",
+  "file": "sfx/zap.wav",
+  "t": "Blitz",
+  "db": -14,
+  "off": 0.03
+ },
+ {
+  "kind": "boing",
+  "t": "getroffen",
+  "off": -0.05,
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 1.797,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 1.963,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 2.13,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 2.297,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 2.463,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 2.63,
+  "db": -22
+ },
+ {
+  "kind": "birds",
+  "t0": 3.23,
+  "t1": 6.3,
+  "db": -26
+ },
+ {
+  "kind": "hops",
+  "t0": 3.25,
+  "t1": 3.95,
+  "rate": 4,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 5.6,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": 7.62,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/engine.wav",
+  "t": 7.7,
+  "db": -24,
+  "dur": 1.8
+ },
+ {
+  "kind": "file",
+  "file": "sfx/rain.wav",
+  "t": 9.4,
+  "db": -26
+ },
+ {
+  "kind": "file",
+  "file": "sfx/thunder.wav",
+  "t": "trifft",
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "sfx/thunder.wav",
+  "t": 11.13,
+  "db": -8
+ },
+ {
+  "kind": "file",
+  "file": "sfx/zap.wav",
+  "t": 11.15,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 11.33,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/zap.wav",
+  "t": 12.4,
+  "db": -14
+ },
+ {
+  "kind": "boing",
+  "t": 12.45,
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "sfx/rain.wav",
+  "t": 13.4,
+  "db": -26
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "überlebt",
+  "db": -16,
+  "off": 0.25
+ },
+ {
+  "kind": "file",
+  "file": "sfx/engine.wav",
+  "t": 15.37,
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "sfx/rain.wav",
+  "t": 15.4,
+  "db": -24
+ },
+ {
+  "kind": "file",
+  "file": "sfx/thunder.wav",
+  "t": "Auto",
+  "db": -8
+ },
+ {
+  "kind": "file",
+  "file": "sfx/zap.wav",
+  "t": "Auto",
+  "db": -14,
+  "off": 0.03
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Auto",
+  "db": -16,
+  "off": 0.4
+ },
+ {
+  "kind": "file",
+  "file": "sfx/thunder.wav",
+  "t": "Garten",
+  "db": -8
+ },
+ {
+  "kind": "file",
+  "file": "sfx/zap.wav",
+  "t": "Garten",
+  "db": -14,
+  "off": 0.03
+ },
+ {
+  "kind": "boing",
+  "t": "Garten",
+  "off": 0.08,
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Garten",
+  "db": -16,
+  "off": 0.4
+ },
+ {
+  "kind": "file",
+  "file": "sfx/rain.wav",
+  "t": 18.1,
+  "db": -24
+ },
+ {
+  "kind": "file",
+  "file": "sfx/thunder.wav",
+  "t": 18.5,
+  "db": -8
+ },
+ {
+  "kind": "file",
+  "file": "sfx/zap.wav",
+  "t": 19.54,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "sfx/sizzle.wav",
+  "t": "Feuer",
+  "db": -14,
+  "off": -0.2
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 19.97,
+  "db": -16
+ },
+ {
+  "kind": "hops",
+  "t0": 21.0,
+  "t1": 21.9,
+  "rate": 9,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/sizzle.wav",
+  "t": 20.97,
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 21.98,
+  "db": -18
+ },
+ {
+  "kind": "birds",
+  "t0": 22.6,
+  "t1": 24.1,
+  "db": -26
+ },
+ {
+  "kind": "boing",
+  "t": "seltsamer",
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": 24.2,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/thunder.wav",
+  "t": "Gewitterwolke",
+  "db": -12
+ },
+ {
+  "kind": "file",
+  "file": "sfx/engine.wav",
+  "t": "fährt",
+  "db": -12,
+  "off": -0.1
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "davon",
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "sfx/rain.wav",
+  "t": 27.3,
+  "db": -24
+ },
+ {
+  "kind": "file",
+  "file": "sfx/thunder.wav",
+  "t": "gefolgt",
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "sfx/thunder.wav",
+  "t": "erwischt",
+  "db": -8
+ },
+ {
+  "kind": "file",
+  "file": "sfx/zap.wav",
+  "t": "erwischt",
+  "db": -14,
+  "off": 0.03
+ },
+ {
+  "kind": "boing",
+  "t": "erwischt",
+  "off": 0.08,
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "wieder",
+  "db": -16,
+  "off": 0.1
+ },
+ {
+  "kind": "birds",
+  "t0": 30.43,
+  "t1": 31.9,
+  "db": -26
+ },
+ {
+  "kind": "hops",
+  "t0": 30.6,
+  "t1": 31.8,
+  "rate": 6,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "sfx/rain.wav",
+  "t": 31.93,
+  "db": -22
+ },
+ {
+  "kind": "hops",
+  "t0": 32.0,
+  "t1": 33.0,
+  "rate": 7,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "sfx/thunder.wav",
+  "t": "Gewitter",
+  "db": -18
+ },
+ {
+  "kind": "birds",
+  "t0": 33.17,
+  "t1": 34.6,
+  "db": -24
+ },
+ {
+  "kind": "file",
+  "file": "sfx/thunder.wav",
+  "t": "Angeln",
+  "db": -8
+ },
+ {
+  "kind": "file",
+  "file": "sfx/zap.wav",
+  "t": "Angeln",
+  "db": -14,
+  "off": 0.03
+ },
+ {
+  "kind": "file",
+  "file": "sfx/splash.wav",
+  "t": "Angeln",
+  "db": -12,
+  "off": 0.12
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Angeln",
+  "db": -14,
+  "off": 0.3
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Guinness-Buch",
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Ranger-Hüte",
+  "db": -20,
+  "off": 0.3
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Museum",
+  "db": -20
+ },
+ {
+  "kind": "birds",
+  "t0": 40.07,
+  "t1": 41.8,
+  "db": -24
+ },
+ {
+  "kind": "boing",
+  "t": "Folge",
+  "off": 0.6,
+  "db": -20
+ },
+ {
+  "kind": "hops",
+  "t0": 41.8,
+  "t1": 42.6,
+  "rate": 4,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "sfx/thunder.wav",
+  "t": "neben",
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "stellen",
+  "db": -18
+ }
+]
