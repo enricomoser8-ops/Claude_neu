@@ -230,6 +230,7 @@ def emus_feeding(prefix, spots, n_frames, seed=1, faces=("calm", "happy", "cheek
 # ============================================================================== shots
 def s01(x):  # Das wusstest du bestimmt nicht: Australien hat einen — fly-in over the wheatbelt onto the feast
     outdoor(truck=False)
+    K.hide("em_gum18")                                               # PC 10.12.: fly-in went through this tree crown
     n = x.n
     pk = W.PECK_SPOT
     spots = [(pk[0] + math.cos(a) * rr, pk[1] + math.sin(a) * rr, a + D(90))
