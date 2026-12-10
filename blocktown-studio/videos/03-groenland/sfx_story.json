@@ -1,0 +1,177 @@
+[
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": 0.1,
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Grünland",
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "tausend",
+  "db": -18,
+  "off": 0.25
+ },
+ {
+  "kind": "boing",
+  "t": "verbannt",
+  "db": -14
+ },
+ {
+  "kind": "hops",
+  "t0": 5.7,
+  "t1": 7.1,
+  "rate": 3,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Rote",
+  "db": -16
+ },
+ {
+  "kind": "hops",
+  "t0": 8.9,
+  "t1": 10.1,
+  "rate": 6,
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "segelt",
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "größte",
+  "db": -18,
+  "off": -0.1
+ },
+ {
+  "kind": "boing",
+  "t": "Problem",
+  "db": -14
+ },
+ {
+  "kind": "boing",
+  "t": "Eis",
+  "occ": 1,
+  "db": -12
+ },
+ {
+  "kind": "birds",
+  "t0": 17.4,
+  "t1": 19.8,
+  "db": -28
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Siedler",
+  "db": -16
+ },
+ {
+  "kind": "hops",
+  "t0": 21.0,
+  "t1": 22.2,
+  "rate": 8,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "Doch",
+  "db": -16
+ },
+ {
+  "kind": "hops",
+  "t0": 23.5,
+  "t1": 24.8,
+  "rate": 14,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/enno/ding.wav",
+  "t": "gibt",
+  "db": -14
+ },
+ {
+  "kind": "hops",
+  "t0": 25.3,
+  "t1": 26.2,
+  "rate": 5,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Grünland",
+  "db": -14,
+  "occ": 2
+ },
+ {
+  "kind": "birds",
+  "t0": 27.3,
+  "t1": 29.8,
+  "db": -24
+ },
+ {
+  "kind": "hops",
+  "t0": 30.2,
+  "t1": 31.8,
+  "rate": 10,
+  "db": -22
+ },
+ {
+  "kind": "boing",
+  "t": "klappt",
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Fünfundzwanzig",
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "vierzehn",
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "noch",
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Amerika",
+  "db": -14
+ },
+ {
+  "kind": "hops",
+  "t0": 38.6,
+  "t1": 39.9,
+  "rate": 9,
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/enno/ding.wav",
+  "t": "Link",
+  "db": -14
+ }
+]
