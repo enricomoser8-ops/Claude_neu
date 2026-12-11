@@ -330,18 +330,18 @@ def small_sign(name, coll=None, png=f"{P}sign_full.png", w=1.1):
 
 # =============================================================================== gestures
 def panic_run(ch, f0, f1, p0, p1, step=5, seed=1):
-    """Runs away in panic: a fast run with BOTH ARMS UP and flailing (clearly above the head, never stiff and
-    horizontal)."""
+    """Runs away in panic: a fast run with BOTH ARMS UP, waving (clearly above the head, never stiff and
+    horizontal; calm enough to stay plausible)."""
     ch.walk(f0, f1, tuple(p0), tuple(p1), step_frames=step, swing=36, run=True)
     r = random.Random(seed)
     end = f1 + 50
     f, k = f0, 0
     while f <= end:
         j = 1 if k % 2 else -1
-        ch.pose(f, armL=(-160 + 14 * j, 0, 22 + r.uniform(-6, 6)), armR=(-160 - 14 * j, 0, -22 + r.uniform(-6, 6)),
-                neck=(-8, 0, r.uniform(-12, 12)))
+        ch.pose(f, armL=(-155 + 8 * j, 0, 22 + r.uniform(-3, 3)), armR=(-155 - 8 * j, 0, -22 + r.uniform(-3, 3)),
+                neck=(-6, 0, r.uniform(-5, 5)))                       # waving above the head, not flailing
         k += 1
-        f += max(2, step // 2 + 1)
+        f += max(4, step)
 
 
 def shiver(ch, f0, f1, seed=2, base=None):

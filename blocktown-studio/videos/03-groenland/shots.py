@@ -59,8 +59,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 V = K.Video(HERE)
 Ctx = K.ctx_class(V)
 STILL_AT = {1: 0.95, 4: 0.6, 10: 0.8, 12: 0.6, 15: 0.7, 18: 0.6, 19: 0.9, 20: 0.7, 23: 0.6, 25: 0.7, 26: 0.7,
-            30: 0.6}
-CHECK_OK = {}
+            27: 0.3, 30: 0.6}
+CHECK_OK = {1: ["NO_FACE"],          # establishing fly-in: Erik only reads at the end
+            28: ["NO_FACE"]}         # wide reveal of the American coast over Erik's shoulder (insert)
 LR = C.look_rot
 NORTH, SOUTH, EAST, WEST = D(180), 0.0, D(90), D(-90)
 GZ = W.GZ
@@ -98,12 +99,12 @@ CUES = [
     ("größte Insel", -0.15),                   # 10 the glacier
     ("Aber da ist", 0.32),                     # 11 the floe
     ("Sie ist fast", 0.25),                    # 12 slip on the ice
-    ("Und Erik will", -0.3),                   # 13 alone by the fire
-    ("allein leben", -0.25),                   # 14 the seal
-    ("braucht Siedler", 0.02),                 # 15 thought bubble
-    ("Familien die mit", 0.32),                # 16 the dream
-    ("Doch wer zieht", -0.3),                  # 17 snow gust
-    ("freiwillig aufs Eis", -0.02),            # 18 panic run
+    ("Und Erik will", -0.55),                   # 13 alone by the fire
+    ("allein leben", -0.32),                   # 14 the seal
+    ("braucht Siedler", 0.14),                 # 15 thought bubble
+    ("Familien die mit", 0.2),                # 16 the dream
+    ("Doch wer zieht", -0.22),                  # 17 snow gust
+    ("freiwillig aufs Eis", 0.05),            # 18 panic run
     ("Also gibt er", 0.3),                     # 19 painting
     ("Grünland Das klingt", -0.42),            # 20 the finished sign
     ("Das klingt", 0.31),                      # 21 flowers
@@ -114,9 +115,9 @@ CUES = [
     ("vierzehn kommen an", -0.2),              # 26 fog, 14
     ("Wie weit die", 0.3),                     # 27 settled
     ("sogar bis nach", -0.3),                  # 28 Amerika
-    ("hörst du", -0.14),                       # 29 crew cheers
-    ("Folge über die", 0.18),                  # 30 points at the viewer
-    ("Link in der Bio", 0.33),                 # 31 points down
+    ("hörst du", -0.25),                       # 29 crew cheers
+    ("Folge über die", 0.33),                  # 30 points at the viewer
+    ("Link in der Bio", 0.13),                 # 31 points down
 ]
 
 
@@ -280,7 +281,7 @@ def s01(x):  # Das ist der Grund, warum Grönland — fly-in over the icy fjord 
     GP.animal_idle(se, 1, n, seed=2)
     GP.animal_faces(se, 1, n, seed=2)
     GP.flock("S1sh", 3, (5.0, 12.8, W.LAND_Z), (1.8, 1.0), seed=3, n_frames=n)
-    cam(x, [(1, (-34.0, -112.0, 40.0), (-4.0, 15.0, 10.0), 22),
+    cam(x, [(1, (-22.0, -78.0, 26.0), (-3.0, 15.0, 8.0), 22),          # calm fly-in (no whip): ~1.3 m per frame
             (0.6, (-6.0, -30.0, 9.0), (1.5, 6.0, 3.0), 22),
             (n, endc, (2.4, 7.0, 2.05), 24)], ease=False, hh=0)
     fill("S1fill", (3.0, 2.5, 3.5), (3.9, 6.7, 2.2), power=250)
@@ -290,8 +291,8 @@ def s01(x):  # Das ist der Grund, warum Grönland — fly-in over the icy fjord 
 def s02(x):  # Grünland heißt. — closer: Erik pats the top of the sign and grins
     at_ice()
     n = x.n
-    ep = (3.6, 6.82, GZ)
-    c0 = (6.0, 3.4, 2.6)
+    ep = W.ERIK_SIGN                                                  # right of the board's end (same spot as shot 1)
+    c0 = (5.5, 3.2, 1.45)
     erik = GP.make_erik(ep, toward(ep, c0, 5), face="smirk")
     GP.act(erik, 1, n, seed=2, changes=[(x.f(0.5), "wink"), (x.f(0.85), "laugh")])
     f = 2
@@ -302,25 +303,31 @@ def s02(x):  # Grünland heißt. — closer: Erik pats the top of the sign and g
     erik.pose(1, armL=(8, 0, 30))                                     # left hand on the hip
     FX.sparkles((3.0, 7.0, 2.7), x.f(0.3), n=10, spread=0.6, seed=2)
     GP.flock("S2sh", 2, (5.0, 12.6, W.LAND_Z), (1.2, 0.8), seed=4, n_frames=n)
-    cam(x, [(1, c0, (3.2, 7.0, 2.25), 30),
-            (n, (5.6, 3.9, 2.55), (3.15, 7.0, 2.25), 30)])
-    fill("S2fill", (5.4, 4.2, 3.0), (3.6, 6.8, 2.3), power=200)
+    # the whole board (x -0.1..3.3, z 1.3..2.6) stays inside the frame, Erik's face at ~62 % height
+    cam(x, [(1, c0, (2.6, 7.0, 1.6), 24),
+            (n, (5.35, 3.45, 1.5), (2.65, 7.0, 1.64), 24)])
+    fill("S2fill", (5.4, 4.2, 3.0), (3.95, 6.7, 2.3), power=200)
     FX.aim_all()
 
 
 def s03(x):  # vor über tausend Jahren wird ein — Iceland: the harbour village, "982", kids chase a sheep
     at_isl()
     n = x.n
-    sh = GP.sheep("S3sheep", (IX + 9.0, 2.4, W.LAND_Z), WEST, seed=5, face="shock")
-    GP.animal_walk(sh, 1, n, (IX + 9.0, 2.4, W.LAND_Z), (IX - 1.0, 1.6, W.LAND_Z), step=5, run=True)
+    c0 = (IX + 5.0, -3.4, 2.5)
+    s0, s1 = (IX + 5.0, 5.0, W.LAND_Z), (IX + 0.2, 0.8, W.LAND_Z)     # the sheep runs diagonally towards the lens
+    sh = GP.sheep("S3sheep", s0, toward(s0, s1), seed=5, face="shock")
+    GP.animal_walk(sh, 1, n, s0, s1, step=5, run=True)
     GP.animal_faces(sh, 1, n, seed=3, blink=False)
-    k0 = GP.make_kid("S3k0", 0, (IX + 11.5, 2.8, GZ), WEST, face="laugh")
+    a0, a1 = (IX + 6.4, 6.0, GZ), (IX + 1.8, 1.6, GZ)
+    k0 = GP.make_kid("S3k0", 0, a0, toward(a0, a1), face="laugh")
     GP.act(k0, 1, n, seed=3, look=False)
-    K.run(k0, 1, n, (IX + 11.5, 2.8, GZ), (IX + 1.6, 1.9, GZ), step=5)
-    k1 = GP.make_kid("S3k1", 1, (IX + 13.2, 3.5, GZ), WEST, face="excited")
+    K.run(k0, 1, n, a0, a1, step=6)
+    b0, b1 = (IX + 7.4, 7.0, GZ), (IX + 3.4, 2.8, GZ)
+    k1 = GP.make_kid("S3k1", 1, b0, toward(b0, b1), face="excited")
     GP.act(k1, 1, n, seed=4, look=False)
-    K.run(k1, 3, n, (IX + 13.2, 3.5, GZ), (IX + 4.2, 2.8, GZ), step=5)
-    w = GP.make_woman("S3w", 2, (IX + 9.5, 6.3, GZ), SOUTH, face="laugh")
+    K.run(k1, 3, n, b0, b1, step=6)
+    wp = (IX + 2.6, 4.8, GZ)                                          # laughing woman: the readable face at frame 1
+    w = GP.make_woman("S3w", 2, wp, toward(wp, c0, 25), face="laugh")
     GP.act(w, 1, n, seed=5)
     K.laugh([w], x.f(0.4), n)
     m = GP.make_man("S3m", 0, (IX - 9.0, 6.6, GZ), toward((IX - 9.0, 6.6), (IX + 3, 0), 0), face="smile")
@@ -337,9 +344,9 @@ def s03(x):  # vor über tausend Jahren wird ein — Iceland: the harbour villag
     key(piv, x.f(0.15), scale=(0.001, 0.001, 0.001))
     key(piv, x.f(0.15) + 4, scale=(1.2, 1.2, 1.2))
     key(piv, x.f(0.15) + 8, scale=(1.0, 1.0, 1.0))
-    cam(x, [(1, (IX + 5.0, -4.6, 2.1), (IX + 2.5, 8.0, 2.6), 24),
-            (n, (IX + 4.0, -3.4, 2.4), (IX + 2.3, 8.0, 2.8), 24)])
-    fill("S3fill", (IX + 5.0, -2.0, 3.0), (IX + 5.0, 3.0, 1.5), power=250)
+    cam(x, [(1, c0, (IX + 4.0, 4.0, 1.1), 28),                         # looks slightly down: faces at 56-63 %
+            (n, (IX + 4.4, -3.0, 2.5), (IX + 2.8, 3.0, 1.15), 28)])
+    fill("S3fill", (IX + 5.0, -1.0, 3.0), (IX + 3.5, 3.5, 1.6), power=250)
     FX.aim_all()
 
 
@@ -360,9 +367,9 @@ def s04(x):  # Wikinger aus Island verbannt. — the lawspeaker on the law rock:
     erik.pose(f_a, neck=(0, 0, 0), armL=(-20, 0, 12), armR=(-20, 0, -12))
     f = f_a + 2
     while f < n + 30:                                                 # ...then fists shaking at his sides
-        erik.pose(f, armL=(-150, 0, 22), armR=(-150, 0, -22))
-        erik.pose(f + 3, armL=(-138, 0, 30), armR=(-138, 0, -30))
-        f += 6
+        erik.pose(f, armL=(-148, 0, 22), armR=(-148, 0, -22))
+        erik.pose(f + 5, armL=(-140, 0, 28), armR=(-140, 0, -28))
+        f += 10
     spots = [(tx - 4.8, ty - 4.0, toward((tx - 4.8, ty - 4.0), (tx, ty), 25)),
              (tx + 3.6, ty - 4.6, toward((tx + 3.6, ty - 4.6), (tx, ty), -25)),
              (tx - 5.6, ty - 1.4, toward((tx - 5.6, ty - 1.4), (tx, ty), 10)),
@@ -373,8 +380,8 @@ def s04(x):  # Wikinger aus Island verbannt. — the lawspeaker on the law rock:
     for v in cr[:2]:
         K.point(v, x.f(0.5), side="R", up=5, hold_to=n)
     FX.say(old, "VERBANNT!", x.f(0.3), anchor=(tx, ty + 0.2, 5.0), size=0.5, hold=n)
-    cam(x, [(1, (tx - 2.6, ty - 10.5, 2.3), (tx - 0.4, ty - 1.5, 2.75), 26),
-            (n, c1, (tx - 0.4, ty - 1.5, 2.8), 26)])
+    cam(x, [(1, (tx - 2.6, ty - 10.5, 2.3), (tx - 0.4, ty - 1.5, 1.4), 26),     # Erik's face at ~58 %
+            (n, c1, (tx - 0.4, ty - 1.5, 1.45), 26)])
     fill("S4fill", (tx - 2.0, ty - 8.0, 3.2), (tx - 0.8, ty - 3.6, 2.3), power=220)
     FX.aim_all()
 
@@ -407,7 +414,7 @@ def s05(x):  # Wikinger, das waren Seefahrer aus dem Norden. — rowers pull, tw
             f += 9
     for k, (lx, ly) in enumerate(((0.6, 0.75), (-0.6, 0.85))):
         h = GP.sailor(f"S5hoist{k}", k + 1, (0, 0, 0), 0.0, face="determined")
-        W.on_deck(h, KN, lx, ly, D(-30 if k else 30))
+        W.on_deck(h, KN, lx, ly, D(120 if k else 90))                  # turned to the camera side (+x, stern)
         GP.act(h, 1, n, seed=20 + k, look=False)
         f, j = 1 + 3 * k, 0
         while f < n + 40:                                             # hand over hand on the halyard
@@ -516,8 +523,8 @@ def s09(x):  # Also segelt er nach Westen und — at sea, Iceland behind: Erik a
     for k, (lx, ly, rel) in enumerate(((1.1, -2.2, D(60)), (-1.0, -1.2, D(-150)))):
         sailor(f"S9s{k}", k, KN, lx, ly, rel, face="smile", seed=30 + k, n=n)
     zf = face_z(erik, erik.root.location[2])
-    cam(x, [(1, (IX - 75.0, -87.0, 3.8), lw(p0, rz, 0.0, -5.0, zf - 0.05), 26),
-            (n, (IX - 78.0, -86.0, 3.6), lw(p1, rz, 0.0, -5.0, zf - 0.05), 26)])
+    cam(x, [(1, (IX - 72.5, -85.6, 3.9), lw(p0, rz, 0.0, -5.0, zf - 1.0), 28),   # closer: face readable, at ~58 %
+            (n, (IX - 76.2, -85.2, 3.8), lw(p1, rz, 0.0, -5.0, zf - 1.0), 28)])
     fill("S9fill", (IX - 72.0, -85.0, 4.5), lw(p0, rz, 0.0, -5.0, zf), power=300)
     FX.aim_all()
 
@@ -532,10 +539,10 @@ def s10(x):  # findet die größte Insel der Welt. — Erik turns to us in awe, 
     W.bob(KN, 1, n, amp=0.8, seed=10)
     W.wake("S10wake", KN)
     erik = GP.make_erik((0, 0, 0), 0.0, face="shock")
-    W.on_deck(erik, KN, 0.6, -5.0, 0.0)
+    W.on_deck(erik, KN, 0.6, -5.0, D(-60))
     f_t = x.f(0.3)
     GP.act(erik, 1, n, seed=15, look=False, changes=[(x.f(0.6), "excited")])
-    K.turn(erik, 1, f_t, 0.0, D(-129), loc=(0.6, -5.0, W.deck_z(-5.0) + 0.02))
+    K.turn(erik, 1, f_t, D(-60), D(-129), loc=(0.6, -5.0, W.deck_z(-5.0) + 0.02))     # 3/4 -> to us
     erik.pose(1, neck=(-18, 0, 0))                                    # staring up at the ice
     erik.pose(f_t, neck=(-10, 0, 20))
     erik.pose(x.f(0.6), armL=(-160, 0, 26), armR=(-160, 0, -26), neck=(-8, 0, 0))    # WOW, both arms up
@@ -544,9 +551,10 @@ def s10(x):  # findet die größte Insel der Welt. — Erik turns to us in awe, 
     s = sailor("S10s", 2, KN, -0.9, 0.7, D(-150), face="shock", seed=4, n=n)
     s.pose(x.f(0.5), armL=(-40, 0, 30), armR=(-40, 0, -30))
     zf = face_z(erik, erik.root.location[2])
-    e1 = lw(p1, rz, 0.6, -5.0, zf)
-    cam(x, [(1, (4.0, -22.5, 2.3), lw(p0, rz, 0.6, -5.0, zf - 0.1), 24),
-            (n, (4.6, -21.5, 3.4), (-8.0, -10.0, 4.6), 22)])
+    e0, e1 = lw(p0, rz, 0.6, -5.0, zf), lw(p1, rz, 0.6, -5.0, zf)
+    # low and close beside the hull, looking up: Erik's face at ~60 %, the ice wall towering behind him
+    cam(x, [(1, (-0.3, -18.7, 2.1), (e0[0], e0[1], zf - 0.95), 22),
+            (n, (0.1, -17.3, 1.9), (e1[0], e1[1], zf - 0.8), 22)])
     fill("S10fill", (2.0, -20.0, 3.5), e1, power=300)
     FX.aim_all()
 
@@ -562,8 +570,8 @@ def s11(x):  # Aber da ist ein Problem. — an ice floe bumps the hull, Erik gra
     f_b = x.f(0.3)
     _root, pv = W.ship_parts(KN)
     key(pv, f_b, rot=(D(1.0), D(-1.0), 0))                             # the bump: a sudden roll
-    key(pv, f_b + 3, rot=(D(-1.5), D(5.0), 0))
-    key(pv, f_b + 10, rot=(D(0.5), D(-2.0), 0))
+    key(pv, f_b + 4, rot=(D(-1.0), D(3.0), 0))
+    key(pv, f_b + 12, rot=(D(0.4), D(-1.2), 0))
     smooth(pv)
     floe = W.iceberg("S11floe", (1.4, -21.0, 0.0), 1.4, None, seed=5, floe=True)
     key(floe, 1, loc=(1.4, -21.0, 0.0))
@@ -581,7 +589,7 @@ def s11(x):  # Aber da ist ein Problem. — an ice floe bumps the hull, Erik gra
     ef = lw(c, rz, -1.25, 2.5, zf)
     c0, c1 = (3.0, -20.5, 2.5), (2.6, -20.9, 2.6)
     _c, t = cam(x, [(1, c0, (ef[0], ef[1], ef[2] - 0.35), 26), (n, c1, (ef[0], ef[1], ef[2] - 0.25), 28)])
-    K.shake(t, f_b, f_b + 10, amp=0.08, freq=10)
+    K.shake(t, f_b, f_b + 10, amp=0.04, freq=6)
     fill("S11fill", (2.0, -21.5, 3.5), ef, power=260)
     FX.aim_all()
 
@@ -605,18 +613,18 @@ def s12(x):  # Sie ist fast komplett mit Eis bedeckt. — Erik slips on the ice 
     erik.pose(f_s + 4, legL=(-70, 0, 0), legR=(-50, 0, 0))
     erik.pose(f_l, legL=(-84, 0, 4), legR=(-80, 0, -4))
     f, k = f_s, 0
-    while f < n + 30:                                                 # arms up, windmilling
+    while f < n + 30:                                                 # arms up, waving for balance (calm)
         j = 1 if k % 2 else -1
         if f < f_l + 6:
-            erik.pose(f, armL=(-160 + 22 * j, 0, 30), armR=(-160 - 22 * j, 0, -30))
+            erik.pose(f, armL=(-150 + 12 * j, 0, 32), armR=(-150 - 12 * j, 0, -32))
         else:
             erik.pose(f, armL=(-25, 0, 40), armR=(-25, 0, -40))           # propped up on the hands
         k += 1
-        f += 3
+        f += 5
     FX.puff((p1[0], p1[1], iz + 0.1), f_l, n=6, color="#F2F8FF", seed=5, size=0.05)
     snowfall("S12sn", (-8.0, 9.5, W.LAND_Z), n, n=30, spread=(4.0, 4.0), seed=12)
-    cam(x, [(1, (-5.4, 6.8, 1.0), (-10.2, 12.0, 2.4), 22),
-            (n, (-4.6, 6.0, 1.4), (-12.0, 14.0, 2.8), 22)])
+    cam(x, [(1, (-5.4, 6.8, 1.25), (-10.2, 12.0, 1.75), 22),            # the aim follows him down: face >= 56 %
+            (n, (-4.9, 6.3, 1.6), (-11.0, 13.0, 0.6), 22)])
     fill("S12fill", (-6.0, 7.5, 2.5), (-9.5, 10.9, 1.6), power=250)
     FX.aim_all()
 
@@ -675,8 +683,8 @@ def s15(x):  # Er braucht Siedler, also — thought bubble over Erik: a tiny fam
     erik.pose(1, neck=(-14, 0, 10))                                   # looking up into his thought
     erik.pose(f_b + 6, neck=(-10, 0, -6), armL=(-20, 0, 10), armR=(-20, 0, -10))
     erik.pose(f_b + 12, armL=(-60, 0, 30), armR=(-60, 0, -30))          # hands open: "that's it!"
-    piv = bubble("S15bub", (5.75, 8.6, 3.95), f_b, n)
-    for k, (bx, bz, r_) in enumerate(((5.9, 2.95, 0.09), (5.82, 3.18, 0.13))):
+    piv = bubble("S15bub", (5.75, 8.6, 3.8), f_b, n)
+    for k, (bx, bz, r_) in enumerate(((5.9, 2.78, 0.09), (5.82, 2.96, 0.13))):
         b = sphere(f"S15dot{k}", r_, (bx, 8.56, bz), mat("#FFFFFF", rough=0.5, emit="#FFFFFF", emit_strength=0.3),
                    segs=12)
         key_visible(b, 0, False)
@@ -695,7 +703,7 @@ def s15(x):  # Er braucht Siedler, also — thought bubble over Erik: a tiny fam
     cw = GP.cow("S15cow", (0.55, -0.06, -0.5), 0.0, seed=2, face="happy", s=0.22)
     cw.root.parent = piv
     GP.animal_idle(cw, 1, n, seed=2)
-    cam(x, [(1, c0, (5.9, 8.5, 2.65), 26), (n, (6.8, 4.3, 2.6), (5.9, 8.5, 2.7), 26)])
+    cam(x, [(1, c0, (5.9, 8.5, 1.85), 24), (n, (6.85, 4.1, 2.55), (5.9, 8.5, 1.9), 24)])   # face ~57 %, bubble in
     fill("S15fill", (7.0, 5.0, 3.4), (6.0, 8.5, 2.3), power=220)
     FX.aim_all()
 
@@ -728,7 +736,7 @@ def s16(x):  # Familien, die mit ihm dorthin — the dream: a family with a cow 
         GP.animal_faces(sh, 1, n, seed=7 + j)
     for j, p in enumerate(((4.6, 1.4, 2.6), (2.2, 2.8, 2.8), (6.0, 0.4, 2.4))):
         FX.sparkles(p, 3 + j * 9, n=8, spread=0.9, seed=j)
-    cam(x, [(1, c0, (2.0, 1.8, 1.9), 24), (n, (8.4, 5.6, 2.5), (1.8, 2.0, 1.95), 24)])
+    cam(x, [(1, c0, (2.0, 1.8, 1.2), 24), (n, (8.4, 5.6, 2.5), (1.8, 2.0, 1.25), 24)])    # faces at 56-60 %
     fill("S16fill", (6.0, 4.5, 3.5), (2.5, 2.0, 1.8), power=260)
     FX.aim_all()
 
@@ -755,7 +763,7 @@ def s17(x):  # Doch wer zieht schon — a snow gust hits the family: shock, the 
     gust("S17g", (-1.5, 5.0), (0.6, 3.4), -4.0, 12.0, f_g, n=60, seed=4)
     snowfall("S17sn", (4.0, 2.0, W.LAND_Z), n, n=30, spread=(3.5, 3.0), seed=17, wind=(0.08, 0.0))
     _c, t = cam(x, [(1, c0, (3.9, 1.7, 1.95), 28), (n, (5.9, 6.0, 2.1), (3.9, 1.7, 1.95), 28)])
-    K.shake(t, f_g, f_g + 14, amp=0.05, freq=8)
+    K.shake(t, f_g, f_g + 12, amp=0.03, freq=6)
     fill("S17fill", (5.5, 5.0, 3.0), (3.9, 1.7, 1.8), power=240)
     FX.aim_all()
 
@@ -801,9 +809,9 @@ def s19(x):  # Also gibt er dem Land einen schönen Namen: — idea bulb, Erik p
     hold(erik, br, "R", loc=(0.0, -0.05, -0.8), rot=(D(80), 0, 0))
     f, k = f_t + 2, 0
     while f < n + 30:                                                 # brush strokes on the board
-        erik.pose(f, armR=(-112 if k % 2 else -86, 0, -14 if k % 2 else 6))
+        erik.pose(f, armR=(-108 if k % 2 else -90, 0, -10 if k % 2 else 4))
         k += 1
-        f += 4
+        f += 5
     erik.pose(f3 - 2, neck=(0, 0, -38))                                # a sly look to us
     GP.paint_pot("S19pot", (-0.15, 6.2, W.LAND_Z))
     for j, (fr, px) in enumerate(((f1, 0.4), (f2, 1.1), (f3, 1.9))):
@@ -834,22 +842,22 @@ def s21(x):  # nach Wiesen und nach — Erik crouches in the meadow and sniffs a
     at_ice()
     n = x.n
     ep = (2.2, 11.6, GZ)
-    c0 = (5.0, 7.6, 1.35)
+    c0 = (5.6, 10.4, 1.45)          # from the east: the low south-east sun lights his face from the side, not head-on
     erik = GP.make_erik(ep, toward(ep, c0, 0), face="smile")
     GP.act(erik, 1, n, seed=26, look=False, idle=False, changes=[(x.f(0.35), "closed"), (x.f(0.75), "laugh")])
     K.crouch(erik, 1, depth=0.3, lean=10)
     fl = W.flower("S21fl", (0, 0, 0), None, col="#F6D84A")
     hold(erik, fl, "R", loc=(0.0, -0.05, -0.8), rot=(D(100), 0, 0))
     erik.pose(1, armR=(-70, 0, 26), armL=(-30, 0, -10))
-    erik.pose(x.f(0.35), armR=(-100, 0, 32), neck=(-12, 0, 0))         # sniff... (flower under the chin)
-    erik.pose(x.f(0.75), armR=(-92, 0, 28), neck=(-20, 0, 6))
+    erik.pose(x.f(0.35), armR=(-100, 0, 32), neck=(-4, 0, 0))          # sniff... (flower under the chin)
+    erik.pose(x.f(0.75), armR=(-92, 0, 28), neck=(-8, 0, 6))           # chin only a little up (no face into the sun)
     r = random.Random(21)
     for j in range(10):
         W.flower(f"S21f{j}", (ep[0] + r.uniform(-1.6, 1.8), ep[1] + r.uniform(-1.8, 1.0), W.LAND_Z), None,
                  col=r.choice(["#FFFFFF", "#F6D84A", "#C87AD8"]))
-    FX.sparkles((2.0, 11.2, 2.1), x.f(0.4), n=8, spread=0.5, seed=3, color="#FFF2A8")
-    cam(x, [(1, c0, (2.2, 11.6, 1.75), 26), (n, (4.6, 8.1, 1.45), (2.2, 11.6, 1.8), 28)])
-    fill("S21fill", (4.0, 9.0, 2.4), (2.2, 11.6, 1.8), power=200)
+    FX.sparkles((2.1, 11.5, 2.75), x.f(0.4), n=8, spread=0.45, seed=3, color="#FFF2A8")   # above the head
+    cam(x, [(1, c0, (2.2, 11.6, 1.55), 26), (n, (5.1, 10.6, 1.5), (2.2, 11.6, 1.57), 28)])
+    fill("S21fill", (4.2, 13.4, 2.4), (2.2, 11.6, 1.9), power=110)    # soft fill on the shadow side
     FX.aim_all()
 
 
@@ -901,13 +909,16 @@ def s23(x):  # Zurück in Island erzählt er überall davon. — Erik on a barre
         k += 1
         f += 7
     tgt = (bx, by)
-    spots = [(bx - 3.0, 2.3), (bx - 2.0, 0.9), (bx + 2.0, 2.1), (bx + 3.0, 0.6), (bx - 4.3, 0.5), (bx + 4.2, 2.6),
-             (bx - 5.2, 2.8), (bx - 1.0, -0.6), (bx + 1.4, -1.0)]
+    # the crowd stands in a U around the barrel, open towards the lens: nobody between the camera and Erik
+    # (no backs, no bigger face in front of him), the ones beside / behind him face us three-quarter
+    spots = [(bx - 2.3, 3.4), (bx - 2.2, 6.6), (bx + 2.4, 3.3), (bx + 3.4, 4.2), (bx - 3.0, 5.1), (bx + 1.9, 6.9),
+             (bx - 4.6, 2.6), (bx + 4.8, 2.4)]
     vs = market_crowd("S23c", n, [(sx, sy, toward((sx, sy), tgt, 0)) for sx, sy in spots], seed=23)
-    K.clap(vs[2:4], x.f(0.5), n)
-    c0 = (bx + 0.1, -4.6, 2.95)
-    cam(x, [(1, c0, (bx, by, 3.05), 26), (n, (bx + 0.1, -3.4, 3.05), (bx, by, 3.1), 26)])
-    fill("S23fill", (bx + 1.0, -1.0, 3.8), (bx, by, 3.2), power=260)
+    K.clap([vs[1], vs[5]], x.f(0.5), n)
+    c0 = (bx + 0.7, 0.0, 2.7)
+    cam(x, [(1, c0, (bx + 0.05, by, 2.6), 28),                         # Erik's face at ~62 % the whole shot
+            (n, (bx + 0.45, 0.8, 2.8), (bx + 0.05, by, 2.68), 28)])
+    fill("S23fill", (bx + 1.4, 1.2, 3.8), (bx, by, 3.2), power=200)
     FX.aim_all()
 
 
@@ -916,7 +927,7 @@ def s24(x):  # Und der Trick klappt. — the crowd cheers, a couple hugs, Erik w
     n = x.n
     bx, by, _ = W.BARREL_SPOT
     top = W.LAND_Z + W.BARREL_H + 0.02
-    c0 = (bx + 4.4, -1.6, 2.2)
+    c0 = (bx + 2.6, 0.5, 2.75)
     erik = GP.make_erik((bx, by, top), toward((bx, by), c0, 0), face="excited")
     GP.act(erik, 1, n, seed=29, look=False, changes=[(x.f(0.55), "wink"), (x.f(0.8), "laugh")])
     sg = GP.small_sign("S24sign")
@@ -924,26 +935,29 @@ def s24(x):  # Und der Trick klappt. — the crowd cheers, a couple hugs, Erik w
                             (x.f(0.7), -165, -8, 0), (n + 20, -150, -20, 0)], loc=(0.0, -0.08, -0.82))
     erik.pose(1, armL=(-150, 0, 26))
     erik.pose(x.f(0.5), armL=(-160, 0, 20))
-    spots = [(bx - 3.0, 2.0), (bx - 1.6, 0.6), (bx + 2.4, 2.6), (bx - 4.4, 0.2), (bx + 0.2, -1.2),
-             (bx - 2.8, -1.0), (bx + 4.8, 3.6)]
+    # around and behind the barrel, never between the lens and Erik (he stays the biggest face, at ~62 %)
+    spots = [(bx - 2.4, 3.4), (bx - 3.4, 5.6), (bx + 4.4, 8.4), (bx + 0.6, 8.6), (bx + 3.2, 6.8), (bx - 4.6, 2.4),
+             (bx + 4.0, 2.6)]
     rz = [toward(p, c0, -40 if k % 2 else 30) for k, p in enumerate(spots)]
     vs = market_crowd("S24c", n, [(p[0], p[1], r_) for p, r_ in zip(spots, rz)], seed=24,
                       faces=("laugh", "excited", "smile"))
     K.cheer(vs, 2, n + 20, seed=4)
-    hm = GP.make_man("S24hm", 1, (bx - 0.6, 1.7, GZ), toward((bx - 0.6, 1.7), (bx - 1.3, 1.9), 0), face="laugh")
-    hw = GP.make_woman("S24hw", 0, (bx - 1.3, 1.9, GZ), toward((bx - 1.3, 1.9), (bx - 0.6, 1.7), 0), face="laugh")
+    hp, wp = (bx - 2.3, 5.3), (bx - 1.8, 5.8)                       # the couple hugs side-on to the lens (profiles)
+    hm = GP.make_man("S24hm", 1, (hp[0], hp[1], GZ), toward(hp, wp, 0), face="laugh")
+    hw = GP.make_woman("S24hw", 0, (wp[0], wp[1], GZ), toward(wp, hp, 0), face="laugh")
     for ch, sd in ((hm, 30), (hw, 31)):
         GP.act(ch, 1, n, seed=sd, look=False)
         GP.hug(ch, 3, hold_to=n)
-    kd = GP.make_kid("S24k", 0, (bx + 1.8, 0.8, GZ), toward((bx + 1.8, 0.8), c0, 0), face="excited")
+    kp = (bx + 0.85, 5.6)                                             # beside the barrel, behind Erik's raised arm
+    kd = GP.make_kid("S24k", 0, (kp[0], kp[1], GZ), toward(kp, c0, 0), face="excited")
     GP.act(kd, 1, n, seed=32, look=False, idle=False)
-    for f in range(3, n + 20, 11):
-        GP.jump(kd, f, h=0.3)
+    for f in range(3, n + 20, 14):                                    # small happy hops
+        GP.jump(kd, f, h=0.15)
     K.cheer([kd], 3, n + 20, seed=5)
-    K.confetti((bx, by - 2.0, W.LAND_Z), x.f(0.3), n=40, spread=3.5, seed=6, dur=50, h=5.0,
+    K.confetti((bx, by, W.LAND_Z), x.f(0.3), n=40, spread=3.0, seed=6, dur=50, h=5.0,
                cols=["#B8322E", "#2E5E92", "#E8B840", "#3E7A4A", "#F2ECDC"])
-    cam(x, [(1, c0, (bx + 0.6, 3.4, 2.6), 24), (n, (bx + 3.8, -1.0, 2.3), (bx + 0.4, 3.6, 2.75), 24)])
-    fill("S24fill", (bx + 3.0, 0.0, 3.4), (bx, 3.0, 2.6), power=260)
+    cam(x, [(1, c0, (bx + 0.1, by, 2.55), 26), (n, (bx + 1.9, 0.9, 2.85), (bx + 0.05, by, 2.62), 26)])
+    fill("S24fill", (bx + 2.6, 1.6, 3.6), (bx, by, 3.2), power=220)
     FX.aim_all()
 
 
@@ -958,7 +972,7 @@ def s25(x):  # Fünfundzwanzig Schiffe fahren mit ihm los, — the fleet leaves 
     W.billow(KN, 1, n)
     W.wake("S25wake", KN)
     erik = GP.make_erik((0, 0, 0), 0.0, face="excited")
-    W.on_deck(erik, KN, 0.5, -5.0, D(35))
+    W.on_deck(erik, KN, 0.5, -5.0, D(-28))                           # turned to the camera ahead of the bow
     GP.act(erik, 1, n, seed=33, changes=[(x.f(0.5), "laugh")])
     K.wave(erik, 2, n + 20, side="R", amp=30)
     sailor("S25s", 1, KN, -0.9, -2.0, D(160), face="smile", seed=5, n=n)
@@ -983,15 +997,22 @@ def s25(x):  # Fünfundzwanzig Schiffe fahren mit ihm los, — the fleet leaves 
             W.voyage(nm, 1, n, p, (p[0] - 3.5, p[1], 0.0), rot_z=rz)
             W.bob(nm, 1, n, amp=1.2, seed=50 + k)
             k += 1
-    _r, piv = FX.free_counter("S25n", 25, (IX - 20.0, -30.0, 11.0), size=4.5)
+    # the "25" sails along with the fleet (same speed as the camera), in the clear sky right of the knarr's
+    # sail: it stays at the same place in the frame and nothing passes in front of it
+    nr, piv = FX.free_counter("S25n", 25, (IX - 21.8, -48.5, 7.4), size=3.0)
+    key(nr, 1, loc=(IX - 21.8, -48.5, 7.4))
+    key(nr, n, loc=(IX - 25.3, -48.5, 7.4))
+    linear(nr)
     key(piv, 0, scale=(0.001, 0.001, 0.001))
     key(piv, x.f(0.3), scale=(0.001, 0.001, 0.001))
     key(piv, x.f(0.3) + 4, scale=(1.2, 1.2, 1.2))
     key(piv, x.f(0.3) + 8, scale=(1.0, 1.0, 1.0))
     zf = face_z(erik, erik.root.location[2])
-    cam(x, [(1, (IX - 44.0, -54.0, 6.5), lw(p0, rz, 0.5, -5.0, zf), 35),
-            (n, (IX - 46.0, -53.0, 6.2), lw(p1, rz, 0.5, -5.0, zf), 35)])
-    fill("S25fill", (IX - 38.0, -48.0, 6.0), lw(p0, rz, 0.5, -5.0, zf), power=400)
+    # tracking shot ahead of the bow, moving with the ship (linear like voyage()): Erik's face readable from
+    # frame 1 at ~62 %, the knarr's sail upper left, the fleet following behind, "25" upper right
+    cam(x, [(1, (IX - 37.4, -36.5, 4.3), lw(p0, rz, 0.5, -5.0, zf - 1.3), 28),
+            (n, (IX - 40.9, -36.5, 4.3), lw(p1, rz, 0.5, -5.0, zf - 1.3), 28)], ease=False)
+    fill("S25fill", (IX - 35.0, -37.0, 5.0), lw(p0, rz, 0.5, -5.0, zf), power=300)
     FX.aim_all()
 
 
@@ -1004,6 +1025,7 @@ def s26(x):  # vierzehn kommen an. — bright fog in the fjord: ships arrive, ot
     W.voyage(KN, 1, n, p0, p1, rot_z=rz)
     W.bob(KN, 1, n, amp=0.8, seed=26)
     W.wake("S26wake", KN)
+    W.raise_sail(KN, 1, x.f(0.22), up=False)                          # arriving: the crew takes in the sail
     erik = GP.make_erik((0, 0, 0), 0.0, face="smile")
     W.on_deck(erik, KN, 1.0, -5.0, D(25))
     GP.act(erik, 1, n, seed=34, changes=[(x.f(0.5), "proud")])
@@ -1035,9 +1057,9 @@ def s26(x):  # vierzehn kommen an. — bright fog in the fjord: ships arrive, ot
     key(piv, x.f(0.25) + 4, scale=(1.2, 1.2, 1.2))
     key(piv, x.f(0.25) + 8, scale=(1.0, 1.0, 1.0))
     zf = face_z(erik, erik.root.location[2])
-    cam(x, [(1, (-2.0, 0.2, 3.3), lw(p0, rz, 1.0, -5.0, zf - 0.1), 30),
-            (n, (-1.6, -0.6, 3.2), lw(p1, rz, 1.0, -5.0, zf - 0.1), 30)])
-    fill("S26fill", (0.0, -4.0, 4.0), lw(p0, rz, 1.0, -5.0, zf), power=300)
+    cam(x, [(1, (2.0, -14.6, 3.6), lw(p0, rz, 1.0, -5.0, zf - 0.9), 30),       # ahead of the bow: face ~60 %
+            (n, (2.2, -11.2, 3.5), lw(p1, rz, 1.0, -5.0, zf - 0.9), 30)])
+    fill("S26fill", (3.0, -15.6, 4.6), lw(p0, rz, 1.0, -5.0, zf), power=250)
     FX.aim_all()
 
 
@@ -1045,26 +1067,29 @@ def s27(x):  # Wie weit die Wikinger noch gesegelt sind, — Greenland settled: 
     at_ice()
     n = x.n
     ep = (4.4, 6.2, GZ)
-    c0 = (0.6, 1.4, 2.1)
+    c0 = (6.0, 3.5, 1.8)
     erik = GP.make_erik(ep, toward(ep, c0, -20), face="determined")
     GP.act(erik, 1, n, seed=35, changes=[(x.f(0.6), "smile")])
     GP.shade_eyes(erik, 4, side="R", hold_to=n)
     erik.pose(1, armL=(8, 0, 30))
     W.turf_house("S27house", (6.0, 19.5, W.LAND_Z), D(-6), None, seed=5)
-    m = GP.make_man("S27m", 0, (8.2, 8.6, GZ), EAST, face="smile", cap=True)
+    # the settlers work just behind Erik, to the right: revealed by the pan in the second half
+    m = GP.make_man("S27m", 0, (5.2, 8.6, GZ), toward((5.2, 8.6), (6.0, 8.9)), face="smile", cap=True)
     GP.act(m, 1, n, seed=36, look=False)
-    m.walk(1, n, (8.2, 8.6, GZ), (10.6, 9.4, GZ), step_frames=9)
+    m.walk(1, n, (5.2, 8.6, GZ), (6.0, 8.9, GZ), step_frames=10)
     turf = box("S27turf", (0.5, 0.3, 0.25), (0, 0, 0), mat("#6A5A3A", rough=0.95, noise=0.15), bevel=0.04)
     GP.carry(m, turf)
-    w = GP.make_woman("S27w", 1, (7.4, 12.2, GZ), toward((7.4, 12.2), c0, 0), face="smile")
+    w = GP.make_woman("S27w", 1, (5.2, 11.8, GZ), toward((5.2, 11.8), (6.4, 3.3), 0), face="smile")
     GP.act(w, 1, n, seed=37)
     K.wave(w, 3, n, side="R")
     GP.flock("S27fl", 4, (5.0, 14.5, W.LAND_Z), (1.8, 1.0), seed=11, n_frames=n)
-    kd = GP.make_kid("S27k", 0, (5.4, 9.4, GZ), EAST, face="laugh")
+    kd = GP.make_kid("S27k", 0, (4.9, 9.8, GZ), toward((4.9, 9.8), (6.0, 10.2)), face="laugh")
     GP.act(kd, 1, n, seed=38, look=False)
-    K.run(kd, 1, n, (5.4, 9.4, GZ), (7.8, 9.6, GZ), step=5)
-    cam(x, [(1, c0, (4.2, 6.6, 2.3), 26), (n, (0.9, 2.0, 2.25), (4.3, 6.6, 2.32), 26)])
-    fill("S27fill", (1.5, 3.0, 3.0), (4.4, 6.2, 2.3), power=220)
+    K.run(kd, 1, n, (4.9, 9.8, GZ), (6.0, 10.2, GZ), step=6)
+    # first half: the whole GRÜNLAND sign + Erik (face ~62 %); then a calm pan right onto the settlers
+    a_ = (c0, (2.8, 7.0, 1.8), 24)
+    cam(x, [(1, *a_), (0.45, *a_), (n, (6.4, 3.3, 1.9), (4.0, 9.0, 1.85), 24)])
+    fill("S27fill", (5.6, 4.0, 3.0), (4.4, 6.2, 2.3), power=220)
     FX.aim_all()
 
 

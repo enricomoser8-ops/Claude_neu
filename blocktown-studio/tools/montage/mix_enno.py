@@ -1,11 +1,11 @@
 """Sound mix of a Blocktown Short by enno's rules (04.12. + 09.12.) -> videos/NN-name/mix.wav for assemble.py --audio.
 
-python tools/montage/mix_enno.py videos/NN-name [--mu 3] [--no-music]
+python tools/montage/mix_enno.py videos/NN-name [--mu 4] [--no-music]
 
 enno's start sounds (assets/sounds/enno/): ding.wav hit on the first word; riser.wav 1.1x faster, ending 80 ms
   before the first cut; the FIRST shutter of shutter_5x.wav (2.77-3.13 s) on the first cut, the same shutter on
   up to 4 later cuts at -11 dB.
-Music: studio.json "music" (enno's musik_blocktown_enno.mp3) from its first beat, 3 LU under the voice
+Music: studio.json "music" (enno's musik_blocktown_enno.mp3) from its first beat, 4 LU under the voice
   (--mu), voice-band dip 1.9 kHz -8 dB and 3 dB ducking while he speaks, 1.5 s fade at the end. Dark topics:
   --no-music.
 Story sounds (Blocktown course: one every 1.5-2 s): videos/NN-name/sfx_story.json
@@ -115,7 +115,7 @@ def boing(r):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("video")
-    ap.add_argument("--mu", type=float, default=3.0, help="music LU under the voice (enno 04.12.: 3)")
+    ap.add_argument("--mu", type=float, default=4.0, help="music LU under the voice (enno 11.12.: 1 dB quieter -> 4)")
     ap.add_argument("--no-music", action="store_true", help="dark topics: no music")
     ap.add_argument("--out", default="mix.wav")
     a = ap.parse_args()
