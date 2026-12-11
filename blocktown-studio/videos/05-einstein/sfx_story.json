@@ -1,0 +1,337 @@
+[
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": 0.05,
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Prozent",
+  "db": -18,
+  "off": 0.05
+ },
+ {
+  "kind": "file",
+  "file": "sfx/sparkle.wav",
+  "t": "Einstein",
+  "db": -20,
+  "occ": 1,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/chalk.wav",
+  "t": "Physiker",
+  "db": -18,
+  "off": 0.1
+ },
+ {
+  "kind": "file",
+  "file": "sfx/globe.wav",
+  "t": "herausfindet",
+  "db": -20,
+  "off": 0.15
+ },
+ {
+  "kind": "file",
+  "file": "sfx/sparkle.wav",
+  "t": "funktioniert",
+  "db": -22,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "Neunzehnhundertneunzehn",
+  "db": -18,
+  "off": -0.3
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Neunzehnhundertneunzehn",
+  "db": -18,
+  "off": 0.1
+ },
+ {
+  "kind": "file",
+  "file": "sfx/pen.wav",
+  "t": "Mileva",
+  "db": -18,
+  "occ": 1,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/birds.wav",
+  "t": "Sie",
+  "db": -26,
+  "off": -0.3
+ },
+ {
+  "kind": "file",
+  "file": "sfx/coins.wav",
+  "t": "Geld",
+  "db": -18,
+  "occ": 1,
+  "off": 0.05
+ },
+ {
+  "kind": "file",
+  "file": "sfx/steps.wav",
+  "t": "zwei",
+  "db": -22,
+  "off": -0.2
+ },
+ {
+  "kind": "boing",
+  "t": "Söhne",
+  "db": -22,
+  "off": 0.25
+ },
+ {
+  "kind": "file",
+  "file": "sfx/idea.wav",
+  "t": "macht",
+  "db": -16,
+  "off": 0.25
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Wenn",
+  "db": -18,
+  "off": 0.4
+ },
+ {
+  "kind": "file",
+  "file": "sfx/sparkle.wav",
+  "t": "Nobelpreis",
+  "db": -20,
+  "off": 0.1
+ },
+ {
+  "kind": "file",
+  "file": "sfx/clap.wav",
+  "t": "Wissenschaft",
+  "db": -22,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/slide.wav",
+  "t": "bekommt",
+  "db": -18,
+  "occ": 1,
+  "off": 0.0
+ },
+ {
+  "kind": "boing",
+  "t": "Preisgeld",
+  "db": -20,
+  "off": 0.15
+ },
+ {
+  "kind": "file",
+  "file": "sfx/pat.wav",
+  "t": "Dabei",
+  "db": -18,
+  "off": 0.25
+ },
+ {
+  "kind": "boing",
+  "t": "nicht",
+  "db": -22,
+  "occ": 1,
+  "off": 0.05
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Warum",
+  "db": -18,
+  "off": 0.2
+ },
+ {
+  "kind": "file",
+  "file": "sfx/steps.wav",
+  "t": "Er",
+  "db": -22,
+  "occ": 6,
+  "off": -0.3
+ },
+ {
+  "kind": "file",
+  "file": "sfx/thud.wav",
+  "t": "dafür",
+  "db": -16,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/paper.wav",
+  "t": "vorgeschlagen",
+  "db": -18,
+  "off": 0.1
+ },
+ {
+  "kind": "file",
+  "file": "sfx/sea.wav",
+  "t": "Drei",
+  "db": -24,
+  "off": -0.4
+ },
+ {
+  "kind": "file",
+  "file": "sfx/horn.wav",
+  "t": "später",
+  "db": -16,
+  "off": 0.1
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "später",
+  "db": -18,
+  "off": -0.15
+ },
+ {
+  "kind": "file",
+  "file": "sfx/gulls.wav",
+  "t": "Schiffsreise",
+  "db": -22,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/run.wav",
+  "t": "nach",
+  "db": -18,
+  "off": 0.1
+ },
+ {
+  "kind": "file",
+  "file": "sfx/sea.wav",
+  "t": "Nachricht",
+  "db": -26,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/paper.wav",
+  "t": "Nachricht",
+  "db": -18,
+  "off": 0.2
+ },
+ {
+  "kind": "file",
+  "file": "sfx/paper.wav",
+  "t": "Er",
+  "db": -20,
+  "occ": 7,
+  "off": -0.2
+ },
+ {
+  "kind": "boing",
+  "t": "gewonnen",
+  "db": -16,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/clap.wav",
+  "t": "gewonnen",
+  "db": -20,
+  "off": 0.2
+ },
+ {
+  "kind": "file",
+  "file": "sfx/tap.wav",
+  "t": "Relativitätstheorie",
+  "db": -18,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/chalk.wav",
+  "t": "Zeit",
+  "db": -18,
+  "off": 0.0,
+  "dur": 0.7
+ },
+ {
+  "kind": "file",
+  "file": "sfx/spark.wav",
+  "t": "Entdeckung",
+  "db": -18,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/sparkle.wav",
+  "t": "Licht",
+  "db": -18,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/steps.wav",
+  "t": "Und",
+  "db": -22,
+  "occ": 3,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/coins.wav",
+  "t": "Geld",
+  "db": -20,
+  "occ": 2,
+  "off": 0.1
+ },
+ {
+  "kind": "file",
+  "file": "sfx/bag.wav",
+  "t": "bekommt",
+  "db": -16,
+  "occ": 2,
+  "off": 0.35
+ },
+ {
+  "kind": "file",
+  "file": "sfx/clap.wav",
+  "t": "versprochen",
+  "db": -24,
+  "off": -0.1
+ },
+ {
+  "kind": "file",
+  "file": "sfx/tap.wav",
+  "t": "Was",
+  "db": -18,
+  "off": 0.1
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "besonders",
+  "db": -18,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/sparkle.wav",
+  "t": "unserer",
+  "db": -18,
+  "off": 0.15
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Link",
+  "db": -18,
+  "off": 0.0
+ }
+]
