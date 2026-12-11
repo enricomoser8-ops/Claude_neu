@@ -43,7 +43,7 @@ def ass_color(hexcol):
     return f"&H00{h[4:6]}{h[2:4]}{h[0:2]}".upper()        # ASS colours are &HAABBGGRR
 
 
-SHOW = {"neunzehnhundertzweiunddreißig": "1932", "neunzehnhundertzweiundvierzig": "1942", "zweiundzwanzig": "22", "fünfundzwanzig": "25", "vierzehn": "14", "siebenmal": "7-mal"}   # display forms (script keeps words)
+SHOW = {"neunzehnhundertzweiunddreißig": "1932", "neunzehnhundertzweiundvierzig": "1942", "zweiundzwanzig": "22", "fünfundzwanzig": "25", "vierzehn": "14", "siebenmal": "7-mal", "neunzehnhundertneunzehn": "1919", "neunzehnhunderteinundneunzig": "1991", "fünftausend": "5000"}   # display forms (script keeps words)
 
 
 def write_ass(words, path, sub, w, h):
