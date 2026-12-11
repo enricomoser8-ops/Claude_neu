@@ -468,15 +468,16 @@ def s11(x):  # Dann trifft es ihn im Auto. — rain: tracking beside the truck, 
     n = x.n
     x0, x1 = 84.0, 72.0
     roy = roy_driving(n, face="neutral", seed=16)
+    roy.pose(1, neck=(0, 0, 32))                                       # he glances to his left, towards us
     W.truck_drive(1, n, (x0, 1.75, 0.0), (x1, 1.75, 0.0), bounce=0.012, seed=3)
     fs = x.fw("Auto", d=0.55)
     BP.zap(roy, fs, hat_hop=False, hair=False, seat=0.22, then="dazed", dur=12, arms="out")   # side view
-    roy.pose(fs + 16, armL=(-68, 0, -10), armR=(-68, 0, 10))
+    roy.pose(fs + 16, armL=(-68, 0, -10), armR=(-68, 0, 10), neck=(0, 0, 38))
     roy.set_face(fs + 20, "sootgrin")
     FX.counter(roy, 2, f_pop=fs + 12, height=2.4)
     W.rain(((x0 + x1) / 2, 0.0), size=40.0, count=2200)
     storm_sky(((x0 + x1) / 2, 30.0), seed=11, z=34.0, rain=False)
-    keys = [(1, (x0 - 0.2, -1.65, 2.15), (x0, 1.4, 1.75), 26), (n, (x1 - 0.2, -1.65, 2.15), (x1, 1.4, 1.75), 26)]
+    keys = [(1, (x0 - 1.5, -1.7, 2.12), (x0 + 0.15, 1.45, 1.78), 26), (n, (x1 - 1.5, -1.7, 2.12), (x1 + 0.15, 1.45, 1.78), 26)]   # ahead of the cab: his face, not his profile
     c, t = cam(x, keys, ease=False, hh=0.02)
     xs = truck_x(fs, 1, n, x0, x1)
     W.strike("S11bolt", c, (xs, 1.75, 3.15), fs, top=(xs + 3.0, 8.0, 38.0), seed=6, shake=0.045)

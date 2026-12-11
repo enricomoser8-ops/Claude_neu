@@ -768,27 +768,37 @@ def s17(x):  # Doch wer zieht schon — a snow gust hits the family: shock, the 
     FX.aim_all()
 
 
-def s18(x):  # freiwillig aufs Eis? — the family runs back to the ship, arms up in panic; Erik's arms drop
+def s18(x):  # freiwillig aufs Eis? — the family says no: the man waves it off, the woman shakes her head, the kid shivers
     at_ice()
     n = x.n
-    m, w, k, cw = family("S18", n, [(2.8, 2.6, GZ), (3.6, 3.2, GZ), (3.2, 1.6, GZ)],
-                         faces=("scared", "scared", "scared"), cow_spot=(4.4, 1.6, GZ), seed=3)
-    for ch, sd in ((m, 10), (w, 11), (k, 12)):
-        GP.act(ch, 1, n, seed=sd, look=False, blink=False)
-    GP.panic_run(m, 1, n, (2.8, 2.6, GZ), (5.9, -0.2, GZ), step=5, seed=1)
-    GP.panic_run(w, 2, n, (3.6, 3.2, GZ), (6.4, 0.6, GZ), step=5, seed=2)
-    GP.panic_run(k, 1, n, (3.2, 1.6, GZ), (6.0, -0.9, GZ), step=4, seed=3)
-    GP.animal_walk(cw, 1, n, (4.4, 1.6, GZ), (7.4, -0.8, GZ), step=4, run=True)
-    GP.animal_faces(cw, 1, n, changes=[(1, "shock")], seed=6, blink=False)
-    ep = (1.2, 4.6, GZ)
-    erik = GP.make_erik(ep, toward(ep, (6.0, 0.0), 25), face="shock")
-    f_d = x.f(0.4)
+    c0, c1 = (2.0, -2.7, 1.62), (2.6, -2.5, 1.68)
+    tg = (3.1, 2.4, 1.12)
+    spots = [(2.35, 2.45, GZ), (3.85, 2.8, GZ), (3.05, 1.85, GZ)]
+    rots = [toward(spots[0], c0, 12), toward(spots[1], c0, -14), toward(spots[2], c0, 0)]
+    m, w, k, cw = family("S18", n, spots, faces=("worried", "worried", "scared"), rots=rots + [D(200)],
+                         cow_spot=(5.4, 2.6, GZ), seed=3)
+    GP.act(m, 1, n, seed=10, look=False, blink=True, changes=[(x.f(0.35), "angry")])
+    GP.act(w, 1, n, seed=11, look=False, blink=True)
+    GP.act(k, 1, n, seed=12, look=False, blink=False, idle=False)   # hips belong to shiver()
+    f_s = x.f(0.25)
+    m.pose(1, armL=(-20, 0, 10), armR=(-20, 0, -10))
+    GP.shoo(m, f_s, n, seed=4)                                         # "no way!" - hands flap forward and down
+    GP.arms_crossed(w, 1)
+    f, j = x.f(0.15), 1
+    while f < n + 20:                                                  # the woman slowly shakes her head
+        w.pose(f, neck=(4, 0, 16 * j))
+        j = -j
+        f += 7
+    GP.shiver(k, 1, n, seed=5)
+    GP.animal_idle(cw, 1, n, seed=6)
+    ep = (0.9, 5.2, GZ)
+    erik = GP.make_erik(ep, toward(ep, c0, 10), face="shock")
+    f_d = x.f(0.45)
     GP.act(erik, 1, n, seed=23, changes=[(f_d, "sad")])
-    erik.pose(1, armL=(-80, 0, 40), armR=(-80, 0, -40))
-    erik.pose(f_d, armL=(-60, 0, 30), armR=(-60, 0, -30))
-    erik.pose(f_d + 12, armL=(-4, 0, 6), armR=(-4, 0, -6), neck=(14, 0, 0))   # arms drop, head hangs
-    cam(x, [(1, (1.0, -6.0, 2.4), (4.6, 1.2, 2.0), 24), (n, (1.6, -5.4, 2.5), (5.4, 0.2, 2.0), 24)])
-    fill("S18fill", (2.0, -3.0, 3.2), (4.5, 1.0, 1.8), power=260)
+    erik.pose(1, armL=(-70, 0, 34), armR=(-70, 0, -34))
+    erik.pose(f_d + 10, armL=(-4, 0, 6), armR=(-4, 0, -6), neck=(14, 0, 0))   # arms drop, head hangs
+    cam(x, [(1, c0, tg, 35), (n, c1, (3.2, 2.4, 1.14), 35)])
+    fill("S18fill", (2.2, -1.5, 3.0), (3.1, 2.4, 1.4), power=220)
     FX.aim_all()
 
 
