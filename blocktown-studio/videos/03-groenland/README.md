@@ -2,10 +2,10 @@
 
 Welt `groenland` (`tools/blender/lib/groenland.py`), Figuren `tools/blender/lib/groenland_people.py`,
 Texturen `tools/textures/make_textures_groenland.py`, 31 Shots in `shots.py` (42,4 s).
-Annahme: das Studio liegt in `C:\Users\Enrico\Claude\Podcast-Shorts\blocktown-studio`. Alle Befehle aus diesem Ordner.
+Annahme: das Studio liegt in `C:\Users\Enrico\Claude\Podcast\Podcast-Shorts\blocktown-studio`. Alle Befehle aus diesem Ordner.
 
 ```powershell
-cd C:\Users\Enrico\Claude\Podcast-Shorts\blocktown-studio
+cd C:\Users\Enrico\Claude\Podcast\Podcast-Shorts\blocktown-studio
 $B = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
 ```
 

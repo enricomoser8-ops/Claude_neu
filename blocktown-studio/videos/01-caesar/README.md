@@ -1,11 +1,11 @@
 # 01-caesar: "Caesar und die Piraten" – Befehle für den PC (Windows, PowerShell)
 
 45-s-Short, Welt `caesar_pirates` (Präfix `cp_`), 34 Shots. Annahme: das Studio liegt in
-`C:\Users\Enrico\Claude\Podcast-Shorts\blocktown-studio` (Ordner mit `studio.json`). Alle Befehle aus diesem
+`C:\Users\Enrico\Claude\Podcast\Podcast-Shorts\blocktown-studio` (Ordner mit `studio.json`). Alle Befehle aus diesem
 Ordner. Blender 5.2 ist installiert (Pfad unten).
 
 ```powershell
-cd C:\Users\Enrico\Claude\Podcast-Shorts\blocktown-studio
+cd C:\Users\Enrico\Claude\Podcast\Podcast-Shorts\blocktown-studio
 $B = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
 & $B --version                                    # Version prüfen
 ```

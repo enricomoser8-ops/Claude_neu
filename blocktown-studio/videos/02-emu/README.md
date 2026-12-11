@@ -2,10 +2,10 @@
 
 Welt `emu_war` (`tools/blender/lib/emu_war.py`), Figuren `tools/blender/lib/emu_people.py`,
 Texturen `tools/textures/make_textures_emu.py`, 31 Shots in `shots.py` (46 s).
-Annahme: das Studio liegt in `C:\Users\Enrico\Claude\Podcast-Shorts\blocktown-studio`. Alle Befehle aus diesem Ordner.
+Annahme: das Studio liegt in `C:\Users\Enrico\Claude\Podcast\Podcast-Shorts\blocktown-studio`. Alle Befehle aus diesem Ordner.
 
 ```powershell
-cd C:\Users\Enrico\Claude\Podcast-Shorts\blocktown-studio
+cd C:\Users\Enrico\Claude\Podcast\Podcast-Shorts\blocktown-studio
 $B = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
 ```
 

@@ -4,10 +4,10 @@ Welt `blitz_ranger` (`tools/blender/lib/blitz_ranger.py`, Shenandoah-Nationalpar
 Feuerwachturm, Ranger-Station, Roys Haus mit Garten, Angelteich, Innenräume Station + Museum), Figuren
 `tools/blender/lib/blitz_people.py` (Ranger Roy, Kollegen, Besucher), Texturen
 `tools/textures/make_textures_blitz.py`, 30 Shots in `shots.py` (45 s).
-Annahme: das Studio liegt in `C:\Users\Enrico\Claude\Podcast-Shorts\blocktown-studio`. Alle Befehle aus diesem Ordner.
+Annahme: das Studio liegt in `C:\Users\Enrico\Claude\Podcast\Podcast-Shorts\blocktown-studio`. Alle Befehle aus diesem Ordner.
 
 ```powershell
-cd C:\Users\Enrico\Claude\Podcast-Shorts\blocktown-studio
+cd C:\Users\Enrico\Claude\Podcast\Podcast-Shorts\blocktown-studio
 $B = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
 ```
 
