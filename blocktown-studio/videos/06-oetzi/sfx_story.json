@@ -1,0 +1,375 @@
+[
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": 0.1,
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "sfx/wind.wav",
+  "t": 0.0,
+  "db": -26,
+  "on_onset": false
+ },
+ {
+  "kind": "hops",
+  "t0": 0.45,
+  "t1": 1.7,
+  "rate": 3,
+  "db": -24
+ },
+ {
+  "kind": "file",
+  "file": "sfx/mystery.wav",
+  "t": "ermordet",
+  "db": -12
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 3.1,
+  "db": -20
+ },
+ {
+  "kind": "birds",
+  "t0": 3.05,
+  "t1": 5.85,
+  "db": -26
+ },
+ {
+  "kind": "hops",
+  "t0": 3.1,
+  "t1": 5.15,
+  "rate": 3.5,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "sfx/crack.wav",
+  "t": 5.4,
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "sfx/wind.wav",
+  "t": 5.87,
+  "db": -24,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Österreich",
+  "db": -22,
+  "off": 0.1
+ },
+ {
+  "kind": "file",
+  "file": "sfx/knock.wav",
+  "t": "Italien",
+  "db": -16,
+  "off": 0.03
+ },
+ {
+  "kind": "hops",
+  "t0": 8.5,
+  "t1": 9.0,
+  "rate": 4,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "sfx/mystery.wav",
+  "t": "Körper",
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/crack.wav",
+  "t": "Eis",
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 11.42,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/heli.wav",
+  "t": 12.55,
+  "db": -12,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Polizei",
+  "db": -22,
+  "off": 0.15
+ },
+ {
+  "kind": "file",
+  "file": "sfx/glint.wav",
+  "t": 14.77,
+  "db": -18
+ },
+ {
+  "kind": "boing",
+  "t": "seltsam",
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "sfx/rustle.wav",
+  "t": 15.75,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Gras",
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "sfx/glint.wav",
+  "t": "Kupfer",
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "sfx/tick.wav",
+  "t": 19.63,
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "sfx/tick.wav",
+  "t": 20.7,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/tick.wav",
+  "t": 20.77,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/tick.wav",
+  "t": 20.83,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "fünftausend",
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Jahre",
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "sfx/paper.wav",
+  "t": 22.35,
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Ötzi",
+  "db": -18,
+  "occ": 2
+ },
+ {
+  "kind": "birds",
+  "t0": 22.3,
+  "t1": 25.95,
+  "db": -26
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": 23.6,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "sfx/rustle.wav",
+  "t": 25.33,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/storm.wav",
+  "t": 26.05,
+  "db": -16,
+  "on_onset": false
+ },
+ {
+  "kind": "hops",
+  "t0": 26.1,
+  "t1": 27.25,
+  "rate": 2.5,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "sfx/chatter.wav",
+  "t": "erfroren",
+  "db": -16,
+  "off": 0.15
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 28.63,
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "sfx/slide.wav",
+  "t": 28.72,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/xray.wav",
+  "t": 30.27,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "sfx/lightbox.wav",
+  "t": 31.23,
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "steckt",
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "sfx/mystery.wav",
+  "t": "Pfeilspitze",
+  "db": -12
+ },
+ {
+  "kind": "file",
+  "file": "sfx/wind.wav",
+  "t": 33.75,
+  "db": -26,
+  "on_onset": false
+ },
+ {
+  "kind": "hops",
+  "t0": 33.8,
+  "t1": 34.9,
+  "rate": 3,
+  "db": -24
+ },
+ {
+  "kind": "file",
+  "file": "sfx/bow.wav",
+  "t": 33.85,
+  "db": -16
+ },
+ {
+  "kind": "file",
+  "file": "sfx/arrow.wav",
+  "t": "erschossen",
+  "db": -12,
+  "off": -0.27,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "sfx/thud.wav",
+  "t": "erschossen",
+  "db": -14
+ },
+ {
+  "kind": "hops",
+  "t0": 35.5,
+  "t1": 35.95,
+  "rate": 6,
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "sfx/clunk.wav",
+  "t": 35.98,
+  "db": -14
+ },
+ {
+  "kind": "file",
+  "file": "sfx/wind.wav",
+  "t": 36.5,
+  "db": -24,
+  "on_onset": false
+ },
+ {
+  "kind": "hops",
+  "t0": 36.55,
+  "t1": 38.2,
+  "rate": 2.5,
+  "db": -28
+ },
+ {
+  "kind": "file",
+  "file": "sfx/mystery.wav",
+  "t": "niemand",
+  "db": -14,
+  "off": -0.1
+ },
+ {
+  "kind": "birds",
+  "t0": 38.25,
+  "t1": 43.2,
+  "db": -26
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 38.42,
+  "db": -20
+ },
+ {
+  "kind": "boing",
+  "t": 39.07,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 40.33,
+  "db": -22
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Meinung",
+  "db": -16
+ },
+ {
+  "kind": "boing",
+  "t": 41.8,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/glint.wav",
+  "t": "war",
+  "db": -20,
+  "occ": 2
+ }
+]

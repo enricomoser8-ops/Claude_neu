@@ -450,7 +450,7 @@ def rocks(coll):
         n += 1
     g = Geo()
     for k in range(320):
-        a = r.uniform(0, 6.28)
+        r.uniform(0, 6.28)                                    # (keeps the seeded layout)
         x, y = r.uniform(-260, 260), r.uniform(-260, 260)
         if abs(x) < BASIN_X + 4 and BASIN_Y[0] - 4 < y < BASIN_Y[1] + 4:
             continue
@@ -727,7 +727,7 @@ def heli(name, loc, rot_z, coll):
     wh = mat("#EEEDE6", rough=0.35)
     dark = mat("#1C2230", rough=0.05, spec=1.0)
     grey = mat("#5A5E66", metal=0.6, rough=0.35)
-    b = box(f"{name}_cabin", (1.9, 3.4, 1.8), (0, 0.1, 1.55), red, body, bevel=0.5, coll=coll)
+    box(f"{name}_cabin", (1.9, 3.4, 1.8), (0, 0.1, 1.55), red, body, bevel=0.5, coll=coll)
     box(f"{name}_band", (1.94, 3.0, 0.22), (0, 0.25, 1.25), wh, body, bevel=0.08, coll=coll)
     box(f"{name}_canopy", (1.7, 1.4, 1.2), (0, -1.25, 1.75), dark, body, rot=(D(-12), 0, 0), bevel=0.45, coll=coll)
     box(f"{name}_nose", (1.4, 0.6, 0.6), (0, -1.75, 1.15), red, body, bevel=0.25, coll=coll)
@@ -1133,9 +1133,10 @@ def ring_pop(f):
 
 
 # =============================================================================== effects for the shots
-def snow(center, size=24.0, count=1400, f0=1, drift=0.6, name="snow"):
+def snow(center, size=24.0, count=1400, f0=1, drift=0.6, name="snow", avoid=()):
     """Falling snow around center: small flat flakes in one mesh, falling slowly with a sideways drift in a loop
-    (alpha 0.55: the shot check sees through them, no lens alarm)."""
+    (alpha 0.55: the shot check sees through them, no lens alarm). avoid = [(x, y, r), ...]: no flake column
+    within r of these points (the camera path), so no flake ever passes right in front of the lens."""
     r = random.Random(7)
     holder = empty(f"{name}_holder", (center[0], center[1], 0.0))
     m = mat("#F4F6FC", rough=0.6, emit="#E8EEF8", emit_strength=0.5, alpha=0.55, name="snow_m")
@@ -1144,6 +1145,8 @@ def snow(center, size=24.0, count=1400, f0=1, drift=0.6, name="snow"):
     for _ in range(min(count, 3000)):
         x, y = r.uniform(-size / 2, size / 2), r.uniform(-size / 2, size / 2)
         z = r.uniform(-top, 2 * top)
+        if any(math.hypot(center[0] + x - ax, center[1] + y - ay) < ar for ax, ay, ar in avoid):
+            continue
         s = r.uniform(0.018, 0.034)
         k = len(verts)
         verts += [(x - s, y, z - s), (x + s, y, z - s), (x + s, y, z + s), (x - s, y, z + s)]

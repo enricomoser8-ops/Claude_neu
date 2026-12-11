@@ -21,9 +21,8 @@ face: pondering is arms crossed and a tilted head, never a hand at the chin.
 import math
 import random
 
-from . import core as _core
 from . import kit as K
-from .core import box, cylinder, empty, sphere, mat, key, smooth, key_visible
+from .core import box, cylinder, empty, sphere, mat, key, smooth
 from .rig import body, nearest, short_hair, shoes, hold, frustum, hair_long, bumpy, hexcol_mul, glasses, bun
 from .tex import decal
 
