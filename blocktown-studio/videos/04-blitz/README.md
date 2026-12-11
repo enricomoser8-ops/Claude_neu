@@ -31,7 +31,8 @@ python tools/textures/make_textures_blitz.py
 
 Vorschaubilder mit der Untertitel-Linie: `renders/04-blitz/check/shotNN.png`.
 Zuerst anschauen (Kamera durch Fenster / Fahrzeug, weite Winkel): 1, 7, 8, 9, 10, 11, 18, 19, 23, 24.
-Erwartete Meldungen sind in `CHECK_OK` freigegeben (Blitz-Weiß vor der Linse, Shot 6 Drohne ohne Gesicht).
+Erwartete Meldungen sind in `CHECK_OK` freigegeben (nur der Blitz selbst in den Einschlag-Shots, kein Gesicht im
+Anflug von Shot 1, in der Drohne 6 und am Turm 8). Ein Einschlag ist ein kurzer weißer Pop (4 Frames).
 
 ## 3. Standbilder (z. B. Shot 1, 10, 14, 17, 24)
 
@@ -67,12 +68,11 @@ nicht in git: vor `mix_enno.py` einmal erzeugen:
 python videos/04-blitz/make_sfx.py
 ```
 
-## Wichtig: Timing ist noch ein Platzhalter
+## Timing
 
-`words.json` ist geschätzt (3,6 Wörter/s). Sobald die Stimme da ist: echte `words.json` einlegen und
-`python tools/montage/cue_timing.py videos/04-blitz --pad-end 0.4` laufen lassen (schreibt `timing.json` neu),
-dann rendern. Die Einschläge hängen an den Wörtern ("Blitz", "Auto", "Garten", "erwischt", "Angeln", ...); die
-festen Zeiten in `sfx_story.json` (Zähler-Klicks, Turm, Station) müssen dann nachgezogen werden.
+`words.json` / `timing.json` kommen von der echten Stimme (47,2 s). Die Einschläge hängen an den Wörtern ("Blitz",
+"trifft", "Auto", "Garten", "erwischt", "Angeln", ...). Die festen Zeiten in `sfx_story.json` (Zähler-Klicks, Turm,
+Station, Schritte, Vögel) sind auf dieses Timing gesetzt: ändert sich `timing.json`, müssen sie nachgezogen werden.
 
 Inhalt: niemand wird verletzt. Ein Einschlag ist ein weißer Blitz, Ruß im Gesicht, Haare zu Berge und ein
 benommenes Grinsen. Keine Flaggen, keine Logos (das Rekordbuch ist ein neutrales rotes "BUCH DER REKORDE").

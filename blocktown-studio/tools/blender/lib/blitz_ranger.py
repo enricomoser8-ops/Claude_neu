@@ -103,6 +103,16 @@ STONE = "#A8A49A"
 PARK_GREEN = "#3E6A44"
 
 
+def one_sided(ob):
+    """A text decal (sign, poster, map, plaque, book cover) readable from its front only: its material culls back
+    faces, so a camera behind it never sees the text mirrored (a double-sided sign has one decal per side, each
+    seen from its own side only), and check_shots knows the back is invisible (no false MIRROR)."""
+    for sl in ob.material_slots:
+        if sl.material is not None:
+            sl.material.use_backface_culling = True
+    return ob
+
+
 def mood(name="day"):
     """Sets the sky, sun and haze (kit.mood)."""
     K.mood(MOODS, name)
@@ -322,10 +332,13 @@ def terrain(coll):
                                            (70.0, 63.0, "meadow", 12.2), (58.0, 50.0, "forest", 12.2),
                                            (82.0, 50.0, "forest", 12.2), (70.0, 41.0, "forest", 12.2),
                                            (-8.0, 12.0, "meadow", 12.2), (4.0, 12.0, "forest", 12.2))):
-        decal(f"{P}gd{k}", f"{P}{png}.png", (sz, sz), (cx, cy, 0.004 + 0.0007 * (k % 9)),
+        # overlapping neighbours sit >= 3 mm apart (levels from a colouring of the overlaps: no z-fighting strips)
+        lv = (0, 1, 2, 2, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 1)[k]
+        decal(f"{P}gd{k}", f"{P}{png}.png", (sz, sz), (cx, cy, (0.003, 0.0063, 0.0096)[lv]),
               rot=(D(-90), 0, D(90 * (k % 4))), coll=coll, rough=0.92)
     for k in range(6):                                               # the trail up to the clearing
-        decal(f"{P}trail{k}", f"{P}trail.png", (2.4, 10.0), (TRAIL_X + 0.4 * math.sin(k), 9.0 + k * 10.0, 0.012),
+        decal(f"{P}trail{k}", f"{P}trail.png", (2.4, 10.0), (TRAIL_X + 0.4 * math.sin(k), 9.0 + k * 10.0,
+                                                             0.0125 + 0.0025 * (k % 2)),   # overlapping ends apart
               rot=(D(-90), 0, D(4 * math.sin(k * 1.3))), coll=coll, rough=0.9)
 
 
@@ -508,8 +521,8 @@ def road(coll):
         box(f"{P}ov_board_p{sx}", (0.12, 0.12, 1.3), (sx * 0.7, 0.08, 0.65), wood(WOOD_D), pb, bevel=0.02, coll=coll)
     box(f"{P}ov_board_b", (1.7, 0.08, 0.9), (0, 0.0, 1.3), wood("#7A5230"), pb, rot=(D(-20), 0, 0), bevel=0.02,
         coll=coll)
-    decal(f"{P}ov_board_face", f"{P}panorama.png", (1.6, 0.8), (0, -0.05, 1.31), pb, rot=(D(-20), 0, 0), coll=coll,
-          rough=0.8)
+    one_sided(decal(f"{P}ov_board_face", f"{P}panorama.png", (1.6, 0.8), (0, -0.05, 1.31), pb, rot=(D(-20), 0, 0),
+                    coll=coll, rough=0.8))
     vw = PR.root_of(f"{P}ov_viewer", (ox + 4.0, OV_WALL_Y + 0.8, 0.0), D(180), coll=coll)   # coin binoculars
     gm = mat("#3E6A8A", rough=0.4, metal=0.4)
     cylinder(f"{P}ov_viewer_post", 0.07, 1.2, (0, 0, 0.6), gm, vw, verts=10, coll=coll)
@@ -535,9 +548,9 @@ def park_sign(coll):
         box(f"{P}psign_cap{sx}", (0.95, 0.95, 0.15), (sx * 2.5, 0.25, 2.27), mat("#B8B4AA", rough=0.8), root,
             bevel=0.03, coll=coll)
     box(f"{P}psign_board", (4.4, 0.2, 1.45), (0, 0.25, 1.45), wood("#6A4224"), root, bevel=0.04, coll=coll)
-    decal(f"{P}psign_face", f"{P}parksign.png", (4.2, 1.3), (0, 0.13, 1.45), root, coll=coll, rough=0.8)
-    decal(f"{P}psign_back", f"{P}parksign.png", (4.2, 1.3), (0, 0.37, 1.45), root, rot=(0, 0, D(180)), coll=coll,
-          rough=0.8)
+    one_sided(decal(f"{P}psign_face", f"{P}parksign.png", (4.2, 1.3), (0, 0.13, 1.45), root, coll=coll, rough=0.8))
+    one_sided(decal(f"{P}psign_back", f"{P}parksign.png", (4.2, 1.3), (0, 0.37, 1.45), root, rot=(0, 0, D(180)),
+                    coll=coll, rough=0.8))
     box(f"{P}psign_roof", (5.8, 1.1, 0.14), (0, 0.25, 2.45), wood(WOOD_D), root, bevel=0.03, coll=coll)
     PR.flower_bed(f"{P}psign_bed", (0.0, -1.2, 0.0), (4.6, 0.9), coll, seed=3,
                   cols=["#E84A5A", "#F6D35A", "#FFFFFF", "#B04DFF"]).parent = root
@@ -599,7 +612,10 @@ def lookout(coll):
         ca, sa = math.cos(a), math.sin(a)
         box(f"{P}tower_low{k}", (W, 0.12, 1.0), (hw * ca, hw * sa, cz + 0.5), wood("#C8A070", pscale=0.3), root,
             rot=(0, 0, a + math.pi / 2), bevel=0.02, coll=coll)
-        box(f"{P}tower_sill{k}", (W + 0.1, 0.22, 0.08), (hw * ca, hw * sa, cz + 1.02), mat("#F2ECDC", rough=0.6), root,
+        # the sill is stained wood, not white trim: in the cabin shots (7, 9) it crosses the lower frame 1.4 m from
+        # the lens, right in the fill light, and a white sill burnt out into a white stripe
+        box(f"{P}tower_sill{k}", (W + 0.1, 0.22, 0.08), (hw * ca, hw * sa, cz + 1.02), mat("#7A5434", rough=0.75,
+                                                                                         noise=0.1), root,
             rot=(0, 0, a + math.pi / 2), bevel=0.01, coll=coll)
         box(f"{P}tower_head{k}", (W + 0.1, 0.16, 0.22), (hw * ca, hw * sa, cz + CABIN_H - 0.25), mat("#F2ECDC", rough=0.6),
             root, rot=(0, 0, a + math.pi / 2), bevel=0.01, coll=coll)
@@ -639,7 +655,7 @@ def lookout(coll):
     sg = PR.root_of(f"{P}lsign", (TRAIL_X + 2.2, 58.5, 0.0), D(0), coll=coll)
     box(f"{P}lsign_post", (0.14, 0.14, 1.6), (0, 0.12, 0.8), wood(WOOD_D), sg, bevel=0.02, coll=coll)
     box(f"{P}lsign_board", (1.5, 0.1, 0.55), (0, 0.0, 1.45), wood("#7A4E2A"), sg, bevel=0.02, coll=coll)
-    decal(f"{P}lsign_face", f"{P}lookoutsign.png", (1.4, 0.5), (0, -0.06, 1.45), sg, coll=coll, rough=0.8)
+    one_sided(decal(f"{P}lsign_face", f"{P}lookoutsign.png", (1.4, 0.5), (0, -0.06, 1.45), sg, coll=coll, rough=0.8))
 
 
 # =============================================================================== ranger station
@@ -713,15 +729,15 @@ def station(coll):
     for sx in (-1, 1):
         cylinder(f"{P}ssign_post{sx}", 0.16, 2.6, (sx * 1.6, 0.18, 1.3), lm, sg, verts=10, coll=coll)
     box(f"{P}ssign_board", (3.2, 0.16, 1.0), (0, 0.0, 1.75), wood("#6A4224"), sg, bevel=0.03, coll=coll)
-    decal(f"{P}ssign_face", f"{P}stationsign.png", (3.0, 0.9), (0, -0.1, 1.75), sg, coll=coll, rough=0.8)
-    decal(f"{P}ssign_back", f"{P}stationsign.png", (3.0, 0.9), (0, 0.1, 1.75), sg, rot=(0, 0, D(180)), coll=coll,
-          rough=0.8)
+    one_sided(decal(f"{P}ssign_face", f"{P}stationsign.png", (3.0, 0.9), (0, -0.1, 1.75), sg, coll=coll, rough=0.8))
+    one_sided(decal(f"{P}ssign_back", f"{P}stationsign.png", (3.0, 0.9), (0, 0.1, 1.75), sg, rot=(0, 0, D(180)),
+                    coll=coll, rough=0.8))
     box(f"{P}ssign_top", (3.6, 0.4, 0.12), (0, 0.0, 2.36), wood(WOOD_D), sg, bevel=0.03, coll=coll)
     bb = PR.root_of(f"{P}sboard", (sx0 + 6.6, STATION_FRONT_Y - 3.2, 0.0), D(-20), coll=coll)   # bulletin board
     for sx in (-1, 1):
         box(f"{P}sboard_p{sx}", (0.12, 0.12, 2.1), (sx * 0.85, 0.08, 1.05), wood(WOOD_D), bb, bevel=0.02, coll=coll)
     box(f"{P}sboard_b", (1.9, 0.08, 1.3), (0, 0.0, 1.45), wood("#7A5230"), bb, bevel=0.02, coll=coll)
-    decal(f"{P}sboard_map", f"{P}parkmap.png", (1.6, 1.1), (0, -0.05, 1.45), bb, coll=coll, rough=0.8)
+    one_sided(decal(f"{P}sboard_map", f"{P}parkmap.png", (1.6, 1.1), (0, -0.05, 1.45), bb, coll=coll, rough=0.8))
     box(f"{P}sboard_roof", (2.2, 0.5, 0.08), (0, -0.05, 2.15), wood(WOOD_D), bb, rot=(D(-12), 0, 0), bevel=0,
         coll=coll)
 
@@ -760,10 +776,10 @@ def truck(name, loc, rot_z, coll):
     seat = mat("#7A5A3A", rough=0.5)
     box(f"{name}_seat", (1.85, 0.6, 0.22), (0, 0.05, 0.95), seat, body, bevel=0.06, coll=coll)
     box(f"{name}_seatb", (1.85, 0.16, 0.85), (0, 0.43, 1.45), seat, body, bevel=0.06, coll=coll)
-    sw = empty(f"{name}_steer", (0.45, -0.6, 1.72), body, coll)      # left-hand drive: driver on the +X side
+    sw = empty(f"{name}_steer", (0.28, -0.6, 1.72), body, coll)      # left-hand drive: driver on the +X side
     sw.rotation_euler = (D(60), 0, 0)
     cylinder(f"{name}_wheelring", 0.24, 0.05, (0, 0, 0), blk, sw, verts=20, coll=coll)
-    PR.tube(f"{name}_column", (0.45, -0.9, 1.4), (0.45, -0.64, 1.68), 0.03, blk, body, coll, verts=6)
+    PR.tube(f"{name}_column", (0.28, -0.9, 1.4), (0.28, -0.64, 1.68), 0.03, blk, body, coll, verts=6)
     box(f"{name}_grille", (1.7, 0.08, 0.5), (0, -2.71, 1.2), chrome, body, bevel=0.03, coll=coll)
     for k in range(4):
         box(f"{name}_gbar{k}", (1.6, 0.1, 0.04), (0, -2.74, 1.02 + k * 0.12), blk, body, bevel=0, coll=coll)
@@ -801,7 +817,9 @@ def truck(name, loc, rot_z, coll):
 
 
 # local positions on <truck>_body for a character root (sitting: K.sit(ch, f, seat_h=0.3))
-TRUCK_SEATS = {"driver": (0.45, 0.02, 0.75), "passenger": (-0.45, 0.02, 0.75)}
+# (driver at x = 0.28: a blocky ranger is 1.6 m wide at the shoulders; at 0.45 his left arm stuck out through the
+# door panel in the side views 11, 18, 19)
+TRUCK_SEATS = {"driver": (0.28, 0.02, 0.75), "passenger": (-0.45, 0.02, 0.75)}
 
 
 def truck_drive(f0, f1, p0, p1, bounce=0.0, seed=1, name=f"{P}truck", ext=30):
@@ -1031,7 +1049,7 @@ def pond(coll):
     sg = PR.root_of(f"{P}fsign", (px + 9.5, py + b + 2.6, 0.0), D(-30), coll=coll)
     box(f"{P}fsign_post", (0.14, 0.14, 1.5), (0, 0.12, 0.75), wood(WOOD_D), sg, bevel=0.02, coll=coll)
     box(f"{P}fsign_board", (1.5, 0.1, 0.55), (0, 0.0, 1.35), wood("#7A4E2A"), sg, bevel=0.02, coll=coll)
-    decal(f"{P}fsign_face", f"{P}pondsign.png", (1.4, 0.5), (0, -0.06, 1.35), sg, coll=coll, rough=0.8)
+    one_sided(decal(f"{P}fsign_face", f"{P}pondsign.png", (1.4, 0.5), (0, -0.06, 1.35), sg, coll=coll, rough=0.8))
 
 
 # =============================================================================== interiors
@@ -1053,7 +1071,8 @@ def station_inside(coll):
             bevel=0.03, coll=coll)
     box(f"{P}si_mapf", (2.0, 0.08, 1.4), (ox - 1.6, oy + Dp / 2 - 0.19, 2.15), wood(WOOD_D), None, bevel=0.03,
         coll=coll)
-    decal(f"{P}si_map", f"{P}parkmap.png", (1.84, 1.26), (ox - 1.6, oy + Dp / 2 - 0.25, 2.15), coll=coll, rough=0.8)
+    one_sided(decal(f"{P}si_map", f"{P}parkmap.png", (1.84, 1.26), (ox - 1.6, oy + Dp / 2 - 0.25, 2.15), coll=coll,
+                    rough=0.8))
     box(f"{P}si_winf", (1.5, 0.12, 1.5), (ox + 1.9, oy + Dp / 2 - 0.17, 2.0), mat("#F2ECDC", rough=0.5), None,
         bevel=0.03, coll=coll)
     decal(f"{P}si_window", f"{P}rainwin.png", (1.3, 1.3), (ox + 1.9, oy + Dp / 2 - 0.25, 2.0), coll=coll,
@@ -1158,9 +1177,9 @@ def museum(coll):
     back wall; a rope barrier on brass posts; a bench. The south wall (camera side) is open."""
     ox, oy, _ = MUSEUM
     W, Dp, H = 16.0, 12.0, 4.6
-    wall = mat("#C8D4E0", rough=0.85, noise=0.05)
+    wall = mat("#AEBCCB", rough=0.9, noise=0.05)                     # mid blue-grey: a lighter wall burnt out
     box(f"{P}mu_floor", (W, Dp, 0.1), (ox, oy, -0.04), wood("#B07A48", pscale=0.7), None, bevel=0, coll=coll)
-    box(f"{P}mu_ceil", (W + 0.4, Dp + 0.4, 0.12), (ox, oy, H + 0.06), mat("#D8DCE2", rough=0.9), None, bevel=0,
+    box(f"{P}mu_ceil", (W + 0.4, Dp + 0.4, 0.12), (ox, oy, H + 0.06), mat("#BCC2CC", rough=0.9), None, bevel=0,
         coll=coll)
     box(f"{P}mu_back", (W, 0.3, H), (ox, oy + Dp / 2, H / 2), wall, None, bevel=0, coll=coll)
     for sx in (-1, 1):
@@ -1170,18 +1189,20 @@ def museum(coll):
         coll=coll)
     box(f"{P}mu_posterf", (1.4, 0.08, 1.8), (ox + 3.2, oy + Dp / 2 - 0.19, 2.0), wood(WOOD_D), None, bevel=0.03,
         coll=coll)
-    decal(f"{P}mu_poster", f"{P}poster.png", (1.2, 1.6), (ox + 3.2, oy + Dp / 2 - 0.25, 2.0), coll=coll, rough=0.8)
+    one_sided(decal(f"{P}mu_poster", f"{P}poster.png", (1.2, 1.6), (ox + 3.2, oy + Dp / 2 - 0.25, 2.0), coll=coll,
+                    rough=0.8))
     for k, (dx, png) in enumerate(((-3.6, "pic_tower"), (-1.6, "pic_truck"))):
         box(f"{P}mu_picf{k}", (0.95, 0.08, 0.75), (ox + dx, oy + Dp / 2 - 0.19, 2.2), mat("#C8A050", metal=0.5,
                                                                                          rough=0.4),
             None, bevel=0.02, coll=coll)
-        decal(f"{P}mu_pic{k}", f"{P}{png}.png", (0.8, 0.6), (ox + dx, oy + Dp / 2 - 0.25, 2.2), coll=coll, rough=0.8)
+        one_sided(decal(f"{P}mu_pic{k}", f"{P}{png}.png", (0.8, 0.6), (ox + dx, oy + Dp / 2 - 0.25, 2.2), coll=coll,
+                        rough=0.8))
     cx, cy, _ = CASE                                                 # the glass case
     cs = PR.root_of(f"{P}case", (cx, cy, 0.0), 0.0, coll=coll)
     box(f"{P}case_ped", (1.8, 1.0, 1.0), (0, 0, 0.5), wood("#5E3A22", pscale=0.4), cs, bevel=0.04, coll=coll)
     box(f"{P}case_top", (1.9, 1.1, 0.08), (0, 0, 1.04), wood("#4A2E1A"), cs, bevel=0.02, coll=coll)
     box(f"{P}case_floor", (1.7, 0.9, 0.04), (0, 0, 1.09), mat("#2E3A5A", rough=0.9), cs, bevel=0, coll=coll)
-    gls = mat("#DDEEFF", rough=0.02, spec=1.0, alpha=0.12)
+    gls = mat("#DDEEFF", rough=0.08, spec=0.4, alpha=0.1)            # faint glass: no glare from the lamps
     box(f"{P}case_glass", (1.76, 0.96, 0.86), (0, 0, 1.52), gls, cs, bevel=0.01, coll=coll)
     brass = mat("#C8A050", metal=0.7, rough=0.3)
     for sx in (-1, 1):
@@ -1194,7 +1215,7 @@ def museum(coll):
         h = campaign_hat_geo(f"{P}case_hat{k}", 0.62, cs, coll, burnt=burnt)
         h.location = (dx, 0.0, 1.5)
         h.rotation_euler = (D(-6), 0, D(-12 if k == 0 else 14))
-    decal(f"{P}case_plaque", f"{P}plaque.png", (0.6, 0.24), (0, -0.52, 0.72), cs, coll=coll, rough=0.3)
+    one_sided(decal(f"{P}case_plaque", f"{P}plaque.png", (0.6, 0.24), (0, -0.52, 0.72), cs, coll=coll, rough=0.5))
     for k, (dx, dy) in enumerate(((-1.6, -1.3), (1.6, -1.3), (-1.6, 1.0), (1.6, 1.0))):   # rope barrier
         cylinder(f"{P}rope_post{k}", 0.05, 0.95, (cx + dx, cy + dy, 0.47), brass, None, verts=10, coll=coll)
         sphere(f"{P}rope_ball{k}", 0.07, (cx + dx, cy + dy, 0.98), brass, None, segs=10, coll=coll)
@@ -1214,26 +1235,31 @@ def museum(coll):
     box(f"{P}book_cov", (1.0, 0.66, 0.03), (0, 0, 0.05), mat("#B8201E", rough=0.5), tp, bevel=0.01, coll=coll)
     for sx in (-1, 1):
         box(f"{P}book_pages{sx}", (0.47, 0.62, 0.06), (sx * 0.245, 0, 0.09), mat("#F6F0E0", rough=0.8), tp,
-            rot=(0, D(-sx * 4), 0), bevel=0.01, coll=coll)
-    decal(f"{P}book_page", f"{P}book_page.png", (0.94, 0.59), (0, 0, 0.126), tp, rot=(D(-90), 0, 0), coll=coll,
-          rough=0.8)
+            bevel=0.01, coll=coll)                       # flat: tilted page blocks poked up through the page image
+    decal(f"{P}book_page", f"{P}book_page.png", (0.94, 0.59), (0, 0, 0.132), tp, rot=(D(-90), 0, 0), coll=coll,
+          rough=0.8)                                     # 1.2 cm above the pages (no z-fighting)
     bk = PR.root_of(f"{P}bigbook", (lx - 0.8, ly + 1.0, 0.0), D(12), coll=coll)    # a closed copy standing up
     box(f"{P}bigbook_b", (0.8, 0.22, 1.05), (0, 0, 0.53), mat("#B8201E", rough=0.5), bk, bevel=0.03, coll=coll)
     box(f"{P}bigbook_pg", (0.74, 0.2, 1.0), (0, 0.02, 0.53), mat("#F6F0E0", rough=0.8), bk, bevel=0.01, coll=coll)
-    decal(f"{P}bigbook_cover", f"{P}book_cover.png", (0.76, 0.99), (0, -0.116, 0.53), bk, coll=coll, rough=0.5)
+    one_sided(decal(f"{P}bigbook_cover", f"{P}book_cover.png", (0.76, 0.99), (0, -0.125, 0.53), bk, coll=coll,
+                    rough=0.5))
     PR.bench(f"{P}mu_bench", (ox + 4.6, oy - 1.0, 0.0), D(-90), coll)
     PR.plant_pot(f"{P}mu_plant", (ox - 6.8, oy + 4.8, 0.0), s=1.3, coll=coll, seed=4)
     PR.plant_pot(f"{P}mu_plant2", (ox + 6.8, oy + 4.8, 0.0), s=1.1, coll=coll, seed=5)
-    for k, (dx, dy) in enumerate(((-3.0, 1.0), (1.5, 1.0), (-3.0, 4.0), (3.5, 4.0))):
-        C.area(f"{P}mu_spot{k}", (ox + dx, oy + dy, H - 0.2), (0, 0, 0), 260, "#FFF0DC", size=2.0)
-    C.area(f"{P}mu_light", (ox, oy - 1.0, H - 0.3), (0, 0, 0), 300, "#FFF4E8", size=6.0)
+    # ceiling lamps (area lights pointing down). The back pair hung 0.85 m from the back wall at 260 W and burnt its
+    # upper half to pure white (shots 25, 26: 11-13 % of the image); now 3.35 m from the wall, weaker.
+    for k, (dx, dy, pw) in enumerate(((-3.0, 1.0, 200), (1.5, 1.0, 200), (-3.0, 2.5, 160), (3.5, 2.5, 160))):
+        C.area(f"{P}mu_spot{k}", (ox + dx, oy + dy, H - 0.2), (0, 0, 0), pw, "#FFF0DC", size=2.0)
+    C.area(f"{P}mu_light", (ox, oy - 1.0, H - 0.3), (0, 0, 0), 260, "#FFF4E8", size=6.0)
 
 
 # =============================================================================== storm effects (for the shots)
-def bolt(name, top, bottom, f0, seed=1, width=0.12, branches=2, segs=9, flicker=True, light=True, glow=True):
+def bolt(name, top, bottom, f0, seed=1, width=0.12, branches=2, segs=9, flicker=True, light=True, glow=True,
+         light_w=1500.0):
     """A lightning bolt: a bright zig-zag of white emissive tubes with a pale blue glow sleeve and side branches,
-    from `top` (in the cloud) to `bottom` (the hit), visible from f0 for about 7 frames with a double flicker;
-    a strong point light at the hit. Returns the root (hidden before and after)."""
+    from `top` (in the cloud) to `bottom` (the hit), visible from f0 for 4 frames with a double flicker (on, on,
+    off, on, on); a point light 2 m above the hit for the same 4 frames (light: kept moderate, a 60 kW lamp 2 m above
+    Roy's hat burnt the whole frame white for 8 frames). Returns the root (hidden before and after)."""
     r = random.Random(seed)
     root = empty(name, tuple(bottom))
     core = mat("#FFFFFF", rough=0.5, emit="#EAF6FF", emit_strength=40.0, name="bolt_core")
@@ -1269,45 +1295,45 @@ def bolt(name, top, bottom, f0, seed=1, width=0.12, branches=2, segs=9, flicker=
     if flicker:
         key_visible(root, f0 + 2, False)
         key_visible(root, f0 + 3, True)
-    key_visible(root, f0 + 7, False)
+    key_visible(root, f0 + 5, False)
     if light:
         lt = C.point(f"{name}_light", tuple(bottom[:2]) + (bottom[2] + 2.0,), 0, "#DDEEFF", radius=1.0)
-        C.key_light_energy(lt, max(0, f0 - 1), 0)
-        C.key_light_energy(lt, max(1, f0), 60000)
-        C.key_light_energy(lt, f0 + 2, 15000)
-        C.key_light_energy(lt, f0 + 3, 45000)
-        C.key_light_energy(lt, f0 + 8, 0)
+        for f, e in ((f0 - 1, 0), (f0, light_w), (f0 + 1, light_w * 0.3), (f0 + 2, light_w * 0.15),
+                     (f0 + 3, light_w * 0.6), (f0 + 4, light_w * 0.2), (f0 + 5, 0)):
+            C.key_light_energy(lt, max(0, f), e)
     return root
 
 
-def flash(cam, f0, peak=0.8, dur=6, color="#FFFFFF"):
-    """White flash over the whole frame (a plane just in front of the lens): peak, a dip, a second smaller peak,
-    gone after `dur` frames."""
+def flash(cam, f0, peak=0.45, dur=4, color="#FFFFFF"):
+    """White pop over the whole frame (a plane just in front of the lens): peak on f0, a dip, a second smaller peak,
+    gone after `dur` frames (3-4: a pop, not a white-out; peak <= 0.5 so the figure stays visible through it)."""
     lens = cam.data.lens
     dist = 0.25
     hh = dist * 18 / lens * 1.15
-    m = C.flat(color, alpha=0.999, strength=1.5, name=f"flash_{f0}_{peak}")
+    dur = max(3, int(dur))
+    m = C.flat(color, alpha=0.999, strength=1.0, name=f"flash_{f0}_{peak}")
     b = box(f"flash{f0}", (2 * hh, 0.001, 2 * hh), (0, 0, -dist), m, cam, rot=(D(-90), 0, 0), bevel=0, shadow=False)
     key_visible(b, 0, False)
     key_visible(b, max(1, f0 - 1), True)
     C.key_flat(m, max(1, f0 - 1), alpha=0.0)
     C.key_flat(m, max(1, f0), alpha=peak)
-    C.key_flat(m, f0 + 2, alpha=peak * 0.25)
-    C.key_flat(m, f0 + 3, alpha=peak * 0.6)
+    C.key_flat(m, f0 + 1, alpha=peak * 0.25)
+    C.key_flat(m, f0 + 2, alpha=peak * 0.55)
     C.key_flat(m, f0 + dur, alpha=0.0)
     key_visible(b, f0 + dur + 1, False)
     return b
 
 
-def sky_flash(f0, k=3.0):
-    """The whole scene lights up: sun, fill and sky strength jump (twice) then come back."""
+def sky_flash(f0, k=2.0):
+    """The whole scene lights up: sun, fill and sky strength jump (twice, on f0 and f0 + 2) and are back on f0 + 4
+    (k = sun / fill factor; the sky gets half of the jump)."""
     O = bpy.data.objects
     for nm in ("Sun", "Fill"):
         lt = O.get(nm)
         if lt is None:
             continue
         e0 = float(lt.data.energy)
-        for f, kk in ((f0 - 1, 1.0), (f0, k), (f0 + 2, 1.4), (f0 + 3, k * 0.8), (f0 + 7, 1.0)):
+        for f, kk in ((f0 - 1, 1.0), (f0, k), (f0 + 1, 1.2), (f0 + 2, 1.0 + (k - 1.0) * 0.6), (f0 + 4, 1.0)):
             C.key_light_energy(lt, max(0, f), e0 * kk)
     w = bpy.context.scene.world
     if w is not None and w.node_tree is not None:
@@ -1315,21 +1341,24 @@ def sky_flash(f0, k=3.0):
         if bg is not None:
             s = bg.inputs["Strength"]
             s0 = float(s.default_value)
-            for f, kk in ((f0 - 1, 1.0), (f0, 2.6), (f0 + 2, 1.3), (f0 + 3, 2.0), (f0 + 7, 1.0)):
+            ks = 1.0 + (k - 1.0) * 0.5
+            for f, kk in ((f0 - 1, 1.0), (f0, ks), (f0 + 1, 1.1), (f0 + 2, 1.0 + (ks - 1.0) * 0.6), (f0 + 4, 1.0)):
                 s.default_value = s0 * kk
                 s.keyframe_insert("default_value", frame=max(0, f))
 
 
-def strike(name, cam, hit, f0, top=None, seed=1, width=0.12, wave=True, shake=0.06, peak=0.75, sparks=True):
+def strike(name, cam, hit, f0, top=None, seed=1, width=0.12, wave=True, shake=0.06, peak=0.45, sparks=True,
+           ground=0.06):
     """A full lightning strike on `hit` (world point) at frame f0: the bolt from the cloud (top, default 34 m
-    above), the white flash on the lens, the whole sky lighting up, a shockwave ring, sparkles and a camera
+    above), a short white pop on the lens (4 frames), the whole sky lighting up, a shockwave ring ON THE GROUND
+    (z = ground; a ring in mid-air at chest height read as a white stripe across the frame), sparkles and a camera
     shake. Call it AFTER the camera exists. Returns the bolt root."""
     top = top or (hit[0] + 3.0, hit[1] + 6.0, hit[2] + 34.0)
     b = bolt(name, top, hit, f0, seed=seed, width=width)
     flash(cam, f0, peak=peak)
     sky_flash(f0)
     if wave:
-        FX.shockwave((hit[0], hit[1], max(0.06, hit[2] - 1.5)), f0, dur=12, r_max=6.0, color="#CFF4FF", rings=2)
+        FX.shockwave((hit[0], hit[1], ground), f0, dur=10, r_max=5.0, color="#CFF4FF", rings=2, alpha=0.45)
     if sparks:
         FX.sparkles((hit[0], hit[1], hit[2] + 0.2), f0, n=14, spread=1.0, color="#E8FAFF", seed=seed, dur=14,
                     size=0.07)

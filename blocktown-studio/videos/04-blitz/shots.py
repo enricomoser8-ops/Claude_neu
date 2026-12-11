@@ -2,7 +2,7 @@
 tools/blender/lib/blitz_ranger.py, characters: tools/blender/lib/blitz_people.py, textures:
 tools/textures/make_textures_blitz.py.
 
-Shot list (times from the PLACEHOLDER words.json, 3.6 words/s; re-run cue_timing.py on the real voice):
+Shot list (timing from the real voice, timing.json 47.2 s):
  1  Du wirst siebenmal vom Blitz        storm: fly-in up the trail into the lookout clearing onto Roy on his rock,
     getroffen                           the bolt hits him on "Blitz", his hat flies off
  2  und überlebst jedes Mal.            Roy, sooty, hair on end, dazed, then a sooty grin + thumbs up; the counter
@@ -23,7 +23,7 @@ Shot list (times from the PLACEHOLDER words.json, 3.6 words/s; re-run cue_timing
 14  und seine Haare fangen Feuer.       inside: Roy at the radio jolts, his hair catches fire, "4"
 15  Er löscht sie mit seiner Jacke.     he beats the flame out with his jacket: smoke, grimace, sooty grin
 16  Aber es wird noch seltsamer.        by the truck: Roy scratches his chin and eyes the sky, suspicious
-17  Einmal sieht er eine Gewitterwolke  a thunder cloud WITH A FACE rises behind him; he looks round: shock
+17  Einmal sieht er eine Gewitterwolke  a thunder cloud WITH A FACE drifts in behind him; he looks round: shock
 18  und fährt schnell davon. Er sagt    tracking beside the truck racing off, the cloud right behind, speed lines
 19  später, die Wolke sei ihm gefolgt.  wider: the cloud chases the truck along the mountain road
 20  Und sie erwischt ihn wieder.        Roy got out, shakes his fist at the cloud: it grins and strikes, "5"
@@ -60,11 +60,16 @@ D = math.radians
 HERE = os.path.dirname(os.path.abspath(__file__))
 V = K.Video(HERE)
 Ctx = K.ctx_class(V)
-STILL_AT = {1: 0.95, 2: 0.8, 8: 0.35, 10: 0.8, 11: 0.75, 12: 0.75, 14: 0.8, 15: 0.4, 17: 0.75, 18: 0.6, 20: 0.75,
-            24: 0.7, 26: 0.6, 30: 0.6}
-FLASH_OK = ["LENS:flash*", "BIG:flash*", "BLOCKED:flash*", "BLOCKED:*bolt*", "BIG:*bolt*", "BURNT"]
-CHECK_OK = {1: FLASH_OK, 2: FLASH_OK, 6: ["NO_FACE"], 7: FLASH_OK, 8: FLASH_OK + ["NO_FACE"], 9: FLASH_OK,
-            11: FLASH_OK, 12: FLASH_OK, 13: FLASH_OK, 14: FLASH_OK, 17: FLASH_OK, 20: FLASH_OK, 24: FLASH_OK}
+# still frames (render_shot --still): never on a flash (a strike is a 4-frame pop from its frame), shortly after it
+STILL_AT = {1: 0.95, 2: 0.8, 7: 0.75, 8: 0.35, 10: 0.8, 11: 0.75, 12: 0.85, 14: 0.8, 15: 0.4, 17: 0.75, 18: 0.6,
+            20: 0.75, 24: 0.7, 26: 0.6, 30: 0.6}
+# wanted alerts only: the bolt itself may cross the frame / a face for its 4 frames (strike shots). The white flash
+# plane is transparent for the check (no LENS/BIG alert) and no mid-shot thumbnail falls on a flash (no BURNT).
+BOLT_OK = ["BLOCKED:*bolt*", "BIG:*bolt*"]
+CHECK_OK = {1: BOLT_OK + ["NO_FACE"],       # fly-in: Roy is far away (no readable face) for the first half
+            6: ["NO_FACE"],                 # drone over the valley
+            8: BOLT_OK + ["NO_FACE"],       # the tower from below: Roy is a small figure in the cabin
+            11: BOLT_OK, 12: BOLT_OK, 13: BOLT_OK, 20: BOLT_OK, 24: BOLT_OK}
 LR = C.look_rot
 NORTH, SOUTH, EAST, WEST = D(180), 0.0, D(90), D(-90)
 GZ = W.GZ
@@ -115,7 +120,7 @@ CUES = [
     ("sieht er", 0.0),                         # 17 the cloud with a face
     ("fährt schnell", 0.1),                    # 18 racing off
     ("später", 0.25),                          # 19 the cloud follows
-    ("Und sie", 0.22),                         # 20 struck again, "5"
+    ("Und sie", -0.3),                         # 20 struck again, "5"
     ("Danach haben", 0.2),                     # 21 people back away
     ("bei Gewitter", 0.2),                     # 22 umbrella crowd
     ("Den siebten", -0.25),                    # 23 fishing
@@ -188,12 +193,13 @@ def on_truck(ch, seat="driver"):
     return ch
 
 
-def roy_driving(n, face="neutral", seed=3):
-    """Roy at the wheel of the park truck (hat on, both hands on the wheel)."""
+def roy_driving(n, face="neutral", seed=3, changes=()):
+    """Roy at the wheel of the park truck (hat on, both hands on the wheel), seated the whole shot."""
     roy = BP.make_roy((0, 0, 0), 0.0, face=face)
     on_truck(roy, "driver")
-    BP.act(roy, 1, n, seed=seed, look=False)
+    BP.act(roy, 1, n, seed=seed, look=False, changes=changes)
     K.sit(roy, 1, seat_h=0.22)
+    BP.seated(roy, 1, n + 30, 0.22)
     roy.pose(1, armL=(-68, 0, -10), armR=(-68, 0, 10))
     return roy
 
@@ -216,13 +222,13 @@ def storm_sky(center, seed=1, n=5, z=30.0, spread=40.0, rain=True, count=1800):
 def far_bolt(name, cam_, loc, f, seed=5):
     """A distant strike (just the bolt and the whole sky lighting up)."""
     W.bolt(name, (loc[0] + 4, loc[1] + 8, 70.0), (loc[0], loc[1], loc[2]), f, seed=seed, width=0.6, light=False)
-    W.sky_flash(f, k=2.2)
-    W.flash(cam_, f, peak=0.25, dur=4)
+    W.sky_flash(f, k=1.7)
+    W.flash(cam_, f, peak=0.2, dur=3)
 
 
 def mini_counter_flashes(cam_, frames):
     for f in frames:
-        W.flash(cam_, f, peak=0.22, dur=3)
+        W.flash(cam_, f, peak=0.12, dur=3)                          # a soft tick, not a strobe
 
 
 # ============================================================================== shots
@@ -237,18 +243,18 @@ def s01(x):  # Du wirst siebenmal vom Blitz getroffen — fly-in up the trail on
     roy.pose(fb - 4, neck=(-28, 0, -6))
     hit = head(roy)
     BP.zap(roy, fb, hat_hop=False, then="sootshock", dur=12)
-    BP.hat_off(roy, fb + 1, (6.0, 70.25, 0.43), spin=1.5, arc=1.2, dur=16)
+    BP.hat_off(roy, fb + 1, (6.0, 70.25, 0.43), spin=0.5, arc=0.6, dur=16)
     BP.dazed(roy, fb + 15, n, stars=True)
     storm_sky((6.0, 76.0), seed=1, z=30.0)
     cl = W.storm_cloud("S1cloud", (7.0, 78.0, 27.0), s=3.0, seed=4)
     W.cloud_rumble(cl, [6, 18, fb - 3])
-    keys = [(1, (6.0, 22.0, 24.0), (5.0, 70.0, 3.0), 20),
-            (0.42, (5.6, 46.0, 10.0), (4.6, 69.5, 2.4), 22),
+    keys = [(1, (6.0, 36.0, 16.0), (5.0, 70.0, 3.0), 20),          # drone fly-in (about 25 m/s, no whip)
+            (0.42, (5.3, 55.0, 5.4), (4.6, 69.5, 2.4), 22),
             (fb - 3, (4.9, 63.4, 2.95), (4.4, 69.5, 2.1), 24),
             (n, ce, (4.4, 69.5, 2.1), 24)]
     clear(keys, HOOK)
     c, t = cam(x, keys, hh=0)
-    W.strike("S1bolt", c, hit, fb, top=(6.5, 76.0, 27.0), seed=3, shake=0.08)
+    W.strike("S1bolt", c, hit, fb, top=(6.5, 76.0, 27.0), seed=3, shake=0.045)
     W.soot_puff("S1soot", (hit[0], hit[1], hit[2] - 0.4), fb + 4, n=6)
     fill("S1fill", (5.6, 65.6, 3.6), (4.4, 69.5, 2.4), power=320)
     FX.aim_all()
@@ -263,7 +269,7 @@ def s02(x):  # und überlebst jedes Mal. — sooty Roy, thumbs up, the counter t
     hat = W.campaign_hat_geo("S2hat", roy.s)                         # the hat lies on the rock next to him
     hat.location = (6.0, 70.25, 0.43)
     hat.rotation_euler = (D(4), D(-6), D(40))
-    fu = x.f(0.5)
+    fu = x.fw("jedes", d=0.5)                                          # grin + thumbs up on "jedes Mal"
     BP.act(roy, 1, n, seed=3, look=False, changes=[(fu - 2, "sootgrin")], blink=False)
     BP.dazed(roy, 1, fu - 4, stars=True, amp=0.8)
     key(roy.hips, fu - 4, rot=(0, 0, 0))
@@ -290,7 +296,7 @@ def s03(x):  # Genau das passiert Roy Sullivan. — Roy walks up to the park sig
     n = x.n
     sp = (-5.3, 4.6, GZ)
     c0, c1 = (-6.9, -1.6, 1.8), (-6.7, -1.0, 1.9)
-    p0 = (-3.6, 3.9, GZ)
+    p0 = (-4.1, 5.2, GZ)                                              # in frame from frame 1, 3/4 front
     roy = BP.make_roy(p0, 0.0, face="smile")
     fw_ = x.f(0.45)
     BP.act(roy, fw_, n, seed=4, changes=[(fw_ + 4, "proud")])
@@ -299,6 +305,7 @@ def s03(x):  # Genau das passiert Roy Sullivan. — Roy walks up to the park sig
     BP.tip_hat(roy, max(x.fw("Roy", d=0.6, off=0.1), fw_ + 6), side="R")
     keys = [(1, c0, (-6.75, 6.0, 1.4), 20), (n, c1, (-6.7, 6.0, 1.42), 20)]
     clear(keys, (-6.5, 6.6))
+    clear(keys, p0)
     cam(x, keys)
     fill("S3fill", (-5.8, 1.0, 2.6), (-5.0, 6.2, 1.7), power=180)
     FX.aim_all()
@@ -370,15 +377,16 @@ def s07(x):  # Zum ersten Mal trifft ihn — storm: Roy in the tower cabin scans
     n = x.n
     rp = (6.0, 81.2, CZ)
     roy = BP.make_roy(rp, SOUTH, face="neutral")
-    BP.act(roy, 1, n, seed=12, changes=[(x.f(0.45), "worried")])
+    fbt = x.fw("trifft", d=0.42)                                      # the far bolt (thunder sfx on "trifft")
+    BP.act(roy, 1, n, seed=12, changes=[(fbt + 1, "worried")])
     roy.pose(2, armR=(-148, 0, 38), neck=(-6, 0, 12))                 # shading the eyes, scanning
-    roy.pose(x.f(0.3), armR=(-150, 0, 36), neck=(-8, 0, -14))
-    roy.pose(x.f(0.45), armR=(-20, 0, -4), neck=(-22, 0, 0))          # the rumble: looks up
+    roy.pose(min(x.f(0.3), fbt - 4), armR=(-150, 0, 36), neck=(-8, 0, -14))
+    roy.pose(fbt + 2, armR=(-20, 0, -4), neck=(-22, 0, 0))            # the rumble: looks up
     roy.pose(n, neck=(-24, 0, 6))
     storm_sky((6.0, 100.0), seed=7, z=34.0)
     keys = [(1, (6.05, 78.5, 11.95), (6.0, 81.2, 11.55), 28), (n, (6.0, 78.9, 11.9), (6.0, 81.2, 11.58), 28)]
     c, t = cam(x, keys)
-    far_bolt("S7far", c, (-26.0, 190.0, 0.0), x.f(0.42), seed=8)
+    far_bolt("S7far", c, (-26.0, 190.0, 0.0), fbt, seed=8)
     fill("S7fill", (6.6, 78.2, 12.6), (6.0, 81.2, 11.9), power=260)
     FX.aim_all()
 
@@ -396,7 +404,7 @@ def s08(x):  # der Blitz 1942, — the bolt strikes the lookout tower, "1942!", 
     clear(keys, (6.0, 80.0))
     c, t = cam(x, keys)
     top = W.TOWER_TOP
-    W.strike("S8bolt", c, top, fb, top=(9.0, 90.0, 48.0), seed=5, width=0.2, wave=False, shake=0.1)
+    W.strike("S8bolt", c, top, fb, top=(9.0, 90.0, 48.0), seed=5, width=0.2, wave=False, shake=0.05)
     FX.shockwave((top[0], top[1], top[2] - 0.6), fb, dur=12, r_max=5.0, color="#CFF4FF")
     FX.sparkles((top[0], top[1], top[2]), fb, n=20, spread=1.6, color="#E8FAFF", seed=3, dur=16, size=0.1)
     W.soot_puff("S8smoke", top, fb + 5, n=10, col="#4A4A50", size=0.45, rise=4.0, seed=2)
@@ -411,17 +419,17 @@ def s09(x):  # oben in einem Aussichtsturm — inside the cabin: Roy jolts, spar
     rp = (6.0, 81.2, CZ)
     roy = BP.make_roy(rp, SOUTH, face="sootshock")
     BP.act(roy, 1, n, seed=14, look=False, blink=False)
-    BP.zap(roy, 3, hop=0.25, hat_hop=False, then="sootshock", dur=16)
-    BP.hat_off(roy, 4, (7.3, 82.5, CZ + 0.02), spin=1.0, arc=-0.1, dur=14)
+    BP.zap(roy, 3, hop=0.16, hat_hop=False, then="sootshock", dur=16)
+    BP.hat_off(roy, 4, (7.3, 82.5, CZ + 0.02), spin=0.4, arc=0.1, dur=14)
     BP.dazed(roy, 22, n, stars=False, amp=0.7)
     storm_sky((6.0, 100.0), seed=9, z=34.0)
     keys = [(1, (6.0, 78.6, 12.0), (6.0, 81.2, 11.6), 28), (n, (6.0, 79.1, 11.95), (6.0, 81.2, 11.62), 28)]
     c, t = cam(x, keys)
-    W.flash(c, 3, peak=0.6, dur=6)
+    W.flash(c, 3, peak=0.4, dur=4)
     W.sky_flash(3)
     FX.sparkles((6.0, 82.4, CZ + 1.15), 3, n=16, spread=0.5, color="#E8FAFF", seed=5, dur=14, size=0.05)
     FX.sparkles((6.0, 81.2, CZ + 1.6), 5, n=12, spread=0.7, color="#FFF6C8", seed=6, dur=14, size=0.05)
-    K.shake(t, 3, 14, amp=0.05, freq=12)
+    K.shake(t, 3, 12, amp=0.03, freq=10)
     W.soot_puff("S9soot", (6.0, 81.2, CZ + 2.2), 8, n=6)
     fill("S9fill", (6.5, 78.4, 12.6), (6.0, 81.2, 11.9), power=260)
     FX.aim_all()
@@ -462,7 +470,7 @@ def s11(x):  # Dann trifft es ihn im Auto. — rain: tracking beside the truck, 
     roy = roy_driving(n, face="neutral", seed=16)
     W.truck_drive(1, n, (x0, 1.75, 0.0), (x1, 1.75, 0.0), bounce=0.012, seed=3)
     fs = x.fw("Auto", d=0.55)
-    BP.zap(roy, fs, hat_hop=False, hair=False, seat=0.22, then="dazed", dur=12)
+    BP.zap(roy, fs, hat_hop=False, hair=False, seat=0.22, then="dazed", dur=12, arms="out")   # side view
     roy.pose(fs + 16, armL=(-68, 0, -10), armR=(-68, 0, 10))
     roy.set_face(fs + 20, "sootgrin")
     FX.counter(roy, 2, f_pop=fs + 12, height=2.4)
@@ -471,7 +479,7 @@ def s11(x):  # Dann trifft es ihn im Auto. — rain: tracking beside the truck, 
     keys = [(1, (x0 - 0.2, -1.65, 2.15), (x0, 1.4, 1.75), 26), (n, (x1 - 0.2, -1.65, 2.15), (x1, 1.4, 1.75), 26)]
     c, t = cam(x, keys, ease=False, hh=0.02)
     xs = truck_x(fs, 1, n, x0, x1)
-    W.strike("S11bolt", c, (xs, 1.75, 3.15), fs, top=(xs + 3.0, 8.0, 38.0), seed=6, shake=0.08)
+    W.strike("S11bolt", c, (xs, 1.75, 3.15), fs, top=(xs + 3.0, 8.0, 38.0), seed=6, shake=0.045)
     W.soot_puff("S11soot", (xs, 1.75, 3.2), fs + 3, n=6)
     fill("S11fill", ((x0 + x1) / 2, -2.0, 2.8), ((x0 + x1) / 2, 1.3, 2.0), power=260)
     FX.aim_all()
@@ -492,19 +500,19 @@ def s12(x):  # Dann in seinem eigenen Garten. — the yard, laundry, the dog: th
     BP.dazed(roy, fs + 15, n, stars=True)
     FX.counter(roy, 3, f_pop=fs + 12, height=2.65)
     W.laundry_flap(1, fs, amp=0.12, every=7, seed=2)
-    W.laundry_flap(fs, n, amp=0.6, every=3, seed=3)
+    W.laundry_flap(fs, n, amp=0.3, every=4, seed=3)
     dg = PR.dog("S12dog", (-63.6, 13.4, GZ), toward((-63.6, 13.4), c0, 20), None, col="#C8964E")
-    for f in (fs + 1, fs + 9):                                        # the dog jumps at the bang
-        key(dg, f - 1, loc=(-63.6, 13.4, GZ))
-        key(dg, f + 3, loc=(-63.6, 13.4, GZ + 0.35))
-        key(dg, f + 7, loc=(-63.6, 13.4, GZ))
+    key(dg, 1, loc=(-63.6, 13.4, GZ))                                 # the dog jumps once at the bang
+    key(dg, fs + 1, loc=(-63.6, 13.4, GZ))
+    key(dg, fs + 5, loc=(-63.6, 13.4, GZ + 0.22))
+    key(dg, fs + 10, loc=(-63.6, 13.4, GZ))
     cl = W.storm_cloud("S12cloud", (-60.0, 24.0, 18.0), s=2.2, seed=12)
     storm_sky((-62.0, 20.0), seed=12, z=32.0, rain=False)
     W.rain((-62.0, 16.0), size=26.0, count=900)
     keys = [(1, c0, (-62.0, 14.4, 1.5), 26), (n, (-61.5, 10.3, 2.0), (-62.0, 14.4, 1.52), 26)]
     clear(keys, rp)
     c, t = cam(x, keys)
-    W.strike("S12bolt", c, hit, fs, top=(-60.5, 23.0, 16.0), seed=7)
+    W.strike("S12bolt", c, hit, fs, top=(-60.5, 23.0, 16.0), seed=7, shake=0.04)
     W.cloud_rumble(cl, [fs - 10, fs])
     W.soot_puff("S12soot", hit, fs + 4, n=6)
     fill("S12fill", (-61.0, 10.8, 3.0), (-62.0, 14.3, 1.8), power=300)
@@ -522,21 +530,22 @@ def s13(x):  # Dann in der Ranger-Station, — the bolt hits the radio mast, a c
     umb = BP.umbrella("S13umb", col="#2E4A8A")
     BP.umbrella_up(col, umb, 1, fs, side="L", arm=-60)
     key(col.hips, fs, loc=(0, 0, 0.72 * col.s))                       # the startled jump
-    key(col.hips, fs + 4, loc=(0, 0, 0.72 * col.s + 0.3))
-    key(col.hips, fs + 9, loc=(0, 0, 0.72 * col.s))
+    key(col.hips, fs + 4, loc=(0, 0, 0.72 * col.s + 0.14))
+    key(col.hips, fs + 9, loc=(0, 0, 0.72 * col.s - 0.02))
+    key(col.hips, fs + 13, loc=(0, 0, 0.72 * col.s))
     hk = col.hat_home
     key(col.hat, fs, loc=hk[0], rot=hk[1])
-    key(col.hat, fs + 4, loc=(hk[0][0], hk[0][1], hk[0][2] + 0.25), rot=(D(10), 0, D(20)))
+    key(col.hat, fs + 4, loc=(hk[0][0], hk[0][1], hk[0][2] + 0.1), rot=(D(6), 0, D(8)))
     key(col.hat, fs + 9, loc=hk[0], rot=hk[1])
     key_visible(umb, fs + 2, False)                                   # he drops the umbrella ...
     um2 = BP.umbrella("S13umb2", col="#2E4A8A")
     fwd = (math.sin(col.root.rotation_euler[2]), -math.cos(col.root.rotation_euler[2]))
     a0 = (gp[0] + fwd[0] * 0.7 + 0.3, gp[1] + fwd[1] * 0.7, 1.05)
     a1 = (gp[0] + 1.3, gp[1] - 0.4, 0.12)
-    K.fly(um2, fs + 2, fs + 14, a0, a1, arc=0.8)
+    K.fly(um2, fs + 2, fs + 14, a0, a1, arc=0.2)                      # it drops (no throw up)
     key(um2, fs + 2, rot=(0, 0, 0))
     key(um2, fs + 14, rot=(D(84), 0, D(50)))                          # ... it lands on its side
-    BP.panic(col, fs + 9, n, every=4, seed=2)
+    BP.panic(col, fs + 9, n, every=6, seed=2)
     col.set_face(fs, "shock")
     col.set_face(fs + 9, "scared")
     FX.sweat(col, fs + 10, n)
@@ -545,7 +554,7 @@ def s13(x):  # Dann in der Ranger-Station, — the bolt hits the radio mast, a c
     clear(keys, gp)
     c, t = cam(x, keys)
     mast = (26.5, 22.0, 10.1)
-    W.strike("S13bolt", c, mast, fs, top=(29.0, 30.0, 45.0), seed=8, width=0.16, shake=0.07)
+    W.strike("S13bolt", c, mast, fs, top=(29.0, 30.0, 45.0), seed=8, width=0.16, shake=0.04, wave=False)
     FX.sparkles(mast, fs, n=18, spread=1.2, color="#E8FAFF", seed=8, dur=16, size=0.08)
     W.soot_puff("S13smoke", mast, fs + 4, n=8, size=0.3, rise=2.5)
     fill("S13fill", (23.0, 7.4, 2.6), (24.0, 10.2, 1.8), power=320)
@@ -560,6 +569,7 @@ def s14(x):  # und seine Haare fangen Feuer. — inside: Roy at the radio jolts,
     roy = BP.make_roy(rp, SOUTH, face="talk", hat=False)
     BP.act(roy, 1, n, seed=19, look=False, blink=False)
     K.sit(roy, 1, seat_h=0.5)
+    BP.seated(roy, 1, n + 30, 0.5)
     roy.pose(1, armL=(-70, 0, 14), armR=(-58, 0, -16))                 # mic in the hand, talking
     ff = x.fw("Feuer", d=0.55)
     BP.zap(roy, 3, seat=0.5, hat_hop=False, then="sootshock", dur=12)
@@ -574,12 +584,12 @@ def s14(x):  # und seine Haare fangen Feuer. — inside: Roy at the radio jolts,
     keys = [(1, (ox + 0.7, oy - 2.4, 1.75), (ox + 0.4, oy + 2.3, 1.25), 26),
             (n, (ox + 0.6, oy - 1.9, 1.72), (ox + 0.4, oy + 2.3, 1.27), 26)]
     c, t = cam(x, keys)
-    W.flash(c, 3, peak=0.55, dur=6)
+    W.flash(c, 3, peak=0.4, dur=4)
     lt = C.point("S14win", (ox + 1.9, oy + 3.4, 2.0), 0, "#DDEEFF", radius=0.6)
-    for f, e in ((2, 0), (3, 3000), (5, 800), (6, 2400), (10, 0)):
+    for f, e in ((2, 0), (3, 1200), (4, 300), (5, 700), (7, 0)):    # the window lights up: a pop, not a white-out
         C.key_light_energy(lt, f, e)
     FX.sparkles((ox - 0.2, oy + 1.65, 1.15), 3, n=14, spread=0.4, color="#E8FAFF", seed=7, dur=12, size=0.04)
-    K.shake(t, 3, 12, amp=0.04, freq=12)
+    K.shake(t, 3, 11, amp=0.03, freq=10)
     fill("S14fill", (ox + 1.4, oy - 1.4, 2.4), (ox + 0.4, oy + 2.4, 1.5), power=180)
     FX.aim_all()
 
@@ -617,13 +627,14 @@ def s16(x):  # Aber es wird noch seltsamer. — by the truck: Roy scratches his 
     c0 = (36.0, 5.0, 1.85)
     roy = BP.make_roy(rp, toward(rp, c0, 10), face="suspicious")
     BP.act(roy, 1, n, seed=21, look=False)
-    f1 = 4
-    roy.pose(f1, armR=(-108, 0, 20), neck=(-16, 0, 14))              # hand at the side of the chin, eyes up
-    f = f1 + 6
-    while f < n + 20:                                                 # scratching
-        roy.pose(f, armR=(-112, 0, 24))
-        roy.pose(f + 3, armR=(-105, 0, 18))
-        f += 6
+    f1 = 6
+    roy.pose(2, armR=(-12, 0, -6))                                    # anticipation: the arm dips back a little
+    roy.pose(f1, armR=(-80, 0, 30), neck=(-16, 0, 14))               # fist UNDER the chin (never over the face),
+    f = f1 + 6                                                        # eyes up at the sky
+    while f < n + 20:                                                 # rubbing the chin
+        roy.pose(f, armR=(-82, 0, 28))
+        roy.pose(f + 4, armR=(-77, 0, 31))
+        f += 8
     roy.pose(x.f(0.55), neck=(-20, 0, -18))
     roy.pose(n, neck=(-18, 0, -20))
     keys = [(1, c0, (36.6, 9.0, 1.5), 28), (n, (36.2, 5.5, 1.9), (36.6, 9.0, 1.52), 28)]
@@ -661,10 +672,11 @@ def s17(x):  # Einmal sieht er eine Gewitterwolke — the cloud with a face rise
     fx_, fy_ = dx / L, dy / L
     rx_, ry_ = fy_, -fx_                                              # screen right
     cx, cy = c0[0] + fx_ * 52 - rx_ * 13, c0[1] + fy_ * 52 - ry_ * 13
-    cl = W.storm_cloud("S17cloud", (cx, cy, 6.0), s=2.6, seed=17, face="mean", rot_z=LR((cx, cy), c0[:2]))
-    key(cl, 1, loc=(cx, cy, 6.0))
-    key(cl, ft + 6, loc=(cx, cy, 15.0))
-    key(cl, n, loc=(cx, cy, 17.0))
+    sx_, sy_ = cx - rx_ * 14, cy - ry_ * 14                          # starts further out to the side, high in the
+    cl = W.storm_cloud("S17cloud", (sx_, sy_, 16.0), s=2.6, seed=17, face="mean", rot_z=LR((cx, cy), c0[:2]))
+    key(cl, 1, loc=(sx_, sy_, 16.0))                                  # sky (it never rises out of the ground) ...
+    key(cl, ft + 6, loc=(cx, cy, 15.0))                               # ... drifts in behind him and settles
+    key(cl, n, loc=(cx + rx_ * 1.0, cy + ry_ * 1.0, 14.5))
     smooth(cl)
     W.cloud_rumble(cl, [ft + 2, fb_ - 2, n - 6], power=12000)
     keys = [(1, c0, (32.9, 4.2, 1.35), 24), (n, (34.7, 8.8, 1.75), (32.9, 4.2, 1.38), 24)]
@@ -679,8 +691,7 @@ def s18(x):  # und fährt schnell davon. Er sagt — tracking beside the truck r
     outdoor("storm")
     n = x.n
     x0, x1 = 44.0, 24.0
-    roy = roy_driving(n, face="scared", seed=23)
-    BP.act(roy, 1, n, seed=23, look=False, changes=[(x.f(0.5), "determined")])
+    roy = roy_driving(n, face="scared", seed=23, changes=[(x.f(0.5), "determined")])
     W.truck_drive(1, n, (x0, 1.75, 0.0), (x1, 1.75, 0.0), bounce=0.02, seed=4)
     roy.pose(x.f(0.25), neck=(-4, 0, 55))                             # glance back over the left shoulder
     roy.pose(x.f(0.45), neck=(0, 0, 0))
@@ -703,7 +714,6 @@ def s19(x):  # später, die Wolke sei ihm gefolgt. — wider: the cloud chases t
     n = x.n
     x0, x1 = 18.0, -4.0
     roy = roy_driving(n, face="scared", seed=24)
-    BP.act(roy, 1, n, seed=24, look=False)
     W.truck_drive(1, n, (x0, 1.75, 0.0), (x1, 1.75, 0.0), bounce=0.02, seed=5)
     roy.pose(1, neck=(-10, 0, 50))
     roy.pose(x.f(0.5), neck=(-14, 0, 62))                             # keeps looking back up at the cloud
@@ -745,7 +755,7 @@ def s20(x):  # Und sie erwischt ihn wieder. — Roy shakes his fist at the cloud
     W.rain((-12.0, 2.0), size=26.0, count=900)
     keys = [(1, c0, (-13.0, -1.0, 1.6), 20), (n, (-12.5, -4.2, 1.9), (-13.0, -1.0, 1.62), 20)]
     c, t = cam(x, keys)
-    W.strike("S20bolt", c, hit, fs, top=(-11.6, 12.0, 9.0), seed=9)
+    W.strike("S20bolt", c, hit, fs, top=(-11.6, 12.0, 9.0), seed=9, shake=0.04)
     W.soot_puff("S20soot", hit, fs + 4, n=6)
     fill("S20fill", (-12.0, -3.6, 2.8), (-13.0, -1.0, 1.8), power=320)
     FX.aim_all()
@@ -785,7 +795,7 @@ def s22(x):  # bei Gewitter neben ihm zu stehen. — rain: the umbrella crowd sh
     BP.shrug(roy, x.f(0.4), hold_=12)
     for k, (kk, p0, p1, col) in enumerate(((1, (-29.2, -7.0), (-28.8, -6.8), "#E84A5F"),
                                            (3, (-31.2, -7.2), (-31.6, -7.0), "#2E8A8A"))):
-        v = BP.make_visitor(f"S22v{k}", kk, (p0[0], p0[1], GZ), toward(p0, rp, 0), face="scared")
+        v = BP.make_visitor(f"S22v{k}", kk, (p0[0], p0[1], GZ), toward(p0, rp, (-35, 35)[k]), face="scared")
         BP.act(v, 1, n, seed=31 + k, look=False)
         u = BP.umbrella(f"S22umb{k}", col=col)
         BP.umbrella_up(v, u, 1, n, side="R", arm=-58)
@@ -839,6 +849,7 @@ def s24(x):  # bekommt er beim Angeln ab. — the strike at the pond: splash, a 
     roy, rp = roy_fishing(n, face="worried")
     fs = x.fw("Angeln", d=0.4)
     BP.act(roy, 1, fs - 2, seed=34, look=False)
+    roy.pose(1, armL=(-45, 0, -30))                                   # (act reset the arms: left hand back on the rod)
     BP.rod_pose(roy, 1, -50.0)
     BP.rod_pose(roy, fs - 1, -52.0)
     hit = head(roy)
@@ -849,17 +860,25 @@ def s24(x):  # bekommt er beim Angeln ab. — the strike at the pond: splash, a 
     bob = (rp[0] - 1.5, rp[1] - 3.75, 0.1)
     FX.puff(bob, fs + 1, n=6, color="#DDEEFF", size=0.08)
     FX.sparkles((bob[0], bob[1], 0.3), fs + 1, n=12, spread=0.6, color="#CFF4FF", seed=4, dur=12, size=0.05)
-    fsh = BP.fish("S24fish", (bob[0] + 0.4, bob[1] + 0.3, 0.0))
-    K.fly(fsh, fs + 3, fs + 21, (bob[0] + 0.4, bob[1] + 0.3, 0.0), (bob[0] + 1.8, bob[1] - 0.6, 0.0), arc=1.7,
-          spin=True)
-    key_visible(fsh, fs + 22, False)
+    fsh = BP.fish("S24fish", (bob[0] + 0.4, bob[1] + 0.3, -0.1))
+    f0_, f1_ = fs + 3, fs + 21                                        # the fish leaps out of the water and back in:
+    a_, b_ = (bob[0] + 0.4, bob[1] + 0.3, -0.1), (bob[0] + 1.8, bob[1] - 0.6, -0.1)   # a parabola, head first,
+    yaw = math.atan2(-(b_[1] - a_[1]), -(b_[0] - a_[0]))              # nose up then down (no 720 spin)
+    key_visible(fsh, 0, False)
+    key_visible(fsh, f0_, True)
+    for k in range(5):
+        t_ = k / 4
+        key(fsh, round(f0_ + (f1_ - f0_) * t_), loc=(a_[0] + (b_[0] - a_[0]) * t_, a_[1] + (b_[1] - a_[1]) * t_,
+                                                     -0.1 + 4 * 0.9 * t_ * (1 - t_)),
+            rot=(0, D(40 - 80 * t_), yaw))
+    key_visible(fsh, f1_ + 1, False)
     FX.puff((bob[0] + 1.8, bob[1] - 0.6, 0.1), fs + 21, n=5, color="#DDEEFF", size=0.06, seed=3)
     cl = W.storm_cloud("S24cloud", (62.0, 72.0, 11.0), s=1.4, seed=24, face="grin", rot_z=D(-20))
     W.rain((66.0, 58.0), size=22.0, count=800)
     keys = [(1, (67.2, 54.2, 1.75), (66.2, 60.4, 1.75), 24), (n, (67.0, 55.0, 1.7), (66.2, 60.4, 1.77), 24)]
     clear(keys, rp)
     c, t = cam(x, keys)
-    W.strike("S24bolt", c, hit, fs, top=(62.0, 72.0, 9.0), seed=10)
+    W.strike("S24bolt", c, hit, fs, top=(62.0, 72.0, 9.0), seed=10, shake=0.04, ground=0.12)   # ring on the water
     W.cloud_rumble(cl, [fs - 8, fs])
     W.soot_puff("S24soot", hit, fs + 4, n=6)
     fill("S24fill", (67.4, 56.0, 2.8), (66.0, 60.6, 2.0), power=320)
@@ -888,7 +907,7 @@ def s25(x):  # Heute steht er im Guinness-Buch der Rekorde, — museum: proud Ro
 def s26(x):  # und zwei seiner Ranger-Hüte — the glass case with the two hats, an old visitor leans in
     indoor("LOC_museum", "museum")
     n = x.n
-    gp = (401.75, 2.9, 0.0)
+    gp = (401.9, 3.05, 0.0)                                           # clear of the rope post at (401.6, 2.6)
     c0 = (400.6, -1.8, 1.75)
     old = BP.make_visitor("S26old", 5, gp, toward(gp, (400.3, 1.0), -10), face="curious")
     BP.act(old, 1, n, seed=37, changes=[(x.f(0.6), "shock")])

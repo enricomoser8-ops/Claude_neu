@@ -33,75 +33,75 @@
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
-  "t": 1.797,
+  "t": 1.87,
   "db": -22
  },
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
-  "t": 1.963,
+  "t": 2.03,
   "db": -22
  },
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
-  "t": 2.13,
+  "t": 2.2,
   "db": -22
  },
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
-  "t": 2.297,
+  "t": 2.37,
   "db": -22
  },
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
-  "t": 2.463,
+  "t": 2.53,
   "db": -22
  },
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
-  "t": 2.63,
+  "t": 2.7,
   "db": -22
  },
  {
   "kind": "birds",
-  "t0": 3.23,
-  "t1": 6.3,
+  "t0": 3.77,
+  "t1": 7.47,
   "db": -26
  },
  {
   "kind": "hops",
-  "t0": 3.25,
-  "t1": 3.95,
+  "t0": 3.78,
+  "t1": 4.57,
   "rate": 4,
   "db": -22
  },
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
-  "t": 5.6,
+  "t": 6.53,
   "db": -18
  },
  {
   "kind": "file",
   "file": "assets/sounds/whoosh_real.wav",
-  "t": 7.62,
+  "t": 9.32,
   "db": -18
  },
  {
   "kind": "file",
   "file": "sfx/engine.wav",
-  "t": 7.7,
+  "t": 9.4,
   "db": -24,
   "dur": 1.8
  },
  {
   "kind": "file",
   "file": "sfx/rain.wav",
-  "t": 9.4,
+  "t": 11.1,
   "db": -26
  },
  {
@@ -113,36 +113,36 @@
  {
   "kind": "file",
   "file": "sfx/thunder.wav",
-  "t": 11.13,
+  "t": 12.8,
   "db": -8
  },
  {
   "kind": "file",
   "file": "sfx/zap.wav",
-  "t": 11.15,
+  "t": 12.82,
   "db": -14
  },
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
-  "t": 11.33,
+  "t": 13.0,
   "db": -18
  },
  {
   "kind": "file",
   "file": "sfx/zap.wav",
-  "t": 12.4,
+  "t": 14.53,
   "db": -14
  },
  {
   "kind": "boing",
-  "t": 12.45,
+  "t": 14.57,
   "db": -16
  },
  {
   "kind": "file",
   "file": "sfx/rain.wav",
-  "t": 13.4,
+  "t": 15.6,
   "db": -26
  },
  {
@@ -155,13 +155,13 @@
  {
   "kind": "file",
   "file": "sfx/engine.wav",
-  "t": 15.37,
+  "t": 17.87,
   "db": -20
  },
  {
   "kind": "file",
   "file": "sfx/rain.wav",
-  "t": 15.4,
+  "t": 17.9,
   "db": -24
  },
  {
@@ -213,19 +213,20 @@
  {
   "kind": "file",
   "file": "sfx/rain.wav",
-  "t": 18.1,
+  "t": 20.5,
   "db": -24
  },
  {
   "kind": "file",
   "file": "sfx/thunder.wav",
-  "t": 18.5,
+  "t": "Ranger-Station",
+  "off": 0.05,
   "db": -8
  },
  {
   "kind": "file",
   "file": "sfx/zap.wav",
-  "t": 19.54,
+  "t": 22.2,
   "db": -14
  },
  {
@@ -238,32 +239,32 @@
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
-  "t": 19.97,
+  "t": 22.63,
   "db": -16
  },
  {
   "kind": "hops",
-  "t0": 21.0,
-  "t1": 21.9,
+  "t0": 23.53,
+  "t1": 24.3,
   "rate": 9,
   "db": -18
  },
  {
   "kind": "file",
   "file": "sfx/sizzle.wav",
-  "t": 20.97,
+  "t": 23.5,
   "db": -20
  },
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
-  "t": 21.98,
+  "t": 24.33,
   "db": -18
  },
  {
   "kind": "birds",
-  "t0": 22.6,
-  "t1": 24.1,
+  "t0": 24.83,
+  "t1": 26.5,
   "db": -26
  },
  {
@@ -274,7 +275,7 @@
  {
   "kind": "file",
   "file": "assets/sounds/whoosh_real.wav",
-  "t": 24.2,
+  "t": 26.55,
   "db": -18
  },
  {
@@ -299,7 +300,7 @@
  {
   "kind": "file",
   "file": "sfx/rain.wav",
-  "t": 27.3,
+  "t": 29.47,
   "db": -24
  },
  {
@@ -336,27 +337,27 @@
  },
  {
   "kind": "birds",
-  "t0": 30.43,
-  "t1": 31.9,
+  "t0": 32.9,
+  "t1": 34.37,
   "db": -26
  },
  {
   "kind": "hops",
-  "t0": 30.6,
-  "t1": 31.8,
+  "t0": 33.0,
+  "t1": 34.3,
   "rate": 6,
   "db": -22
  },
  {
   "kind": "file",
   "file": "sfx/rain.wav",
-  "t": 31.93,
+  "t": 34.37,
   "db": -22
  },
  {
   "kind": "hops",
-  "t0": 32.0,
-  "t1": 33.0,
+  "t0": 34.4,
+  "t1": 35.37,
   "rate": 7,
   "db": -22
  },
@@ -368,8 +369,8 @@
  },
  {
   "kind": "birds",
-  "t0": 33.17,
-  "t1": 34.6,
+  "t0": 35.4,
+  "t1": 36.87,
   "db": -24
  },
  {
@@ -420,8 +421,8 @@
  },
  {
   "kind": "birds",
-  "t0": 40.07,
-  "t1": 41.8,
+  "t0": 42.57,
+  "t1": 44.27,
   "db": -24
  },
  {
@@ -432,8 +433,8 @@
  },
  {
   "kind": "hops",
-  "t0": 41.8,
-  "t1": 42.6,
+  "t0": 44.3,
+  "t1": 44.9,
   "rate": 4,
   "db": -22
  },
@@ -441,7 +442,8 @@
   "kind": "file",
   "file": "sfx/thunder.wav",
   "t": "neben",
-  "db": -20
+  "db": -20,
+  "occ": 2
  },
  {
   "kind": "file",

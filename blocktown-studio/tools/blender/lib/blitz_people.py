@@ -75,6 +75,20 @@ def act(ch, f0, f1, seed=5, look=True, changes=(), blink=True):
     return ch
 
 
+def seated(ch, f0, f1, seat_h):
+    """Keeps a SITTING character seated for the whole shot: kit.alive's breathing keys the hips at standing height
+    every 24 frames (a driver rose through the cab roof); re-keys those same frames at seat height (+ a light
+    breath) and keeps the legs forward. Call it after act() and K.sit(), before zap()."""
+    S = ch.s
+    f, up = f0, True
+    while f < f1:
+        key(ch.hips, f, loc=(0, 0, seat_h + 0.02 * S + (0.008 * S if up else 0.0)))
+        ch.pose(f, legL=(-90, 0, 0), legR=(-90, 0, 0))
+        up = not up
+        f += 24
+    return ch
+
+
 # =============================================================================== hats and details
 def ranger_hat(ch, col="#B8925A"):
     """The flat-brimmed campaign hat, fixed on the head (pivot <name>_hat on the neck, brim at the top of the
@@ -228,17 +242,20 @@ def panic(ch, f0, f1, every=4, seed=1):
     f, k = f0, 0
     while f <= f1 + 20:
         j = 1 if k % 2 else -1
-        ch.pose(f, armR=(-155 + 12 * j, 0, -14 - 10 * j), armL=(-155 - 12 * j, 0, 14 - 10 * j),
-                neck=(r.uniform(-6, 4), 0, 12 * j))
+        ch.pose(f, armR=(-150 + 8 * j, 0, -14 - 6 * j), armL=(-150 - 8 * j, 0, 14 - 6 * j),
+                neck=(r.uniform(-4, 3), 0, 8 * j))
         k += 1
         f += every
 
 
-def zap(ch, f, hop=0.35, hat_hop=True, hair=True, dur=12, then="dazed", seat=None):
+def zap(ch, f, hop=0.2, hat_hop=True, hair=True, dur=12, then="dazed", seat=None, arms="up"):
     """Struck by lightning at frame f: soot face (sootshock), whole body jolts up, arms and legs flung out
-    sideways and shaking (Y rotation: a star shape), hair standing on end; the hat hops up off the head and drops
-    back on (hat_hop); after `dur` frames he lands, a bit lower, wobbling, face `then` (dazed / sootgrin).
-    seat = seat height when sitting (in a car, on a chair): small jolt only, the legs stay forward."""
+    sideways and trembling (Y rotation: a star shape; a small tremble every 3 frames, not wild flailing), hair
+    standing on end; the hat hops a little off the head and drops back on (hat_hop, a tilt, no spin); after `dur`
+    frames he lands, a bit lower, wobbling, face `then` (dazed / sootgrin).
+    seat = seat height when sitting (in a car, on a chair): small jolt only, the legs stay forward.
+    arms = "up" (flung up and out: a star, for a camera in front) or "out" (flung out sideways and DOWN: for a
+    camera at his side, where arms flung up cross the face in profile)."""
     S = ch.s
     z0 = 0.72 * S if seat is None else seat + 0.02 * S
     if seat is not None:
@@ -249,16 +266,17 @@ def zap(ch, f, hop=0.35, hat_hop=True, hair=True, dur=12, then="dazed", seat=Non
     fr = f
     while fr <= f + dur:
         j = 1 if k % 2 else -1
-        key(ch.hips, fr, loc=(0, 0, z0 + hop * S * (1.0 if fr < f + dur - 3 else 0.3) + 0.03 * S * j),
-            rot=(0, D(3 * j), D(4 * j)))
+        key(ch.hips, fr, loc=(0, 0, z0 + hop * S * (1.0 if fr < f + dur - 3 else 0.3) + 0.015 * S * j),
+            rot=(0, D(2 * j), D(2 * j)))
         if seat is None:
-            ch.pose(fr, armL=(-10, -138 + 10 * j, 0), armR=(-10, 138 - 10 * j, 0), legL=(0, -22 - 6 * j, 0),
-                    legR=(0, 22 + 6 * j, 0), neck=(-10, 0, 6 * j))
+            ch.pose(fr, armL=(-10, -128 + 6 * j, 0), armR=(-10, 128 - 6 * j, 0), legL=(0, -18 - 4 * j, 0),
+                    legR=(0, 18 + 4 * j, 0), neck=(-8, 0, 4 * j))
         else:
-            ch.pose(fr, armL=(-10, -138 + 10 * j, 0), armR=(-10, 138 - 10 * j, 0), legL=(-90, -10 - 4 * j, 0),
-                    legR=(-90, 10 + 4 * j, 0), neck=(-10, 0, 6 * j))
+            ax, ay = (-10, 128) if arms == "up" else (-16, 80)
+            ch.pose(fr, armL=(ax, -ay + 6 * j, 0), armR=(ax, ay - 6 * j, 0), legL=(-90, -10 - 3 * j, 0),
+                    legR=(-90, 10 + 3 * j, 0), neck=(-8, 0, 4 * j))
         k += 1
-        fr += 2
+        fr += 3
     key(ch.hips, f + dur + 3, loc=(0, 0, z0 - 0.02 * S), rot=(D(4), 0, 0))
     if seat is None:
         ch.pose(f + dur + 3, armL=(-8, 0, 20), armR=(-8, 0, -20), legL=(0, -6, 0), legR=(0, 6, 0), neck=(6, 0, 0))
@@ -274,10 +292,11 @@ def zap(ch, f, hop=0.35, hat_hop=True, hair=True, dur=12, then="dazed", seat=Non
     if hat_hop and getattr(ch, "hat", None) is not None:
         hloc, hrot = ch.hat_home
         key(ch.hat, f - 1, loc=hloc, rot=hrot)
-        key(ch.hat, f + 5, loc=(hloc[0], hloc[1], hloc[2] + 0.75 * S), rot=(D(18), 0, D(160)))
-        key(ch.hat, f + 10, loc=(hloc[0], hloc[1], hloc[2] + 0.55 * S), rot=(D(-10), 0, D(330)))
-        key(ch.hat, f + dur + 2, loc=hloc, rot=(hrot[0], 0, D(360)))
-        key(ch.hat, f + dur + 5, loc=(hloc[0], hloc[1], hloc[2] - 0.03 * S), rot=(hrot[0], 0, D(356)))
+        key(ch.hat, f + 5, loc=(hloc[0], hloc[1], hloc[2] + 0.3 * S), rot=(hrot[0] + D(10), 0, D(14)))
+        key(ch.hat, f + 10, loc=(hloc[0], hloc[1], hloc[2] + 0.2 * S), rot=(hrot[0] - D(6), 0, D(-8)))
+        key(ch.hat, f + dur + 2, loc=hloc, rot=(hrot[0], 0, 0))
+        key(ch.hat, f + dur + 5, loc=(hloc[0], hloc[1], hloc[2] - 0.02 * S), rot=(hrot[0], 0, D(-3)))
+        key(ch.hat, f + dur + 8, loc=hloc, rot=hrot)
     return ch
 
 
@@ -309,7 +328,7 @@ def dazed(ch, f0, f1, stars=True, seed=1, amp=1.0):
     return ch
 
 
-def hat_off(ch, f, p_land, spin=2.0, arc=1.4, dur=18):
+def hat_off(ch, f, p_land, spin=0.6, arc=0.8, dur=18):
     """The hat flies off the head (from the head's place at f) and lands flat at p_land (world): the attached
     hat is hidden, a free copy flies (never floats above the head). Returns the free hat."""
     if getattr(ch, "hat", None) is None:
