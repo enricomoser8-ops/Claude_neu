@@ -3,47 +3,37 @@ promise of the Nobel Prize money, the telegram on the ship to Japan 1922, the pr
 World: tools/blender/lib/einstein1920.py, characters: tools/blender/lib/einstein_people.py, textures:
 tools/textures/make_textures_einstein.py.
 
-Shot list (timing from the PLACEHOLDER words.json at 3.6 words/s, timing.json 41.0 s: re-run cue_timing.py on the
-real voice):
- 1  Nur ein Prozent der Leute weiß das über   hall: push-in onto Einstein at the chalkboard, he talks with the
-                                              chalk, "1 %" pops above him, students listen in the U
- 2  Albert Einstein. Einstein war             frontal: he straightens his lapels, proud, behind the bench with the
-                                              plate "PROF. A. EINSTEIN"; the plate sparkles
- 3  Physiker, also ein Forscher, der          he draws the light rays on the board (the drawing wipes in)
- 4  herausfindet, wie die Welt funktioniert.  Berlin study: he spins the globe, curious, the prism rainbow behind
- 5  1919 lässt er sich                        Zurich parlour, wide: Einstein and Mileva at the round table, calm,
-                                              "1919" pops
- 6  von seiner Frau Mileva scheiden.          close: Mileva signs the paper "SCHEIDUNG", Einstein nods (gentle)
- 7  Sie braucht Geld für sich und             Zurich street: Mileva in front of the BÄCKEREI counts coins, worried
- 8  die zwei Söhne. Also macht                Hans Albert and Eduard walk up to her, she puts an arm round Eduard
- 9  er ihr ein seltsames Versprechen.         parlour: Einstein raises a finger, idea bulb, sly; Mileva curious
-10  Wenn er eines Tages den                   close: Einstein thinking, a thought bubble with the medal pops
-11  Nobelpreis gewinnt, den wichtigsten       hall: the golden medal on its pedestal ("NOBELPREIS" plaque) on the
+Shot list (FASSUNG 2, 13.12.: Canberra-style hook on the globe, the answer comes late; timing from the PLACEHOLDER
+words.json, tools/montage/placeholder_words.py: re-run voice_edit.py + cue_timing.py on the real voice):
+ 1  Einstein hat seinen Nobelpreis nicht für   GLOBE HOOK (lib/globe.py): satellite globe, fast zoom onto Sweden,
+    die Relativitätstheorie bekommen. Und das  "STOCKHOLM" pops, "RELATIVITÄTSTHEORIE?" and "PREISGELD?" pop and
+    Preisgeld hat er auch nicht behalten.      get a red X on the spoken word, then the camera dives into the map
+ 2  Denn 1919 lässt er sich                    the dive goes on: top-down aerial falling onto the Zurich street,
+                                              tilting down to Einstein and Mileva walking to her door, "1919"
+ 3  von seiner Frau Mileva scheiden.          close: Mileva signs the paper "SCHEIDUNG", Einstein nods (gentle)
+ 4  Sie braucht Geld für sich und             Zurich street: Mileva in front of the BÄCKEREI counts coins, worried
+ 5  die zwei Söhne. Also macht                Hans Albert and Eduard walk up to her, she puts an arm round Eduard
+ 6  Einstein ihr ein seltsames Versprechen.   parlour: Einstein raises a finger, idea bulb, sly; Mileva curious
+ 7  Wenn er eines Tages den                   close: Einstein thinking, a thought bubble with the medal pops
+ 8  Nobelpreis gewinnt, den wichtigsten       hall: the golden medal on its pedestal ("NOBELPREIS" plaque) on the
     Preis der                                 bench, sparkling, Einstein beams and presents it
-12  Wissenschaft, bekommt sie das ganze       parlour: he slides the note "NOBELPREIS-GELD → MILEVA" to her across
+ 9  Wissenschaft, bekommt sie das ganze       parlour: he slides the note "NOBELPREIS-GELD → MILEVA" to her across
     Preisgeld.                                the table: surprised, then a smile
-13  Dabei hat er den Preis noch gar nicht.    study: he pats his empty pockets, shrugs, sly grin
-14  Warum ist er so sicher?                   parlour: Mileva, arms crossed, suspicious, "?"; the boys peek at the
-                                              back
-15  Er wurde schon oft dafür vorgeschlagen.   study: the postman walks in and drops a pile of letters on the desk,
-                                              Einstein (seated) is surprised
-16  vorgeschlagen. Drei Jahre später          he stands behind the pile and proudly shows the nomination letter,
-                                              more letters flutter down
-17  ist Einstein auf einer Schiffsreise       drone fly-in onto the liner on the bright sea, "1922" pops
-18  nach Japan, als die Nachricht kommt.      Einstein at the railing; the telegram boy runs up waving the telegram
-19  Er hat gewonnen. Aber nicht               he reads it, surprised, then turns it to us: "GEWONNEN!", happy,
-                                              passengers clap
-20  für seine berühmte Relativitätstheorie    hall: he presents the relativity panel (clock + curved grid)
-21  über Zeit und Raum, sondern               a chalk cross wipes gently over it, he shrugs with a smile
-22  für eine Entdeckung über das Licht.       the light experiment: the beam hits the metal plate, sparks, he
-                                              points at it, excited
-23  Und das Geld? Das bekommt                 Zurich: the bank messenger walks from the BANK with the money bag
-                                              ("PREISGELD")
-24  Mileva, genau wie versprochen.            at her door: he hands her the bag, she beams, the boys cheer
-25  Was an dieser Theorie so                  hall: Einstein thinking at E = mc2, taps the board
-26  besonders ist, hörst du in unserer        he turns to us and points at the viewer
-27  Folge über Albert Einstein,               he holds the golden medal up beside his face, proud, sparkles
-28  Link in der Bio.                          wink + points down at the link
+10  Dabei hat er den Preis noch gar nicht.    study: he pats his empty pockets, shrugs, sly grin
+11  Nur Hoffnung. Drei Jahre                  parlour: Mileva, arms crossed, doubtful, "?"; the boys peek
+12  später ist er auf einem Schiff            drone fly-in onto the liner on the bright sea, "1922" pops
+13  nach Japan, als die Nachricht kommt.      Einstein at the railing; the telegram boy runs up waving the telegram
+14  Er hat gewonnen. Aber                     he reads it, surprised, then turns it to us: "GEWONNEN!", happy
+15  nicht für seine berühmte Theorie          hall: he presents the relativity panel (clock + curved grid)
+16  über Zeit und Raum, sondern               a chalk cross wipes gently over it, he shrugs with a smile
+17  für eine Entdeckung über das Licht.       the light experiment: the beam hits the metal plate, sparks
+18  Und das Geld? Das bekommt                 Zurich: the bank messenger walks from the BANK with the money bag
+19  Mileva, genau wie versprochen, und        at her door: he hands her the bag, she beams, the boys cheer
+20  warum diese Entdeckung über das Licht     hall: he draws the light rays on the board (the drawing wipes in)
+21  die Welt verändert hat,                   Berlin study: he spins the globe, the prism rainbow behind
+22  hörst du in unserer                       hall: he turns to us and points at the viewer
+23  Folge über Albert Einstein,               he holds the golden medal up beside his face, proud, sparkles
+24  Link in der Bio.                          wink + points down at the link
 No flags anywhere (not on the ship either), no logos. The divorce is shown gently: two calm people at a table.
 """
 import math
@@ -53,6 +43,7 @@ import bpy
 
 from lib import core as C
 from lib import fx as FX
+from lib import globe as G
 from lib import kit as K
 from lib import einstein_people as EP
 from lib import einstein1920 as W
@@ -65,9 +56,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 V = K.Video(HERE)
 Ctx = K.ctx_class(V)
 # still frames (render_shot --still): after the pops / reveals, on a readable face
-STILL_AT = {1: 0.85, 3: 0.8, 5: 0.6, 6: 0.6, 10: 0.75, 11: 0.6, 12: 0.8, 15: 0.85, 17: 0.8, 19: 0.8, 21: 0.8,
-            22: 0.7, 24: 0.75, 27: 0.6}
-CHECK_OK = {17: ["NO_FACE"]}            # drone fly-in onto the liner: Einstein is a small figure at the railing
+STILL_AT = {1: 0.42, 2: 0.7, 3: 0.6, 7: 0.75, 8: 0.6, 9: 0.8, 12: 0.8, 14: 0.8, 16: 0.8, 17: 0.7,
+            19: 0.75, 23: 0.6}
+CHECK_OK = {1: ["NO_FACE"], 12: ["NO_FACE"]}   # 1 globe hook; 12 drone fly-in onto the liner (Einstein is small)            # drone fly-in onto the liner: Einstein is a small figure at the railing
 LR = C.look_rot
 GZ = W.GZ
 SGZ = W.SGZ
@@ -92,35 +83,32 @@ def POST_ENGINE(sc, quality):
 
 # ------------------------------------------------------------------------------ CUES (one per shot, in order)
 CUES = [
-    ("Nur ein Prozent", 0.0),                  # 1  hall push-in, "1 %"
-    ("Albert Einstein", 0.0),                  # 2  lapels, name plate
-    ("Physiker", 0.0),                         # 3  draws light rays
-    ("herausfindet", 0.0),                     # 4  globe in the study
-    ("Neunzehnhundertneunzehn", -0.38),        # 5  parlour wide, "1919"
-    ("sich von", 0.0),                         # 6  Mileva signs
-    ("Sie braucht", -0.33),                    # 7  counts coins at the bakery
-    ("die zwei", 0.0),                         # 8  the boys walk up
-    ("macht er", 0.09),                        # 9  finger up, idea
-    ("Wenn er", -0.32),                        # 10 thought bubble
-    ("Nobelpreis", 0.0),                       # 11 the medal on the bench
-    ("Wissenschaft", 0.0),                     # 12 the note slides to Mileva
-    ("Dabei hat", -0.40),                      # 13 empty pockets
-    ("nicht", 0.0),                            # 14 Mileva suspicious
-    ("Er wurde", -0.41),                       # 15 postman, letters
-    ("vorgeschlagen", 0.0),                    # 16 nomination letter
-    ("später", 0.05),                          # 17 ship fly-in, "1922"
-    ("nach Japan", 0.0),                       # 18 telegram boy runs up
-    ("Er hat", -0.38),                         # 19 GEWONNEN
-    ("nicht für", 0.03),                       # 20 relativity panel
-    ("über Zeit", -0.37),                      # 21 crossed out gently
-    ("sondern", 0.0),                          # 22 light experiment
-    ("Und das", -0.37),                        # 23 bank messenger
-    ("bekommt Mileva", 0.18),                  # 24 handover at the door
-    ("Was an", -0.36),                         # 25 E = mc2, thinking
-    ("besonders", 0.0),                        # 26 points at the viewer
-    ("unserer", 0.08),                         # 27 holds up the medal
-    ("Einstein Link", 0.16),                   # 28 wink, points down
+    ("Einstein hat", 0.0),                     # 1  GLOBE HOOK: Stockholm, two red X, dive
+    ("Denn", -0.1),                            # 2  the dive goes on: aerial onto Zurich, "1919"
+    ("von seiner", 0.0),                       # 3  Mileva signs
+    ("Sie braucht", -0.33),                    # 4  counts coins at the bakery
+    ("die zwei", 0.0),                         # 5  the boys walk up
+    ("Einstein ihr", 0.09),                    # 6  finger up, idea
+    ("Wenn er", -0.32),                        # 7  thought bubble
+    ("Nobelpreis gewinnt", 0.0),               # 8  the medal on the bench
+    ("Wissenschaft", 0.0),                     # 9  the note slides to Mileva
+    ("Dabei hat", -0.40),                      # 10 empty pockets
+    ("Nur Hoffnung", -0.2),                    # 11 Mileva doubtful
+    ("später", 0.05),                          # 12 ship fly-in, "1922"
+    ("nach Japan", 0.0),                       # 13 telegram boy runs up
+    ("Er hat", -0.38),                         # 14 GEWONNEN
+    ("nicht für", 0.03),                       # 15 relativity panel
+    ("über Zeit", -0.37),                      # 16 crossed out gently
+    ("sondern", 0.0),                          # 17 light experiment
+    ("Und das", -0.37),                        # 18 bank messenger
+    ("bekommt Mileva", 0.18),                  # 19 handover at the door
+    ("warum diese", -0.22),                    # 20 draws the light rays
+    ("die Welt", 0.0),                         # 21 globe in the study
+    ("hörst", -0.12),                          # 22 points at the viewer
+    ("Folge über", -0.05),                     # 23 holds up the medal
+    ("Link", -0.12),                           # 24 wink, points down
 ]
+
 
 
 # ------------------------------------------------------------------------------ helpers
@@ -284,49 +272,36 @@ def falling_letters(prefix, spots, frames, z_land, seed=1, z_top=3.7):
 
 
 # ============================================================================== shots
-def s01(x):  # Nur ein Prozent der Leute weiß das über — hall push-in onto Einstein, "1 %"
-    indoor("LOC_hall", "hall")
+def k01(x):  # Einstein hat seinen Nobelpreis nicht für die Relativitätstheorie bekommen. Und das Preisgeld hat er
+    # auch nicht behalten. — GLOBE HOOK: zoom onto Sweden (Stockholm, the city of the Nobel Prize), two red X, dive
+    G.hook(x, lon=18.07, lat=59.33, view_deg=16, label_txt="STOCKHOLM", patch="stockholm",
+           wrong=[dict(text="RELATIVITÄTSTHEORIE?", word="Relativitätstheorie"),
+                  dict(text="PREISGELD?", word="Preisgeld")])
+
+
+def k02(x):  # Denn 1919 lässt er sich — the dive goes on: top-down aerial falling onto the Zurich street, tilting
+    # down to Einstein and Mileva walking to her door, "1919"
+    outdoor()
     n = x.n
-    p = (399.7, 7.45, GZ)
-    c0, c1 = (400.4, 1.6, 2.45), (400.0, 3.9, 2.2)
-    fc = face_pt(p, ES)
-    ein = EP.make_einstein(p, toward(p, c1, 10), face="sly")
-    fp = x.fw("Prozent", d=0.25)
-    EP.act(ein, 1, n, seed=1, changes=[(fp, "talk"), (x.f(0.75), "sly")])
-    chalk(ein, "S1chalk", "R")
-    ein.pose(2, armR=(-60, 0, -14))
-    ein.pose(fp, armR=(-80, 0, -26), armL=(-40, 0, 26))                  # explains, chalk hand up a little
-    ein.pose(x.f(0.7), armR=(-74, 0, -22), armL=(-34, 0, 22))
-    K.talk(ein, fp, x.f(0.75), faces=(), every=8, amp=5)
-    FX.say(None, "1 %", fp + 2, anchor=(p[0] + 0.15, p[1] - 0.35, 2.95), size=0.42, hold=34, tilt=-6,
-           col="#1F9AE8")
-    students("S1st", 4, n, seed=1)
-    c, t, keys = cam_face(x, fc, [(1, c0, 26), (n, c1, 30)], ease=False)
-    clear(keys, p, "hall")
-    fill("S1fill", (400.8, 4.6, 3.3), fc, power=240)
+    e0, e1 = (-6.2, 4.55, GZ), (-1.6, 4.65, GZ)
+    m0, m1 = (-5.4, 5.25, GZ), (-0.8, 5.3, GZ)
+    ein = EP.make_einstein(e0, D(90), face="neutral")
+    mil = EP.make_mileva(m0, D(90), face="neutral")
+    EP.act(ein, 1, n, seed=2, look=False, idle=False, changes=[(x.f(0.6), "sad")])
+    EP.act(mil, 1, n, seed=3, look=False, idle=False, changes=[(x.f(0.55), "sad")])
+    ein.walk(1, n + 20, e0, e1, step_frames=10)
+    mil.walk(1, n + 20, m0, m1, step_frames=10)
+    mid = ((e1[0] + m1[0]) / 2 - 1.2, 4.9, 1.6)
+    keys = [(1, (mid[0] + 0.2, mid[1] - 2.0, 70.0), (mid[0], mid[1] + 0.6, 0.0), 30),     # straight down, high
+            (0.45, (mid[0] + 0.4, mid[1] - 5.5, 24.0), (mid[0], mid[1] + 0.3, 0.6), 29),
+            (n, (mid[0] + 0.8, mid[1] - 9.5, 6.2), mid, 28)]                               # tilted onto the two
+    c, t = cam(x, keys, ease=False, hh=0.0)
+    FX.say(None, "1919", x.f(0.4), anchor=(mid[0], mid[1] + 0.4, 3.9), size=0.95, hold=40, tilt=-5, col="#E8302E")
+    K.hide("ae_tram")
     FX.aim_all()
 
 
-def s02(x):  # Albert Einstein. Einstein war — frontal: lapels, proud, the name plate on the bench
-    indoor("LOC_hall", "hall")
-    n = x.n
-    p = (400.0, 7.25, GZ)
-    c0, c1 = (400.2, 2.65, 1.72), (400.15, 2.95, 1.72)
-    fc = face_pt(p, ES)
-    ein = EP.make_einstein(p, toward(p, c1, -8), face="proud")
-    EP.act(ein, 1, n, seed=2, changes=[(x.f(0.55), "smile")])
-    ein.pose(3, armL=(-48, 0, -34), armR=(-48, 0, 34))                    # both hands on the lapels
-    ein.pose(x.f(0.45), armL=(-52, 0, -36), armR=(-52, 0, 36), neck=(-6, 0, 4))
-    ein.pose(x.f(0.62), armL=(-14, 0, 6), armR=(-14, 0, -6))
-    K.nod(ein, x.f(0.62), n=1, amp=8)
-    FX.sparkles((400.0, 5.78, 0.74), x.fw("Einstein", d=0.3), n=12, spread=0.7, color="#FFF2B0", seed=2, dur=18,
-                size=0.04)
-    c, t, keys = cam_face(x, fc, [(1, c0, 32), (n, c1, 32)])
-    fill("S2fill", (401.0, 4.0, 2.6), fc, power=220)
-    FX.aim_all()
-
-
-def s03(x):  # Physiker, also ein Forscher, der — he draws the light rays on the board (wipes in)
+def k20(x):  # warum diese Entdeckung über das Licht — he draws the light rays on the board (wipes in)
     indoor("LOC_hall", "hall")
     n = x.n
     p = (398.7, 7.65, GZ)
@@ -349,7 +324,7 @@ def s03(x):  # Physiker, also ein Forscher, der — he draws the light rays on t
     FX.aim_all()
 
 
-def s04(x):  # herausfindet, wie die Welt funktioniert. — study: he spins the globe, the prism rainbow behind
+def k21(x):  # die Welt verändert hat, — study: he spins the globe, the prism rainbow behind
     indoor("LOC_study", "study")
     n = x.n
     p = (295.25, 1.75, GZ)
@@ -374,25 +349,7 @@ def s04(x):  # herausfindet, wie die Welt funktioniert. — study: he spins the 
     FX.aim_all()
 
 
-def s05(x):  # 1919 lässt er sich — parlour, wide: the two at the round table, "1919"
-    indoor("LOC_parlour", "parlour")
-    n = x.n
-    c0, c1 = (349.75, -2.9, 1.8), (349.8, -2.2, 1.78)
-    ein = seat_ein(W.SEAT_E, D(12), "neutral", W.SEAT_P, n, 5, changes=[(x.f(0.6), "sad")])
-    mil = seat_mil(W.SEAT_M, D(-12), "neutral", W.SEAT_P, n, 6, changes=[(x.f(0.5), "sad")])
-    ein.pose(1, armL=(-58, 0, -6), armR=(-58, 0, 6))                      # hands on the table
-    mil.pose(1, armL=(-56, 0, -6), armR=(-56, 0, 6))
-    K.nod(ein, x.f(0.4), n=1, amp=6)
-    W.paper("S5paper", "ae_paper_div.png", (0.36, 0.48), loc=(350.25, 1.25, W.TABLE_TOP + 0.006),
-            rot=(0, 0, D(-8)))
-    fe = face_pt(W.SEAT_E, ES, W.SEAT_P)
-    FX.say(None, "1919", x.f(0.12), anchor=(350.0, 1.4, 2.4), size=0.46, hold=40, tilt=-5, col="#E8302E")
-    c, t, keys = cam_face(x, fe, [(1, c0, 28), (n, c1, 28)], frac=0.58)
-    fill("S5fill", (350.0, -1.6, 2.8), (350.0, 2.0, 1.5), power=260)
-    FX.aim_all()
-
-
-def s06(x):  # von seiner Frau Mileva scheiden. — close: Mileva signs the paper, Einstein nods (gentle)
+def k03(x):  # von seiner Frau Mileva scheiden. — close: Mileva signs the paper, Einstein nods (gentle)
     indoor("LOC_parlour", "parlour")
     n = x.n
     c0, c1 = (351.45, -0.35, 2.0), (351.35, 0.05, 1.98)
@@ -413,7 +370,7 @@ def s06(x):  # von seiner Frau Mileva scheiden. — close: Mileva signs the pape
     FX.aim_all()
 
 
-def s07(x):  # Sie braucht Geld für sich und — Zurich: Mileva counts coins in front of the BÄCKEREI, worried
+def k04(x):  # Sie braucht Geld für sich und — Zurich: Mileva counts coins in front of the BÄCKEREI, worried
     outdoor()
     n = x.n
     p = W.BAKERY_SPOT
@@ -434,7 +391,7 @@ def s07(x):  # Sie braucht Geld für sich und — Zurich: Mileva counts coins in
     FX.aim_all()
 
 
-def s08(x):  # die zwei Söhne. Also macht — the boys walk up to her, she puts an arm round Eduard
+def k05(x):  # die zwei Söhne. Also macht — the boys walk up to her, she puts an arm round Eduard
     outdoor()
     n = x.n
     p = W.BAKERY_SPOT
@@ -464,7 +421,7 @@ def s08(x):  # die zwei Söhne. Also macht — the boys walk up to her, she puts
     FX.aim_all()
 
 
-def s09(x):  # er ihr ein seltsames Versprechen. — parlour: finger up, idea bulb, sly; Mileva curious
+def k06(x):  # Einstein ihr ein seltsames Versprechen. — parlour: finger up, idea bulb, sly; Mileva curious
     indoor("LOC_parlour", "parlour")
     n = x.n
     p = (348.95, 0.25, GZ)
@@ -483,7 +440,7 @@ def s09(x):  # er ihr ein seltsames Versprechen. — parlour: finger up, idea bu
     FX.aim_all()
 
 
-def s10(x):  # Wenn er eines Tages den — close: Einstein thinking, the thought bubble with the medal pops
+def k07(x):  # Wenn er eines Tages den — close: Einstein thinking, the thought bubble with the medal pops
     indoor("LOC_parlour", "parlour")
     n = x.n
     p = (348.95, 0.25, GZ)
@@ -507,7 +464,7 @@ def s10(x):  # Wenn er eines Tages den — close: Einstein thinking, the thought
     FX.aim_all()
 
 
-def s11(x):  # Nobelpreis gewinnt, den wichtigsten Preis der — the medal on its pedestal, Einstein beams
+def k08(x):  # Nobelpreis gewinnt, den wichtigsten Preis der — the medal on its pedestal, Einstein beams
     indoor("LOC_hall", "hall")
     n = x.n
     p = (399.55, 7.5, GZ)
@@ -532,7 +489,7 @@ def s11(x):  # Nobelpreis gewinnt, den wichtigsten Preis der — the medal on it
     FX.aim_all()
 
 
-def s12(x):  # Wissenschaft, bekommt sie das ganze Preisgeld. — the note slides across the table to Mileva
+def k09(x):  # Wissenschaft, bekommt sie das ganze Preisgeld. — the note slides across the table to Mileva
     indoor("LOC_parlour", "parlour")
     n = x.n
     p = (349.0, 0.5, GZ)
@@ -561,7 +518,7 @@ def s12(x):  # Wissenschaft, bekommt sie das ganze Preisgeld. — the note slide
     FX.aim_all()
 
 
-def s13(x):  # Dabei hat er den Preis noch gar nicht. — study: pats his empty pockets, shrugs, sly grin
+def k10(x):  # Dabei hat er den Preis noch gar nicht. — study: pats his empty pockets, shrugs, sly grin
     indoor("LOC_study", "study")
     n = x.n
     p = (300.9, 1.2, GZ)
@@ -580,7 +537,7 @@ def s13(x):  # Dabei hat er den Preis noch gar nicht. — study: pats his empty 
     FX.aim_all()
 
 
-def s14(x):  # Warum ist er so sicher? — parlour: Mileva, arms crossed, suspicious; the boys peek at the back
+def k11(x):  # Nur Hoffnung. Drei Jahre — parlour: Mileva, arms crossed, doubtful, "?"; the boys peek at the back
     indoor("LOC_parlour", "parlour")
     n = x.n
     p = (351.3, 0.35, GZ)
@@ -605,67 +562,7 @@ def s14(x):  # Warum ist er so sicher? — parlour: Mileva, arms crossed, suspic
     FX.aim_all()
 
 
-def s15(x):  # Er wurde schon oft dafür vorgeschlagen. — the postman drops a pile of letters on the desk
-    indoor("LOC_study", "study")
-    n = x.n
-    c0, c1 = (301.25, 0.15, 1.9), (301.3, 0.5, 1.88)
-    fe = face_pt(W.DESK_CHAIR, ES, W.SEAT_H)
-    fd = x.f(0.55)
-    ein = seat_ein(W.DESK_CHAIR, 0.0, "neutral", W.SEAT_H, n, 27, changes=[(fd + 1, "surprised")])
-    ein.pose(1, armL=(-60, 0, -6), armR=(-64, 0, 8))                      # writing
-    ein.pose(fd + 2, armL=(-40, 0, 20), armR=(-40, 0, -20), neck=(-6, 0, 10))
-    q0, q1 = (304.9, 1.3, GZ), (303.45, 3.05, GZ)
-    post = EP.make_postman(q0, 0.0, face="smile")
-    EP.act(post, 1, n, seed=28, look=False, idle=False)
-    post.walk(1, fd - 8, q0, q1, step_frames=9)
-    K.turn(post, fd - 8, fd - 2, LR(q0[:2], q1[:2]), toward(q1, (301.95, 2.45), 0), loc=q1)
-    carried = W.letter_stack("S15carried", (0, 0, 0), n=7, seed=3)
-    hold(post, carried, "L", loc=(0.0, -0.2, -0.78), rot=(D(70), 0, 0))
-    carry_walk(post, "L", 1, fd - 8, arm=(-70, 0, -18))
-    carry_walk(post, "R", 1, fd - 8, arm=(-70, 0, 18))
-    post.pose(fd - 1, armL=(-82, 0, -10), armR=(-82, 0, 10))
-    post.pose(fd + 6, armL=(-12, 0, 4), armR=(-12, 0, -4))
-    key_visible(carried, 0, True)
-    for o in [carried] + list(carried.children_recursive):
-        key_visible(o, fd, False)
-    pile = W.letter_stack("S15pile", PILE, n=9, seed=4)
-    for o in [pile] + list(pile.children_recursive):
-        key_visible(o, 0, False)
-        key_visible(o, fd, True)
-    key(pile, fd, loc=(PILE[0], PILE[1], PILE[2] + 0.12))
-    key(pile, fd + 3, loc=PILE)
-    key(pile, fd + 5, loc=(PILE[0], PILE[1], PILE[2] + 0.015))
-    key(pile, fd + 7, loc=PILE)
-    FX.puff((PILE[0], PILE[1] - 0.1, PILE[2] + 0.05), fd + 1, n=4, color="#F4EEDC", seed=5, size=0.03)
-    c, t, keys = cam_face(x, fe, [(1, c0, 28), (n, c1, 28)])
-    clear(keys, W.DESK_CHAIR, "study")
-    fill("S15fill", (301.9, 0.9, 2.8), fe, power=230)
-    FX.aim_all()
-
-
-def s16(x):  # vorgeschlagen. Drei Jahre später — he stands behind the pile, proudly shows the nomination
-    indoor("LOC_study", "study")
-    n = x.n
-    p = (301.35, 3.55, GZ)
-    c0, c1 = (301.65, 0.75, 1.85), (301.6, 1.1, 1.85)
-    fc = face_pt(p, ES)
-    ein = EP.make_einstein(p, toward(p, c1, 6), face="surprised")
-    EP.act(ein, 1, n, seed=29, look=False, changes=[(x.f(0.3), "proud")])
-    nom = W.held_paper("S16nom", "ae_nomination.png", (0.39, 0.52))
-    two_hand_sheet(ein, nom, 1, flip=False, dz=0.46, dy=-0.55)
-    ein.pose(n, armL=(-60, 0, -16), armR=(-60, 0, 16), neck=(-4, 0, 6))
-    K.hide("ae_st_chair")                                                  # he stands where the chair was
-    W.letter_stack("S16pile", PILE, n=9, seed=4)
-    W.letter_stack("S16pile2", (300.85, 2.35, W.DESK_TOP + 0.03), n=7, seed=8)
-    falling_letters("S16fall", [(302.0, 2.45), (300.9, 2.35), (302.3, 2.7), (300.6, 2.6), (301.75, 2.3)],
-                    [3, 9, 15, 21, 27], W.DESK_TOP + 0.15, seed=6)
-    c, t, keys = cam_face(x, fc, [(1, c0, 30), (n, c1, 30)])
-    clear(keys, p, "study")
-    fill("S16fill", (302.0, 1.4, 2.8), fc, power=230)
-    FX.aim_all()
-
-
-def s17(x):  # ist Einstein auf einer Schiffsreise — drone fly-in onto the liner, "1922"
+def k12(x):  # später ist er auf einem Schiff — drone fly-in onto the liner, "1922"
     at_sea()
     n = x.n
     p = W.EIN_RAIL
@@ -685,7 +582,7 @@ def s17(x):  # ist Einstein auf einer Schiffsreise — drone fly-in onto the lin
     FX.aim_all()
 
 
-def s18(x):  # nach Japan, als die Nachricht kommt. — Einstein at the railing; the telegram boy runs up
+def k13(x):  # nach Japan, als die Nachricht kommt. — Einstein at the railing; the telegram boy runs up
     at_sea()
     n = x.n
     p = W.EIN_RAIL
@@ -709,7 +606,7 @@ def s18(x):  # nach Japan, als die Nachricht kommt. — Einstein at the railing;
     FX.aim_all()
 
 
-def s19(x):  # Er hat gewonnen. Aber nicht — he reads the telegram, surprised, turns it to us: GEWONNEN!
+def k14(x):  # Er hat gewonnen. Aber — he reads the telegram, surprised, turns it to us: GEWONNEN!
     at_sea()
     n = x.n
     p = W.EIN_RAIL
@@ -743,7 +640,7 @@ def s19(x):  # Er hat gewonnen. Aber nicht — he reads the telegram, surprised,
     FX.aim_all()
 
 
-def s20(x):  # für seine berühmte Relativitätstheorie — hall: he presents the relativity panel
+def k15(x):  # nicht für seine berühmte Theorie — hall: he presents the relativity panel
     indoor("LOC_hall", "hall")
     n = x.n
     p = (401.55, 7.7, GZ)
@@ -762,7 +659,7 @@ def s20(x):  # für seine berühmte Relativitätstheorie — hall: he presents t
     FX.aim_all()
 
 
-def s21(x):  # über Zeit und Raum, sondern — a chalk cross wipes gently over it, he shrugs with a smile
+def k16(x):  # über Zeit und Raum, sondern — a chalk cross wipes gently over it, he shrugs with a smile
     indoor("LOC_hall", "hall")
     n = x.n
     p = (401.55, 7.7, GZ)
@@ -781,7 +678,7 @@ def s21(x):  # über Zeit und Raum, sondern — a chalk cross wipes gently over 
     FX.aim_all()
 
 
-def s22(x):  # für eine Entdeckung über das Licht. — the beam hits the metal plate, sparks; he points, excited
+def k17(x):  # für eine Entdeckung über das Licht. — the beam hits the metal plate, sparks; he points, excited
     indoor("LOC_hall", "hall")
     n = x.n
     p = (404.35, 8.0, GZ)
@@ -800,7 +697,7 @@ def s22(x):  # für eine Entdeckung über das Licht. — the beam hits the metal
     FX.aim_all()
 
 
-def s23(x):  # Und das Geld? Das bekommt — the bank messenger walks from the BANK with the money bag
+def k18(x):  # Und das Geld? Das bekommt — the bank messenger walks from the BANK with the money bag
     outdoor()
     n = x.n
     q0, q1 = (22.0, 4.35, GZ), (20.55, 3.05, GZ)
@@ -824,7 +721,7 @@ def s23(x):  # Und das Geld? Das bekommt — the bank messenger walks from the B
     FX.aim_all()
 
 
-def s24(x):  # Mileva, genau wie versprochen. — at her door: he hands her the bag, she beams, the boys cheer
+def k19(x):  # Mileva, genau wie versprochen, und — at her door: he hands her the bag, she beams, the boys cheer
     outdoor()
     n = x.n
     p = W.MIL_SPOT
@@ -875,27 +772,7 @@ def end_ein(x, p, cam1, face, seed, changes=(), deg=-8):
     return ein
 
 
-def s25(x):  # Was an dieser Theorie so — hall: Einstein thinking at E = mc2, taps the board
-    indoor("LOC_hall", "hall")
-    n = x.n
-    p = (401.95, 7.75, GZ)
-    c0, c1 = (401.25, 3.85, 2.05), (401.3, 4.2, 2.05)
-    fc = face_pt(p, ES)
-    ein = end_ein(x, p, c1, "thinking", 47, changes=[(x.f(0.6), "curious")], deg=-22)
-    chalk(ein, "S25chalk", "R")
-    ein.pose(1, armR=(-40, 0, -30))
-    EP.tap_board(ein, x.f(0.3), side="R")
-    ein.pose(x.f(0.3) + 14, armR=(-40, 0, -30))
-    ein.pose(x.f(0.25), neck=(-8, 0, -18))
-    FX.sparkles((400.0, W.BOARD_Y - 0.15, W.PANEL_Z), x.f(0.35), n=10, spread=0.8, color="#F2F6FF", seed=47,
-                dur=18, size=0.04)
-    c, t, keys = cam_face(x, fc, [(1, c0, 30), (n, c1, 30)])
-    clear(keys, p, "hall")
-    fill("S25fill", (401.8, 4.8, 3.0), fc, power=220)
-    FX.aim_all()
-
-
-def s26(x):  # besonders ist, hörst du in unserer — he turns to us and points at the viewer
+def k22(x):  # hörst du in unserer — he turns to us and points at the viewer
     indoor("LOC_hall", "hall")
     n = x.n
     p = (401.0, 7.6, GZ)
@@ -911,7 +788,7 @@ def s26(x):  # besonders ist, hörst du in unserer — he turns to us and points
     FX.aim_all()
 
 
-def s27(x):  # Folge über Albert Einstein, — he holds the golden medal up beside his face, proud
+def k23(x):  # Folge über Albert Einstein, — he holds the golden medal up beside his face, proud
     indoor("LOC_hall", "hall")
     n = x.n
     p = (400.3, 7.55, GZ)
@@ -935,7 +812,7 @@ def s27(x):  # Folge über Albert Einstein, — he holds the golden medal up bes
     FX.aim_all()
 
 
-def s28(x):  # Link in der Bio. — wink + points down at the link
+def k24(x):  # Link in der Bio. — wink + points down at the link
     indoor("LOC_hall", "hall")
     n = x.n
     p = (400.3, 7.55, GZ)
@@ -952,5 +829,5 @@ def s28(x):  # Link in der Bio. — wink + points down at the link
     FX.aim_all()
 
 
-SHOTS = K.bind(V, [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19,
-                   s20, s21, s22, s23, s24, s25, s26, s27, s28], no_stop_cut=True)
+SHOTS = K.bind(V, [k01, k02, k03, k04, k05, k06, k07, k08, k09, k10, k11, k12, k13, k14, k15, k16, k17, k18, k19,
+                   k20, k21, k22, k23, k24], no_stop_cut=True)
