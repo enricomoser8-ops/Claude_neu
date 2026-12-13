@@ -1,0 +1,309 @@
+[
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 0.7,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "Istanbul",
+  "db": -22,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "dreimal",
+  "db": -21,
+  "off": -0.1
+ },
+ {
+  "kind": "file",
+  "file": "sfx/sea.wav",
+  "t": "Denn",
+  "db": -26,
+  "off": -0.1,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "fünfhundert",
+  "db": -20,
+  "off": -0.05
+ },
+ {
+  "kind": "file",
+  "file": "sfx/gulls.wav",
+  "t": "Jahre",
+  "db": -25,
+  "off": 0.1
+ },
+ {
+  "kind": "file",
+  "file": "sfx/hall.wav",
+  "t": "regieren",
+  "db": -25,
+  "off": -0.1,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "sfx/steps.wav",
+  "t": "Sultane",
+  "db": -24,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "riesiges",
+  "db": -20,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/paper.wav",
+  "t": "Dann",
+  "db": -18,
+  "off": 0.1
+ },
+ {
+  "kind": "file",
+  "file": "sfx/hall.wav",
+  "t": "Ersten",
+  "db": -27,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "sfx/sea.wav",
+  "t": "Weltkrieg",
+  "db": -26,
+  "off": 0.0,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "sfx/horn.wav",
+  "t": "fremde",
+  "db": -18,
+  "off": -0.2
+ },
+ {
+  "kind": "file",
+  "file": "sfx/gulls.wav",
+  "t": "Soldaten",
+  "db": -27
+ },
+ {
+  "kind": "file",
+  "file": "sfx/march.wav",
+  "t": "Soldaten",
+  "db": -18,
+  "off": 0.25
+ },
+ {
+  "kind": "file",
+  "file": "sfx/steps.wav",
+  "t": "General",
+  "db": -20,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Atatürk",
+  "db": -19,
+  "off": -0.05
+ },
+ {
+  "kind": "file",
+  "file": "sfx/paper.wav",
+  "t": "neues",
+  "db": -22,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/sea.wav",
+  "t": "Aber",
+  "db": -26,
+  "off": 0.0,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "sfx/gulls.wav",
+  "t": "Sultans",
+  "db": -25,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/sea.wav",
+  "t": "Meer",
+  "db": -27,
+  "off": 0.0,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "sfx/horn.wav",
+  "t": "Kriegsschiffe",
+  "db": -17,
+  "off": -0.25
+ },
+ {
+  "kind": "file",
+  "file": "sfx/steps.wav",
+  "t": "anlegen",
+  "db": -20,
+  "off": 0.05
+ },
+ {
+  "kind": "file",
+  "file": "sfx/slide.wav",
+  "t": "sucht",
+  "db": -18,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/wind.wav",
+  "t": "mitten",
+  "db": -24,
+  "off": -0.2,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "mitten",
+  "db": -22,
+  "off": -0.15
+ },
+ {
+  "kind": "file",
+  "file": "sfx/wind.wav",
+  "t": "Wasser",
+  "db": -25,
+  "off": 0.2,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "sfx/hooves.wav",
+  "t": "Dort",
+  "db": -20,
+  "off": 0.1,
+  "occ": 2
+ },
+ {
+  "kind": "birds",
+  "t0": 25.0,
+  "t1": 28.5,
+  "db": -28
+ },
+ {
+  "kind": "file",
+  "file": "sfx/wind.wav",
+  "t": "zehntausend",
+  "db": -26,
+  "off": 0.0,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Neunzehnhundertdreiundzwanzig",
+  "db": -18,
+  "off": 0.2
+ },
+ {
+  "kind": "file",
+  "file": "sfx/steps.wav",
+  "t": "Neunzehnhundertdreiundzwanzig",
+  "db": -22,
+  "off": 0.3
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Hauptstadt",
+  "db": -19,
+  "occ": 2,
+  "off": -0.05
+ },
+ {
+  "kind": "file",
+  "file": "sfx/cloth.wav",
+  "t": "Ankara",
+  "db": -16,
+  "off": -0.05
+ },
+ {
+  "kind": "file",
+  "file": "sfx/crowd.wav",
+  "t": "Ankara",
+  "db": -16,
+  "off": 0.1
+ },
+ {
+  "kind": "file",
+  "file": "sfx/winch.wav",
+  "t": "Eine",
+  "db": -20,
+  "off": 0.2,
+  "occ": 2
+ },
+ {
+  "kind": "file",
+  "file": "sfx/clank.wav",
+  "t": "Nichts",
+  "db": -18,
+  "off": -0.2
+ },
+ {
+  "kind": "file",
+  "file": "sfx/timelapse.wav",
+  "t": "Nichts",
+  "db": -17,
+  "off": -0.1
+ },
+ {
+  "kind": "birds",
+  "t0": 33.4,
+  "t1": 37.8,
+  "db": -28
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "schlauer",
+  "db": -23,
+  "off": 0.0
+ },
+ {
+  "kind": "boing",
+  "t": "Kommentare",
+  "db": -24
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "Istanbul",
+  "db": -24,
+  "occ": 3,
+  "off": 0.1
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "getippt",
+  "db": -18,
+  "off": 0.0
+ }
+]
