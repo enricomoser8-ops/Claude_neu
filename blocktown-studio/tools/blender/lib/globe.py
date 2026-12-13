@@ -394,7 +394,7 @@ def hook(x, lon, lat, view_deg, label_txt, wrong=(), pins=(), patch=None, spin=1
     C.smooth(root)
     nrm, north, east = frame_vectors(lon, lat, rz)
     width = math.radians(view_deg) * R              # ground width at the hold
-    h0 = R * 2.35
+    h0 = R * 2.9                                    # frame 1: the whole globe, a little space around it
     h1 = height_for(width)
     fd = max(fz + 6, n - dive)                      # the dive starts
     surf = G0 + nrm * R
@@ -440,7 +440,8 @@ def hook(x, lon, lat, view_deg, label_txt, wrong=(), pins=(), patch=None, spin=1
                 busy.append(0)
             busy[sl] = fw + 8 + 16 + 5
             p = surf + north * ((0.24 - 0.2 * sl) * width) + lift
-            label(f"GL_w{k}", w["text"], p, hold_cam, 0.07 * width, max(2, fw - 5), out=fw + 8 + 16)
+            sz = min(0.07, 0.82 / (0.62 * max(1, len(w["text"])))) * width     # long words fit the frame width
+            label(f"GL_w{k}", w["text"], p, hold_cam, sz, max(2, fw - 5), out=fw + 8 + 16)
             red_x(f"GL_w{k}_x", p + nrm * 0.002, hold_cam, 0.2 * width, fw)
     for k, pn in enumerate(pins):
         p = G0 + rot_z(lonlat_vec(pn["lon"], pn["lat"]), rz) * R + lift
