@@ -369,9 +369,12 @@ def make_local(name, k, loc=(0, 0, 0), rot_z=0.0, coll=None, face="smile"):
 
 
 # =============================================================================== the donkey and the cart
+_DONKEY_PIVOTS = {}
+
+
 def donkey(name, loc=(0, 0, 0), rot_z=0.0, coll=None, s=1.0):
     """A small grey donkey (blocks): body, neck and head with long ears, a pale muzzle, a dark mane, four legs on
-    pivots (d.legs), a short tail; faces -Y. Returns the root (d.legs = [pivots], d.head = head pivot)."""
+    pivots, a short tail; faces -Y. Returns the root; head and leg pivots are in _DONKEY_PIVOTS[root.name]."""
     root = empty(name, loc, None, coll)
     root.rotation_euler = (0, 0, rot_z)
     gm = mat("#8A847C", rough=0.85, noise=0.12)
@@ -392,14 +395,14 @@ def donkey(name, loc=(0, 0, 0), rot_z=0.0, coll=None, s=1.0):
             rot=(D(-12), D(14 * sx), 0), bevel=0.02 * s, coll=coll)
         box(f"{name}_eye{sx}", (0.03 * s, 0.07 * s, 0.07 * s), (sx * 0.175 * s, -0.5 * s, 0.6 * s),
             mat("#141216", rough=0.2), hp, bevel=0, coll=coll)
-    root.head = hp
-    root.legs = []
+    legs = []
+    _DONKEY_PIVOTS[root.name] = (hp, legs)      # Blender objects take no own Python attributes (PC run 14.12.)
     for k, (lx, ly) in enumerate(((-0.2, -0.45), (0.2, -0.45), (-0.2, 0.45), (0.2, 0.45))):
         lp = empty(f"{name}_leg{k}", (lx * s, ly * s, 0.75 * s), root, coll)
         box(f"{name}_legb{k}", (0.16 * s, 0.16 * s, 0.72 * s), (0, 0, -0.36 * s), gm, lp, bevel=0.04 * s, coll=coll)
         box(f"{name}_hoof{k}", (0.17 * s, 0.18 * s, 0.08 * s), (0, -0.01 * s, -0.72 * s), dm, lp, bevel=0.02 * s,
             coll=coll)
-        root.legs.append(lp)
+        legs.append(lp)
     box(f"{name}_tail", (0.06 * s, 0.06 * s, 0.5 * s), (0, 0.68 * s, 0.85 * s), dm, root, rot=(D(-20), 0, 0),
         bevel=0.02 * s, coll=coll)
     box(f"{name}_blanket", (0.66 * s, 0.6 * s, 0.08 * s), (0, -0.05 * s, 1.26 * s), mat("#B8302A", rough=0.8),
@@ -414,13 +417,14 @@ def donkey_walk(d, f0, f1, p0, p1, step=10, nod=True):
     key(d, f1 + 40, loc=tuple(a + (b - a) * (f1 + 40 - f0) / max(1, f1 - f0) for a, b in zip(p0, p1)),
         rot=(0, 0, rz))
     linear(d)
+    head, legs = _DONKEY_PIVOTS[d.name]
     f, sg = f0, 1
     while f <= f1 + 40:
-        for k, lp in enumerate(d.legs):
+        for k, lp in enumerate(legs):
             a = 22 * sg * (1 if k in (0, 3) else -1)
             key(lp, f, rot=(D(a), 0, 0))
         if nod:
-            key(d.head, f, rot=(D(6 if sg > 0 else -3), 0, 0))
+            key(head, f, rot=(D(6 if sg > 0 else -3), 0, 0))
         sg = -sg
         f += step
 

@@ -388,7 +388,7 @@ def s06(x):  # und fremde — on the quay: two locals watch grey warships glide 
     W.ship_sail("tk_ws2", 1, n, (110.0, 60.0), (97.0, 60.0))
     W.gulls("S6gull", (6.0, 12.0, 9.0), 1, n, n=4, seed=6, r=5.0)
     lens = 24
-    keys = [(1, (-2.6, -7.4, 2.3), (8.0, 26.0, 3.0), lens), (n, (-2.2, -6.8, 2.35), (12.0, 26.0, 3.2), lens)]
+    keys = [(1, (-2.6, -7.4, 2.3), (8.0, 26.0, 0.2), lens), (n, (-2.2, -6.8, 2.35), (12.0, 26.0, 0.4), lens)]
     clear(keys, (0.0, -2.2))
     cam(x, keys)
     fill("S6fill", (-1.0, -5.6, 2.6), (0.0, -2.2, 1.8), power=180)
@@ -491,7 +491,7 @@ def s10(x):  # Aber nicht in der Stadt des Sultans. — the palace on the hill b
     TP.nod_no(at, x.f(0.55), n=2, amp=16, dur=5)
     lens = 24
     look = (p[0] - 1.0, p[1] - 2.0)
-    keys = [ck(1, c0, face(p, SA), lens, yf=0.42, look=look), ck(n, c1, face(p, SA), lens, yf=0.42, look=look)]
+    keys = [ck(1, c0, face(p, SA), lens, yf=0.55, look=look), ck(n, c1, face(p, SA), lens, yf=0.55, look=look)]
     clear(keys, p)
     cam(x, keys)
     fill("S10fill", (-2.6, 1.4, 2.4), (-4.5, -1.8, 1.9), power=200)

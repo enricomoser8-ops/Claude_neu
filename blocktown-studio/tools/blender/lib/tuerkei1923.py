@@ -99,11 +99,11 @@ MOODS = {
                 sun_rot=(42, 100), fill=0.85, fill_col="#9CBEFF", haze=(120.0, 1100.0, 0.3, "#D4E2EE"),
                 clouds=("#FFFFFF", 0.45)),
     # the throne hall: warm lantern light, soft daylight from the open side
-    "hall": dict(ground="#5A6E8A", horizon="#D8E6F2", zenith="#2A6CD0", strength=0.9, sun=1.4, sun_col="#FFE8C8",
+    "hall": dict(exposure=-0.15, ground="#5A6E8A", horizon="#D8E6F2", zenith="#2A6CD0", strength=0.9, sun=1.4, sun_col="#FFE8C8",
                  sun_rot=(34, -14), fill=0.9, fill_col="#C8C0FF", haze=(150.0, 1000.0, 0.15, "#D4E2EE"),
                  clouds=("#FFFFFF", 0.45)),
     # the map room: daylight through the window, a warm lamp
-    "maproom": dict(ground="#5A6E8A", horizon="#D8E6F2", zenith="#2A6CD0", strength=0.9, sun=1.5, sun_col="#FFF0DC",
+    "maproom": dict(exposure=-0.4, ground="#5A6E8A", horizon="#D8E6F2", zenith="#2A6CD0", strength=0.9, sun=1.5, sun_col="#FFF0DC",
                     sun_rot=(36, -20), fill=0.9, fill_col="#B8CCFF", haze=(150.0, 1000.0, 0.15, "#D4E2EE"),
                     clouds=("#FFFFFF", 0.45)),
     # the steppe: warm dry light, a dusty golden haze, still a blue sky; sun from the south
@@ -454,7 +454,10 @@ def board_post(name, png, size, loc, rot_z, coll, h=2.4):
     box(f"{name}_post", (0.12, 0.12, h), (0, 0.06, h / 2), wood(WOOD_D), root, bevel=0.01, coll=coll)
     box(f"{name}_b", (size[0] + 0.06, 0.05, size[1] + 0.06), (0, 0, h - size[1] / 2), wood(WOOD), root, bevel=0.01,
         coll=coll)
-    decal(f"{name}_d", png, size, (0, -0.03, h - size[1] / 2), root, coll=coll, rough=0.7)
+    d = decal(f"{name}_d", png, size, (0, -0.03, h - size[1] / 2), root, coll=coll, rough=0.7)
+    for sl in d.material_slots:                     # readable from the front only (never mirrored from behind)
+        if sl.material is not None:
+            sl.material.use_backface_culling = True
     return root
 
 
@@ -814,10 +817,13 @@ def throne_hall(coll):
     box(f"{P}h_mapframe", (2.6, 0.08, 1.8), (mx, my + 0.08, mz), gm, None, bevel=0.03, coll=coll)
     decal(f"{P}h_map", f"{P}map_wall.png", (2.4, 1.6), (mx, my + 0.02, mz), coll=coll, rough=0.7)
     # high windows (bright) + lanterns + lights
+    skym = mat("#8EC0EC", emit="#BFDcFA", emit_strength=1.1)
     for k in range(4):
-        box(f"{P}h_win{k}", (1.2, 0.1, 1.6), (x0 - 6.6 + k * 4.4, 6.98, 5.2), mat("#F4F0E0", emit="#FFF4DC",
-                                                                                emit_strength=1.6),
-            None, bevel=0, coll=coll)
+        wx = x0 - 6.6 + k * 4.4
+        box(f"{P}h_win{k}", (1.2, 0.1, 1.6), (wx, 6.98, 5.2), skym, None, bevel=0, coll=coll)   # sky behind
+        box(f"{P}h_winf{k}", (1.36, 0.06, 1.76), (wx, 6.99, 5.2), gm, None, bevel=0.02, coll=coll)
+        box(f"{P}h_winv{k}", (0.07, 0.06, 1.6), (wx, 6.9, 5.2), gm, None, bevel=0, coll=coll)        # lattice
+        box(f"{P}h_winh{k}", (1.2, 0.06, 0.07), (wx, 6.9, 5.35), gm, None, bevel=0, coll=coll)
     for k, (lx, ly) in enumerate(((-3.0, 0.0), (3.0, 0.0), (-3.0, 4.0), (3.0, 4.0))):
         cylinder(f"{P}h_chain{k}", 0.02, 1.4, (x0 + lx, ly, 5.6), gm, None, verts=6, coll=coll)
         box(f"{P}h_lantern{k}", (0.4, 0.4, 0.6), (x0 + lx, ly, 4.6), mat("#F2D890", emit="#FFD890", emit_strength=2.0),

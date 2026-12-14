@@ -101,17 +101,17 @@ MOODS = {
                    sun_col="#FFF2DC", sun_rot=(48, -32), fill=0.85, fill_col="#A8C4FF",
                    haze=(120.0, 1600.0, 0.3, "#C4D6EC"), clouds=("#FFFFFF", 0.45)),
     # the Berlin study: soft daylight from the open side, warm lamps
-    "study": dict(ground="#8A8478", horizon="#DCE8F4", zenith="#2C74D8", strength=0.9, sun=2.0,
+    "study": dict(exposure=-0.45, ground="#8A8478", horizon="#DCE8F4", zenith="#2C74D8", strength=0.9, sun=2.0,
                   sun_col="#FFEAD0", sun_rot=(35, -20), fill=0.85, fill_col="#B8CCFF",
                   haze=(140.0, 1000.0, 0.2, "#C4D6EC"), clouds=("#FFFFFF", 0.45)),
-    "parlour": dict(ground="#8A8478", horizon="#DCE8F4", zenith="#2C74D8", strength=0.9, sun=2.0,
+    "parlour": dict(exposure=-0.45, ground="#8A8478", horizon="#DCE8F4", zenith="#2C74D8", strength=0.9, sun=2.0,
                     sun_col="#FFEAD0", sun_rot=(35, -24), fill=0.85, fill_col="#B8CCFF",
                     haze=(140.0, 1000.0, 0.2, "#C4D6EC"), clouds=("#FFFFFF", 0.45)),
-    "hall": dict(ground="#8A8478", horizon="#DCE8F4", zenith="#2C74D8", strength=0.9, sun=2.1,
+    "hall": dict(exposure=-0.45, ground="#8A8478", horizon="#DCE8F4", zenith="#2C74D8", strength=0.9, sun=2.1,
                  sun_col="#FFEAD0", sun_rot=(38, -18), fill=0.9, fill_col="#B8CCFF",
                  haze=(140.0, 1000.0, 0.2, "#C4D6EC"), clouds=("#FFFFFF", 0.45)),
     # open sea 1922: bright, sun from the east-south-east (lights faces turned to the east railing), far haze
-    "sea": dict(ground="#2E6A96", horizon="#D8E8F4", zenith="#2A70D0", strength=1.05, sun=3.4,
+    "sea": dict(exposure=-0.3, ground="#2E6A96", horizon="#D8E8F4", zenith="#2A70D0", strength=1.05, sun=3.4,
                 sun_col="#FFF2DC", sun_rot=(46, 58), fill=0.9, fill_col="#A8C4FF",
                 haze=(220.0, 3200.0, 0.26, "#C8DAEE"), clouds=("#FFFFFF", 0.45)),
 }
@@ -936,15 +936,15 @@ def study(coll):
     PR.tube(f"{P}st_easel_b", (0, 0.5, 0.0), (0, 0.15, 1.9), 0.03, wood("#8A5A34"), ez, coll, verts=5)
     box(f"{P}st_easel_bd", (1.5, 0.05, 1.1), (0, -0.02, 1.45), mat("#2E4A3A", rough=0.9), ez, rot=(D(-6), 0, 0),
         bevel=0.02, coll=coll)
-    decal(f"{P}st_easel_ch", f"{P}board_small.png", (1.4, 1.0), (0, -0.06, 1.45), ez, rot=(D(-6), 0, 0), coll=coll,
-          rough=0.9)
+    one_sided(decal(f"{P}st_easel_ch", f"{P}board_small.png", (1.4, 1.0), (0, -0.06, 1.45), ez, rot=(D(-6), 0, 0),
+                    coll=coll, rough=0.9))
     _blk("study", f"{P}st_easel", EASEL[0], EASEL[1], 0.7)
     for k, (png, y) in enumerate(((f"{P}paint0.png", oy - 1.6), (f"{P}paint1.png", oy - 4.0))):
         picture(f"{P}st_pic{k}", png, (ox - W / 2 + 0.06, y, 2.2), D(90), (0.9, 0.7), coll)
     cyl = cylinder(f"{P}st_clockb", 0.36, 0.06, (ox + 3.0, by - 0.05, 3.75), mat("#5A3A20"), None,
                    rot=(D(90), 0, 0), verts=20, coll=coll)
     one_sided(decal(f"{P}st_clock", f"{P}clock.png", (0.6, 0.6), (ox + 3.0, by - 0.09, 3.75), coll=coll, rough=0.5))
-    PR.rug(f"{P}st_rug", (ox + 1.0, oy + 0.6), size=(4.4, 3.2), col="#8A2E2A", border="#D8B880", coll=coll)
+    PR.rug(f"{P}st_rug", (ox + 1.0, oy + 0.6, 0.0), size=(4.4, 3.2), col="#8A2E2A", border="#D8B880", coll=coll)
     PR.plant_pot(f"{P}st_plant", (ox - 6.2, oy - 3.6, 0.0), s=1.1, coll=coll, seed=4)
     pendant(f"{P}st_pend", (ox + 0.5, oy + 1.0, 3.1), coll, power=60)
     C.area(f"{P}st_light", (ox, oy - 1.0, H - 0.3), (0, 0, 0), 380, "#FFE8C8", size=5.0)
@@ -996,7 +996,7 @@ def parlour(coll):
     for sx in (-1, 1):
         box(f"{P}pa_sofa_a{sx}", (0.22, 0.8, 0.35), (sx * 1.1, 0, 0.6), sm, so, bevel=0.06, coll=coll)
     PR.plant_pot(f"{P}pa_plant", (ox + 4.9, by - 0.6, 0.0), s=1.2, coll=coll, seed=8)
-    PR.rug(f"{P}pa_rug", (tx, ty - 0.2), size=(3.6, 2.8), col="#3A4A7A", border="#C8A050", coll=coll)
+    PR.rug(f"{P}pa_rug", (tx, ty - 0.2, 0.0), size=(3.6, 2.8), col="#3A4A7A", border="#C8A050", coll=coll)
     box(f"{P}pa_toys", (0.3, 0.3, 0.3), (ox + 4.0, oy - 1.0, 0.15), mat("#C8402A", rough=0.5), None, bevel=0.04,
         coll=coll)
     sphere(f"{P}pa_ball", 0.14, (ox + 4.5, oy - 1.4, 0.14), mat("#2E6AA8", rough=0.4), None, segs=12, coll=coll)
@@ -1024,8 +1024,8 @@ def hall(coll):
     box(f"{P}ha_board", (10.5, 0.06, 2.0), (ox, BOARD_Y + 0.02, PANEL_Z), mat("#2E4A3C", rough=0.95, noise=0.06),
         None, bevel=0, coll=coll)
     for nm, x in PANELS.items():
-        decal(f"{P}ha_chalk_{nm}", f"{P}board_{nm}.png", (3.0, 1.5), (x, BOARD_Y - 0.02, PANEL_Z), coll=coll,
-              rough=0.9)
+        one_sided(decal(f"{P}ha_chalk_{nm}", f"{P}board_{nm}.png", (3.0, 1.5), (x, BOARD_Y - 0.02, PANEL_Z),
+                        coll=coll, rough=0.9))
     box(f"{P}ha_tray", (10.4, 0.2, 0.05), (ox, BOARD_Y - 0.06, PANEL_Z - 1.18), wood("#4A2E1E"), None, bevel=0.01,
         coll=coll)
     for k in range(3):

@@ -379,9 +379,11 @@ def dot(name, p, cam_pos, size, f, col=WHITE, out=None):
 
 # ------------------------------------------------------------------------------ the shot
 def hook(x, lon, lat, view_deg, label_txt, wrong=(), pins=(), patch=None, spin=12.0, dive=12, f_zoom=None,
-         label_word=None):
+         label_word=None, place_dot=False):
     """The globe hook shot (see the module doc). view_deg: how many degrees of longitude the frame shows after the
-    zoom (Alps ~10, Sweden ~16, Turkey ~22). Returns (cam, target)."""
+    zoom (Alps ~10, Sweden ~16, Turkey ~22). place_dot: a city (Stockholm) gets a dot in the middle with its name
+    just above it, the floating wrong answers move higher. After the fast zoom the camera keeps pushing in at an
+    even speed (to 0.7 of the height) up to the dive, so the hold never reads as a still. Returns (cam, target)."""
     K.only()                                        # every LOC_ set hidden: only the globe is in the shot
     C.HAZE = None                                   # (every later shot sets its own mood again)
     space_world(bpy.context.scene)
@@ -405,21 +407,29 @@ def hook(x, lon, lat, view_deg, label_txt, wrong=(), pins=(), patch=None, spin=1
     C.key(cam, 1, loc=pos(h0))
     C.key(cam, fz, loc=pos(h1))
     C.smooth(cam)
-    C.key(cam, fd, loc=pos(h1 * 0.82))
+    C.key(cam, fd, loc=pos(h1 * 0.7))
     C.key(cam, fd + max(2, dive // 2), loc=pos(h1 * 0.42))
     C.key(cam, n, loc=pos(R * 0.012))
     C.key(cam, n + 3, loc=pos(R * 0.004))
     for fc in C._fcurves(cam.animation_data.action):
         for kp in fc.keyframe_points:
-            if kp.co[0] >= fd - 0.5:
-                kp.interpolation = "LINEAR"         # the dive accelerates, no ease-out into the cut
+            if kp.co[0] >= fz - 0.5:
+                kp.interpolation = "LINEAR"         # even push-in during the hold; the dive accelerates, no ease-out
     C.key(tgt, 1, loc=tuple(G0))
     C.key(tgt, n + 3, loc=tuple(G0))
     hold_cam = pos(h1 * 0.9)
     lift = nrm * (R * 0.004)
+    tlift = nrm * (0.035 * width)                   # texts stand off the curved ground (else letters dip into it)
     # the place name (upper part of the frame, above the subtitle line)
     fl = x.fw(label_word, d=0.0) if label_word else fz - 4
-    label("GL_name", label_txt, surf + north * (0.52 * width) + lift, hold_cam, 0.085 * width, max(2, fl))
+    if place_dot:
+        dot("GL_place", surf + lift, hold_cam, 0.04 * width, max(2, fl), out=fd)        # gone before the dive
+        label("GL_name", label_txt, surf + north * (0.085 * width) + tlift, hold_cam, 0.075 * width, max(2, fl),
+              out=fd)
+        slots = (0.44, 0.26)
+    else:
+        label("GL_name", label_txt, surf + north * (0.52 * width) + tlift, hold_cam, 0.085 * width, max(2, fl))
+        slots = (0.24, 0.04)
     # wrong answers
     busy = []
     for k, w in enumerate(wrong):
@@ -427,10 +437,10 @@ def hook(x, lon, lat, view_deg, label_txt, wrong=(), pins=(), patch=None, spin=1
         if w.get("lon") is not None:
             p = G0 + rot_z(lonlat_vec(w["lon"], w["lat"]), rz) * R + lift
             fin = max(2, min(fw - 8, fz))
-            dot(f"GL_w{k}_dot", p, hold_cam, 0.035 * width, fin)
-            label(f"GL_w{k}", w["text"], p + north * (0.06 * width) + east * (0.0 * width), hold_cam,
-                  0.06 * width, fin, out=fw + 8 + 18)
-            red_x(f"GL_w{k}_x", p + nrm * 0.002, hold_cam, 0.16 * width, fw)
+            dot(f"GL_w{k}_dot", p, hold_cam, 0.04 * width, fin)
+            pl = p + north * (0.075 * width) + tlift
+            label(f"GL_w{k}", w["text"], pl, hold_cam, 0.075 * width, fin, out=fw + 8 + 18)
+            red_x(f"GL_w{k}_x", pl + nrm * 0.004, hold_cam, 0.17 * width, fw)
         else:
             # above the subtitle line (60 % of the height): 0.24 / 0.04 widths above the centre; a label that is
             # already gone frees its slot again
@@ -439,7 +449,7 @@ def hook(x, lon, lat, view_deg, label_txt, wrong=(), pins=(), patch=None, spin=1
             if sl == len(busy):
                 busy.append(0)
             busy[sl] = fw + 8 + 16 + 5
-            p = surf + north * ((0.24 - 0.2 * sl) * width) + lift
+            p = surf + north * (slots[min(sl, 1)] * width) + tlift
             sz = min(0.07, 0.82 / (0.62 * max(1, len(w["text"])))) * width     # long words fit the frame width
             label(f"GL_w{k}", w["text"], p, hold_cam, sz, max(2, fw - 5), out=fw + 8 + 16)
             red_x(f"GL_w{k}_x", p + nrm * 0.002, hold_cam, 0.2 * width, fw)
@@ -447,8 +457,8 @@ def hook(x, lon, lat, view_deg, label_txt, wrong=(), pins=(), patch=None, spin=1
         p = G0 + rot_z(lonlat_vec(pn["lon"], pn["lat"]), rz) * R + lift
         fp = x.fw(pn["word"], d=0.5) if pn.get("word") else fz
         if pn.get("dot", True):
-            dot(f"GL_pin{k}", p, hold_cam, 0.035 * width, fp)
+            dot(f"GL_pin{k}", p, hold_cam, 0.04 * width, fp)
         off = pn.get("off", (0.0, 0.06))            # label offset (east, north) in frame widths
-        label(f"GL_pin{k}_t", pn["text"], p + east * (off[0] * width) + north * (off[1] * width), hold_cam,
-              pn.get("size", 0.06) * width, fp, col=pn.get("col", WHITE))
+        label(f"GL_pin{k}_t", pn["text"], p + east * (off[0] * width) + north * (off[1] * width) + tlift, hold_cam,
+              pn.get("size", 0.08) * width, fp, col=pn.get("col", WHITE))
     return cam, tgt

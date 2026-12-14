@@ -253,6 +253,7 @@ def mood(moods, name):
     if f:
         f.data.energy = M.get("fill", 0.6)
         f.data.color = hexcol(M.get("fill_col", "#9CC4FF"))
+    sc.view_settings.exposure = M.get("exposure", 0.0)     # interiors with white walls / shirts: below 0
     hz = M.get("haze")
     C.HAZE = dict(start=hz[0], depth=hz[1], amount=hz[2], color=hz[3]) if hz else None
     cl = M.get("clouds")

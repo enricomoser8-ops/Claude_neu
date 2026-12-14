@@ -276,7 +276,7 @@ def k01(x):  # Einstein hat seinen Nobelpreis nicht für die Relativitätstheori
     # auch nicht behalten. — GLOBE HOOK: zoom onto Sweden (Stockholm, the city of the Nobel Prize), two red X, dive
     G.hook(x, lon=18.07, lat=59.33, view_deg=16, label_txt="STOCKHOLM", patch="stockholm",
            wrong=[dict(text="RELATIVITÄTSTHEORIE?", word="Relativitätstheorie"),
-                  dict(text="PREISGELD?", word="Preisgeld")])
+                  dict(text="PREISGELD?", word="Preisgeld")], place_dot=True)
 
 
 def k02(x):  # Denn 1919 lässt er sich — the dive goes on: top-down aerial falling onto the Zurich street, tilting
@@ -294,7 +294,7 @@ def k02(x):  # Denn 1919 lässt er sich — the dive goes on: top-down aerial fa
     mid = ((e1[0] + m1[0]) / 2 - 1.2, 4.9, 1.6)
     keys = [(1, (mid[0] + 0.2, mid[1] - 2.0, 70.0), (mid[0], mid[1] + 0.6, 0.0), 30),     # straight down, high
             (0.45, (mid[0] + 0.4, mid[1] - 5.5, 24.0), (mid[0], mid[1] + 0.3, 0.6), 29),
-            (n, (mid[0] + 0.8, mid[1] - 9.5, 6.2), mid, 28)]                               # tilted onto the two
+            (n, (mid[0] + 0.6, mid[1] - 5.8, 3.5), mid, 28)]                               # tilted onto the two
     c, t = cam(x, keys, ease=False, hh=0.0)
     FX.say(None, "1919", x.f(0.4), anchor=(mid[0], mid[1] + 0.4, 3.9), size=0.95, hold=40, tilt=-5, col="#E8302E")
     K.hide("ae_tram")
