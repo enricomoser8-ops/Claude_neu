@@ -1,0 +1,775 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.38,
+   "text": " Einstein hat seinen Nobelpreis nicht für die Relativitätstheorie bekommen.",
+   "words": [
+    {
+     "word": " Einstein",
+     "start": 0.0,
+     "end": 0.36
+    },
+    {
+     "word": " hat",
+     "start": 0.36,
+     "end": 0.62
+    },
+    {
+     "word": " seinen",
+     "start": 0.62,
+     "end": 0.84
+    },
+    {
+     "word": " Nobelpreis",
+     "start": 0.84,
+     "end": 1.54
+    },
+    {
+     "word": " nicht",
+     "start": 1.54,
+     "end": 1.72
+    },
+    {
+     "word": " für",
+     "start": 1.72,
+     "end": 1.92
+    },
+    {
+     "word": " die",
+     "start": 1.92,
+     "end": 2.04
+    },
+    {
+     "word": " Relativitätstheorie",
+     "start": 2.04,
+     "end": 3.08
+    },
+    {
+     "word": " bekommen.",
+     "start": 3.08,
+     "end": 3.38
+    }
+   ]
+  },
+  {
+   "start": 3.82,
+   "end": 5.52,
+   "text": " Und das Preisgeld hat er auch nicht behalten.",
+   "words": [
+    {
+     "word": " Und",
+     "start": 3.82,
+     "end": 4.0
+    },
+    {
+     "word": " das",
+     "start": 4.0,
+     "end": 4.12
+    },
+    {
+     "word": " Preisgeld",
+     "start": 4.12,
+     "end": 4.64
+    },
+    {
+     "word": " hat",
+     "start": 4.64,
+     "end": 4.78
+    },
+    {
+     "word": " er",
+     "start": 4.78,
+     "end": 4.86
+    },
+    {
+     "word": " auch",
+     "start": 4.86,
+     "end": 5.02
+    },
+    {
+     "word": " nicht",
+     "start": 5.02,
+     "end": 5.16
+    },
+    {
+     "word": " behalten.",
+     "start": 5.16,
+     "end": 5.52
+    }
+   ]
+  },
+  {
+   "start": 6.0,
+   "end": 9.1,
+   "text": " Denn 1919 lässt er sich von seiner Frau Miléva scheiden.",
+   "words": [
+    {
+     "word": " Denn",
+     "start": 6.0,
+     "end": 6.16
+    },
+    {
+     "word": " 1919",
+     "start": 6.16,
+     "end": 6.92
+    },
+    {
+     "word": " lässt",
+     "start": 6.92,
+     "end": 7.36
+    },
+    {
+     "word": " er",
+     "start": 7.36,
+     "end": 7.52
+    },
+    {
+     "word": " sich",
+     "start": 7.52,
+     "end": 7.62
+    },
+    {
+     "word": " von",
+     "start": 7.62,
+     "end": 7.8
+    },
+    {
+     "word": " seiner",
+     "start": 7.8,
+     "end": 8.04
+    },
+    {
+     "word": " Frau",
+     "start": 8.04,
+     "end": 8.26
+    },
+    {
+     "word": " Miléva",
+     "start": 8.26,
+     "end": 8.74
+    },
+    {
+     "word": " scheiden.",
+     "start": 8.74,
+     "end": 9.1
+    }
+   ]
+  },
+  {
+   "start": 9.6,
+   "end": 11.48,
+   "text": " Sie braucht Geld für sich und die zwei Söhne.",
+   "words": [
+    {
+     "word": " Sie",
+     "start": 9.6,
+     "end": 9.68
+    },
+    {
+     "word": " braucht",
+     "start": 9.68,
+     "end": 9.92
+    },
+    {
+     "word": " Geld",
+     "start": 9.92,
+     "end": 10.14
+    },
+    {
+     "word": " für",
+     "start": 10.14,
+     "end": 10.36
+    },
+    {
+     "word": " sich",
+     "start": 10.36,
+     "end": 10.58
+    },
+    {
+     "word": " und",
+     "start": 10.58,
+     "end": 10.78
+    },
+    {
+     "word": " die",
+     "start": 10.78,
+     "end": 10.92
+    },
+    {
+     "word": " zwei",
+     "start": 10.92,
+     "end": 11.1
+    },
+    {
+     "word": " Söhne.",
+     "start": 11.1,
+     "end": 11.48
+    }
+   ]
+  },
+  {
+   "start": 11.9,
+   "end": 14.28,
+   "text": " Also macht Einstein ihr ein seltsames Versprechen.",
+   "words": [
+    {
+     "word": " Also",
+     "start": 11.9,
+     "end": 12.16
+    },
+    {
+     "word": " macht",
+     "start": 12.16,
+     "end": 12.42
+    },
+    {
+     "word": " Einstein",
+     "start": 12.42,
+     "end": 12.88
+    },
+    {
+     "word": " ihr",
+     "start": 12.88,
+     "end": 13.08
+    },
+    {
+     "word": " ein",
+     "start": 13.08,
+     "end": 13.26
+    },
+    {
+     "word": " seltsames",
+     "start": 13.26,
+     "end": 13.74
+    },
+    {
+     "word": " Versprechen.",
+     "start": 13.74,
+     "end": 14.28
+    }
+   ]
+  },
+  {
+   "start": 14.82,
+   "end": 18.48,
+   "text": " Wenn er eines Tages den Nobelpreis gewinnt, den wichtigsten Preis der Wissenschaft,",
+   "words": [
+    {
+     "word": " Wenn",
+     "start": 14.82,
+     "end": 14.92
+    },
+    {
+     "word": " er",
+     "start": 14.92,
+     "end": 15.02
+    },
+    {
+     "word": " eines",
+     "start": 15.02,
+     "end": 15.2
+    },
+    {
+     "word": " Tages",
+     "start": 15.2,
+     "end": 15.58
+    },
+    {
+     "word": " den",
+     "start": 15.58,
+     "end": 15.8
+    },
+    {
+     "word": " Nobelpreis",
+     "start": 15.8,
+     "end": 16.42
+    },
+    {
+     "word": " gewinnt,",
+     "start": 16.42,
+     "end": 16.82
+    },
+    {
+     "word": " den",
+     "start": 17.04,
+     "end": 17.14
+    },
+    {
+     "word": " wichtigsten",
+     "start": 17.14,
+     "end": 17.76
+    },
+    {
+     "word": " Preis",
+     "start": 17.76,
+     "end": 17.98
+    },
+    {
+     "word": " der",
+     "start": 17.98,
+     "end": 18.18
+    },
+    {
+     "word": " Wissenschaft,",
+     "start": 18.18,
+     "end": 18.48
+    }
+   ]
+  },
+  {
+   "start": 19.04,
+   "end": 20.58,
+   "text": " bekommt sie das ganze Preisgeld.",
+   "words": [
+    {
+     "word": " bekommt",
+     "start": 19.04,
+     "end": 19.26
+    },
+    {
+     "word": " sie",
+     "start": 19.26,
+     "end": 19.46
+    },
+    {
+     "word": " das",
+     "start": 19.46,
+     "end": 19.64
+    },
+    {
+     "word": " ganze",
+     "start": 19.64,
+     "end": 19.92
+    },
+    {
+     "word": " Preisgeld.",
+     "start": 19.92,
+     "end": 20.58
+    }
+   ]
+  },
+  {
+   "start": 21.08,
+   "end": 23.48,
+   "text": " Dabei hat er den Preis noch gar nicht. Nur Hoffnung.",
+   "words": [
+    {
+     "word": " Dabei",
+     "start": 21.08,
+     "end": 21.32
+    },
+    {
+     "word": " hat",
+     "start": 21.32,
+     "end": 21.52
+    },
+    {
+     "word": " er",
+     "start": 21.52,
+     "end": 21.6
+    },
+    {
+     "word": " den",
+     "start": 21.6,
+     "end": 21.72
+    },
+    {
+     "word": " Preis",
+     "start": 21.72,
+     "end": 21.96
+    },
+    {
+     "word": " noch",
+     "start": 21.96,
+     "end": 22.12
+    },
+    {
+     "word": " gar",
+     "start": 22.12,
+     "end": 22.32
+    },
+    {
+     "word": " nicht.",
+     "start": 22.32,
+     "end": 22.48
+    },
+    {
+     "word": " Nur",
+     "start": 22.9,
+     "end": 23.08
+    },
+    {
+     "word": " Hoffnung.",
+     "start": 23.08,
+     "end": 23.48
+    }
+   ]
+  },
+  {
+   "start": 23.9,
+   "end": 27.38,
+   "text": " Drei Jahre später ist er auf einem Schiff nach Japan, als die Nachricht kommt.",
+   "words": [
+    {
+     "word": " Drei",
+     "start": 23.9,
+     "end": 24.16
+    },
+    {
+     "word": " Jahre",
+     "start": 24.16,
+     "end": 24.34
+    },
+    {
+     "word": " später",
+     "start": 24.34,
+     "end": 24.82
+    },
+    {
+     "word": " ist",
+     "start": 24.82,
+     "end": 25.06
+    },
+    {
+     "word": " er",
+     "start": 25.06,
+     "end": 25.18
+    },
+    {
+     "word": " auf",
+     "start": 25.18,
+     "end": 25.28
+    },
+    {
+     "word": " einem",
+     "start": 25.28,
+     "end": 25.44
+    },
+    {
+     "word": " Schiff",
+     "start": 25.44,
+     "end": 25.74
+    },
+    {
+     "word": " nach",
+     "start": 25.74,
+     "end": 25.9
+    },
+    {
+     "word": " Japan,",
+     "start": 25.9,
+     "end": 26.36
+    },
+    {
+     "word": " als",
+     "start": 26.54,
+     "end": 26.66
+    },
+    {
+     "word": " die",
+     "start": 26.66,
+     "end": 26.82
+    },
+    {
+     "word": " Nachricht",
+     "start": 26.82,
+     "end": 27.16
+    },
+    {
+     "word": " kommt.",
+     "start": 27.16,
+     "end": 27.38
+    }
+   ]
+  },
+  {
+   "start": 27.86,
+   "end": 28.5,
+   "text": " Er hat gewonnen.",
+   "words": [
+    {
+     "word": " Er",
+     "start": 27.86,
+     "end": 27.98
+    },
+    {
+     "word": " hat",
+     "start": 27.98,
+     "end": 28.12
+    },
+    {
+     "word": " gewonnen.",
+     "start": 28.12,
+     "end": 28.5
+    }
+   ]
+  },
+  {
+   "start": 28.5,
+   "end": 33.84,
+   "text": " Aber nicht für seine berühmte Theorie über Zeit und Raum, sondern für eine Entdeckung über das Licht.",
+   "words": [
+    {
+     "word": " Aber",
+     "start": 28.5,
+     "end": 29.06
+    },
+    {
+     "word": " nicht",
+     "start": 29.06,
+     "end": 29.24
+    },
+    {
+     "word": " für",
+     "start": 29.24,
+     "end": 29.42
+    },
+    {
+     "word": " seine",
+     "start": 29.42,
+     "end": 29.6
+    },
+    {
+     "word": " berühmte",
+     "start": 29.6,
+     "end": 30.08
+    },
+    {
+     "word": " Theorie",
+     "start": 30.08,
+     "end": 30.54
+    },
+    {
+     "word": " über",
+     "start": 30.54,
+     "end": 30.74
+    },
+    {
+     "word": " Zeit",
+     "start": 30.74,
+     "end": 31.08
+    },
+    {
+     "word": " und",
+     "start": 31.08,
+     "end": 31.28
+    },
+    {
+     "word": " Raum,",
+     "start": 31.28,
+     "end": 31.58
+    },
+    {
+     "word": " sondern",
+     "start": 32.0,
+     "end": 32.16
+    },
+    {
+     "word": " für",
+     "start": 32.16,
+     "end": 32.46
+    },
+    {
+     "word": " eine",
+     "start": 32.46,
+     "end": 32.66
+    },
+    {
+     "word": " Entdeckung",
+     "start": 32.66,
+     "end": 33.18
+    },
+    {
+     "word": " über",
+     "start": 33.18,
+     "end": 33.4
+    },
+    {
+     "word": " das",
+     "start": 33.4,
+     "end": 33.6
+    },
+    {
+     "word": " Licht.",
+     "start": 33.6,
+     "end": 33.84
+    }
+   ]
+  },
+  {
+   "start": 34.32,
+   "end": 37.48,
+   "text": " Und das Geld? Das bekommt Miléva, genau wie versprochen.",
+   "words": [
+    {
+     "word": " Und",
+     "start": 34.32,
+     "end": 34.46
+    },
+    {
+     "word": " das",
+     "start": 34.46,
+     "end": 34.6
+    },
+    {
+     "word": " Geld?",
+     "start": 34.6,
+     "end": 34.82
+    },
+    {
+     "word": " Das",
+     "start": 35.32,
+     "end": 35.5
+    },
+    {
+     "word": " bekommt",
+     "start": 35.5,
+     "end": 35.8
+    },
+    {
+     "word": " Miléva,",
+     "start": 35.8,
+     "end": 36.32
+    },
+    {
+     "word": " genau",
+     "start": 36.58,
+     "end": 36.82
+    },
+    {
+     "word": " wie",
+     "start": 36.82,
+     "end": 37.0
+    },
+    {
+     "word": " versprochen.",
+     "start": 37.0,
+     "end": 37.48
+    }
+   ]
+  },
+  {
+   "start": 37.9,
+   "end": 44.12,
+   "text": " Und warum diese Entdeckung über das Licht die Welt verändert hat, hörst du in unserer Folge über Albert Einstein, Link in der Bio.",
+   "words": [
+    {
+     "word": " Und",
+     "start": 37.9,
+     "end": 37.98
+    },
+    {
+     "word": " warum",
+     "start": 37.98,
+     "end": 38.22
+    },
+    {
+     "word": " diese",
+     "start": 38.22,
+     "end": 38.48
+    },
+    {
+     "word": " Entdeckung",
+     "start": 38.48,
+     "end": 39.0
+    },
+    {
+     "word": " über",
+     "start": 39.0,
+     "end": 39.18
+    },
+    {
+     "word": " das",
+     "start": 39.18,
+     "end": 39.36
+    },
+    {
+     "word": " Licht",
+     "start": 39.36,
+     "end": 39.62
+    },
+    {
+     "word": " die",
+     "start": 39.62,
+     "end": 39.76
+    },
+    {
+     "word": " Welt",
+     "start": 39.76,
+     "end": 39.98
+    },
+    {
+     "word": " verändert",
+     "start": 39.98,
+     "end": 40.26
+    },
+    {
+     "word": " hat,",
+     "start": 40.26,
+     "end": 40.58
+    },
+    {
+     "word": " hörst",
+     "start": 40.94,
+     "end": 41.18
+    },
+    {
+     "word": " du",
+     "start": 41.18,
+     "end": 41.28
+    },
+    {
+     "word": " in",
+     "start": 41.28,
+     "end": 41.38
+    },
+    {
+     "word": " unserer",
+     "start": 41.38,
+     "end": 41.6
+    },
+    {
+     "word": " Folge",
+     "start": 41.6,
+     "end": 42.0
+    },
+    {
+     "word": " über",
+     "start": 42.0,
+     "end": 42.26
+    },
+    {
+     "word": " Albert",
+     "start": 42.26,
+     "end": 42.6
+    },
+    {
+     "word": " Einstein,",
+     "start": 42.6,
+     "end": 43.06
+    },
+    {
+     "word": " Link",
+     "start": 43.44,
+     "end": 43.64
+    },
+    {
+     "word": " in",
+     "start": 43.64,
+     "end": 43.82
+    },
+    {
+     "word": " der",
+     "start": 43.82,
+     "end": 43.92
+    },
+    {
+     "word": " Bio.",
+     "start": 43.92,
+     "end": 44.12
+    }
+   ]
+  }
+ ]
+}

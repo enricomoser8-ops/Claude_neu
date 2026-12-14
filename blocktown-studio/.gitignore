@@ -5,3 +5,4 @@ assets/blender/
 __pycache__/
 voice_final.wav
 mix.wav
+*.mp3

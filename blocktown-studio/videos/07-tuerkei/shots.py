@@ -68,13 +68,12 @@ D = math.radians
 HERE = os.path.dirname(os.path.abspath(__file__))
 V = K.Video(HERE)
 Ctx = K.ctx_class(V)
-STILL_AT = {1: 0.9, 2: 0.8, 4: 0.7, 5: 0.7, 8: 0.75, 13: 0.6, 14: 0.75, 19: 0.4, 20: 0.75, 21: 0.75, 22: 0.6,
-            24: 0.3, 26: 0.8}
+STILL_AT = {1: 0.9, 2: 0.8, 4: 0.7, 5: 0.7, 8: 0.75, 13: 0.6, 14: 0.75, 19: 0.4, 20: 0.75, 21: 0.75, 22: 0.3,
+            24: 0.8}                    # shot numbers after s22/s23 left (14.12.): 22-24 = s24-s26
 CHECK_OK = {1: ["NO_FACE"],                     # the globe
             2: ["NO_FACE"],                     # aerial onto Istanbul
             6: ["BACK", "NO_FACE"],             # the two locals watch the ships (seen from behind, wanted)
-            15: ["NO_FACE"], 18: ["NO_FACE"],   # aerials over the steppe and the town
-            23: ["NO_FACE"]}                    # the time-lapse
+            15: ["NO_FACE"], 18: ["NO_FACE"]}   # aerials over the steppe and the town
 LR = C.look_rot
 GZ = W.GZ
 TX, MX, AX = W.TX, W.MX, W.AX
@@ -120,8 +119,6 @@ CUES = [
     ("Neunzehnhundertdreiundzwanzig", 0.1),     # 19 1923 on the square
     ("macht er", 0.25),                         # 20 the proclamation
     ("Ihr Name", -0.1),                         # 21 the reveal
-    ("Eine Hauptstadt", 0.2),                   # 22 the crane
-    ("Nichts", -0.15),                          # 23 time-lapse
     ("Folge", 0.1),                             # 24 CTA board
     ("und schreib", -0.15),                     # 25 locals ponder
     ("ob du", -0.2),                            # 26 everybody, "?"
@@ -951,4 +948,5 @@ def s26(x):  # ob du auch Istanbul getippt hättest. — everybody: Atatürk shr
 
 
 SHOTS = K.bind(V, [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19,
-                   s20, s21, s22, s23, s24, s25, s26], no_stop_cut=True)
+                   s20, s21, s24, s25, s26], no_stop_cut=True)   # s22/s23 (the crane, "Eine Hauptstadt,
+#                  fast aus dem Nichts gebaut.") are out: the voice of 14.12. has no such sentence

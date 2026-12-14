@@ -252,28 +252,6 @@
   "off": 0.1
  },
  {
-  "kind": "file",
-  "file": "sfx/winch.wav",
-  "t": "Eine",
-  "db": -20,
-  "off": 0.2,
-  "occ": 2
- },
- {
-  "kind": "file",
-  "file": "sfx/clank.wav",
-  "t": "Nichts",
-  "db": -18,
-  "off": -0.2
- },
- {
-  "kind": "file",
-  "file": "sfx/timelapse.wav",
-  "t": "Nichts",
-  "db": -17,
-  "off": -0.1
- },
- {
   "kind": "birds",
   "t0": 33.4,
   "t1": 37.8,
