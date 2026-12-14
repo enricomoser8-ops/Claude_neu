@@ -1,0 +1,180 @@
+[
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 0.7,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "klein",
+  "db": -20,
+  "off": -0.15
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "Denn",
+  "db": -24,
+  "off": 0.2
+ },
+ {
+  "kind": "file",
+  "file": "sfx/slide.wav",
+  "t": "Krieg",
+  "db": -24,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/paper.wav",
+  "t": "englischen",
+  "db": -24,
+  "off": 0.17
+ },
+ {
+  "kind": "file",
+  "file": "sfx/paper.wav",
+  "t": "winziger",
+  "db": -25,
+  "off": -0.05
+ },
+ {
+  "kind": "file",
+  "file": "sfx/press.wav",
+  "t": "Immer",
+  "db": -22,
+  "off": -0.06
+ },
+ {
+  "kind": "file",
+  "file": "sfx/press.wav",
+  "t": "wieder",
+  "db": -22,
+  "off": 0.2
+ },
+ {
+  "kind": "file",
+  "file": "sfx/fire.wav",
+  "t": "Dazu",
+  "db": -28,
+  "off": 0.29,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "sfx/crowd.wav",
+  "t": "Soldaten",
+  "db": -24,
+  "off": -0.18
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "kleinen",
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Kosename",
+  "db": -25,
+  "off": -0.06
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "nichts",
+  "db": -20,
+  "off": -0.05
+ },
+ {
+  "kind": "file",
+  "file": "sfx/steps.wav",
+  "t": "um",
+  "db": -27,
+  "off": 0.02
+ },
+ {
+  "kind": "file",
+  "file": "sfx/knock.wav",
+  "t": "hängen",
+  "db": -22,
+  "off": -0.02
+ },
+ {
+  "kind": "file",
+  "file": "sfx/knock.wav",
+  "t": "misst",
+  "db": -24,
+  "off": 0.06
+ },
+ {
+  "kind": "file",
+  "file": "sfx/scratch.wav",
+  "t": "Fünf",
+  "db": -26,
+  "off": -0.22
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Fünf",
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "sfx/knock.wav",
+  "t": "wären",
+  "db": -22,
+  "off": -0.36
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "siebenundfünfzig",
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Winzig",
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/knock.wav",
+  "t": "sind",
+  "db": -22,
+  "off": 0.0,
+  "occ": 2
+ },
+ {
+  "kind": "file",
+  "file": "sfx/steps.wav",
+  "t": "Napoleon",
+  "db": -28,
+  "off": -0.29,
+  "occ": 3
+ },
+ {
+  "kind": "file",
+  "file": "sfx/knock.wav",
+  "t": "achtundsechzig",
+  "db": -26,
+  "off": 0.09
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "achtundsechzig",
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Kaiser",
+  "db": -20
+ }
+]
