@@ -3,7 +3,8 @@ Canberra Short opened on a globe that zooms straight onto the topic).
 
 What it shows, in one continuous shot under the hook sentence(s):
   1. frame 1: the satellite globe, the region of the story already in front (topic visible from the first frame);
-  2. a fast zoom onto the region (about 0.8 s) while the globe turns a little;
+  2. like Canberra: a slow push on the globe, a very fast punch-in that overshoots into the land, a snap back out to
+     the region (all within 1 s), then a steady push-in that drifts to each wrong city while it is named;
   3. the place name pops in (white, dark shadow), the wrong answers pop in and get a red X exactly on the spoken word
      (two strokes of 4 frames each, a small wobble, gone after about 0.6 s), like "Sydney" / "Melbourne" in Canberra;
   4. the last frames: the camera dives into the map (accelerating), cut into the Blocktown world.
@@ -390,38 +391,80 @@ def hook(x, lon, lat, view_deg, label_txt, wrong=(), pins=(), patch=None, spin=1
     n = x.n
     rz = math.radians(-90.0 - lon)                  # the region faces -Y
     root = build_globe(patch)
+    # camera choreography copied frame by frame from the viral Canberra Short (14.12., enno: "genauso wie beim
+    # Australien-Short"): 0-0.55 s the whole globe, slow push; 0.55-0.95 s a very fast punch-in that overshoots
+    # deep into the land; one frame later a snap back out to the whole region; then a steady push-in that drifts
+    # over to each wrong city while it is named (red X), back to the centre, and the dive.
+    f_slow = 16                                     # end of the slow globe push (Canberra f0-17)
+    f_punch = 28                                    # the overshoot is deepest here (Canberra f29)
+    fz = f_zoom or 29                               # the snap out to the region (Canberra f30)
+    f_settle = fz + 12
     C.key(root, 1, rot=(0, 0, rz + math.radians(spin)))
-    fz = f_zoom or min(26, max(12, n // 4))         # end of the fast zoom (~0.85 s)
-    C.key(root, fz, rot=(0, 0, rz))
+    C.key(root, f_punch, rot=(0, 0, rz))
     C.smooth(root)
     nrm, north, east = frame_vectors(lon, lat, rz)
     width = math.radians(view_deg) * R              # ground width at the hold
-    h0 = R * 2.9                                    # frame 1: the whole globe, a little space around it
+    h0 = max(R * 0.6, height_for(2.05 * R) - R)     # frame 1: the globe just fills the frame width (Canberra f0)
     h1 = height_for(width)
-    fd = max(fz + 6, n - dive)                      # the dive starts
+    fd = max(f_settle + 6, n - dive)                # the dive starts
     surf = G0 + nrm * R
-    pos = lambda h: tuple(G0 + nrm * (R + h))       # noqa: E731
+    pos = lambda h, nn=nrm: tuple(G0 + nn * (R + h))   # noqa: E731
+    # the drift towards each wrong city while it is named
+    pans = []
+    for w in wrong:
+        if w.get("lon") is not None:
+            fw = x.fw(w["word"], d=0.3, occ=w.get("occ", 1))
+            pans.append((fw, rot_z(lonlat_vec(w["lon"], w["lat"]), rz)))
+
+    def _ss(t):
+        t = max(0.0, min(1.0, t))
+        return t * t * (3.0 - 2.0 * t)
+
+    def n_at(f):
+        best, nc = 0.0, nrm
+        for fw, c in pans:
+            wgt = 0.6 * min(_ss((f - (fw - 12)) / 10.0), 1.0 - _ss((f - (fw + 22)) / 10.0))
+            if wgt > best:
+                best, nc = wgt, c
+        if f >= fd - 2:
+            best = 0.0
+        return (nrm * (1.0 - best) + nc * best).normalized()
+
     cam, tgt = C.camera("Cam", LENS, pos(h0), tuple(G0))
     cam.data.clip_start = 0.01
     cam.data.dof.use_dof = False
     C.key(cam, 1, loc=pos(h0))
-    C.key(cam, fz, loc=pos(h1))
-    C.smooth(cam)
+    C.key(cam, f_slow, loc=pos(h0 * 0.8))
+    C.key(cam, f_slow + 6, loc=pos(h0 * 0.36))
+    C.key(cam, f_punch, loc=pos(h1 * 0.3))          # overshoot into the land
+    C.key(cam, fz, loc=pos(h1 * 1.6))               # snap out: the whole region
+    C.key(cam, f_settle, loc=pos(h1 * 1.3, n_at(f_settle)))
+    f = f_settle + 2
+    while f < fd:                                   # steady push-in (+ drift), dense linear keys
+        t = (f - f_settle) / float(fd - f_settle)
+        C.key(cam, f, loc=pos(h1 * (1.3 - 0.6 * t), n_at(f)))
+        f += 2
     C.key(cam, fd, loc=pos(h1 * 0.7))
     C.key(cam, fd + max(2, dive // 2), loc=pos(h1 * 0.42))
     C.key(cam, n, loc=pos(R * 0.012))
     C.key(cam, n + 3, loc=pos(R * 0.004))
     for fc in C._fcurves(cam.animation_data.action):
         for kp in fc.keyframe_points:
-            if kp.co[0] >= fz - 0.5:
-                kp.interpolation = "LINEAR"         # even push-in during the hold; the dive accelerates, no ease-out
+            fr = kp.co[0]
+            if abs(fr - f_punch) < 0.5:
+                kp.interpolation = "CONSTANT"       # the snap out is a jump, not a move
+            elif abs(fr - fz) < 0.5:
+                kp.interpolation = "BEZIER"         # eases into the push-in
+                kp.easing = "EASE_OUT"
+            else:
+                kp.interpolation = "LINEAR"         # accelerating punch, even push, accelerating dive
     C.key(tgt, 1, loc=tuple(G0))
     C.key(tgt, n + 3, loc=tuple(G0))
     hold_cam = pos(h1 * 0.9)
     lift = nrm * (R * 0.004)
     tlift = nrm * (0.035 * width)                   # texts stand off the curved ground (else letters dip into it)
     # the place name (upper part of the frame, above the subtitle line)
-    fl = x.fw(label_word, d=0.0) if label_word else fz - 4
+    fl = max(fz + 2, x.fw(label_word, d=0.0)) if label_word else fz + 3
     if place_dot:
         dot("GL_place", surf + lift, hold_cam, 0.04 * width, max(2, fl), out=fd)        # gone before the dive
         label("GL_name", label_txt, surf + north * (0.085 * width) + tlift, hold_cam, 0.075 * width, max(2, fl),
@@ -436,7 +479,7 @@ def hook(x, lon, lat, view_deg, label_txt, wrong=(), pins=(), patch=None, spin=1
         fw = x.fw(w["word"], d=0.3 + 0.3 * k, occ=w.get("occ", 1))
         if w.get("lon") is not None:
             p = G0 + rot_z(lonlat_vec(w["lon"], w["lat"]), rz) * R + lift
-            fin = max(2, min(fw - 8, fz))
+            fin = max(fz + 2, min(fw - 8, fz + 8))
             dot(f"GL_w{k}_dot", p, hold_cam, 0.04 * width, fin)
             pl = p + north * (0.075 * width) + tlift
             label(f"GL_w{k}", w["text"], pl, hold_cam, 0.075 * width, fin, out=fw + 8 + 18)
@@ -451,11 +494,11 @@ def hook(x, lon, lat, view_deg, label_txt, wrong=(), pins=(), patch=None, spin=1
             busy[sl] = fw + 8 + 16 + 5
             p = surf + north * (slots[min(sl, 1)] * width) + tlift
             sz = min(0.07, 0.82 / (0.62 * max(1, len(w["text"])))) * width     # long words fit the frame width
-            label(f"GL_w{k}", w["text"], p, hold_cam, sz, max(2, fw - 5), out=fw + 8 + 16)
+            label(f"GL_w{k}", w["text"], p, hold_cam, sz, max(fz + 2, fw - 5), out=fw + 8 + 16)
             red_x(f"GL_w{k}_x", p + nrm * 0.002, hold_cam, 0.2 * width, fw)
     for k, pn in enumerate(pins):
         p = G0 + rot_z(lonlat_vec(pn["lon"], pn["lat"]), rz) * R + lift
-        fp = x.fw(pn["word"], d=0.5) if pn.get("word") else fz
+        fp = max(fz + 2, x.fw(pn["word"], d=0.5)) if pn.get("word") else fz + 3
         if pn.get("dot", True):
             dot(f"GL_pin{k}", p, hold_cam, 0.04 * width, fp)
         off = pn.get("off", (0.0, 0.06))            # label offset (east, north) in frame widths
