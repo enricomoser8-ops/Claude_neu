@@ -817,7 +817,7 @@ def throne_hall(coll):
     box(f"{P}h_mapframe", (2.6, 0.08, 1.8), (mx, my + 0.08, mz), gm, None, bevel=0.03, coll=coll)
     decal(f"{P}h_map", f"{P}map_wall.png", (2.4, 1.6), (mx, my + 0.02, mz), coll=coll, rough=0.7)
     # high windows (bright) + lanterns + lights
-    skym = mat("#8EC0EC", emit="#BFDcFA", emit_strength=1.1)
+    skym = mat("#5E9CDA", emit="#7FB4EA", emit_strength=0.35)
     for k in range(4):
         wx = x0 - 6.6 + k * 4.4
         box(f"{P}h_win{k}", (1.2, 0.1, 1.6), (wx, 6.98, 5.2), skym, None, bevel=0, coll=coll)   # sky behind

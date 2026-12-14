@@ -270,7 +270,7 @@ def pulse(ob, f, k=1.18):
 def s01(x):  # Die Hauptstadt der Türkei ist nicht Istanbul. Obwohl dort fast dreimal so viele Menschen leben. — globe hook
     G.hook(x, lon=35.0, lat=39.0, view_deg=18, label_txt="TÜRKEI", patch="tuerkei",
            wrong=[dict(text="ISTANBUL", word="Istanbul", lon=28.98, lat=41.01)],
-           pins=[dict(text="15 MIO.", lon=28.98, lat=41.01, word="dreimal", dot=False, off=(0.0, -0.07))])
+           pins=[dict(text="15 MIO.", lon=28.98, lat=41.01, word="dreimal", dot=False, off=(0.10, -0.07))])
 
 
 def s02(x):  # Denn fast fünfhundert Jahre lang — the dive goes on: top-down onto Istanbul, tilt up to the palace
