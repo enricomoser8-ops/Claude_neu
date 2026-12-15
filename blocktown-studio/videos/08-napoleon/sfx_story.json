@@ -98,13 +98,6 @@
  },
  {
   "kind": "file",
-  "file": "sfx/scratch.wav",
-  "t": "Fünf",
-  "db": -29,
-  "off": -0.22
- },
- {
-  "kind": "file",
   "file": "assets/sounds/pop_real.wav",
   "t": "Fünf",
   "db": -20,
