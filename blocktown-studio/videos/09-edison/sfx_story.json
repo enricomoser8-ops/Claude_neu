@@ -2,7 +2,7 @@
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
-  "t": 0.7,
+  "t": 1.1,
   "db": -18
  },
  {
@@ -10,7 +10,7 @@
   "file": "assets/sounds/whoosh_real.wav",
   "t": "Edison",
   "db": -22,
-  "off": 0.0,
+  "off": 0.05,
   "occ": 1
  },
  {

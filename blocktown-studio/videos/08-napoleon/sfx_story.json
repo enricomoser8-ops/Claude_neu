@@ -2,15 +2,14 @@
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
-  "t": 0.7,
+  "t": 1.07,
   "db": -18
  },
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
-  "t": "klein",
-  "db": -20,
-  "off": -0.15
+  "t": 1.2,
+  "db": -21
  },
  {
   "kind": "file",
