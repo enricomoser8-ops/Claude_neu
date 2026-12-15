@@ -436,13 +436,14 @@ def hook(x, lon, lat, view_deg, label_txt, wrong=(), pins=(), patch=None, spin=1
     C.key(cam, 1, loc=pos(h0))
     C.key(cam, f_slow, loc=pos(h0 * 0.8))
     C.key(cam, f_slow + 6, loc=pos(h0 * 0.36))
-    C.key(cam, f_punch, loc=pos(h1 * 0.3))          # overshoot into the land
-    C.key(cam, fz, loc=pos(h1 * 1.6))               # snap out: the whole region
-    C.key(cam, f_settle, loc=pos(h1 * 1.3, n_at(f_settle)))
+    C.key(cam, f_punch, loc=pos(h1 * 0.5))          # overshoot into the land (sharp land, like Canberra f29)
+    C.key(cam, fz, loc=pos(h1 * 1.0))               # snap out only moderately: the land fills the frame, no globe edge
+    # (enno 15.12.: at 1.6 h the whole globe came back = "zoom in, out, in again"; Canberra stays on the land)
+    C.key(cam, f_settle, loc=pos(h1 * 0.96, n_at(f_settle)))
     f = f_settle + 2
     while f < fd:                                   # steady push-in (+ drift), dense linear keys
         t = (f - f_settle) / float(fd - f_settle)
-        C.key(cam, f, loc=pos(h1 * (1.3 - 0.6 * t), n_at(f)))
+        C.key(cam, f, loc=pos(h1 * (0.96 - 0.26 * t), n_at(f)))
         f += 2
     C.key(cam, fd, loc=pos(h1 * 0.7))
     C.key(cam, fd + max(2, dive // 2), loc=pos(h1 * 0.42))

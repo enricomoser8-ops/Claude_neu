@@ -1159,7 +1159,7 @@ def s27(x):  # und wie er Kaiser wurde, hörst du — Napoleon puts the golden l
     FX.aim_all()
 
 
-def s28(x):  # in unserer Folge über Napoleon, — Napoleon points at us
+def s28(x):  # in unserer Folge über Napoleon, — Napoleon presents the palace with an open hand
     paris()
     n = x.n
     p = END_P
@@ -1168,8 +1168,8 @@ def s28(x):  # in unserer Folge über Napoleon, — Napoleon points at us
     NP.act(na, 1, n, seed=45, look=False, changes=[(x.f(0.6), "proud")])
     NP.hands_back(na, 1)
     na.pose(1, armR=(-10, 0, -4))
-    # a clear index-finger point at us: the arm slightly up and towards the camera side, the hand inside the frame
-    NP.point_at(na, x.f(0.2), side="R", up=10, out=-42, hold_to=n)
+    # an open-hand gesture out to the side towards the palace (enno 15.12.: never point straight into the lens)
+    NP.present(na, x.f(0.2), side="R", hold_to=n)
     na.pose(x.f(0.2), neck=(-2, 0, 12))
     end_guards(c1, n, seed=46)
     lens = 28
