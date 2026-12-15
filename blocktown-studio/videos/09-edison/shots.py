@@ -247,8 +247,70 @@ def seated_in(ch, n, seat, seed, changes=(), look=False):
     return ch
 
 
+def between(src, a, b, w=0.5):
+    """rot_z for something at src facing between the points a (w = 0) and b (w = 1)."""
+    ra, rb = LR(src[:2], a[:2]), LR(src[:2], b[:2])
+    d = (rb - ra + math.pi) % (2 * math.pi) - math.pi
+    return ra + w * d
+
+
+def hold_start():
+    """kit.no_stop() gives the curves that end at the cut a LINEAR extrapolation, which also extrapolates BACKWARDS
+    before their first key (T-pose-like arms at frame 1 in s24 / s27). A flat key at frame 0 with the first key's
+    value keeps everything still until its first key."""
+    for ob in bpy.data.objects:
+        ad = ob.animation_data
+        if not ad or not ad.action or ob.name.startswith("Cam"):
+            continue
+        for fc in C._fcurves(ad.action):
+            kps = fc.keyframe_points
+            if fc.extrapolation != "LINEAR" or len(kps) < 2 or kps[0].co[0] <= 0.5:
+                continue
+            kp = kps.insert(0.0, kps[0].co[1], options={"FAST"})
+            kp.interpolation = "BEZIER"
+            fc.update()
+
+
+def write(ch, f0, f1, name, every=3):
+    """Writing in a notepad held in the LEFT hand (EP.notepad + rig.hold): a yellow pencil in the right hand and a
+    clearly visible scribbling motion (the hand runs along the lines and jumps back)."""
+    pc = empty(name, (0, 0, 0))
+    box(f"{name}_b", (0.032, 0.032, 0.44), (0, 0, 0.0), mat("#E8B830", rough=0.5), pc, bevel=0.005)
+    box(f"{name}_tip", (0.018, 0.018, 0.05), (0, 0, -0.245), mat("#3A3030", rough=0.5), pc, bevel=0.002)
+    hold(ch, pc, "R", loc=(0.0, -0.1, -0.86), rot=(D(-75), 0, 0))
+    ch.pose(f0, armL=(-74, 0, -28))
+    f, k = f0, 0
+    while f < f1:
+        ph = k % 4                                                      # three strokes along a line, one jump back
+        ch.pose(f, armR=(-76 - 5 * (k % 2), 0, (58 - 10 * ph) if ph < 3 else 62))
+        k += 1
+        f += every
+    ch.pose(f1, armL=(-74, 0, -28))
+    return pc
+
+
+def smoky():
+    return mat("#2E2A28", rough=0.25, alpha=0.82, spec=0.6, name="ed_smokyglass")
+
+
+def blacken(b):
+    """A burnt-out bulb: blackened, smoky glass (own material; the clear glass material is shared by all bulbs)."""
+    for ob in b.children_recursive:
+        if ob.name.endswith(("_glass", "_neck")):
+            ob.material_slots[0].material = smoky()
+        if ob.name.endswith("_halo"):                                   # the warm halo sphere would glow orange
+            ob.scale = (0.001, 0.001, 0.001)                            # (visibility is keyed by handed())
+    return b
+
+
 def lab_set(x, edison_spot=None, rz=None):
     indoor(W.LOC_LAB, "lab")
+    # no white globe lamps hanging in the 1878 lab (they read as electric light and blow out): the gas pipes and
+    # globes are hidden, their warm light stays
+    K.hide(*[f"{W.P}l_gas{k}_{p}" for k in (0, 1) for p in ("globe", "pipe")])
+    db = bpy.data.objects.get(f"{W.P}l_deadbulbs_glass")              # the dead bulbs on the tray: dark glass
+    if db is not None:
+        db.material_slots[0].material = smoky()
 
 
 def test_bulb(name="TB", glow=0.0):
@@ -262,7 +324,7 @@ def test_bulb(name="TB", glow=0.0):
 
 def dead_bulb(name, loc, f_on):
     """A dead bulb (dark filament, grey glass) that appears on the tray at f_on (set down by a hand)."""
-    b = EP.bulb(name, s=0.8)
+    b = blacken(EP.bulb(name, s=0.8))
     b.location = loc
     key_visible(b, 0, False)
     key_visible(b, max(1, f_on), True)
@@ -282,7 +344,9 @@ def handed(b, f_off):
 # ============================================================================== shots
 def s01(x):  # Die Glühbirne hat nicht Thomas Edison erfunden. Obwohl ihn dafür alle feiern. — globe hook
     # USA as a pin on the land itself (the default label sits 0.52 frame widths north = in Canada)
-    G.hook(x, lon=-90.0, lat=38.0, view_deg=22, label_txt="", patch="edison",
+    # centred further east (and a little wider) so Menlo Park, the EDISON label and its red X stay in the frame
+    # during the drift until the X fades (review 15.12.: they slid out at 2.3 s)
+    G.hook(x, lon=-82.0, lat=39.0, view_deg=26, label_txt="", patch="edison",
            wrong=[dict(text="EDISON", word="Edison", lon=-74.34, lat=40.56)],
            pins=[dict(text="USA", lon=-87.0, lat=38.6, dot=False, off=(0.0, 0.0), size=0.11)])
 
@@ -323,15 +387,17 @@ def s03(x):  # Erfinder Amerikas. — reporters with a box camera, the magnesium
     menlo()
     n = x.n
     pe = (0.3, 8.3, GZ)
-    r0p, r1p = (-1.5, 5.3, GZ), (1.5, 5.6, GZ)
-    c0, c1 = (-0.45, 3.2, 2.1), (-0.3, 3.6, 2.05)
-    ed = EP.make_edison(pe, toward(pe, mid(r0p, r1p, c0), 0), face="smile")
+    # seen from the side (east): the photographer and his box camera on the tripod read in profile, Edison in
+    # front of the lens; the flash man stands on the far side (review 15.12.: his back filled the right third)
+    r1p = (-2.1, 6.9, GZ)
+    c0, c1 = (3.3, 5.0, 1.85), (3.0, 5.35, 1.85)
+    bc = (-1.0, 5.85, 0.0)
+    ed = EP.make_edison(pe, between(pe, bc, c1, 0.45), face="smile")
     ff = x.f(0.42)
     EP.act(ed, 1, n, seed=5, look=False, changes=[(ff + 3, "proud")])
     EP.hands_back(ed, 1)
     ed.pose(ff + 4, neck=(-4, 0, -8))
     # the photographer behind his box camera, the second reporter lifts the flash pan
-    bc = (-1.15, 5.95, 0.0)
     EP.box_camera("BoxCam", bc, toward(bc, pe), h=1.45)
     r0 = EP.make_reporter("R0", 0, fwd(bc, toward(bc, pe), -0.7), toward(bc, pe), face="curious")
     EP.act(r0, 1, n, seed=6, look=False, changes=[(ff + 4, "smile")])
@@ -345,12 +411,13 @@ def s03(x):  # Erfinder Amerikas. — reporters with a box camera, the magnesium
     hand = side(r1p, rz1, 0.555 * r1.s)
     puff_at = (hand[0], hand[1], 1.42 * r1.s + 0.78 * r1.s + 0.36)
     EP.flash_puff("Flash_p", puff_at, ff, n=7, seed=3)
-    lens = 30
-    look = mid((pe[0], pe[1]), (r1p[0], r1p[1]))
+    lens = 24
+    look = mid((pe[0], pe[1]), (bc[0], bc[1]))
     keys = [ck(1, c0, face(pe, SE), lens, yf=0.6, look=look), ck(n, c1, face(pe, SE), lens, yf=0.6, look=look)]
     clear(keys, pe, keep=("ed_porch_post-1", "ed_porch_post1"))
+    clear(keys, bc, keep=("ed_porch_post-1", "ed_porch_post1"))
     cam(x, keys)
-    fill("S3fill", (2.0, 5.2, 2.6), (0.3, 8.3, 1.9), power=160)
+    fill("S3fill", (2.6, 5.6, 2.6), (0.0, 7.0, 1.9), power=160)
     FX.aim_all()
 
 
@@ -358,20 +425,25 @@ def s04(x):  # Achtzehnhundertachtundsiebzig verspricht er — "1878": Edison ta
     menlo()
     n = x.n
     pe = (0.3, 8.3, GZ)
-    c0, c1 = (1.6, 5.6, 1.95), (1.25, 5.85, 1.95)
-    rp = (-0.65, 7.0, GZ)
+    # wider, the reporter in the frame (review 15.12.: only Edison; the scribble SFX needs the writing)
+    c0, c1 = (0.2, 3.7, 1.95), (0.15, 4.0, 1.95)
+    rp = (1.25, 7.7, GZ)
     ed = EP.make_edison(pe, toward(pe, c0, -14), face="talk")
     EP.act(ed, 1, n, seed=8, look=False, changes=[(x.f(0.35), "determined"), (x.f(0.7), "talk")])
     K.talk(ed, 4, n, faces=("talk", "determined"), every=7, amp=6, seed=2)
     EP.present(ed, 6, side="R", hold_to=n)
-    r0 = EP.make_reporter("R0", 0, rp, toward(rp, pe, 28), face="curious")
+    r0 = EP.make_reporter("R0", 0, rp, between(rp, pe, c1, 0.75), face="curious")
     EP.act(r0, 1, n, seed=9, look=False, changes=[(x.f(0.5), "excited")])
     pad = EP.notepad("Pad4")
-    hold(r0, pad, "L", loc=(0.0, -0.12, -0.84), rot=(D(62), 0, D(-10)))
-    EP.write_pad(r0, 1, n, pad_side="L")
-    FX.say(None, "1878", 3, anchor=(pe[0] + 0.45, pe[1] - 0.2, 2.72), size=0.36, hold=n, tilt=-6, col="#E8A020")
-    lens = 32
-    keys = [ck(1, c0, face(pe, SE), lens, yf=0.6), ck(n, c1, face(pe, SE), lens, yf=0.6)]
+    hold(r0, pad, "L", loc=(0.0, -0.12, -0.84), rot=(D(74), 0, D(-10)))
+    write(r0, 1, n, "Pencil4")
+    r0.pose(1, neck=(16, 0, 0))                                         # looks down at his notes
+    r0.pose(x.f(0.5), neck=(4, 0, 18))                                  # up at Edison
+    r0.pose(x.f(0.75), neck=(16, 0, 0))
+    FX.say(None, "1878", 3, anchor=(pe[0] - 0.2, pe[1] - 0.2, 2.75), size=0.36, hold=n, tilt=-6, col="#E8A020")
+    lens = 28
+    look = mid((pe[0], pe[1]), (rp[0], rp[1]))
+    keys = [ck(1, c0, face(pe, SE), lens, yf=0.6, look=look), ck(n, c1, face(pe, SE), lens, yf=0.6, look=look)]
     clear(keys, pe, keep=("ed_porch_post-1", "ed_porch_post1"))
     cam(x, keys)
     fill("S4fill", (1.6, 6.0, 2.6), (0.3, 8.3, 1.9), power=160)
@@ -382,17 +454,23 @@ def s05(x):  # eine kleine Lampe für jedes — Edison holds up a little glass b
     menlo()
     n = x.n
     pe = (0.3, 8.3, GZ)
-    c0, c1 = (0.9, 6.0, 1.95), (0.75, 6.25, 1.98)
+    # wider, the bulb held up at face height beside his head (review 15.12.: the hand was cropped, no bulb seen)
+    c0, c1 = (0.95, 5.35, 1.95), (0.85, 5.6, 1.97)
     ed = EP.make_edison(pe, toward(pe, c0, -8), face="smile")
     fl = x.fw("Lampe", d=0.4)
     EP.act(ed, 1, n, seed=10, look=False, changes=[(fl, "proud")])
     b = EP.bulb("Bulb5", s=1.0)
-    EP.hold_bulb(ed, b, "R", [(1, -30, 0), (fl - 6, -92, 14), (n, -96, 14)])
+    EP.hold_bulb(ed, b, "R", [(1, -40, 4), (max(4, fl - 10), -100, 14), (n, -104, 14)])
+    EP.bulb_glow(b, 1, 0.0)
+    EP.bulb_glow(b, max(4, fl - 4), 0.0)
+    EP.bulb_glow(b, fl + 2, 2.5)                                       # it lights up softly: a lamp
+    EP.bulb_glow(b, n, 2.5)
     ed.pose(fl, neck=(0, 0, -14))                                      # looks at his bulb
     ed.pose(fl + 14, neck=(0, 0, -2))                                  # then at us
-    FX.sparkles((fwd(pe, toward(pe, c0, -8), 0.8)[0] - 0.55, fwd(pe, toward(pe, c0, -8), 0.8)[1], 1.95), fl + 2,
-                n=8, spread=0.18, color="#FFF2C0", seed=5)
-    lens = 40
+    rz5 = toward(pe, c0, -8)
+    bs = fwd(side(pe, rz5, -0.555 * SE), rz5, 0.3)
+    FX.sparkles((bs[0], bs[1], 2.25), fl + 2, n=8, spread=0.18, color="#FFF2C0", seed=5)
+    lens = 30
     keys = [ck(1, c0, face(pe, SE), lens, yf=0.6), ck(n, c1, face(pe, SE), lens, yf=0.6)]
     clear(keys, pe, keep=("ed_porch_post-1", "ed_porch_post1"))
     cam(x, keys)
@@ -404,22 +482,24 @@ def s06(x):  # Haus, die mit Strom leuchtet. — the windows of the little house
     menlo()
     n = x.n
     pw = (0.5, -8.2, 0.27)
-    c0, c1 = (2.6, -1.6, 2.1), (2.3, -1.9, 2.05)
+    # looking down the row: several houses light up one after the other, warm yellow (review 15.12.: one window,
+    # burnt out to white at 4.5)
+    c0, c1 = (4.6, -2.6, 2.3), (4.2, -2.9, 2.25)
     wo = EP.make_local("Wo6", 2, pw, toward(pw, c0, 0), face="curious")
     fs = x.fw("Strom", d=0.6)
-    for j, k in enumerate((3, 4, 2, 1, 5, 0, 6)):
+    for j, k in enumerate((3, 2, 1, 0, 4, 5, 6)):
         m = bpy.data.materials.get(f"ed_hwin{k}")
-        f_on = fs - 4 + 3 * j
+        f_on = max(2, fs - 14 + 3 * j)
         C.key_emission(m, max(1, f_on - 1), 0.0)
-        C.key_emission(m, f_on + 2, 4.5)
+        C.key_emission(m, f_on + 2, 1.3)
     EP.act(wo, 1, n, seed=11, look=False, changes=[(fs, "excited"), (fs + 10, "laugh")])
     wo.pose(fs - 6, neck=(-6, 0, -42))                                 # looks at her window
     wo.pose(fs + 6, neck=(-4, 0, -36))
     wo.pose(fs + 12, neck=(0, 0, -4))                                  # then at us, delighted
     K.clap([wo], fs + 8, n, seed=3)
-    lens = 26
-    look = (-1.0, -8.6)
-    keys = [ck(1, c0, face(pw, wo.s), lens, yf=0.58, look=look), ck(n, c1, face(pw, wo.s), lens, yf=0.58, look=look)]
+    lens = 22
+    look = (-4.2, -8.8)
+    keys = [ck(1, c0, face(pw, wo.s), lens, yf=0.55, look=look), ck(n, c1, face(pw, wo.s), lens, yf=0.55, look=look)]
     clear(keys, pw)
     cam(x, keys)
     fill("S6fill", (2.0, -3.6, 2.6), (0.5, -8.2, 2.0), power=150)
@@ -461,8 +541,8 @@ def s07(x):  # Ohne Gas. — the lamplighter puts out the gas lamp
 def s08(x):  # Also probiert er Hunderte Stoffe — the lab table, an assistant hands Edison a bamboo strip
     lab_set(x)
     n = x.n
-    pe, pa, pb = (LX - 0.5, 2.05, GZ), (LX - 1.75, 1.95, GZ), (LX + 1.05, 2.1, GZ)
-    c0, c1 = (LX + 0.2, -2.4, 2.15), (LX - 0.2, -2.1, 2.12)
+    pe, pa, pb = (LX - 0.5, 2.05, GZ), (LX - 1.45, 1.75, GZ), (LX + 1.05, 2.1, GZ)
+    c0, c1 = (LX - 0.2, -2.5, 2.15), (LX - 0.5, -2.2, 2.12)
     ed = EP.make_edison(pe, toward(pe, c0, 12), face="curious")
     a0 = EP.make_assistant("A0", 0, pa, toward(pa, pe, -20), face="smile")
     a1 = EP.make_assistant("A1", 1, pb, toward(pb, c0, -18), face="curious")
@@ -470,11 +550,14 @@ def s08(x):  # Also probiert er Hunderte Stoffe — the lab table, an assistant 
     EP.act(ed, 1, n, seed=13, look=False, changes=[(fh + 8, "determined")])
     EP.act(a0, 1, n, seed=14, look=False)
     EP.act(a1, 1, n, seed=15, look=False, changes=[(fh, "excited")])
-    s0 = box("S8strip0", (0.02, 0.008, 0.36), (0, 0, 0), mat("#C8A060", rough=0.7), None, bevel=0)
-    s1 = box("S8strip1", (0.02, 0.008, 0.36), (0, 0, 0), mat("#C8A060", rough=0.7), None, bevel=0)
-    EP.hold_bulb(a0, s0, "L", [(1, -40, -6), (fh - 6, -78, -18), (fh + 2, -78, -18), (n, -40, -6)],
+    sm8 = mat("#D8B060", rough=0.7, noise=0.08)                         # a wider, lighter strip: readable
+    s0 = box("S8strip0", (0.04, 0.012, 0.42), (0, 0, 0), sm8, None, bevel=0)
+    s1 = box("S8strip1", (0.04, 0.012, 0.42), (0, 0, 0), sm8, None, bevel=0)
+    # the hand-over reads (review 15.12.): the assistant reaches out with the strip in his near (right) hand,
+    # Edison's right hand meets it at fh and takes it up to look at it
+    EP.hold_bulb(a0, s0, "R", [(1, -40, 0), (fh - 6, -66, -36), (fh + 2, -66, -36), (n, -30, 0)],
                  loc=(0.0, -0.1, -0.86))
-    EP.hold_bulb(ed, s1, "R", [(1, -40, 6), (fh - 2, -76, 14), (fh + 4, -84, 8), (n, -88, 6)],
+    EP.hold_bulb(ed, s1, "R", [(1, -30, -4), (fh - 4, -56, -24), (fh + 1, -56, -24), (fh + 10, -92, 6), (n, -94, 6)],
                  loc=(0.0, -0.1, -0.86))
     key_visible(s0, 0, True)
     key_visible(s0, fh, False)
@@ -484,8 +567,9 @@ def s08(x):  # Also probiert er Hunderte Stoffe — the lab table, an assistant 
     jar = EP.flask("S8jar", col="#E8DCC0", kind="cone", s=0.9)
     EP.hold_bulb(a1, jar, "R", [(1, -40, 0), (fh - 4, -88, 10), (n, -92, 12)], loc=(0.0, -0.1, -0.86))
     FX.say(None, "HUNDERTE", fh, anchor=(LX - 0.6, 1.9, 3.05), size=0.3, hold=n, tilt=-5, col="#E8302E")
-    lens = 30
-    keys = [ck(1, c0, face(pe, SE), lens, yf=0.6), ck(n, c1, face(pe, SE), lens, yf=0.6)]
+    lens = 28
+    lk8 = (pe[0] - 0.4, pe[1])
+    keys = [ck(1, c0, face(pe, SE), lens, yf=0.6, look=lk8), ck(n, c1, face(pe, SE), lens, yf=0.6, look=lk8)]
     clear(keys, pe)
     cam(x, keys)
     fill("S8fill", (LX, -1.0, 2.8), (LX - 0.5, 2.0, 1.9), power=220)
@@ -496,7 +580,7 @@ def s09(x):  # dünnen Faden in der Birne aus, — Edison holds the bulb up besi
     lab_set(x)
     n = x.n
     pe = (LX - 0.2, 2.05, GZ)
-    c0, c1 = (LX - 0.95, -0.45, 1.95), (LX - 0.8, -0.2, 1.93)
+    c0, c1 = (LX - 1.45, -0.4, 1.95), (LX - 1.3, -0.15, 1.93)
     ed = EP.make_edison(pe, toward(pe, c0, 10), face="curious")
     fd = x.fw("dünnen", d=0.15)
     EP.act(ed, 1, n, seed=16, look=False, changes=[(x.f(0.55), "determined")])
@@ -504,7 +588,7 @@ def s09(x):  # dünnen Faden in der Birne aus, — Edison holds the bulb up besi
     EP.hold_bulb(ed, b, "R", [(1, -84, 46), (x.f(0.5), -90, 48), (n, -92, 50)])
     ed.pose(1, neck=(4, 0, -22))                                       # studies the filament
     ed.pose(n, neck=(6, 0, -26))
-    EP.bulb_glow(b, 1, 0.3)
+    EP.bulb_glow(b, 1, 2.8, light=8.0)                                 # a faint orange filament: readable
     rz = toward(pe, c0, 10)
     sh = side(pe, rz, -0.555 * SE)
     bp = fwd((sh[0], sh[1], 0.0), rz, 0.76)
@@ -579,12 +663,12 @@ def s11(x):  # Fast alle brennen sofort durch. — it flares and dies; the pile 
     a1 = EP.make_assistant("A1", 1, pa, toward(pa, (rx, ry), 0), face="worried")
     EP.act(a1, 1, n, seed=21, look=False, changes=[(fb + 4, "sad")])
     fd1 = min(n - 6, fb + 16)
-    h1 = EP.bulb("DB11a_h", s=0.8)
+    h1 = blacken(EP.bulb("DB11a_h", s=0.8))
     EP.hold_bulb(a1, h1, "R", [(1, -40, 0), (fd1 - 8, -62, 6), (fd1, -50, 8), (n, -30, 0)], loc=(0.0, -0.1, -0.86))
     handed(h1, fd1)
     dead_bulb("DB11a", (rx - 0.1, ry + 0.05, rz + 0.12), fd1)
     fd2 = min(n - 3, fd1 + 12)
-    h2 = EP.bulb("DB11b_h", s=0.8)
+    h2 = blacken(EP.bulb("DB11b_h", s=0.8))
     EP.hold_bulb(ed, h2, "L", [(1, -30, 0), (fd2 - 8, -60, -18), (fd2, -52, -20), (n, -30, -6)],
                  loc=(0.0, -0.1, -0.86))
     handed(h2, fd2)
@@ -602,7 +686,7 @@ def s12(x):  # Ein Jahr später glüht endlich einer, — "1879": it glows and s
     lab_set(x)
     n = x.n
     pe, pa, pb = (LX + 0.05, 2.1, GZ), (LX - 1.25, 2.0, GZ), (LX + 1.35, 2.05, GZ)
-    c0, c1 = (LX + 0.35, -1.3, 1.6), (LX + 0.25, -1.05, 1.62)
+    c0, c1 = (LX + 0.35, -1.3, 1.3), (LX + 0.25, -1.05, 1.32)       # low: the bulb rises above the subtitles
     ed = EP.make_edison(pe, toward(pe, c0, 0), face="curious")
     fg = x.fw("glüht", d=0.35)
     EP.act(ed, 1, n, seed=22, look=False, changes=[(fg, "excited"), (fg + 12, "laugh")])
@@ -617,11 +701,11 @@ def s12(x):  # Ein Jahr später glüht endlich einer, — "1879": it glows and s
     EP.cheer_arm(a0, fg + 6, side="L")
     EP.cheer_arm(a1, fg + 8, side="R")
     ed.pose(fg + 4, armL=(-62, 0, 34), armR=(-62, 0, -34))             # open arms: yes!
-    FX.say(None, "1879", 3, anchor=(LX + 0.6, 2.0, 3.0), size=0.36, hold=n, tilt=-6, col="#E8A020")
+    FX.say(None, "1879", 3, anchor=(LX + 0.6, 2.0, 2.55), size=0.3, hold=n, tilt=-6, col="#E8A020")
     FX.sparkles((W.TEST[0], W.TEST[1], W.TEST[2] + 0.22), fg + 1, n=10, spread=0.16, color="#FFE8A8", seed=11,
                 size=0.035)
     lens = 30
-    keys = [ck(1, c0, face(pe, SE), lens, yf=0.62), ck(n, c1, face(pe, SE), lens, yf=0.62)]
+    keys = [ck(1, c0, face(pe, SE), lens, yf=0.72), ck(n, c1, face(pe, SE), lens, yf=0.72)]
     clear(keys, pe)
     cam(x, keys)
     fill("S12fill", (LX + 0.3, -0.6, 2.4), (pe[0], pe[1], 1.9), power=170)
@@ -735,7 +819,7 @@ def s16(x):  # Joseph Swan, ein Chemiker aus England. — Swan in his lab with a
     keys = [ck(1, c0, face(ps, SS), lens, yf=0.6), ck(n, c1, face(ps, SS), lens, yf=0.6)]
     clear(keys, ps)
     cam(x, keys)
-    fill("S16fill", (SX + 0.5, -0.6, 2.6), (ps[0], ps[1], 1.9), power=200)
+    fill("S16fill", (SX + 0.5, -0.6, 2.6), (ps[0], ps[1], 1.9), power=45)    # less fill: Swan's face burnt out
     FX.aim_all()
 
 
@@ -784,21 +868,22 @@ def s18(x):  # seine Glühbirne schon vor über — Swan holds his bulb up: it g
     sw = EP.make_swan(ps, toward(ps, c0, -6), face="proud")
     fg = x.fw("Glühbirne", d=0.3)
     EP.act(sw, 1, n, seed=36, look=False, changes=[(fg + 4, "smile")])
-    b = EP.bulb("Bulb18", s=1.0)
-    EP.hold_bulb(sw, b, "L", [(1, -70, -10), (fg - 4, -112, -16), (n, -116, -16)])
+    b = EP.bulb("Bulb18", s=1.3)                                      # bigger: the key prop
+    # the arm out to the side (review 15.12.: the raised forearm crossed his face), the bulb clearly glowing
+    EP.hold_bulb(sw, b, "L", [(1, -70, 4), (fg - 4, -140, 6), (n, -144, 6)], loc=(0.0, -0.1, -0.7))
     EP.bulb_glow(b, 1, 0.0)
     EP.bulb_glow(b, fg, 0.0)
-    EP.bulb_glow(b, fg + 4, 7.0)
-    EP.bulb_glow(b, n, 7.0)
+    EP.bulb_glow(b, fg + 4, 22.0, light=60.0)
+    EP.bulb_glow(b, n, 22.0, light=60.0)
     sw.pose(fg, neck=(-8, 0, 12))                                       # looks up at the light
     sw.pose(fg + 14, neck=(0, 0, 2))
     rz = toward(ps, c0, -6)
     sh = side(ps, rz, 0.555 * SS)
     FX.sparkles((sh[0], sh[1] - 0.3, W.STAGE_Z + 2.4), fg + 4, n=10, spread=0.2, color="#FFE8A8", seed=12, size=0.035)
-    lens = 34
-    keys = [ck(1, c0, face(ps, SS), lens, yf=0.58), ck(n, c1, face(ps, SS), lens, yf=0.58)]
+    lens = 30
+    keys = [ck(1, c0, face(ps, SS), lens, yf=0.56), ck(n, c1, face(ps, SS), lens, yf=0.56)]
     cam(x, keys)
-    fill("S18fill", (HX + 0.3, 3.0, 3.0), (ps[0], ps[1], W.STAGE_Z + 1.9), power=220)
+    fill("S18fill", (HX + 0.3, 3.0, 3.0), (ps[0], ps[1], W.STAGE_Z + 1.9), power=120)
     FX.aim_all()
 
 
@@ -838,10 +923,18 @@ def s20(x):  # Die beiden streiten vor Gericht, — the courtroom: they argue, t
     EP.act(ed, 1, n, seed=61, look=False, changes=[(fgv + 1, "shock"), (fgv + 6, "worried")])
     EP.act(sw, 1, n, seed=62, look=False, changes=[(fgv + 2, "shock"), (fgv + 7, "worried")])
     K.talk(ed, 2, fgv - 4, faces=("angry", "talk"), every=6, amp=6, seed=3)
-    EP.point_at(ed, 6, side="L", up=4, out=10, hold_to=fgv - 2)
-    EP.arm_down(ed, fgv + 2, side="L")
-    EP.present(sw, 10, side="R", hold_to=fgv - 2)
-    sw.pose(fgv + 2, armR=(-8, 0, -4))
+    # a real argument, no touching (review 15.12.: thumbs-up / high-five look): Edison jabs his finger at Swan,
+    # Swan crosses his arms and shakes his head
+    sgn = 1 if (side(pe, toward(pe, ps, -40), 1.0)[0] - pe[0]) > 0 else -1    # which hand is on Swan's side
+    hs = "L" if sgn > 0 else "R"
+    EP.point_at(ed, 6, side=hs, up=2, out=34, hold_to=fgv - 2)          # out: he is turned 40 deg to us
+    for k in range(3):                                                  # jabs
+        ed.pose(10 + k * 7, **{"arm" + hs: (-86, 0, (1 if hs == "L" else -1) * 34)})
+        ed.pose(13 + k * 7, **{"arm" + hs: (-76, 0, (1 if hs == "L" else -1) * 34)})
+    EP.arm_down(ed, fgv + 2, side=hs)
+    EP.ponder(sw, 8, tilt=-6, hold_to=fgv - 2)                          # arms crossed
+    EP.nod_no(sw, 14, n=1, amp=14, dur=4)
+    sw.pose(fgv + 2, armL=(-20, 0, 6), armR=(-20, 0, -6))
     for ch in (ed, sw):                                                 # both jump at the knock and look up
         ch.pose(fgv + 2, neck=(-10, 0, 0))
     lens = 26
@@ -945,7 +1038,7 @@ def s23(x):  # Gründen sie zusammen eine Firma. — the handshake while the EDI
     shop_scene(n, sign_lift=(f0, f1))
     sx, sy, sz = W.SIGN_SPOT
     pe, ps = (sx - 0.62, 2.6, GZ), (sx + 0.62, 2.65, GZ)
-    c0, c1 = (sx + 0.2, -2.3, 2.25), (sx + 0.1, -1.9, 2.25)
+    c0, c1 = (sx + 0.2, -2.3, 2.7), (sx + 0.1, -1.9, 2.7)             # higher: the sign clear of Swan's top hat
     ed = EP.make_edison(pe, toward(pe, ps, -24), face="smile")
     sw = EP.make_swan(ps, toward(ps, pe, 24), face="smile", hat=True)
     EP.act(ed, 1, n, seed=74, look=False, changes=[(f1, "laugh")])
@@ -988,15 +1081,16 @@ def s24(x):  # Edison hat die Glühbirne also nicht erfunden. — the factory: E
     EP.act(ed, 1, n, seed=82, look=False, changes=[(fn - 2, "neutral"), (fn + 14, "smile")])
     EP.act(sw, 1, n, seed=83, look=False, changes=[(fn + 6, "laugh")])
     b = EP.bulb("Bulb24", s=1.0)
-    EP.hold_bulb(ed, b, "R", [(1, -60, 10), (n, -64, 12)])
-    EP.bulb_glow(b, 1, 5.0)
-    EP.nod_no(ed, fn - 2, n=2, amp=14, dur=5)
-    EP.hands_back(sw, 1)
+    # the bulb in front of his chest, inside the frame; a clear, wide head shake (review 15.12.)
+    EP.hold_bulb(ed, b, "R", [(1, -66, 30), (n, -68, 32)])
+    EP.bulb_glow(b, 1, 1.5, light=20.0)
+    EP.nod_no(ed, max(2, fn - 6), n=3, amp=26, dur=4)
+    sw.pose(1, armL=(-6, 0, 4), armR=(-6, 0, -4))                       # arms relaxed at his sides
     K.nod(sw, fn + 8, n=2, amp=10)
     factory_workers(n)
-    lens = 30
-    keys = [ck(1, c0, face(pe, SE), lens, yf=0.6, look=mid(pe, ps)), ck(n, c1, face(pe, SE), lens, yf=0.6,
-                                                                         look=mid(pe, ps))]
+    lens = 28
+    lk = (mid(pe, ps)[0] - 0.1, mid(pe, ps)[1])
+    keys = [ck(1, c0, face(pe, SE), lens, yf=0.6, look=lk), ck(n, c1, face(pe, SE), lens, yf=0.6, look=lk)]
     clear(keys, pe)
     cam(x, keys)
     fill("S24fill", (FXX - 1.4, 0.8, 2.8), (FXX - 1.8, 3.4, 1.9), power=220)
@@ -1012,11 +1106,15 @@ def s25(x):  # Er hat sie haltbar und — Edison proudly holds up a glowing bulb
     fh = x.fw("haltbar", d=0.5)
     EP.act(ed, 1, n, seed=84, look=False, changes=[(fh + 4, "smile")])
     b = EP.bulb("Bulb25", s=1.0)
-    EP.hold_bulb(ed, b, "R", [(1, -70, 16), (fh - 6, -104, 20), (n, -108, 20)])
-    EP.bulb_glow(b, 1, 3.0)
-    FX.say(None, "HALTBAR", fh, anchor=(pe[0] + 0.6, pe[1] - 0.3, 2.95), size=0.24, hold=n, tilt=-5, col="#18B060")
-    lens = 34
-    keys = [ck(1, c0, face(pe, SE), lens, yf=0.58), ck(n, c1, face(pe, SE), lens, yf=0.58)]
+    # the bulb held up beside his head inside the frame, a soft glow, HALTBAR above them (review 15.12.: a burnt-out
+    # white blob cut at the left edge, the label missing)
+    EP.hold_bulb(ed, b, "R", [(1, -60, 6), (max(3, fh - 8), -100, 12), (n, -104, 12)])
+    EP.bulb_glow(b, 1, 1.2, light=20.0)
+    fh = min(fh, n - 12)
+    FX.say(None, "HALTBAR", fh, anchor=(pe[0] - 0.2, pe[1] - 0.35, 2.55), size=0.2, hold=n, tilt=-5, col="#18B060")
+    lens = 27
+    lk = (pe[0] - 0.45, pe[1])
+    keys = [ck(1, c0, face(pe, SE), lens, yf=0.56, look=lk), ck(n, c1, face(pe, SE), lens, yf=0.56, look=lk)]
     clear(keys, pe)
     cam(x, keys)
     fill("S25fill", (FXX - 2.0, 2.6, 2.6), (pe[0], pe[1], 1.9), power=110)
@@ -1062,10 +1160,10 @@ def s26(x):  # billig gemacht. — the packing table: a worker packs a bulb, the
     FX.aim_all()
 
 
-def cta_pair(n, seed=90, swan_face="smile", edi_face="smile", c=None):
-    pe, ps = (-0.7, 4.9, GZ), (0.75, 5.05, GZ)
+def cta_pair(n, seed=90, swan_face="smile", edi_face="smile", c=None, edi_deg=10, gap=0.0):
+    pe, ps = (-0.7 - gap, 4.9, GZ), (0.75 + gap, 5.05, GZ)
     c = c or (0.0, 1.4, 1.95)
-    ed = EP.make_edison(pe, toward(pe, c, 10), face=edi_face)
+    ed = EP.make_edison(pe, toward(pe, c, edi_deg), face=edi_face)
     sw = EP.make_swan(ps, toward(ps, c, -10), face=swan_face)
     return ed, sw, pe, ps
 
@@ -1074,14 +1172,20 @@ def s27(x):  # Folge, um schlauer zu werden, — Menlo Park, the lab behind: Edi
     menlo()
     n = x.n
     c0, c1 = (0.15, 1.3, 1.95), (0.05, 1.65, 1.95)
-    ed, sw, pe, ps = cta_pair(n, c=c0)
+    ed, sw, pe, ps = cta_pair(n, c=c0, edi_deg=0, gap=0.3)
+    head_dx = 0.0                                                       # Edison fully in frame (they stand apart)
     ff = max(3, x.fw("Folge", d=0.1))
     EP.act(ed, 1, n, seed=90, look=False, changes=[(ff + 4, "laugh")])
     EP.act(sw, 1, n, seed=91, look=False, changes=[(ff + 8, "proud")])
-    EP.point_at(ed, ff + 2, side="R", up=2, out=-6, hold_to=n)
-    EP.hands_back(sw, 1)
-    lens = 28
+    # at us, a little diagonal across his body (review 15.12.: the arm went out to the side, cut at the frame edge;
+    # straight into the lens the finger is seen end-on and can read like a raised finger): the finger in profile
+    fp27 = max(10, ff + 2)
+    EP.point_at(ed, fp27, side="L", up=2, out=9, hold_to=n, finger_=False)   # the raise over 7 frames
+    EP.show_finger(ed, fp27 - 1, "L")                                  # the finger only once the arm is up
+    sw.pose(1, armL=(-6, 0, 4), armR=(-6, 0, -4))
+    lens = 22
     head = mid(face(pe, SE), face(ps, SS))
+    head = (head[0] + head_dx, head[1], head[2])
     keys = [ck(1, c0, head, lens, yf=0.6), ck(n, c1, head, lens, yf=0.6)]
     clear(keys, head, keep=("ed_gatepost-1", "ed_gatepost1"))
     cam(x, keys)
@@ -1097,15 +1201,16 @@ def s28(x):  # und schreib in die Kommentare, — Swan writes in a notepad, Edis
     EP.act(sw, 1, n, seed=92, look=False, changes=[(x.f(0.6), "smile")])
     EP.act(ed, 1, n, seed=93, look=False, changes=[(x.f(0.5), "smile")])
     pad = EP.notepad("Pad28")
-    hold(sw, pad, "L", loc=(0.0, -0.12, -0.84), rot=(D(62), 0, D(-10)))
-    EP.write_pad(sw, 1, n, pad_side="L")
+    hold(sw, pad, "L", loc=(0.0, -0.12, -0.84), rot=(D(74), 0, D(-10)))
+    write(sw, 1, x.f(0.62), "Pencil28")                                # a pencil and a real writing motion
+    sw.pose(x.f(0.62) + 4, armR=(-50, 0, 22))                           # pauses, pencil up
     sw.pose(1, neck=(14, 0, 0))
     sw.pose(x.f(0.65), neck=(2, 0, 0))                                  # looks up at us
     ed.pose(4, neck=(10, 0, -34))                                       # peeks at the pad
     ed.pose(x.f(0.6), neck=(2, 0, -6))
     key(ed.hips, 4, rot=(0, D(-6), 0))
-    lens = 32
-    keys = [ck(1, c0, face(ps, SS), lens, yf=0.6), ck(n, c1, face(ps, SS), lens, yf=0.6)]
+    lens = 26
+    keys = [ck(1, c0, face(ps, SS), lens, yf=0.68), ck(n, c1, face(ps, SS), lens, yf=0.68)]
     clear(keys, ps, keep=("ed_gatepost-1", "ed_gatepost1"))
     cam(x, keys)
     fill("S28fill", (0.9, 3.2, 2.6), (ps[0], ps[1], 1.9), power=170)
@@ -1115,18 +1220,30 @@ def s28(x):  # und schreib in die Kommentare, — Swan writes in a notepad, Edis
 def s29(x):  # ob du Joseph Swan schon kanntest. — Swan shrugs, "?"; Edison presents him
     menlo()
     n = x.n
-    c0, c1 = (0.2, 1.35, 1.95), (0.15, 1.75, 1.95)
-    ed, sw, pe, ps = cta_pair(n, c=c0, swan_face="curious", edi_face="smile")
+    c0, c1 = (0.1, 0.75, 1.95), (0.08, 1.1, 1.95)
+    ed, sw, pe, ps = cta_pair(n, c=c0, swan_face="curious", edi_face="smile", gap=0.15)
     fj = max(3, x.fw("Joseph", d=0.05))
     fk = x.fw("kanntest", d=0.55)
     EP.act(ed, 1, n, seed=94, look=False, changes=[(fj + 6, "laugh")])
     EP.act(sw, 1, n, seed=95, look=False, changes=[(fk - 4, "curious"), (fk + 14, "smile")])
-    EP.present(ed, fj + 2, side="L", hold_to=n)                         # this is Joseph Swan!
+    # the presenting hand stays in front of Swan, never in his beard (review 15.12.): a lower, shorter gesture
+    ed.pose(max(1, fj - 4), armL=(-20, 0, 5))
+    ed.pose(fj + 2, armL=(-42, 0, 22))                                  # this is Joseph Swan!
+    ed.pose(fj + 12, armL=(-44, 0, 22))
     ed.pose(fj + 2, neck=(0, 0, 18))
     ed.pose(fj + 18, neck=(0, 0, 2))
-    EP.shrug(sw, max(4, fk - 6), hold_=14)
+    # a clear two-arm shrug: both arms out to the sides with open hands, shoulders up, head tilted
+    fs = max(4, fk - 6)
+    ed.pose(max(fj + 14, fs - 6), armL=(-10, 0, 4))                     # his hand down before the shrug
+    sw.pose(max(1, fs - 5), armL=(-8, 0, 5), armR=(-8, 0, -5), neck=(0, 0, 0))
+    sw.pose(fs, armL=(-40, 0, 62), armR=(-40, 0, -62), neck=(0, 14, 0))
+    key(sw.hips, max(1, fs - 5), loc=(0, 0, 0.72 * SS))
+    key(sw.hips, fs, loc=(0, 0, 0.75 * SS))
+    sw.pose(fs + 14, armL=(-38, 0, 60), armR=(-38, 0, -60), neck=(0, 12, 0))
+    key(sw.hips, fs + 14, loc=(0, 0, 0.74 * SS))
+    sw.pose(min(n, fs + 24), armL=(-34, 0, 56), armR=(-34, 0, -56), neck=(0, 8, 0))
     FX.say(None, "?", fk, anchor=(ps[0] + 0.05, ps[1] - 0.05, 3.2), size=0.5, hold=n, tilt=-8, col="#FF2E88")
-    lens = 28
+    lens = 22
     head = mid(face(pe, SE), face(ps, SS))
     keys = [ck(1, c0, head, lens, yf=0.58), ck(n, c1, head, lens, yf=0.58)]
     clear(keys, head, keep=("ed_gatepost-1", "ed_gatepost1"))
@@ -1135,5 +1252,14 @@ def s29(x):  # ob du Joseph Swan schon kanntest. — Swan shrugs, "?"; Edison pr
     FX.aim_all()
 
 
-SHOTS = K.bind(V, [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19,
-                   s20, s21, s22, s23, s24, s25, s26, s27, s28, s29], no_stop_cut=True)
+def _held(fn):
+    def w(x):
+        res = fn(x)
+        hold_start()
+        bpy.context.scene.frame_set(1)
+        return res
+    return w
+
+
+SHOTS = [f if i == 0 else _held(f) for i, f in enumerate(K.bind(V, [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19,
+                   s20, s21, s22, s23, s24, s25, s26, s27, s28, s29], no_stop_cut=True))]   # s01 = the globe (untouched)

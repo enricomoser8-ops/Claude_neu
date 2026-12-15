@@ -255,9 +255,10 @@ def judge_wig(ch):
 
 
 def finger(ch, side="R"):
-    """A pointing index finger on the hand (hidden; shown by point_at)."""
+    """A pointing index finger on the hand (hidden; shown by point_at): it continues the arm (the old sideways box
+    stood UP from the hand of a forward-pointing arm and read as a raised finger / thumb)."""
     S = ch.s
-    f = box(f"{ch.name}_finger{side}", (0.08 * S, 0.22 * S, 0.08 * S), (0, -0.2 * S, -0.75 * S), ch.m_skin,
+    f = box(f"{ch.name}_finger{side}", (0.065 * S, 0.065 * S, 0.3 * S), (0, -0.1 * S, -0.95 * S), ch.m_skin,
             ch.limbs["arm" + side], bevel=0.02 * S, coll=ch.coll)
     key_visible(f, 0, False)
     return f
@@ -277,6 +278,33 @@ def collar(ch, col="#F0EDE4"):
     for sx in (-1, 1):
         box(f"{ch.name}_collar{sx}", (0.12 * S, 0.08 * S, 0.08 * S), (sx * 0.08 * S, -0.17 * S, 0.74 * S),
             mat(col, rough=0.5), ch.hips, rot=(0, 0, D(sx * 20)), bevel=0.02 * S, coll=ch.coll)
+
+
+def _darken_face(ch, mul):
+    """Multiplies the colours of the painted face decals (the painted beard/brows of Swan's face images are a light
+    grey-brown that renders as cream): own copies of the materials, the base colour times `mul`."""
+    done = {}
+    for d in ch.faces.values():
+        for sl in d.material_slots:
+            m = sl.material
+            if m is None:
+                continue
+            if m.name not in done:
+                m2 = m.copy()
+                m2.name = m.name + "_dk"
+                nt = m2.node_tree
+                b = nt.nodes.get("Principled BSDF")
+                src = b.inputs["Base Color"].links[0].from_socket if b and b.inputs["Base Color"].links else None
+                if src is not None:
+                    mx = nt.nodes.new("ShaderNodeMix")
+                    mx.data_type = "RGBA"
+                    mx.blend_type = "MULTIPLY"
+                    mx.inputs["Factor"].default_value = 1.0
+                    nt.links.new(src, mx.inputs["A"])
+                    mx.inputs["B"].default_value = (mul[0], mul[1], mul[2], 1.0)
+                    nt.links.new(mx.outputs["Result"], b.inputs["Base Color"])
+                done[m.name] = m2
+            sl.material = done[m.name]
 
 
 # =============================================================================== characters
@@ -299,8 +327,9 @@ def make_swan(loc=(0, 0, 0), rot_z=0.0, coll=None, face="neutral", name="Swan", 
     ch = body(name, s, "#EEC0A0", _torso("swan"), arm=f"{P}swan_sleeve.png", leg=f"{P}swan_leg.png", top="#1E1E24",
               pants_top="#1E1E24", faces=(f"{P}swan", SWAN_EXPRS), default="neutral", loc=loc, rot_z=rot_z,
               coll=coll)
-    receding_hair(ch, "#8A7C6E")
-    full_beard(ch, "#9A8C7C", big=True)
+    receding_hair(ch, "#5E5246")
+    full_beard(ch, "#4E4238", big=True)                # darker grey-brown: #9A8C7C rendered as a cream blob
+    _darken_face(ch, (0.62, 0.56, 0.5))
     if hat:
         top_hat(ch)
     collar(ch)

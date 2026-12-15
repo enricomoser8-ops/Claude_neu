@@ -38,7 +38,9 @@ GEN_EXPRS = ["neutral", "smile", "talk", "closed", "laugh", "excited", "determin
              "smirk", "worried"]
 NAPO_S = 0.98                                # Napoleon (head top at 1.98 * s = 1,68 m on the board)
 GUARD_S = 1.25                               # the guards: everybody next to them looks small
-FRA_S = 0.955                                # an ordinary Frenchman (1,64 m on the board)
+FRA_S = 0.88                                 # an ordinary Frenchman (about 1,51 m on the board; 15.12.: was
+                                             # 0.955 = only 3 cm less than Napoleon, not visible; 0.94 still read
+                                             # as the same height: now about half a head-block smaller)
 GOLD = "#E3B23C"
 BLACK = "#16161A"
 SKINS = ["#F2C9A6", "#E8B48A", "#F0C090", "#D9A07A"]
@@ -275,12 +277,13 @@ def flat_cap(ch, col="#5A5048"):
 
 def bonnet(ch, col="#F2E8D2", ribbon="#C85A6A"):
     S = ch.s
-    g = _neck_hat(ch, "bonnet", 0.42)
-    box(f"{ch.name}_bonb", (0.66 * S, 0.6 * S, 0.3 * S), (0, 0.05 * S, 0.1 * S), mat(col, rough=0.8), g,
-        bevel=0.1 * S, coll=ch.coll)
-    box(f"{ch.name}_bonbrim", (0.72 * S, 0.12 * S, 0.5 * S), (0, -0.28 * S, 0.0), mat(col, rough=0.8), g,
-        rot=(D(-20), 0, 0), bevel=0.05 * S, coll=ch.coll)
-    box(f"{ch.name}_bonrib", (0.68 * S, 0.62 * S, 0.06 * S), (0, 0.05 * S, 0.0), mat(ribbon, rough=0.6), g,
+    # 15.12.: smaller and set back on the head (the old brim hung over the face like a giant white box)
+    g = _neck_hat(ch, "bonnet", 0.46)
+    box(f"{ch.name}_bonb", (0.58 * S, 0.5 * S, 0.22 * S), (0, 0.1 * S, 0.1 * S), mat(col, rough=0.8), g,
+        bevel=0.08 * S, coll=ch.coll)
+    box(f"{ch.name}_bonbrim", (0.64 * S, 0.08 * S, 0.3 * S), (0, -0.14 * S, 0.12 * S), mat(col, rough=0.8), g,
+        rot=(D(-35), 0, 0), bevel=0.03 * S, coll=ch.coll)
+    box(f"{ch.name}_bonrib", (0.6 * S, 0.52 * S, 0.05 * S), (0, 0.1 * S, 0.02 * S), mat(ribbon, rough=0.6), g,
         bevel=0.02 * S, coll=ch.coll)
     ch.hat = g
     return g
@@ -298,9 +301,11 @@ def paper_hat(ch):
 
 
 def finger(ch, side="R"):
-    """A pointing index finger on the hand (hidden; shown by point_at)."""
+    """A pointing index finger on the hand (hidden; shown by point_at). 15.12.: it continues the arm (along -Z of
+    the arm, out of the front of the fist); before it stuck out sideways and read as a raised thumb / a single digit
+    up when the arm pointed forward."""
     S = ch.s
-    f = box(f"{ch.name}_finger{side}", (0.08 * S, 0.22 * S, 0.08 * S), (0, -0.2 * S, -0.75 * S), ch.m_skin,
+    f = box(f"{ch.name}_finger{side}", (0.065 * S, 0.065 * S, 0.3 * S), (0, -0.1 * S, -0.95 * S), ch.m_skin,
             ch.limbs["arm" + side], bevel=0.02 * S, coll=ch.coll)
     key_visible(f, 0, False)
     return f

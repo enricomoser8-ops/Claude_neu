@@ -65,6 +65,7 @@ RAIL_Y = -30.0
 MEASURE = (-14.0, PAL_Y - 0.2)              # the measuring board (front face at y = PAL_Y - 0.24)
 MEASURE_SPOT = (-14.0 + 0.66, PAL_Y - 0.5, GZ)      # someone measured (right of the board, seen from the south)
 MEASURE_SPOT2 = (-14.0 - 0.66, PAL_Y - 0.5, GZ)     # a second person (left of the board)
+MEASURE_LIFT = GZ + 2.04 * 0.98 - 1.68 * MS          # scale offset: Napoleon's hair top (NAPO_S 0.98) = 1,68
 DOME = (130.0, -260.0)                      # the golden dome far away (south-east)
 
 # ------------------------------------------------------------------ the camp on the cliffs
@@ -510,7 +511,9 @@ def palace(coll):
     # the measuring board on the facade
     mx, my = MEASURE
     box(f"{P}measure_b", (0.7, 0.08, 2.5), (mx, my, 1.25), wood("#8A6038"), None, bevel=0.02, coll=coll)
-    sign(f"{P}measure", f"{P}measure.png", (0.6, 2.4), (mx, my - 0.05, 1.2), coll=coll)
+    # 15.12.: the scale sits MEASURE_LIFT higher, so the top of Napoleon's hair (GZ + 2.04 * NAPO_S = 2.019) is
+    # exactly at the 1,68 mark (1.68 * MS = 1.940 above the image bottom); before, his head read 1,75
+    sign(f"{P}measure", f"{P}measure.png", (0.6, 2.4), (mx, my - 0.05, 1.2 + MEASURE_LIFT), coll=coll)
 
 
 def wings(coll):

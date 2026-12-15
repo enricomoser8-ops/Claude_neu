@@ -238,17 +238,56 @@ def guards_pair(y, x=2.3, z=TZ, n=1, prefix="G", face_="neutral", seed=40, salut
     return out
 
 
-def slider(name, loc_xy, z, coll=None):
+def slider(name, loc_xy, z, coll=None, plate=False):
     """The head slider of the measuring board: a bar along the board front, an arm reaching over the head (to +X)
-    and the red plate "1,68 m" on the left part. Root = the bar's centre; animate its z."""
+    (plate=True: the red plate "1,68 m" on the left part; off since 15.12.: the pop text "1,68 m" in s24 is the only
+    label, so the number is never shown twice). Root = the bar's centre; animate its z."""
     root = empty(name, (loc_xy[0], loc_xy[1], z), None, coll)
     wm = mat("#6A4424", rough=0.6)
     box(f"{name}_bar", (0.9, 0.1, 0.06), (0.0, 0.0, 0.0), wm, root, bevel=0.01, coll=coll)
     box(f"{name}_arm", (0.62, 0.46, 0.04), (0.62, -0.2, -0.01), mat("#7A4E2C", rough=0.6), root, bevel=0.01,
         coll=coll)
-    d = decal(f"{name}_plate", "nk_mark168.png", (0.5, 0.16), (-0.2, -0.056, -0.12), root, coll=coll, rough=0.6)
-    W.one_sided(d)
+    if plate:
+        d = decal(f"{name}_plate", "nk_mark168.png", (0.5, 0.16), (-0.2, -0.056, -0.12), root, coll=coll, rough=0.6)
+        W.one_sided(d)
     return root
+
+
+def hand_at(ch, side, f, off=(0.0, -0.05, -0.8)):
+    """World position of the hand (arm-local offset, like rig.hold) of ch at frame f (evaluates the scene)."""
+    from mathutils import Vector
+    sc = bpy.context.scene
+    sc.frame_set(int(f))
+    bpy.context.view_layer.update()
+    arm = ch.limbs["arm" + side]
+    if not hasattr(arm, "matrix_world"):            # mock check without Blender: no matrices, a plausible spot
+        lo = tuple(getattr(arm, "location", (0.0, 0.0, 1.0)))
+        return Vector((lo[0] + off[0], lo[1] + off[1], lo[2] + off[2]))
+    return arm.matrix_world @ Vector(off)
+
+
+def between(src, a, b, w=0.5):
+    """rot_z for something at src facing between the points a (w = 0) and b (w = 1)."""
+    ra, rb = LR(src[:2], a[:2]), LR(src[:2], b[:2])
+    d = (rb - ra + math.pi) % (2 * math.pi) - math.pi
+    return ra + w * d
+
+
+def hold_start():
+    """kit.no_stop() gives the curves that end at the cut a LINEAR extrapolation, which also extrapolates BACKWARDS
+    before their first key (s14: the gentleman tilted 70 deg back at frame 1, s10: flailing arms). A flat key at
+    frame 0 with the first key's value keeps everything still until its first key."""
+    for ob in bpy.data.objects:
+        ad = ob.animation_data
+        if not ad or not ad.action or ob.name.startswith("Cam"):
+            continue
+        for fc in C._fcurves(ad.action):
+            kps = fc.keyframe_points
+            if fc.extrapolation != "LINEAR" or len(kps) < 2 or kps[0].co[0] <= 0.5:
+                continue
+            kp = kps.insert(0.0, kps[0].co[1], options={"FAST"})
+            kp.interpolation = "BEZIER"
+            fc.update()
 
 
 # ============================================================================== shots
@@ -289,33 +328,47 @@ def s03(x):  # Krieg gegen England. — the map room: Napoleon points, a general
     n = x.n
     tx, ty, _ = W.MTABLE
     p = (MX + 0.25, ty + 1.4, GZ)
-    c0, c1 = (MX + 0.7, -2.0, 2.45), (MX + 0.5, -1.3, 2.4)
+    c0, c1 = (MX + 0.45, ty - 2.3, 3.0), (MX + 0.35, ty - 2.0, 2.95)   # high: the map above the subtitles
     na = NP.make_napoleon(p, toward(p, c1, -10), face="determined")
     fp = x.f(0.25)
     NP.act(na, 1, n, seed=5, look=False, changes=[(x.f(0.7), "proud")])
     NP.point_at(na, fp, side="R", up=-38, out=4, hold_to=n)
     na.pose(fp, neck=(10, 0, 0))                                  # looks down at the map
     na.pose(x.f(0.7), neck=(0, 0, -6))                            # then up at us
-    gp = (MX - 1.75, ty + 0.15, GZ)
-    ge = NP.make_general("Gen0", 0, gp, toward(gp, (MX, ty - 1.2)), face="determined")
+    # the general at the west end of the table, three-quarter to us, pushes the blue pieces with his hand from
+    # FRANKREICH across the water towards ENGLAND (the pieces follow his hand: no floating)
+    gp = (tx - 1.15, ty + 0.5, GZ)
+    ge = NP.make_general("Gen0", 0, gp, between(gp, (tx + 1.0, ty), c1, 0.25), face="determined")
     NP.act(ge, 1, n, seed=6, look=False, changes=[(x.f(0.6), "smile")])
     f0, f1 = x.f(0.15), x.f(0.75)
-    ge.pose(1, armR=(-48, 0, -8), neck=(14, 0, 0))
-    ge.pose(f0, armR=(-58, 0, -10))
-    ge.pose(f1, armR=(-60, 0, 22))                                # the hand slides the pieces north
-    ge.pose(n, armR=(-56, 0, 24))
-    for i in range(4):                                            # the blue pieces cross the water
-        pc = NP.piece(f"S3_piece{i}", "#2A4A9A")
-        x0 = tx - 0.78 + i * 0.13
-        key(pc, 1, loc=(x0, ty - 0.3, W.MAP_Z + 0.002))
-        key(pc, f0, loc=(x0, ty - 0.3, W.MAP_Z + 0.002))
-        key(pc, f1, loc=(x0 + 0.05, ty + 0.16, W.MAP_Z + 0.002))
-        smooth(pc)
+    sw = 1
+
+    def arm(sw):
+        ge.pose(1, armR=(-52, 0, sw * -40), neck=(16, 0, 0))
+        ge.pose(f0, armR=(-60, 0, sw * -40))
+        ge.pose(f1, armR=(-62, 0, sw * 30))                       # the hand slides the pieces north
+        ge.pose(n, armR=(-60, 0, sw * 32))
+    arm(sw)
+    if hand_at(ge, "R", f1)[1] < hand_at(ge, "R", f0)[1]:          # make sure the hand moves north (+Y)
+        sw = -1
+        arm(sw)
+    zz = W.MAP_Z + 0.002
+    lead = [(0.0, 0.07), (0.1, 0.05), (-0.02, 0.17), (0.09, 0.15)]
+    pcs = [NP.piece(f"S3_piece{i}", "#2A4A9A") for i in range(4)]
+    fr = sorted(set([1, f0] + list(range(f0, f1 + 1, 2)) + [f1]))
+    for f in fr:
+        h = hand_at(ge, "R", f)
+        for pc, (dx, dy) in zip(pcs, lead):
+            key(pc, f, loc=(h[0] + dx, h[1] + dy, zz))
+    for pc in pcs:
+        key(pc, n, loc=tuple(pc.location))
+    bpy.context.scene.frame_set(1)
     for i in range(3):                                            # grey pieces waiting on the English side
         pc = NP.piece(f"S3_grey{i}", "#8A8A92")
-        pc.location = (tx + 0.25 + i * 0.16, ty + 0.45, W.MAP_Z + 0.002)
-    lens = 30
-    keys = [ck(1, c0, face(p, SN), lens, yf=0.66), ck(n, c1, face(p, SN), lens, yf=0.66)]
+        pc.location = (tx + 0.1 + i * 0.16, ty + 0.5, zz)
+    lens = 26
+    look = (tx - 0.62, ty + 0.4)
+    keys = [ck(1, c0, face(p, SN), lens, yf=0.8, look=look), ck(n, c1, face(p, SN), lens, yf=0.8, look=look)]
     cam(x, keys)
     fill("S3fill", (MX + 0.8, -1.0, 2.8), (MX + 0.2, ty + 1.4, 1.7), power=240)
     FX.aim_all()
@@ -360,20 +413,30 @@ def s05(x):  # ein winziger, wütender Zwerg. — the cartoonist holds up his dr
     c0, c1 = (PX - 0.55, -1.25, 1.78), (PX - 0.75, -1.0, 1.75)
     ca = NP.make_cartoonist(p, toward(p, c1, -8), face="smirk")
     NP.act(ca, 1, n, seed=11, look=False, changes=[(x.fw("wütender", d=0.6), "laugh")])
-    dr = NP.sheet("S5_drawing", s=1.0, png="nk_drawing.png")
-    hold_front(ca, dr, "R", -40, (0.42, 0.0, -0.82), f=1)
-    ca.pose(1, armL=(-36, 0, -30))
+    # the drawing (bigger) held up BESIDE his face, high above the subtitle line for the whole shot
+    dr = NP.sheet("S5_drawing", s=1.35, png="nk_drawing.png")
+    armx = -100
+    a = D(-armx)
+    up_y, up_z = -math.sin(a), math.cos(a)                        # world up in the arm's frame
+    lift = 0.32                                                   # sheet centre above the hand (grips its bottom)
+    ca.pose(1, armR=(armx, 0, 0))
+    hold(ca, dr, "R", loc=(-0.02, -0.05 + lift * up_y, -0.8 + lift * up_z), rot=(a, 0, 0))
+    ca.pose(1, armL=(-20, 0, -8))
     fu = x.f(0.3)
-    ca.pose(fu, armR=(-66, 0, 0), armL=(-62, 0, -34))             # lifts the drawing: here he is!
-    ca.pose(n, armR=(-68, 0, 0), armL=(-64, 0, -34))
-    ca.pose(fu, neck=(8, 0, 0))                                   # looks at it ...
+    ca.pose(fu - 8, armR=(armx, 0, 0))
+    ca.pose(fu, armR=(armx - 8, 0, 0))                            # lifts the drawing a little: here he is!
+    ca.pose(n, armR=(armx - 9, 0, 0))
+    ca.pose(fu, armL=(-34, 0, -30))                               # the other hand on the belly (laughing)
+    ca.pose(n, armL=(-34, 0, -30))
+    ca.pose(fu, neck=(4, 0, 18))                                  # looks at it ...
     ca.pose(x.f(0.6), neck=(-6, 0, 4))                            # ... then at us, laughing
-    lens = 30
+    lens = 28
     fc = face(p, 1.0)
-    keys = [ck(1, c0, fc, lens, yf=0.64), ck(n, c1, fc, lens, yf=0.64)]
+    look = (p[0] - 0.5, p[1] - 0.45)
+    keys = [ck(1, c0, fc, lens, yf=0.66, look=look), ck(n, c1, fc, lens, yf=0.66, look=look)]
     clear(keys, p)
     cam(x, keys)
-    fill("S5fill", (PX - 0.4, -0.6, 2.4), (PX - 2.0, 1.2, 1.5), power=200)
+    fill("S5fill",(PX - 0.4, -0.6, 2.4), (PX - 2.0, 1.2, 1.5), power=200)
     FX.aim_all()
 
 
@@ -381,38 +444,43 @@ def s06(x):  # Immer wieder. — the printer pulls the press twice, the stack gr
     indoor(W.LOC_PRINT, "print")
     n = x.n
     px, py = W.PRESS
-    p = (PX + 3.45, 1.45, GZ)                                     # between the press rail and the stack table
-    c0, c1 = (PX + 1.3, -0.75, 1.95), (PX + 1.15, -0.45, 1.95)
-    pr = NP.make_printer(p, D(-90) + D(18), face="determined")
+    p = (PX + 3.75, 1.6, GZ)                                      # between the press rail and the stack table
+    c0, c1 = (PX + 2.6, -1.3, 1.95), (PX + 2.45, -1.0, 1.95)
+    # 15.12.: the bar FOLLOWS the printer's hand (its angle is set from the hand position every 2 frames), so the
+    # hand always grips the bar; two clear pulls (the arm swings across, the body leans into it)
+    pr = NP.make_printer(p, between(p, (px, py), c1, 0.35), face="determined")
     NP.act(pr, 1, n, seed=12, look=False, idle=False, changes=[(x.f(0.55), "smile")])
     bar = bpy.data.objects["nk_press_bar"]
     pl = bpy.data.objects["nk_press_platen"]
     st = bpy.data.objects["nk_stack"]
     up, down = W.BED_Z + 0.36, W.BED_Z + 0.13
     frames = ((1, x.f(0.22), x.f(0.42)), (x.f(0.48), x.f(0.7), x.f(0.92)))
-    key(bar, 1, rot=(0, 0, D(70)))
     key(pl, 1, loc=(px, py, up))
     key(st, 1, scale=(1.0, 1.0, 1.0))
     for k, (a, b, c) in enumerate(frames):
-        key(bar, a, rot=(0, 0, D(70)))
-        key(bar, b, rot=(0, 0, D(35)))                            # the pull
-        key(bar, c, rot=(0, 0, D(68)))
         key(pl, a, loc=(px, py, up))
         key(pl, b, loc=(px, py, down))                            # the platen presses the sheet
         key(pl, c, loc=(px, py, up))
-        pr.pose(a, armR=(-74, 0, -50), armL=(-20, 0, 6))
-        pr.pose(b, armR=(-82, 0, -12), armL=(-24, 0, 8))
-        pr.pose(c, armR=(-74, 0, -48))
-        key(pr.hips, b, rot=(D(6), 0, 0))
+        pr.pose(a, armR=(-68, 0, -30), armL=(2, 0, 6))            # the hand at the bar's height (1.25)
+        pr.pose(b, armR=(-68, 0, 22), armL=(4, 0, 8))             # the pull (free arm relaxed at his side)
+        pr.pose(c, armR=(-68, 0, -28))
+        key(pr.hips, a, rot=(0, 0, 0))
+        key(pr.hips, b, rot=(D(-5), 0, D(-6)))                    # leans back, turns only a little
+        pr.pose(b, neck=(0, 0, 10))                               # the face stays towards us
+        pr.pose(c, neck=(0, 0, 2))
         key(pr.hips, c, rot=(0, 0, 0))
         key(st, b + 2, scale=(1.0, 1.0, 1.6 + 0.9 * k))           # one more print on the stack
         if k == 0:
             key(st, b, scale=(1.0, 1.0, 1.0))
         else:
             key(st, b, scale=(1.0, 1.0, 1.6))
+    for f in range(1, n + 3, 2):
+        h = hand_at(pr, "R", f)
+        key(bar, f, rot=(0, 0, math.atan2(h[0] - px, -(h[1] - py))))
+    bpy.context.scene.frame_set(1)
     lens = 28
     fc = face(p, pr.s)
-    look = mid(p[:2], (px, py))
+    look = (0.75 * p[0] + 0.25 * px, 0.75 * p[1] + 0.25 * py)
     keys = [ck(1, c0, fc, lens, yf=0.62, look=look), ck(n, c1, fc, lens, yf=0.62, look=look)]
     clear(keys, p)
     cam(x, keys)
@@ -508,7 +576,7 @@ def s09(x):  # Ein Kosename. — Napoleon smiles and nods at the fire, a soldier
     hold(sol[0], mg, "R", loc=(0.0, -0.12, -0.84), rot=(D(128), 0, 0))
     sol[0].pose(1, armR=(-100, 0, -10))
     NP.cheer_arm(sol[0], x.f(0.2), side="R", n=2)
-    hp = (fx - 0.2, fy + 1.6, 2.6)
+    hp = (fx + 0.55, fy + 1.9, 2.1)                              # 15.12.: right/lower: it rises clear of the logo
     FX.heart_pop("S9_heart", hp, x.f(0.35), s=1.3)
     K.hide("nk_fire_tri0", "nk_fire_tri1", "nk_fire_tri2", "nk_fire_pot")
     lens = 30
@@ -526,11 +594,17 @@ def s10(x):  # Mit Größe hat das nichts zu tun. — a soldier shrugs, a red X 
     fx, fy, _ = W.FIRE
     p = (fx - 3.2, fy + 2.9, GZ)
     c0, c1 = (fx - 3.0, fy - 0.7, 1.85), (fx - 2.85, fy - 0.45, 1.85)
-    so = NP.make_soldier("Sh", 1, p, toward(p, c1, -10), face="neutral")
+    so = NP.make_soldier("Sh", 1, p, toward(p, c1, 0), face="neutral")
     fsh = x.f(0.3)
     NP.act(so, 1, n, seed=16, look=False, idle=False, changes=[(fsh, "smirk"), (x.f(0.7), "smile")])
-    NP.shrug(so, fsh, hold_=16)
-    so.pose(n, armL=(-44, 0, 44), armR=(-44, 0, -44), neck=(0, 10, 0))
+    # a clear, calm two-arm shrug (review 15.12.: read as one diagonal arm): both arms low and out to the sides
+    so.pose(max(1, fsh - 8), armL=(-8, 0, 5), armR=(-8, 0, -5), neck=(0, 0, 0))
+    so.pose(fsh, armL=(-40, 0, 40), armR=(-40, 0, -40), neck=(0, 12, 0))
+    key(so.hips, max(1, fsh - 8), loc=(0, 0, 0.72 * so.s))
+    key(so.hips, fsh, loc=(0, 0, 0.75 * so.s))
+    so.pose(fsh + 16, armL=(-38, 0, 38), armR=(-38, 0, -38), neck=(0, 8, 0))
+    key(so.hips, fsh + 16, loc=(0, 0, 0.73 * so.s))
+    so.pose(n, armL=(-36, 0, 36), armR=(-36, 0, -36), neck=(0, 10, 0))
     rd = NP.rod("S10_rod", W.ROD_FR)
     rd.location = (fx - 2.2, fy + 2.75, GZ)
     rd.rotation_euler = (0, 0, toward((fx - 2.2, fy + 2.75), c1))
@@ -572,16 +646,18 @@ def s12(x):  # Dafür nimmt er nur riesige Männer. — a giant recruit steps to
     paris()
     n = x.n
     mx, my = W.MEASURE
-    gp0, gp1 = (mx + 1.9, my - 0.45, GZ), (mx + 0.82, my - 0.35, GZ)
+    # 15.12.: the recruit stands BESIDE the board (not in front of it) and is a real giant here (scale 1.4: his
+    # head far above the board top); Napoleon in the foreground left, three-quarter (face to us)
+    gp0, gp1 = (mx + 2.0, my - 0.5, GZ), (mx + 0.95, my - 0.4, GZ)
     fstop = x.f(0.45)
-    gr = NP.make_guard("Rec", 1, gp0, D(-90), face="neutral")
+    gr = NP.make_guard("Rec", 1, gp0, D(-90), face="neutral", s=1.4)
     gr.walk(1, fstop, gp0, gp1, step_frames=12)
     K.turn(gr, fstop, fstop + 14, LR(gp0[:2], gp1[:2]), D(-4), loc=gp1)
     NP.act(gr, fstop, n, seed=18, look=False, changes=[(fstop + 12, "proud")])
     NP.stand_tall(gr, fstop + 14, hold_to=n)
-    np_ = (mx - 1.25, my - 1.25, GZ)
-    c0, c1 = (mx - 0.5, my - 6.2, 2.05), (mx - 0.65, my - 5.8, 2.05)
-    na = NP.make_napoleon(np_, toward(np_, gp1, -38), face="curious")
+    np_ = (mx - 0.75, my - 1.7, GZ)
+    c0, c1 = (mx - 0.9, my - 6.4, 2.05), (mx - 1.0, my - 6.0, 2.05)
+    na = NP.make_napoleon(np_, between(np_, c1, gp1, 0.35), face="curious")
     fn = x.fw("riesige", d=0.6)
     NP.act(na, 1, n, seed=19, look=False, changes=[(fn, "smile"), (x.f(0.85), "proud")])
     NP.hands_back(na, 1)
@@ -589,8 +665,8 @@ def s12(x):  # Dafür nimmt er nur riesige Männer. — a giant recruit steps to
     K.nod(na, fn, n=2, amp=10)
     lens = 26
     head = face(np_, SN)
-    look = (mx - 0.45, my - 0.8)
-    keys = [ck(1, c0, head, lens, yf=0.55, look=look), ck(n, c1, head, lens, yf=0.55, look=look)]
+    look = (mx + 0.05, my - 0.9)
+    keys = [ck(1, c0, head, lens, yf=0.53, look=look), ck(n, c1, head, lens, yf=0.53, look=look)]
     clear(keys, look)
     cam(x, keys)
     fill("S12fill", (mx - 0.6, my - 4.0, 3.0), (mx - 0.2, my - 0.8, 2.0), power=200)
@@ -638,8 +714,8 @@ def s14(x):  # Also bleibt das Bild vom kleinen — two Londoners laugh in front
     london()
     n = x.n
     wx = LX + 0.5
-    gp, lp = (LX - 0.45, 6.05, LZ), (LX + 1.45, 5.95, LZ)
-    c0, c1 = (LX + 0.7, 2.6, 1.7), (LX + 0.45, 3.0, 1.72)
+    gp, lp = (LX - 0.2, 6.05, LZ), (LX + 1.35, 5.95, LZ)
+    c0, c1 = (LX + 0.65, 1.9, 1.62), (LX + 0.5, 2.3, 1.64)        # level, a little wider: both faces whole
     ge = NP.make_londoner("Gent", 0, gp, toward(gp, c1, 25), face="laugh")
     la = NP.make_londoner("Lady", 1, lp, toward(lp, c1, -25), face="smile")
     NP.act(ge, 1, n, seed=22, look=False, idle=False, changes=[(x.f(0.55), "excited")])
@@ -650,10 +726,10 @@ def s14(x):  # Also bleibt das Bild vom kleinen — two Londoners laugh in front
     wo = NP.make_londoner("Wkr", 3, (LX + 2.9, 6.4, LZ), D(150), face="curious")
     NP.act(wo, 1, n, seed=24, look=False, changes=[(x.f(0.6), "smile")])
     wo.pose(1, neck=(-6, 0, 0))
-    lens = 28
+    lens = 27
     head = face(gp, 1.04)
-    look = (wx, 6.4)
-    keys = [ck(1, c0, head, lens, yf=0.6, look=look), ck(n, c1, head, lens, yf=0.6, look=look)]
+    look = (wx + 0.05, 6.4)
+    keys = [ck(1, c0, head, lens, yf=0.55, look=look), ck(n, c1, head, lens, yf=0.55, look=look)]
     clear(keys, look)
     cam(x, keys)
     fill("S14fill", (LX + 0.6, 3.4, 2.6), (LX + 0.5, 6.0, 1.7), power=160)
@@ -663,28 +739,31 @@ def s14(x):  # Also bleibt das Bild vom kleinen — two Londoners laugh in front
 def s15(x):  # Napoleon hängen. — the printer hangs the big framed caricature in the shop window
     london()
     n = x.n
-    p = (LX - 0.2, 6.6, LZ)
-    c0, c1 = (LX + 0.55, 3.55, 1.8), (LX + 0.4, 3.9, 1.8)
+    # 15.12.: the printer stands BESIDE the frame, three-quarter to us (face free: only the arm on the frame's
+    # side goes up); the frame hangs high, above the subtitle line
+    p = (LX - 0.5, 6.45, LZ)
+    c0, c1 = (LX + 0.25, 3.2, 1.85), (LX + 0.1, 3.5, 1.85)
     fr = NP.framed("S15_frame", s=0.75)
-    fh = x.f(0.45)
-    nail = (LX + 0.75, 7.1, 2.55)
-    key(fr, 1, loc=(LX + 0.5, 6.85, 2.15))
+    fh = x.f(0.35)
+    nail = (LX + 0.6, 7.1, 2.78)
+    key(fr, 1, loc=(LX + 0.5, 6.9, 2.55))
     key(fr, fh, loc=nail)
     smooth(fr)
-    pr = NP.make_printer(p, toward(p, nail, -8), face="determined")
+    r0 = between(p, nail, c1, 0.55)
+    pr = NP.make_printer(p, r0, face="determined")
     NP.act(pr, 1, n, seed=25, look=False, idle=False, changes=[(fh + 4, "smile")])
-    pr.pose(1, armL=(-112, 0, -12), armR=(-112, 0, 12), neck=(-10, 0, 0))
-    pr.pose(fh, armL=(-128, 0, -12), armR=(-128, 0, 12), neck=(-14, 0, 0))
-    pr.pose(fh + 6, armL=(-20, 0, 4), armR=(-20, 0, -4), neck=(0, 0, 0))
-    K.turn(pr, fh + 6, fh + 15, toward(p, nail, -8), toward(p, c1, 25), loc=p)
-    NP.present(pr, fh + 16, side="L", hold_to=n)
+    pr.pose(1, armL=(-150, 0, 22), armR=(-12, 0, -4), neck=(-8, 0, 12))
+    pr.pose(fh, armL=(-160, 0, 22), neck=(-10, 0, 16))
+    pr.pose(fh + 10, armL=(-20, 0, 4), neck=(0, 0, 0))            # the arm comes down over 0.33 s
+    K.turn(pr, fh + 8, fh + 18, r0, toward(p, c1, 20), loc=p)
+    NP.present(pr, fh + 20, side="L", hold_to=n)
     ge = NP.make_londoner("Gent", 0, (LX + 2.2, 6.0, LZ), D(-150), face="curious")
     NP.act(ge, 1, n, seed=26, look=False, changes=[(fh + 4, "laugh")])
     K.laugh([ge], fh + 4, n, seed=6)
     lens = 28
     head = face(p, 1.06)
-    look = (LX + 0.35, 6.8)
-    keys = [ck(1, c0, head, lens, yf=0.6, look=look), ck(n, c1, head, lens, yf=0.6, look=look)]
+    look = (LX - 0.1, 6.8)
+    keys = [ck(1, c0, head, lens, yf=0.53, look=look), ck(n, c1, head, lens, yf=0.56, look=look)]
     clear(keys, look)
     cam(x, keys)
     fill("S15fill", (LX + 0.4, 4.4, 2.8), (LX + 0.3, 6.8, 1.9), power=70)
@@ -741,7 +820,7 @@ def s17(x):  # Fünf Fuß und zwei Zoll, — the doctor writes in his notebook, 
     rd.location = (tx - 1.0, ty + 0.62, W.TABLE_Z + 0.036)
     rd.rotation_euler = (0, D(90), 0)
     ff = x.fw("Fünf", d=0.25)
-    FX.say(None, "5 FUSS 2 ZOLL", ff, anchor=(p[0] + 0.05, p[1] - 0.2, 2.42), size=0.15, hold=n, tilt=-4,
+    FX.say(None, "5 FUSS 2 ZOLL", ff, anchor=(p[0] + 0.08, p[1] - 0.2, 2.3), size=0.14, hold=n, tilt=-4,
            col="#7A2A2A")
     c0, c1 = (tx + 0.85, 0.15, 2.0), (tx + 0.7, 0.4, 2.0)
     lens = 32
@@ -829,8 +908,7 @@ def s20(x):  # einen Meter siebenundfünfzig. — close: the rod's top at the ch
     ca.pose(fp - 6, armL=(-8, 0, 6))                              # no pointing arm: any raised arm crossed his
     ca.pose(fp, armL=(-8, 0, 6))                                  # face in this angle; he looks at the mark
     fs = x.fw("siebenundfünfzig", d=0.55)
-    FX.say(None, "1,57 m", fs, anchor=(cx + 0.15, cy - 0.25, W.ROD_EN + 0.32), size=0.16, hold=n, tilt=-4,
-           col="#2A4A7A")
+    # 15.12.: no "1,57 m" pop: the chalk label on the wall already says it (no duplicate, like 1,68 m)
     c0, c1 = (cx - 0.4, 2.95, 1.85), (cx - 0.35, 3.15, 1.86)
     lens = 26
     look = (cx - 0.35, 5.8)
@@ -861,26 +939,42 @@ def s22(x):  # Aber in Frankreich sind Fuß und Zoll länger. — a general sets
     indoor(W.LOC_PRINT, "print")
     n = x.n
     cx, cy = W.CHALK
-    ca, p = cart_at_wall(n, "smirk", changes=[(x.f(0.45), "shock")], seed=33)
+    # 15.12.: the two rods side by side in the clear (nobody in front of them), the plates ENGLAND / FRANKREICH
+    # high on the rods (above the subtitles), the camera closer: the French rod is clearly longer (its top above
+    # the chalk line); the cartoonist reacts (shock, hands up a little, stares at the French rod)
+    p = (cx - 0.78, 5.0, GZ)
+    ca = NP.make_cartoonist(p, D(14), face="smirk")
+    NP.act(ca, 1, n, seed=33, look=False, changes=[(x.f(0.45), "shock")])
     en, frd = wall_rods(fr=True)
+    xe, xf = cx + 0.42, cx + 0.86                                 # right of the chalk text
+    en.location = (xe, 5.86, GZ - 0.02)
+    for rd, L in ((en, W.ROD_EN), (frd, W.ROD_FR)):
+        pl = bpy.data.objects.get(f"{rd.name}_plate")
+        if pl is not None:
+            pl.location.z = L * (0.6 if rd is en else 0.78)          # staggered: the plates never overlap
+            pl.scale = (1.1, 1.1, 1.1)
     fd = x.f(0.35)
-    key(frd, 1, loc=(cx + 0.26, 5.8, 0.3))
-    key(frd, fd, loc=(cx + 0.26, 5.86, GZ - 0.02))
+    key(frd, 1, loc=(xf, 5.8, 0.3))
+    key(frd, fd, loc=(xf, 5.86, GZ - 0.02))
     smooth(frd)
-    gp = (cx + 0.82, 5.6, GZ)
-    ge = NP.make_general("Gen1", 1, gp, D(-8), face="determined")
+    gp = (cx + 1.75, 5.0, GZ)
+    ge = NP.make_general("Gen1", 1, gp, D(-14), face="determined")
     NP.act(ge, 1, n, seed=34, look=False, changes=[(fd + 6, "proud")])
     ge.pose(1, armR=(-24, 0, -6))
     ge.pose(fd, armR=(-10, 0, -6))
-    ge.pose(fd + 8, armR=(-4, 0, -4))
+    ge.pose(fd + 12, armR=(-4, 0, -4))
     ge.pose(fd + 6, neck=(-10, 0, -20))                           # looks at the two rods
     ge.pose(x.f(0.85), neck=(0, 0, 0))
-    ca.pose(x.f(0.4), neck=(-10, 0, 30))                          # the cartoonist stares at the longer rod
-    ca.pose(x.f(0.45), armL=(-8, 0, 6), armR=(-30, 0, -10))
-    c0, c1 = (cx - 0.05, 2.5, 1.6), (cx - 0.1, 2.75, 1.62)
-    lens = 22
+    fs = x.f(0.45)
+    ca.pose(fs - 10, armL=(-6, 0, 4), armR=(-6, 0, -4), neck=(0, 0, 0))
+    ca.pose(fs, armL=(-16, 0, 10), armR=(-16, 0, -14), neck=(-10, 0, 26))    # shock: stares at it, arms open
+    key(ca.hips, fs - 10, rot=(0, 0, 0))
+    key(ca.hips, fs, rot=(D(-6), 0, 0))                           # leans back a little
+    ca.pose(n, armL=(-14, 0, 9), armR=(-14, 0, -12), neck=(-8, 0, 22))
+    c0, c1 = (cx + 0.35, 2.3, 1.62), (cx + 0.32, 2.5, 1.63)
+    lens = 20
     head = face(p, 1.0)
-    look = (cx - 0.05, 5.7)
+    look = (cx + 0.4, 5.7)
     keys = [ck(1, c0, head, lens, yf=0.6, look=look), ck(n, c1, head, lens, yf=0.6, look=look)]
     cam(x, keys)
     fill("S22fill", (cx, 3.8, 2.6), (cx, 5.7, 1.5), power=110)
@@ -909,7 +1003,7 @@ def s23(x):  # Napoleon ist also — Napoleon walks to the measuring board and s
     NP.stand_tall(na, fstop + 8, hold_to=n)
     mx, my = W.MEASURE
     slider("S23_slider", (mx, my - 0.1), 2.45)
-    c0, c1 = (mx - 0.9, my - 4.4, 1.8), (mx - 0.6, my - 3.9, 1.8)
+    c0, c1 = (mx - 0.9, my - 4.4, 2.0), (mx - 0.6, my - 3.9, 2.0)  # at head-top height: the scale reads true
     lens = 28
     head = face(p1, SN)
     look = (mx + 0.25, my - 0.4)
@@ -936,8 +1030,10 @@ def s24(x):  # einen Meter achtundsechzig groß, — he lowers the head slider o
     NP.stand_tall(na, fl + 8, hold_to=n)
     na.pose(fl + 8, neck=(-5, 0, 0))                              # chin up
     fa = x.fw("achtundsechzig", d=0.3)
-    FX.say(None, "1,68 m", fa, anchor=(p[0] + 0.05, p[1] - 0.25, 2.24), size=0.16, hold=n, tilt=-5, col="#7A2A2A")
-    c0, c1 = (mx + 0.2, my - 3.2, 1.95), (mx + 0.15, my - 2.85, 1.95)
+    # the only "1,68 m": on the board itself, between its 1,60 and 1,70 marks, next to the slider on his head
+    FX.say(None, "1,68 m", fa, anchor=(mx - 0.06, my - 0.42, HEAD_TOP - 0.06), size=0.14, hold=n, tilt=0,
+           col="#C8302A")
+    c0, c1 = (mx + 0.2, my - 3.2, 2.0), (mx + 0.15, my - 2.85, 2.0)
     lens = 30
     look = (mx + 0.3, my - 0.3)
     keys = [ck(1, c0, face(p, SN), lens, yf=0.6, look=look), ck(n, c1, face(p, SN), lens, yf=0.6, look=look)]
@@ -973,7 +1069,7 @@ def s25(x):  # sogar etwas größer als ein normaler — an ordinary Frenchman s
     fr, fp = frenchman_steps_in(n, fstop, seed=40)
     NP.stand_tall(fr, fstop + 8, hold_to=n)
     na.pose(x.f(0.6), neck=(4, 0, -22))                           # a glance down at him
-    c0, c1 = (mx - 0.1, my - 4.1, 1.85), (mx - 0.05, my - 3.7, 1.85)
+    c0, c1 = (mx - 0.1, my - 4.1, 1.98), (mx - 0.05, my - 3.7, 1.98)   # at head height: the difference reads
     lens = 28
     head = mid(face(p, SN), face(fp, NP.FRA_S))
     look = (mx, my - 0.4)
@@ -994,11 +1090,18 @@ def s26(x):  # Franzose damals, — the two look at each other, the Frenchman sh
     na.pose(1, neck=(4, 0, -26))
     na.pose(x.f(0.7), neck=(0, 0, -8))
     fr.pose(1, neck=(-6, 0, 24))
-    NP.shrug(fr, x.f(0.3), hold_=12)
-    c0, c1 = (mx + 0.05, my - 2.9, 1.85), (mx - 0.05, my - 2.65, 1.85)
-    lens = 30
+    # a two-arm shrug that stays clear of Napoleon (his left arm, on Napoleon's side, opens less)
+    fs = x.f(0.3)
+    fr.pose(fs - 8, armL=(-8, 0, 4), armR=(-8, 0, -4))
+    fr.pose(fs, armL=(-72, 0, 10), armR=(-40, 0, -50), neck=(-2, 10, 14))
+    key(fr.hips, fs - 8, loc=(0, 0, 0.72 * fr.s))
+    key(fr.hips, fs, loc=(0, 0, 0.74 * fr.s))
+    fr.pose(fs + 14, armL=(-70, 0, 10), armR=(-38, 0, -48), neck=(0, 8, 10))
+    key(fr.hips, fs + 14, loc=(0, 0, 0.72 * fr.s))
+    c0, c1 = (mx - 0.15, my - 3.6, 1.96), (mx - 0.22, my - 3.35, 1.96)    # wider: both faces whole
+    lens = 25
     head = mid(face(p, SN), face(fp, NP.FRA_S))
-    look = (mx, my - 0.4)
+    look = (mx - 0.2, my - 0.4)
     keys = [ck(1, c0, head, lens, yf=0.6, look=look), ck(n, c1, head, lens, yf=0.6, look=look)]
     clear(keys, look)
     cam(x, keys)
@@ -1006,71 +1109,104 @@ def s26(x):  # Franzose damals, — the two look at each other, the Frenchman sh
     FX.aim_all()
 
 
+END_P = (1.7, W.ENTRY[1], W.ENTRY[2])  # 15.12.: the ending stands in front of the pavilion's window bay (x = 2), not
+                                      # the dark door: seen from the south-west the palace (windows, columns) is
+                                      # behind him instead of a flat brown wall
+
+
+def end_guards(c, n, seed, salute_at=None):
+    """Two guards a little behind Napoleon at END_P, turned towards the camera c (whole, readable)."""
+    out = []
+    for k, (dx, dy) in enumerate(((-1.15, 0.8), (1.25, 0.55))):
+        gp = (END_P[0] + dx, END_P[1] + dy, END_P[2])
+        g = NP.make_guard(f"G{k}", k, gp, toward(gp, c, 0), face="neutral")
+        NP.act(g, 1, n, seed=seed + k, look=False)
+        if salute_at:
+            NP.salute(g, salute_at + 3 * k, hold_to=n)
+        out.append(g)
+    return out
+
+
 def s27(x):  # und wie er Kaiser wurde, hörst du — Napoleon puts the golden laurel wreath on his head, "KAISER"
     paris()
     n = x.n
-    p = W.ENTRY
-    c0, c1 = (0.85, 15.9, 2.35), (0.7, 16.4, 2.4)
+    p = END_P
+    c0, c1 = (0.45, 15.7, 2.05), (0.6, 16.1, 2.1)
     na = NP.make_napoleon(p, toward(p, c1, -4), face="determined", hat=False)
     fw_ = x.f(0.4)
     NP.act(na, 1, n, seed=43, look=False, changes=[(fw_ + 4, "proud")])
     wr = NP.wreath("S27_wreath", r=0.38)
     top = p[2] + 2.04 * SN
-    key(wr, 1, loc=(p[0], p[1] - 0.42, top + 0.06))
-    key(wr, fw_, loc=(p[0], p[1] + 0.02, top - 0.04))
+    fwd = C.look_rot(p[:2], c1[:2])
+    key(wr, 1, loc=(p[0] + 0.42 * math.sin(fwd), p[1] - 0.42 * math.cos(fwd), top + 0.06))
+    key(wr, fw_, loc=(p[0], p[1], top - 0.04))
     smooth(wr)
     na.pose(1, armL=(-150, -18, 0), armR=(-150, 18, 0), neck=(-6, 0, 0))
     na.pose(fw_, armL=(-162, -20, 0), armR=(-162, 20, 0))
-    na.pose(fw_ + 8, armL=(-8, 0, 4), armR=(-8, 0, -4), neck=(-4, 0, 0))
-    NP.hand_in_coat(na, fw_ + 14, hold_to=n)
-    guards_pair(p[1] + 0.7, n=n, seed=44, salute_at=fw_ + 2)
+    na.pose(fw_ + 3, armL=(-160, -20, 0), armR=(-160, 20, 0))     # lets go of the wreath ...
+    na.pose(fw_ + 9, armL=(-80, -6, 0), armR=(-80, 6, 0))       # ... down in front of him (no wide swing)
+    na.pose(fw_ + 15, armL=(-8, 0, 4), armR=(-8, 0, -4), neck=(-4, 0, 0))   # ... arms down over 0.4 s
+    NP.hand_in_coat(na, fw_ + 22, hold_to=n)
+    end_guards(c1, n, seed=44, salute_at=fw_ + 2)
     fk = x.fw("Kaiser", d=0.45)
-    FX.say(None, "KAISER", fk, anchor=(p[0] + 0.5, p[1] - 0.3, 3.15), size=0.3, hold=n, tilt=-5, col="#D8A838")
+    FX.say(None, "KAISER", fk, anchor=(p[0], p[1] - 0.5, 2.95), size=0.3, hold=n, tilt=-5, col="#D8A838")
     FX.sparkles((p[0], p[1], top + 0.1), fw_, n=10, spread=0.5)
-    lens = 30
+    lens = 26
     keys = [ck(1, c0, face(p, SN), lens, yf=0.6), ck(n, c1, face(p, SN), lens, yf=0.6)]
     clear(keys, p)
     cam(x, keys)
-    fill("S27fill", (1.0, 16.6, 3.0), (0.0, 19.4, 2.2), power=180)
+    fill("S27fill", (0.9, 16.6, 3.0), (p[0], p[1], 2.2), power=180)
     FX.aim_all()
 
 
 def s28(x):  # in unserer Folge über Napoleon, — Napoleon points at us
     paris()
     n = x.n
-    p = W.ENTRY
-    c0, c1 = (0.6, 16.5, 2.3), (0.5, 16.9, 2.32)
-    na = NP.make_napoleon(p, toward(p, c1, 0), face="smile")
+    p = END_P
+    c0, c1 = (0.75, 16.3, 2.15), (0.85, 16.55, 2.15)
+    na = NP.make_napoleon(p, toward(p, c1, -16), face="smile")
     NP.act(na, 1, n, seed=45, look=False, changes=[(x.f(0.6), "proud")])
-    NP.point_at(na, x.f(0.2), side="R", up=4, out=2, hold_to=n)
     NP.hands_back(na, 1)
     na.pose(1, armR=(-10, 0, -4))
-    guards_pair(p[1] + 0.7, n=n, seed=46)
-    lens = 30
+    # a clear index-finger point at us: the arm slightly up and towards the camera side, the hand inside the frame
+    NP.point_at(na, x.f(0.2), side="R", up=10, out=-42, hold_to=n)
+    na.pose(x.f(0.2), neck=(-2, 0, 12))
+    end_guards(c1, n, seed=46)
+    lens = 28
     keys = [ck(1, c0, face(p, SN), lens, yf=0.62), ck(n, c1, face(p, SN), lens, yf=0.62)]
     clear(keys, p)
     cam(x, keys)
-    fill("S28fill", (0.8, 17.0, 3.0), (0.0, 19.4, 2.2), power=180)
+    fill("S28fill", (1.0, 17.0, 3.0), (p[0], p[1], 2.2), power=180)
     FX.aim_all()
 
 
-def s29(x):  # Link in der Bio. — Napoleon, hand in his coat, proud; the camera rises
+def s29(x):  # Link in der Bio. — Napoleon, hand in his coat, proud, the palace behind; the camera rises
     paris()
     n = x.n
-    p = W.ENTRY
-    c0, c1 = (0.5, 16.3, 2.0), (0.65, 15.5, 2.7)
+    p = END_P
+    c0, c1 = (0.3, 15.6, 1.55), (0.55, 16.1, 2.8)
     na = NP.make_napoleon(p, toward(p, c1, -10), face="proud")
     NP.act(na, 1, n, seed=47, look=False, changes=[(x.f(0.5), "smile")])
     NP.hand_in_coat(na, 1, hold_to=n)
     na.pose(x.f(0.4), neck=(-6, 0, 4))
-    guards_pair(p[1] + 0.7, n=n, seed=48)
-    lens = 28
-    keys = [ck(1, c0, face(p, SN), lens, yf=0.62), ck(n, c1, face(p, SN), lens, yf=0.6)]
+    end_guards(c1, n, seed=48)
+    lens = 26
+    keys = [ck(1, c0, face(p, SN), lens, yf=0.6), ck(n, c1, face(p, SN), lens, yf=0.6)]
     clear(keys, p)
     cam(x, keys)
-    fill("S29fill", (0.8, 16.6, 3.0), (0.0, 19.4, 2.2), power=180)
+    fill("S29fill", (0.9, 16.4, 3.0), (p[0], p[1], 2.2), power=180)
     FX.aim_all()
 
 
-SHOTS = K.bind(V, [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19,
-                   s20, s21, s22, s23, s24, s25, s26, s27, s28, s29], no_stop_cut=True)
+def _held(fn):
+    def w(x):
+        res = fn(x)
+        hold_start()
+        bpy.context.scene.frame_set(1)
+        return res
+    return w
+
+
+SHOTS = [f if i == 0 else _held(f) for i, f in enumerate(K.bind(V, [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16,
+                                       s17, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, s29],
+                                  no_stop_cut=True))]          # s01 = the globe (its own curves, untouched)
