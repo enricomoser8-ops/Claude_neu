@@ -115,14 +115,14 @@ CUES = [
     ("anderer", 0.0),                           # 15 England at night: a man hurries home
     ("Joseph", 0.2),                            # 16 Swan in his lab, JOSEPH SWAN
     ("Monate", -0.1),                           # 17 the lecture hall: Swan steps up with his bulb
-    ("seine", 0.1),                             # 18 Swan holds up his bulb: it glows
-    ("siebenhundert", -0.15),                   # 19 the audience gasps, 700
+    ("seine", -0.05),                             # 18 Swan holds up his bulb: it glows
+    ("siebenhundert", 0.0),                   # 19 the audience gasps, 700
     ("Die beiden", -0.25),                      # 20 the courtroom, the gavel
     ("wem", -0.1),                              # 21 Edison and Swan: mine!
     ("Und am", 0.0),                            # 22 they turn to each other, the handshake
     ("zusammen", 0.0),                          # 23 the EDISWAN sign goes up
     ("Edison", 0.3),                            # 24 the factory: Edison shakes his head
-    ("Er hat", -0.2),                           # 25 the test rack: haltbar
+    ("Er hat", -0.35),                           # 25 the test rack: haltbar
     ("billig", -0.15),                          # 26 the packing table, the price tag
     ("Folge", 0.25),                            # 27 CTA: Edison points at us
     ("schreib", -0.25),                         # 28 Swan writes

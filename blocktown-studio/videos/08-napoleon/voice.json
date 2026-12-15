@@ -1,0 +1,811 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.6,
+   "text": " Napoleon war gar nicht klein. Trotzdem hält ihn fast jeder dafür.",
+   "words": [
+    {
+     "word": " Napoleon",
+     "start": 0.0,
+     "end": 0.42
+    },
+    {
+     "word": " war",
+     "start": 0.42,
+     "end": 0.74
+    },
+    {
+     "word": " gar",
+     "start": 0.74,
+     "end": 0.96
+    },
+    {
+     "word": " nicht",
+     "start": 0.96,
+     "end": 1.12
+    },
+    {
+     "word": " klein.",
+     "start": 1.12,
+     "end": 1.42
+    },
+    {
+     "word": " Trotzdem",
+     "start": 1.94,
+     "end": 2.4
+    },
+    {
+     "word": " hält",
+     "start": 2.4,
+     "end": 2.6
+    },
+    {
+     "word": " ihn",
+     "start": 2.6,
+     "end": 2.74
+    },
+    {
+     "word": " fast",
+     "start": 2.74,
+     "end": 2.92
+    },
+    {
+     "word": " jeder",
+     "start": 2.92,
+     "end": 3.22
+    },
+    {
+     "word": " dafür.",
+     "start": 3.22,
+     "end": 3.6
+    }
+   ]
+  },
+  {
+   "start": 4.26,
+   "end": 7.12,
+   "text": " Denn als er Frankreich regiert, führt er Krieg gegen England.",
+   "words": [
+    {
+     "word": " Denn",
+     "start": 4.26,
+     "end": 4.4
+    },
+    {
+     "word": " als",
+     "start": 4.4,
+     "end": 4.6
+    },
+    {
+     "word": " er",
+     "start": 4.6,
+     "end": 4.68
+    },
+    {
+     "word": " Frankreich",
+     "start": 4.68,
+     "end": 5.18
+    },
+    {
+     "word": " regiert,",
+     "start": 5.18,
+     "end": 5.56
+    },
+    {
+     "word": " führt",
+     "start": 5.96,
+     "end": 6.06
+    },
+    {
+     "word": " er",
+     "start": 6.06,
+     "end": 6.22
+    },
+    {
+     "word": " Krieg",
+     "start": 6.22,
+     "end": 6.6
+    },
+    {
+     "word": " gegen",
+     "start": 6.6,
+     "end": 6.76
+    },
+    {
+     "word": " England.",
+     "start": 6.76,
+     "end": 7.12
+    }
+   ]
+  },
+  {
+   "start": 7.72,
+   "end": 12.12,
+   "text": " In englischen Zeitungen ist er deshalb ein winziger, wütender Zwerg. Immer wieder.",
+   "words": [
+    {
+     "word": " In",
+     "start": 7.72,
+     "end": 7.84
+    },
+    {
+     "word": " englischen",
+     "start": 7.84,
+     "end": 8.2
+    },
+    {
+     "word": " Zeitungen",
+     "start": 8.2,
+     "end": 8.72
+    },
+    {
+     "word": " ist",
+     "start": 8.72,
+     "end": 8.96
+    },
+    {
+     "word": " er",
+     "start": 8.96,
+     "end": 9.06
+    },
+    {
+     "word": " deshalb",
+     "start": 9.06,
+     "end": 9.38
+    },
+    {
+     "word": " ein",
+     "start": 9.38,
+     "end": 9.56
+    },
+    {
+     "word": " winziger,",
+     "start": 9.56,
+     "end": 10.16
+    },
+    {
+     "word": " wütender",
+     "start": 10.38,
+     "end": 10.74
+    },
+    {
+     "word": " Zwerg.",
+     "start": 10.74,
+     "end": 11.28
+    },
+    {
+     "word": " Immer",
+     "start": 11.64,
+     "end": 11.84
+    },
+    {
+     "word": " wieder.",
+     "start": 11.84,
+     "end": 12.12
+    }
+   ]
+  },
+  {
+   "start": 12.84,
+   "end": 17.38,
+   "text": " Dazu nennen ihn seine Soldaten den kleinen Corporal. Das ist ein einfacher Dienstgrad.",
+   "words": [
+    {
+     "word": " Dazu",
+     "start": 12.84,
+     "end": 13.1
+    },
+    {
+     "word": " nennen",
+     "start": 13.1,
+     "end": 13.36
+    },
+    {
+     "word": " ihn",
+     "start": 13.36,
+     "end": 13.54
+    },
+    {
+     "word": " seine",
+     "start": 13.54,
+     "end": 13.74
+    },
+    {
+     "word": " Soldaten",
+     "start": 13.74,
+     "end": 14.26
+    },
+    {
+     "word": " den",
+     "start": 14.26,
+     "end": 14.48
+    },
+    {
+     "word": " kleinen",
+     "start": 14.48,
+     "end": 14.92
+    },
+    {
+     "word": " Corporal.",
+     "start": 14.92,
+     "end": 15.62
+    },
+    {
+     "word": " Das",
+     "start": 16.02,
+     "end": 16.08
+    },
+    {
+     "word": " ist",
+     "start": 16.08,
+     "end": 16.22
+    },
+    {
+     "word": " ein",
+     "start": 16.22,
+     "end": 16.38
+    },
+    {
+     "word": " einfacher",
+     "start": 16.38,
+     "end": 16.8
+    },
+    {
+     "word": " Dienstgrad.",
+     "start": 16.8,
+     "end": 17.38
+    }
+   ]
+  },
+  {
+   "start": 17.86,
+   "end": 20.68,
+   "text": " Ein Kosenname. Mit Größe hat das nichts zu tun.",
+   "words": [
+    {
+     "word": " Ein",
+     "start": 17.86,
+     "end": 17.98
+    },
+    {
+     "word": " Kosenname.",
+     "start": 17.98,
+     "end": 18.62
+    },
+    {
+     "word": " Mit",
+     "start": 19.1,
+     "end": 19.24
+    },
+    {
+     "word": " Größe",
+     "start": 19.24,
+     "end": 19.66
+    },
+    {
+     "word": " hat",
+     "start": 19.66,
+     "end": 19.82
+    },
+    {
+     "word": " das",
+     "start": 19.82,
+     "end": 19.96
+    },
+    {
+     "word": " nichts",
+     "start": 19.96,
+     "end": 20.2
+    },
+    {
+     "word": " zu",
+     "start": 20.2,
+     "end": 20.48
+    },
+    {
+     "word": " tun.",
+     "start": 20.48,
+     "end": 20.68
+    }
+   ]
+  },
+  {
+   "start": 21.24,
+   "end": 25.28,
+   "text": " Und um ihn herum steht oft seine Leibwache. Dafür nimmt er nur riesige Männer.",
+   "words": [
+    {
+     "word": " Und",
+     "start": 21.24,
+     "end": 21.46
+    },
+    {
+     "word": " um",
+     "start": 21.46,
+     "end": 21.58
+    },
+    {
+     "word": " ihn",
+     "start": 21.58,
+     "end": 21.68
+    },
+    {
+     "word": " herum",
+     "start": 21.68,
+     "end": 21.96
+    },
+    {
+     "word": " steht",
+     "start": 21.96,
+     "end": 22.24
+    },
+    {
+     "word": " oft",
+     "start": 22.24,
+     "end": 22.52
+    },
+    {
+     "word": " seine",
+     "start": 22.52,
+     "end": 22.78
+    },
+    {
+     "word": " Leibwache.",
+     "start": 22.78,
+     "end": 23.26
+    },
+    {
+     "word": " Dafür",
+     "start": 23.76,
+     "end": 24.02
+    },
+    {
+     "word": " nimmt",
+     "start": 24.02,
+     "end": 24.24
+    },
+    {
+     "word": " er",
+     "start": 24.24,
+     "end": 24.38
+    },
+    {
+     "word": " nur",
+     "start": 24.38,
+     "end": 24.5
+    },
+    {
+     "word": " riesige",
+     "start": 24.5,
+     "end": 25.08
+    },
+    {
+     "word": " Männer.",
+     "start": 25.08,
+     "end": 25.28
+    }
+   ]
+  },
+  {
+   "start": 25.78,
+   "end": 27.36,
+   "text": " Neben denen wirkt jeder klein.",
+   "words": [
+    {
+     "word": " Neben",
+     "start": 25.78,
+     "end": 26.02
+    },
+    {
+     "word": " denen",
+     "start": 26.02,
+     "end": 26.26
+    },
+    {
+     "word": " wirkt",
+     "start": 26.26,
+     "end": 26.68
+    },
+    {
+     "word": " jeder",
+     "start": 26.68,
+     "end": 26.94
+    },
+    {
+     "word": " klein.",
+     "start": 26.94,
+     "end": 27.36
+    }
+   ]
+  },
+  {
+   "start": 27.36,
+   "end": 32.76,
+   "text": " Also bleibt das Bild vom kleinen Napoleon hängen. Nach seinem Tod misst ihn sein Arzt.",
+   "words": [
+    {
+     "word": " Also",
+     "start": 27.36,
+     "end": 28.26
+    },
+    {
+     "word": " bleibt",
+     "start": 28.26,
+     "end": 28.5
+    },
+    {
+     "word": " das",
+     "start": 28.5,
+     "end": 28.7
+    },
+    {
+     "word": " Bild",
+     "start": 28.7,
+     "end": 28.94
+    },
+    {
+     "word": " vom",
+     "start": 28.94,
+     "end": 29.16
+    },
+    {
+     "word": " kleinen",
+     "start": 29.16,
+     "end": 29.54
+    },
+    {
+     "word": " Napoleon",
+     "start": 29.54,
+     "end": 30.1
+    },
+    {
+     "word": " hängen.",
+     "start": 30.1,
+     "end": 30.44
+    },
+    {
+     "word": " Nach",
+     "start": 31.02,
+     "end": 31.12
+    },
+    {
+     "word": " seinem",
+     "start": 31.12,
+     "end": 31.36
+    },
+    {
+     "word": " Tod",
+     "start": 31.36,
+     "end": 31.66
+    },
+    {
+     "word": " misst",
+     "start": 31.66,
+     "end": 32.1
+    },
+    {
+     "word": " ihn",
+     "start": 32.1,
+     "end": 32.18
+    },
+    {
+     "word": " sein",
+     "start": 32.18,
+     "end": 32.36
+    },
+    {
+     "word": " Arzt.",
+     "start": 32.36,
+     "end": 32.76
+    }
+   ]
+  },
+  {
+   "start": 33.32,
+   "end": 41.3,
+   "text": " Fünf Fuß und zwei Zoll, das sind alte Längenmaße. In England wären das nur 1,57 m, winzig. Aber in",
+   "words": [
+    {
+     "word": " Fünf",
+     "start": 33.32,
+     "end": 33.48
+    },
+    {
+     "word": " Fuß",
+     "start": 33.48,
+     "end": 33.78
+    },
+    {
+     "word": " und",
+     "start": 33.78,
+     "end": 34.06
+    },
+    {
+     "word": " zwei",
+     "start": 34.06,
+     "end": 34.34
+    },
+    {
+     "word": " Zoll,",
+     "start": 34.34,
+     "end": 34.74
+    },
+    {
+     "word": " das",
+     "start": 35.12,
+     "end": 35.2
+    },
+    {
+     "word": " sind",
+     "start": 35.2,
+     "end": 35.34
+    },
+    {
+     "word": " alte",
+     "start": 35.34,
+     "end": 35.68
+    },
+    {
+     "word": " Längenmaße.",
+     "start": 35.68,
+     "end": 36.34
+    },
+    {
+     "word": " In",
+     "start": 36.82,
+     "end": 36.98
+    },
+    {
+     "word": " England",
+     "start": 36.98,
+     "end": 37.24
+    },
+    {
+     "word": " wären",
+     "start": 37.24,
+     "end": 37.54
+    },
+    {
+     "word": " das",
+     "start": 37.54,
+     "end": 37.76
+    },
+    {
+     "word": " nur",
+     "start": 37.76,
+     "end": 37.92
+    },
+    {
+     "word": " 1",
+     "start": 37.92,
+     "end": 38.24
+    },
+    {
+     "word": ",57",
+     "start": 38.24,
+     "end": 38.8
+    },
+    {
+     "word": " m,",
+     "start": 38.8,
+     "end": 38.82
+    },
+    {
+     "word": " winzig.",
+     "start": 39.82,
+     "end": 40.38
+    },
+    {
+     "word": " Aber",
+     "start": 40.94,
+     "end": 41.18
+    },
+    {
+     "word": " in",
+     "start": 41.18,
+     "end": 41.3
+    }
+   ]
+  },
+  {
+   "start": 41.3,
+   "end": 47.94,
+   "text": " Frankreich sind Fuß und Zoll länger. Napoleon ist also 1,68 m groß, sogar etwas größer als ein",
+   "words": [
+    {
+     "word": " Frankreich",
+     "start": 41.3,
+     "end": 41.8
+    },
+    {
+     "word": " sind",
+     "start": 41.8,
+     "end": 42.0
+    },
+    {
+     "word": " Fuß",
+     "start": 42.0,
+     "end": 42.32
+    },
+    {
+     "word": " und",
+     "start": 42.32,
+     "end": 42.54
+    },
+    {
+     "word": " Zoll",
+     "start": 42.54,
+     "end": 42.86
+    },
+    {
+     "word": " länger.",
+     "start": 42.86,
+     "end": 43.08
+    },
+    {
+     "word": " Napoleon",
+     "start": 43.56,
+     "end": 44.06
+    },
+    {
+     "word": " ist",
+     "start": 44.06,
+     "end": 44.36
+    },
+    {
+     "word": " also",
+     "start": 44.36,
+     "end": 44.6
+    },
+    {
+     "word": " 1",
+     "start": 44.6,
+     "end": 44.9
+    },
+    {
+     "word": ",68",
+     "start": 44.9,
+     "end": 45.46
+    },
+    {
+     "word": " m",
+     "start": 45.46,
+     "end": 45.96
+    },
+    {
+     "word": " groß,",
+     "start": 45.96,
+     "end": 46.26
+    },
+    {
+     "word": " sogar",
+     "start": 46.7,
+     "end": 46.9
+    },
+    {
+     "word": " etwas",
+     "start": 46.9,
+     "end": 47.16
+    },
+    {
+     "word": " größer",
+     "start": 47.16,
+     "end": 47.66
+    },
+    {
+     "word": " als",
+     "start": 47.66,
+     "end": 47.8
+    },
+    {
+     "word": " ein",
+     "start": 47.8,
+     "end": 47.94
+    }
+   ]
+  },
+  {
+   "start": 47.94,
+   "end": 54.06,
+   "text": " normaler Franzose damals. Und wie er Kaiser wurde, hörst du in unserer Folge über Napoleon. Link in der Bio.",
+   "words": [
+    {
+     "word": " normaler",
+     "start": 47.94,
+     "end": 48.36
+    },
+    {
+     "word": " Franzose",
+     "start": 48.36,
+     "end": 48.84
+    },
+    {
+     "word": " damals.",
+     "start": 48.84,
+     "end": 49.12
+    },
+    {
+     "word": " Und",
+     "start": 49.78,
+     "end": 49.84
+    },
+    {
+     "word": " wie",
+     "start": 49.84,
+     "end": 49.98
+    },
+    {
+     "word": " er",
+     "start": 49.98,
+     "end": 50.08
+    },
+    {
+     "word": " Kaiser",
+     "start": 50.08,
+     "end": 50.36
+    },
+    {
+     "word": " wurde,",
+     "start": 50.36,
+     "end": 50.72
+    },
+    {
+     "word": " hörst",
+     "start": 51.1,
+     "end": 51.34
+    },
+    {
+     "word": " du",
+     "start": 51.34,
+     "end": 51.42
+    },
+    {
+     "word": " in",
+     "start": 51.42,
+     "end": 51.5
+    },
+    {
+     "word": " unserer",
+     "start": 51.5,
+     "end": 51.76
+    },
+    {
+     "word": " Folge",
+     "start": 51.76,
+     "end": 52.12
+    },
+    {
+     "word": " über",
+     "start": 52.12,
+     "end": 52.34
+    },
+    {
+     "word": " Napoleon.",
+     "start": 52.34,
+     "end": 52.84
+    },
+    {
+     "word": " Link",
+     "start": 53.36,
+     "end": 53.56
+    },
+    {
+     "word": " in",
+     "start": 53.56,
+     "end": 53.74
+    },
+    {
+     "word": " der",
+     "start": 53.74,
+     "end": 53.84
+    },
+    {
+     "word": " Bio.",
+     "start": 53.84,
+     "end": 54.06
+    }
+   ]
+  }
+ ]
+}

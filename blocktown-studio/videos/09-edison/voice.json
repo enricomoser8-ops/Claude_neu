@@ -1,0 +1,802 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.8,
+   "text": " Die Glühbirne hat nicht Thomas Edison erfunden. Obwohl ihn dafür alle feiern.",
+   "words": [
+    {
+     "word": " Die",
+     "start": 0.0,
+     "end": 0.18
+    },
+    {
+     "word": " Glühbirne",
+     "start": 0.18,
+     "end": 0.66
+    },
+    {
+     "word": " hat",
+     "start": 0.66,
+     "end": 0.82
+    },
+    {
+     "word": " nicht",
+     "start": 0.82,
+     "end": 1.06
+    },
+    {
+     "word": " Thomas",
+     "start": 1.06,
+     "end": 1.32
+    },
+    {
+     "word": " Edison",
+     "start": 1.32,
+     "end": 1.72
+    },
+    {
+     "word": " erfunden.",
+     "start": 1.72,
+     "end": 2.18
+    },
+    {
+     "word": " Obwohl",
+     "start": 2.52,
+     "end": 2.84
+    },
+    {
+     "word": " ihn",
+     "start": 2.84,
+     "end": 2.94
+    },
+    {
+     "word": " dafür",
+     "start": 2.94,
+     "end": 3.16
+    },
+    {
+     "word": " alle",
+     "start": 3.16,
+     "end": 3.4
+    },
+    {
+     "word": " feiern.",
+     "start": 3.4,
+     "end": 3.8
+    }
+   ]
+  },
+  {
+   "start": 4.22,
+   "end": 7.04,
+   "text": " Denn Edison ist damals der berühmteste Erfinder Amerikas.",
+   "words": [
+    {
+     "word": " Denn",
+     "start": 4.22,
+     "end": 4.34
+    },
+    {
+     "word": " Edison",
+     "start": 4.34,
+     "end": 4.7
+    },
+    {
+     "word": " ist",
+     "start": 4.7,
+     "end": 4.96
+    },
+    {
+     "word": " damals",
+     "start": 4.96,
+     "end": 5.22
+    },
+    {
+     "word": " der",
+     "start": 5.22,
+     "end": 5.42
+    },
+    {
+     "word": " berühmteste",
+     "start": 5.42,
+     "end": 5.98
+    },
+    {
+     "word": " Erfinder",
+     "start": 5.98,
+     "end": 6.3
+    },
+    {
+     "word": " Amerikas.",
+     "start": 6.3,
+     "end": 7.04
+    }
+   ]
+  },
+  {
+   "start": 7.939999999999998,
+   "end": 12.96,
+   "text": " 1878 verspricht er eine kleine Lampe für jedes Haus, die mit Strom leuchtet. Ohne Gas.",
+   "words": [
+    {
+     "word": " 1878",
+     "start": 7.939999999999998,
+     "end": 8.54
+    },
+    {
+     "word": " verspricht",
+     "start": 8.54,
+     "end": 9.14
+    },
+    {
+     "word": " er",
+     "start": 9.14,
+     "end": 9.26
+    },
+    {
+     "word": " eine",
+     "start": 9.26,
+     "end": 9.42
+    },
+    {
+     "word": " kleine",
+     "start": 9.42,
+     "end": 9.68
+    },
+    {
+     "word": " Lampe",
+     "start": 9.68,
+     "end": 10.12
+    },
+    {
+     "word": " für",
+     "start": 10.12,
+     "end": 10.3
+    },
+    {
+     "word": " jedes",
+     "start": 10.3,
+     "end": 10.56
+    },
+    {
+     "word": " Haus,",
+     "start": 10.56,
+     "end": 10.96
+    },
+    {
+     "word": " die",
+     "start": 11.22,
+     "end": 11.32
+    },
+    {
+     "word": " mit",
+     "start": 11.32,
+     "end": 11.44
+    },
+    {
+     "word": " Strom",
+     "start": 11.44,
+     "end": 11.72
+    },
+    {
+     "word": " leuchtet.",
+     "start": 11.72,
+     "end": 12.18
+    },
+    {
+     "word": " Ohne",
+     "start": 12.52,
+     "end": 12.78
+    },
+    {
+     "word": " Gas.",
+     "start": 12.78,
+     "end": 12.96
+    }
+   ]
+  },
+  {
+   "start": 13.42,
+   "end": 18.04,
+   "text": " Also probiert er hunderte Stoffe für den dünnen Faden in der Birne aus, der durch Strom glüht.",
+   "words": [
+    {
+     "word": " Also",
+     "start": 13.42,
+     "end": 13.72
+    },
+    {
+     "word": " probiert",
+     "start": 13.72,
+     "end": 14.12
+    },
+    {
+     "word": " er",
+     "start": 14.12,
+     "end": 14.24
+    },
+    {
+     "word": " hunderte",
+     "start": 14.24,
+     "end": 14.68
+    },
+    {
+     "word": " Stoffe",
+     "start": 14.68,
+     "end": 15.16
+    },
+    {
+     "word": " für",
+     "start": 15.16,
+     "end": 15.3
+    },
+    {
+     "word": " den",
+     "start": 15.3,
+     "end": 15.44
+    },
+    {
+     "word": " dünnen",
+     "start": 15.44,
+     "end": 15.74
+    },
+    {
+     "word": " Faden",
+     "start": 15.74,
+     "end": 16.12
+    },
+    {
+     "word": " in",
+     "start": 16.12,
+     "end": 16.28
+    },
+    {
+     "word": " der",
+     "start": 16.28,
+     "end": 16.4
+    },
+    {
+     "word": " Birne",
+     "start": 16.4,
+     "end": 16.66
+    },
+    {
+     "word": " aus,",
+     "start": 16.66,
+     "end": 16.96
+    },
+    {
+     "word": " der",
+     "start": 17.12,
+     "end": 17.18
+    },
+    {
+     "word": " durch",
+     "start": 17.18,
+     "end": 17.36
+    },
+    {
+     "word": " Strom",
+     "start": 17.36,
+     "end": 17.64
+    },
+    {
+     "word": " glüht.",
+     "start": 17.64,
+     "end": 18.04
+    }
+   ]
+  },
+  {
+   "start": 18.38,
+   "end": 19.98,
+   "text": " Fast alle brennen sofort durch.",
+   "words": [
+    {
+     "word": " Fast",
+     "start": 18.38,
+     "end": 18.6
+    },
+    {
+     "word": " alle",
+     "start": 18.6,
+     "end": 18.92
+    },
+    {
+     "word": " brennen",
+     "start": 18.92,
+     "end": 19.26
+    },
+    {
+     "word": " sofort",
+     "start": 19.26,
+     "end": 19.62
+    },
+    {
+     "word": " durch.",
+     "start": 19.62,
+     "end": 19.98
+    }
+   ]
+  },
+  {
+   "start": 20.48,
+   "end": 25.06,
+   "text": " Ein Jahr später glüht endlich einer. Einen halben Tag lang. Die Zeitungen jubeln.",
+   "words": [
+    {
+     "word": " Ein",
+     "start": 20.48,
+     "end": 20.64
+    },
+    {
+     "word": " Jahr",
+     "start": 20.64,
+     "end": 20.8
+    },
+    {
+     "word": " später",
+     "start": 20.8,
+     "end": 21.1
+    },
+    {
+     "word": " glüht",
+     "start": 21.1,
+     "end": 21.64
+    },
+    {
+     "word": " endlich",
+     "start": 21.64,
+     "end": 21.96
+    },
+    {
+     "word": " einer.",
+     "start": 21.96,
+     "end": 22.24
+    },
+    {
+     "word": " Einen",
+     "start": 22.58,
+     "end": 22.74
+    },
+    {
+     "word": " halben",
+     "start": 22.74,
+     "end": 23.12
+    },
+    {
+     "word": " Tag",
+     "start": 23.12,
+     "end": 23.34
+    },
+    {
+     "word": " lang.",
+     "start": 23.34,
+     "end": 23.58
+    },
+    {
+     "word": " Die",
+     "start": 23.92,
+     "end": 24.04
+    },
+    {
+     "word": " Zeitungen",
+     "start": 24.04,
+     "end": 24.54
+    },
+    {
+     "word": " jubeln.",
+     "start": 24.54,
+     "end": 25.06
+    }
+   ]
+  },
+  {
+   "start": 25.4,
+   "end": 29.08,
+   "text": " Aber ein anderer war schneller. Joseph Swan, ein Chemiker aus England.",
+   "words": [
+    {
+     "word": " Aber",
+     "start": 25.4,
+     "end": 25.64
+    },
+    {
+     "word": " ein",
+     "start": 25.64,
+     "end": 25.82
+    },
+    {
+     "word": " anderer",
+     "start": 25.82,
+     "end": 26.12
+    },
+    {
+     "word": " war",
+     "start": 26.12,
+     "end": 26.32
+    },
+    {
+     "word": " schneller.",
+     "start": 26.32,
+     "end": 26.6
+    },
+    {
+     "word": " Joseph",
+     "start": 27.06,
+     "end": 27.36
+    },
+    {
+     "word": " Swan,",
+     "start": 27.36,
+     "end": 27.78
+    },
+    {
+     "word": " ein",
+     "start": 28.14,
+     "end": 28.22
+    },
+    {
+     "word": " Chemiker",
+     "start": 28.22,
+     "end": 28.62
+    },
+    {
+     "word": " aus",
+     "start": 28.62,
+     "end": 28.82
+    },
+    {
+     "word": " England.",
+     "start": 28.82,
+     "end": 29.08
+    }
+   ]
+  },
+  {
+   "start": 29.08,
+   "end": 33.22,
+   "text": " Monate vorher hat er seine Glühbirne schon vor über 700 Leuten gezeigt.",
+   "words": [
+    {
+     "word": " Monate",
+     "start": 29.08,
+     "end": 29.8
+    },
+    {
+     "word": " vorher",
+     "start": 29.8,
+     "end": 30.36
+    },
+    {
+     "word": " hat",
+     "start": 30.36,
+     "end": 30.54
+    },
+    {
+     "word": " er",
+     "start": 30.54,
+     "end": 30.62
+    },
+    {
+     "word": " seine",
+     "start": 30.62,
+     "end": 30.8
+    },
+    {
+     "word": " Glühbirne",
+     "start": 30.8,
+     "end": 31.34
+    },
+    {
+     "word": " schon",
+     "start": 31.34,
+     "end": 31.52
+    },
+    {
+     "word": " vor",
+     "start": 31.52,
+     "end": 31.7
+    },
+    {
+     "word": " über",
+     "start": 31.7,
+     "end": 31.92
+    },
+    {
+     "word": " 700",
+     "start": 31.92,
+     "end": 32.28
+    },
+    {
+     "word": " Leuten",
+     "start": 32.28,
+     "end": 32.8
+    },
+    {
+     "word": " gezeigt.",
+     "start": 32.8,
+     "end": 33.22
+    }
+   ]
+  },
+  {
+   "start": 33.68,
+   "end": 36.12,
+   "text": " Die beiden streiten vor Gericht, wem die Erfindung gehört.",
+   "words": [
+    {
+     "word": " Die",
+     "start": 33.68,
+     "end": 33.8
+    },
+    {
+     "word": " beiden",
+     "start": 33.8,
+     "end": 33.98
+    },
+    {
+     "word": " streiten",
+     "start": 33.98,
+     "end": 34.44
+    },
+    {
+     "word": " vor",
+     "start": 34.44,
+     "end": 34.64
+    },
+    {
+     "word": " Gericht,",
+     "start": 34.64,
+     "end": 35.02
+    },
+    {
+     "word": " wem",
+     "start": 35.14,
+     "end": 35.34
+    },
+    {
+     "word": " die",
+     "start": 35.34,
+     "end": 35.44
+    },
+    {
+     "word": " Erfindung",
+     "start": 35.44,
+     "end": 35.88
+    },
+    {
+     "word": " gehört.",
+     "start": 35.88,
+     "end": 36.12
+    }
+   ]
+  },
+  {
+   "start": 36.6,
+   "end": 38.84,
+   "text": " Und am Ende gründen sie zusammen eine Firma.",
+   "words": [
+    {
+     "word": " Und",
+     "start": 36.6,
+     "end": 36.72
+    },
+    {
+     "word": " am",
+     "start": 36.72,
+     "end": 36.84
+    },
+    {
+     "word": " Ende",
+     "start": 36.84,
+     "end": 37.1
+    },
+    {
+     "word": " gründen",
+     "start": 37.1,
+     "end": 37.76
+    },
+    {
+     "word": " sie",
+     "start": 37.76,
+     "end": 37.9
+    },
+    {
+     "word": " zusammen",
+     "start": 37.9,
+     "end": 38.24
+    },
+    {
+     "word": " eine",
+     "start": 38.24,
+     "end": 38.52
+    },
+    {
+     "word": " Firma.",
+     "start": 38.52,
+     "end": 38.84
+    }
+   ]
+  },
+  {
+   "start": 39.24,
+   "end": 41.34,
+   "text": " Edison hat die Glühbirne also nicht erfunden.",
+   "words": [
+    {
+     "word": " Edison",
+     "start": 39.24,
+     "end": 39.54
+    },
+    {
+     "word": " hat",
+     "start": 39.54,
+     "end": 39.84
+    },
+    {
+     "word": " die",
+     "start": 39.84,
+     "end": 39.92
+    },
+    {
+     "word": " Glühbirne",
+     "start": 39.92,
+     "end": 40.42
+    },
+    {
+     "word": " also",
+     "start": 40.42,
+     "end": 40.6
+    },
+    {
+     "word": " nicht",
+     "start": 40.6,
+     "end": 40.84
+    },
+    {
+     "word": " erfunden.",
+     "start": 40.84,
+     "end": 41.34
+    }
+   ]
+  },
+  {
+   "start": 41.7,
+   "end": 43.32,
+   "text": " Er hat sie haltbar und billig gemacht.",
+   "words": [
+    {
+     "word": " Er",
+     "start": 41.7,
+     "end": 41.78
+    },
+    {
+     "word": " hat",
+     "start": 41.78,
+     "end": 41.9
+    },
+    {
+     "word": " sie",
+     "start": 41.9,
+     "end": 42.02
+    },
+    {
+     "word": " haltbar",
+     "start": 42.02,
+     "end": 42.5
+    },
+    {
+     "word": " und",
+     "start": 42.5,
+     "end": 42.68
+    },
+    {
+     "word": " billig",
+     "start": 42.68,
+     "end": 43.08
+    },
+    {
+     "word": " gemacht.",
+     "start": 43.08,
+     "end": 43.32
+    }
+   ]
+  },
+  {
+   "start": 43.68,
+   "end": 46.04,
+   "text": " Folge, um schlauer zu werden und schreib in die Kommentare,",
+   "words": [
+    {
+     "word": " Folge,",
+     "start": 43.68,
+     "end": 43.98
+    },
+    {
+     "word": " um",
+     "start": 44.1,
+     "end": 44.16
+    },
+    {
+     "word": " schlauer",
+     "start": 44.16,
+     "end": 44.52
+    },
+    {
+     "word": " zu",
+     "start": 44.52,
+     "end": 44.68
+    },
+    {
+     "word": " werden",
+     "start": 44.68,
+     "end": 44.9
+    },
+    {
+     "word": " und",
+     "start": 44.9,
+     "end": 45.22
+    },
+    {
+     "word": " schreib",
+     "start": 45.22,
+     "end": 45.46
+    },
+    {
+     "word": " in",
+     "start": 45.46,
+     "end": 45.58
+    },
+    {
+     "word": " die",
+     "start": 45.58,
+     "end": 45.66
+    },
+    {
+     "word": " Kommentare,",
+     "start": 45.66,
+     "end": 46.04
+    }
+   ]
+  },
+  {
+   "start": 46.32,
+   "end": 47.96,
+   "text": " ob du Joseph Swann schon kanntest.",
+   "words": [
+    {
+     "word": " ob",
+     "start": 46.32,
+     "end": 46.42
+    },
+    {
+     "word": " du",
+     "start": 46.42,
+     "end": 46.54
+    },
+    {
+     "word": " Joseph",
+     "start": 46.54,
+     "end": 46.9
+    },
+    {
+     "word": " Swann",
+     "start": 46.9,
+     "end": 47.32
+    },
+    {
+     "word": " schon",
+     "start": 47.32,
+     "end": 47.46
+    },
+    {
+     "word": " kanntest.",
+     "start": 47.46,
+     "end": 47.96
+    }
+   ]
+  }
+ ]
+}
