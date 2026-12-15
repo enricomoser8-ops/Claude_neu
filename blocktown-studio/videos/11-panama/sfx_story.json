@@ -1,0 +1,205 @@
+[
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "Panama",
+  "db": -22,
+  "off": 0.05,
+  "occ": 1
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "Denn",
+  "db": -24
+ },
+ {
+  "kind": "file",
+  "file": "sfx/market.wav",
+  "t": "Denn",
+  "db": -29,
+  "on_onset": false,
+  "off": 0.5
+ },
+ {
+  "kind": "file",
+  "file": "sfx/jungle.wav",
+  "t": "über",
+  "db": -29,
+  "on_onset": false,
+  "off": -0.2
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "hundertfünfzig",
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "sfx/steps.wav",
+  "t": "hundertfünfzig",
+  "db": -26,
+  "on_onset": false,
+  "off": 0.3
+ },
+ {
+  "kind": "file",
+  "file": "sfx/market.wav",
+  "t": "Hitze",
+  "db": -30,
+  "on_onset": false,
+  "off": -0.6
+ },
+ {
+  "kind": "file",
+  "file": "sfx/horn.wav",
+  "t": "Und",
+  "db": -26,
+  "off": 0.4,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "sfx/shovel.wav",
+  "t": "Später",
+  "db": -23,
+  "off": 0.25,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "sfx/dump.wav",
+  "t": "Später",
+  "db": -21,
+  "on_onset": false,
+  "off": 0.9
+ },
+ {
+  "kind": "file",
+  "file": "sfx/train.wav",
+  "t": "riesigen",
+  "db": -25,
+  "on_onset": false,
+  "off": -0.2
+ },
+ {
+  "kind": "file",
+  "file": "sfx/ship.wav",
+  "t": "Wasserstraße",
+  "db": -27,
+  "on_onset": false,
+  "off": 0.05
+ },
+ {
+  "kind": "file",
+  "file": "sfx/dig.wav",
+  "t": "Viele",
+  "db": -25,
+  "on_onset": false,
+  "off": 0.3
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Neunzehnhundertsechs",
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Roosevelt",
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "sfx/crowd.wav",
+  "t": "Baustelle",
+  "db": -25,
+  "on_onset": false,
+  "off": -0.4
+ },
+ {
+  "kind": "file",
+  "file": "sfx/flash.wav",
+  "t": "Hut",
+  "db": -19,
+  "occ": 1
+ },
+ {
+  "kind": "file",
+  "file": "sfx/paper.wav",
+  "t": "Welt",
+  "db": -24,
+  "off": -0.33
+ },
+ {
+  "kind": "file",
+  "file": "sfx/marker.wav",
+  "t": "Aber",
+  "db": -27,
+  "on_onset": false,
+  "off": 0.4
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "Weiter",
+  "db": -25
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Ecuador",
+  "db": -20,
+  "occ": 1
+ },
+ {
+  "kind": "file",
+  "file": "sfx/weave.wav",
+  "t": "flechten",
+  "db": -25,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "sfx/leaf.wav",
+  "t": "Blättern",
+  "db": -23,
+  "on_onset": false,
+  "off": 0.4
+ },
+ {
+  "kind": "file",
+  "file": "sfx/timelapse.wav",
+  "t": "brauchen",
+  "db": -25,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Monate",
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Ecuadorhut",
+  "db": -20
+ },
+ {
+  "kind": "file",
+  "file": "sfx/cheer.wav",
+  "t": "Ecuadorhut",
+  "db": -26,
+  "off": 0.07,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "falschen",
+  "db": -20
+ }
+]

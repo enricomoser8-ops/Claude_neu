@@ -1,0 +1,248 @@
+[
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": 1.0,
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "Denn",
+  "db": -24,
+  "off": -0.1
+ },
+ {
+  "kind": "file",
+  "file": "sfx/laugh.wav",
+  "t": "verrückt",
+  "db": -24,
+  "off": -0.19
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Scheibe",
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/scratch.wav",
+  "t": "Schriftsteller",
+  "db": -26,
+  "off": -0.55
+ },
+ {
+  "kind": "file",
+  "file": "sfx/paper.wav",
+  "t": "zweihundert",
+  "db": -26,
+  "off": -0.58
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "zweihundert",
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/paper.wav",
+  "t": "zweihundert",
+  "db": -27,
+  "off": -0.05
+ },
+ {
+  "kind": "file",
+  "file": "sfx/spin.wav",
+  "t": "Gebildete",
+  "db": -26,
+  "off": 0.34
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Kugel",
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/spin.wav",
+  "t": "Kolumbus",
+  "db": -26,
+  "off": 0.45,
+  "occ": 2
+ },
+ {
+  "kind": "file",
+  "file": "sfx/murmur.wav",
+  "t": "Streit",
+  "db": -28,
+  "off": 0.3,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "sfx/taps5.wav",
+  "t": "Streit",
+  "db": -24,
+  "off": 0.65
+ },
+ {
+  "kind": "file",
+  "file": "sfx/slide.wav",
+  "t": "Westen",
+  "db": -26,
+  "off": -0.74
+ },
+ {
+  "kind": "file",
+  "file": "sfx/slide_end.wav",
+  "t": "Asien",
+  "db": -25,
+  "off": -0.55,
+  "occ": 1,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "sfx/shrink.wav",
+  "t": "klein",
+  "db": -24,
+  "off": -0.3
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "klein",
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/stroke.wav",
+  "t": "viertausend",
+  "db": -24,
+  "off": -0.2
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "viertausend",
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/murmur.wav",
+  "t": "Gelehrten",
+  "db": -28,
+  "off": 0.1,
+  "occ": 2,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "sfx/taps.wav",
+  "t": "recht",
+  "db": -22,
+  "off": -0.31
+ },
+ {
+  "kind": "file",
+  "file": "sfx/stroke2.wav",
+  "t": "zwanzigtausend",
+  "db": -24,
+  "off": -0.75
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "zwanzigtausend",
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/lid.wav",
+  "t": "Essen",
+  "db": -22,
+  "off": -0.51
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/whoosh_real.wav",
+  "t": "rettet",
+  "db": -24,
+  "off": 0.06
+ },
+ {
+  "kind": "file",
+  "file": "sfx/wind.wav",
+  "t": "rettet",
+  "db": -28,
+  "off": 0.06,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "sfx/waves.wav",
+  "t": "Europa",
+  "db": -30,
+  "off": -0.5,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "sfx/waves.wav",
+  "t": "Amerika",
+  "db": -26,
+  "off": -0.1,
+  "on_onset": false
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Amerika",
+  "db": -18
+ },
+ {
+  "kind": "file",
+  "file": "sfx/cheer.wav",
+  "t": "Amerika",
+  "db": -24,
+  "off": 0.13
+ },
+ {
+  "kind": "file",
+  "file": "sfx/paper.wav",
+  "t": "sich",
+  "db": -28,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/laugh1.wav",
+  "t": "Glück",
+  "db": -22,
+  "off": 0.0
+ },
+ {
+  "kind": "file",
+  "file": "sfx/cheer.wav",
+  "t": "Glück",
+  "db": -28,
+  "off": 0.04
+ },
+ {
+  "kind": "file",
+  "file": "sfx/paper.wav",
+  "t": "warum",
+  "db": -26,
+  "off": 0.19
+ },
+ {
+  "kind": "file",
+  "file": "assets/sounds/pop_real.wav",
+  "t": "Asien",
+  "db": -18,
+  "occ": 3
+ }
+]
