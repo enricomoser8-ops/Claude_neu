@@ -49,6 +49,34 @@ def _torso(nm, pre=P):
     return (f"{pre}{nm}_front.png", f"{pre}{nm}_back.png", f"{pre}{nm}_side.png")
 
 
+def _plain(png, col):
+    """A copy of a ti_napo_* texture with every green and red pixel replaced by `col` (registered in the texture
+    cache under "nk_plain_<png>" and packed into the blend). The Tilsit green coat with red piping next to the
+    white waistcoat reads as a tricolour: in this video Napoleon wears a plain cream front and grey cuffs."""
+    import bpy
+    import numpy as np
+    from . import tex as T
+    nm = "nk_plain_" + png
+    if nm in T._IMG and T._IMG[nm].name in bpy.data.images:
+        return nm
+    src = T.img(png)
+    size = tuple(getattr(src, "size", ()) or ())
+    if len(size) < 2 or not size[0]:                 # no pixels (mock check without Blender): keep the original
+        return png
+    w, h = size
+    px = np.empty(w * h * 4, dtype=np.float32)
+    src.pixels.foreach_get(px)
+    px = px.reshape(-1, 4)
+    r, g, b = px[:, 0], px[:, 1], px[:, 2]
+    hit = ((g > r + 0.08) & (g > b + 0.02)) | ((r > g + 0.2) & (r > b + 0.2))
+    px[hit, 0], px[hit, 1], px[hit, 2] = col
+    im = bpy.data.images.new(nm, w, h, alpha=True)
+    im.pixels.foreach_set(px.ravel())
+    im.pack()
+    T._IMG[nm] = im
+    return nm
+
+
 def _start(ch, f):
     ch.set_face(0, nearest(ch, f))
     ch._face0 = nearest(ch, f)
@@ -294,7 +322,9 @@ def _boots(ch, col=BLACK):
 def make_napoleon(loc=(0, 0, 0), rot_z=0.0, coll=None, face="proud", name="Napo", hat=True, s=NAPO_S):
     """Napoleon: grey redingote over the green coat (red collar), white breeches, black riding boots, dark short
     hair with a forelock, clean-shaven, the black bicorne worn sideways (hat=False: bareheaded)."""
-    ch = body(name, s, "#F0C8A4", _torso("napo", "ti_"), arm="ti_napo_sleeve.png", leg="ti_napo_leg.png",
+    cream, grey_ = (0.93, 0.90, 0.83), (0.52, 0.53, 0.55)
+    ch = body(name, s, "#F0C8A4", (_plain("ti_napo_front.png", cream), "ti_napo_back.png", "ti_napo_side.png"),
+              arm=_plain("ti_napo_sleeve.png", grey_), leg="ti_napo_leg.png",
               top="#8A8C90", pants_top="#ECE6D8", faces=(f"{P}napo", NAPO_EXPRS), default="neutral", loc=loc,
               rot_z=rot_z, coll=coll)
     S = ch.s

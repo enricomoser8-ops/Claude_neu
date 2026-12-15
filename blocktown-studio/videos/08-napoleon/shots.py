@@ -69,7 +69,8 @@ Ctx = K.ctx_class(V)
 STILL_AT = {2: 0.9, 3: 0.6, 5: 0.6, 7: 0.75, 10: 0.7, 12: 0.75, 13: 0.7, 16: 0.6, 17: 0.6, 20: 0.75, 22: 0.75,
             24: 0.75, 25: 0.8, 27: 0.6}
 CHECK_OK = {1: ["NO_FACE"],                     # the globe
-            2: ["NO_FACE"]}                     # the fall from the sky onto the courtyard (the face comes at the end)
+            2: ["NO_FACE", "MIRROR"]}           # the fall from the sky onto the courtyard (the face comes at the end);
+                                                # MIRROR = the London flagstone tiles nk_l_flag* (no text, not in view)
 LR = C.look_rot
 GZ = W.GZ
 TZ = W.ENTRY[2]                     # feet on the terrace
@@ -252,8 +253,10 @@ def slider(name, loc_xy, z, coll=None):
 
 # ============================================================================== shots
 def s01(x):  # Napoleon war gar nicht klein. Trotzdem hält ihn fast jeder dafür. — globe hook
-    G.hook(x, lon=2.5, lat=46.6, view_deg=14, label_txt="FRANKREICH", patch="napoleon",
-           wrong=[dict(text="KLEIN?", word="klein")])
+    # FRANKREICH as a pin on the land itself (the default label sits 0.52 frame widths north = over England)
+    G.hook(x, lon=2.5, lat=45.6, view_deg=9, label_txt="", patch="napoleon",
+           wrong=[dict(text="KLEIN?", word="klein")],
+           pins=[dict(text="FRANKREICH", lon=2.4, lat=49.4, dot=False, off=(0.0, 0.0), size=0.085)])
 
 
 def s02(x):  # Denn als er Frankreich regiert, — the fall onto the courtyard, tilt up to Napoleon on the terrace
@@ -437,7 +440,7 @@ def s07(x):  # Dazu nennen ihn seine Soldaten den kleinen Korporal, — Napoleon
     c0, c1 = (fx + 2.6, fy - 4.4, 2.15), (fx + 2.3, fy - 3.9, 2.15)
     na = NP.make_napoleon(p0, D(90), face="smile")
     na.walk(1, fstop, p0, p1, step_frames=10)
-    K.turn(na, fstop, fstop + 8, LR(p0[:2], p1[:2]), toward(p1, (fx - 0.8, fy + 2.0), -35), loc=p1)
+    K.turn(na, fstop, fstop + 8, LR(p0[:2], p1[:2]), toward(p1, c1, -45), loc=p1)
     NP.act(na, fstop, n, seed=13, look=False, changes=[(fstop + 10, "proud")])
     sol = campfire_people(n, napo_at=p1)
     fc = x.f(0.3)
@@ -577,7 +580,7 @@ def s12(x):  # Dafür nimmt er nur riesige Männer. — a giant recruit steps to
     NP.act(gr, fstop, n, seed=18, look=False, changes=[(fstop + 12, "proud")])
     NP.stand_tall(gr, fstop + 14, hold_to=n)
     np_ = (mx - 1.25, my - 1.25, GZ)
-    c0, c1 = (mx - 0.4, my - 5.4, 2.05), (mx - 0.55, my - 5.0, 2.05)
+    c0, c1 = (mx - 0.5, my - 6.2, 2.05), (mx - 0.65, my - 5.8, 2.05)
     na = NP.make_napoleon(np_, toward(np_, gp1, -38), face="curious")
     fn = x.fw("riesige", d=0.6)
     NP.act(na, 1, n, seed=19, look=False, changes=[(fn, "smile"), (x.f(0.85), "proud")])
@@ -586,7 +589,7 @@ def s12(x):  # Dafür nimmt er nur riesige Männer. — a giant recruit steps to
     K.nod(na, fn, n=2, amp=10)
     lens = 26
     head = face(np_, SN)
-    look = (mx - 0.2, my - 0.8)
+    look = (mx - 0.45, my - 0.8)
     keys = [ck(1, c0, head, lens, yf=0.55, look=look), ck(n, c1, head, lens, yf=0.55, look=look)]
     clear(keys, look)
     cam(x, keys)
@@ -637,8 +640,8 @@ def s14(x):  # Also bleibt das Bild vom kleinen — two Londoners laugh in front
     wx = LX + 0.5
     gp, lp = (LX - 0.45, 6.05, LZ), (LX + 1.45, 5.95, LZ)
     c0, c1 = (LX + 0.7, 2.6, 1.7), (LX + 0.45, 3.0, 1.72)
-    ge = NP.make_londoner("Gent", 0, gp, toward(gp, lp, 42), face="laugh")
-    la = NP.make_londoner("Lady", 1, lp, toward(lp, gp, -40), face="smile")
+    ge = NP.make_londoner("Gent", 0, gp, toward(gp, c1, 25), face="laugh")
+    la = NP.make_londoner("Lady", 1, lp, toward(lp, c1, -25), face="smile")
     NP.act(ge, 1, n, seed=22, look=False, idle=False, changes=[(x.f(0.55), "excited")])
     NP.act(la, 1, n, seed=23, look=False, idle=False, changes=[(x.f(0.3), "laugh")])
     NP.point_at(ge, x.f(0.2), side="L", up=30, out=70, hold_to=x.f(0.6))   # points back at the window
@@ -684,7 +687,7 @@ def s15(x):  # Napoleon hängen. — the printer hangs the big framed caricature
     keys = [ck(1, c0, head, lens, yf=0.6, look=look), ck(n, c1, head, lens, yf=0.6, look=look)]
     clear(keys, look)
     cam(x, keys)
-    fill("S15fill", (LX + 0.4, 4.4, 2.8), (LX + 0.3, 6.8, 1.9), power=160)
+    fill("S15fill", (LX + 0.4, 4.4, 2.8), (LX + 0.3, 6.8, 1.9), power=70)
     FX.aim_all()
 
 
@@ -823,16 +826,14 @@ def s20(x):  # einen Meter siebenundfünfzig. — close: the rod's top at the ch
     ca.pose(1, armL=(-8, 0, 6), neck=(-10, 0, 22))
     ca.pose(x.f(0.55), neck=(-2, 0, 4))
     fp = x.f(0.4)
-    ca.pose(fp - 6, armR=(-40, 0, 10))
-    ca.pose(fp, armR=(-122, 0, 56))                               # points across at the mark (up and to his left)
-    ca.pose(n, armR=(-120, 0, 54))
-    NP.show_finger(ca, fp - 3, "R")
+    ca.pose(fp - 6, armL=(-8, 0, 6))                              # no pointing arm: any raised arm crossed his
+    ca.pose(fp, armL=(-8, 0, 6))                                  # face in this angle; he looks at the mark
     fs = x.fw("siebenundfünfzig", d=0.55)
     FX.say(None, "1,57 m", fs, anchor=(cx + 0.15, cy - 0.25, W.ROD_EN + 0.32), size=0.16, hold=n, tilt=-4,
            col="#2A4A7A")
-    c0, c1 = (cx - 0.5, 3.75, 1.85), (cx - 0.45, 3.95, 1.86)
+    c0, c1 = (cx - 0.4, 2.95, 1.85), (cx - 0.35, 3.15, 1.86)
     lens = 26
-    look = (cx - 0.4, 5.8)
+    look = (cx - 0.35, 5.8)
     keys = [ck(1, c0, face(p, 1.0), lens, yf=0.6, look=look), ck(n, c1, face(p, 1.0), lens, yf=0.6, look=look)]
     cam(x, keys)
     fill("S20fill", (cx - 0.4, 4.2, 2.4), (cx - 0.5, 5.7, 1.8), power=180)
@@ -876,13 +877,13 @@ def s22(x):  # Aber in Frankreich sind Fuß und Zoll länger. — a general sets
     ge.pose(x.f(0.85), neck=(0, 0, 0))
     ca.pose(x.f(0.4), neck=(-10, 0, 30))                          # the cartoonist stares at the longer rod
     ca.pose(x.f(0.45), armL=(-8, 0, 6), armR=(-30, 0, -10))
-    c0, c1 = (cx - 0.05, 3.3, 1.55), (cx - 0.1, 3.6, 1.58)
-    lens = 26
+    c0, c1 = (cx - 0.05, 2.5, 1.6), (cx - 0.1, 2.75, 1.62)
+    lens = 22
     head = face(p, 1.0)
     look = (cx - 0.05, 5.7)
     keys = [ck(1, c0, head, lens, yf=0.6, look=look), ck(n, c1, head, lens, yf=0.6, look=look)]
     cam(x, keys)
-    fill("S22fill", (cx, 3.8, 2.6), (cx, 5.7, 1.5), power=200)
+    fill("S22fill", (cx, 3.8, 2.6), (cx, 5.7, 1.5), power=110)
     FX.aim_all()
 
 
@@ -899,7 +900,7 @@ HEAD_TOP = GZ + 2.04 * SN          # top of Napoleon's hair (where the head slid
 def s23(x):  # Napoleon ist also — Napoleon walks to the measuring board and stands straight
     paris()
     n = x.n
-    p0, p1 = (W.MEASURE_SPOT[0] - 1.3, W.MEASURE_SPOT[1] - 0.65, GZ), W.MEASURE_SPOT
+    p0, p1 = (W.MEASURE_SPOT[0] + 1.5, W.MEASURE_SPOT[1] + 0.1, GZ), W.MEASURE_SPOT
     fstop = x.f(0.62)
     na = NP.make_napoleon(p0, LR(p0[:2], p1[:2]), face="determined", hat=False)
     na.walk(1, fstop, p0, p1, step_frames=10)
@@ -908,7 +909,7 @@ def s23(x):  # Napoleon ist also — Napoleon walks to the measuring board and s
     NP.stand_tall(na, fstop + 8, hold_to=n)
     mx, my = W.MEASURE
     slider("S23_slider", (mx, my - 0.1), 2.45)
-    c0, c1 = (mx + 1.3, my - 4.4, 1.8), (mx + 1.1, my - 3.9, 1.8)
+    c0, c1 = (mx - 0.9, my - 4.4, 1.8), (mx - 0.6, my - 3.9, 1.8)
     lens = 28
     head = face(p1, SN)
     look = (mx + 0.25, my - 0.4)
@@ -935,14 +936,14 @@ def s24(x):  # einen Meter achtundsechzig groß, — he lowers the head slider o
     NP.stand_tall(na, fl + 8, hold_to=n)
     na.pose(fl + 8, neck=(-5, 0, 0))                              # chin up
     fa = x.fw("achtundsechzig", d=0.3)
-    FX.say(None, "1,68 m", fa, anchor=(p[0] + 0.45, p[1] - 0.25, 2.5), size=0.2, hold=n, tilt=-5, col="#7A2A2A")
+    FX.say(None, "1,68 m", fa, anchor=(p[0] + 0.05, p[1] - 0.25, 2.24), size=0.16, hold=n, tilt=-5, col="#7A2A2A")
     c0, c1 = (mx + 0.2, my - 3.2, 1.95), (mx + 0.15, my - 2.85, 1.95)
     lens = 30
     look = (mx + 0.3, my - 0.3)
     keys = [ck(1, c0, face(p, SN), lens, yf=0.6, look=look), ck(n, c1, face(p, SN), lens, yf=0.6, look=look)]
     clear(keys, look)
     cam(x, keys)
-    fill("S24fill", (mx + 0.3, my - 2.4, 2.6), (p[0], p[1], 1.8), power=180)
+    fill("S24fill", (mx + 0.3, my - 2.4, 2.6), (p[0], p[1], 1.8), power=90)
     FX.aim_all()
 
 
@@ -1001,7 +1002,7 @@ def s26(x):  # Franzose damals, — the two look at each other, the Frenchman sh
     keys = [ck(1, c0, head, lens, yf=0.6, look=look), ck(n, c1, head, lens, yf=0.6, look=look)]
     clear(keys, look)
     cam(x, keys)
-    fill("S26fill", (mx, my - 2.2, 2.4), (mx, my - 0.4, 1.8), power=180)
+    fill("S26fill", (mx, my - 2.2, 2.4), (mx, my - 0.4, 1.8), power=90)
     FX.aim_all()
 
 

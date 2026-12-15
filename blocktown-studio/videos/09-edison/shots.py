@@ -71,6 +71,7 @@ Ctx = K.ctx_class(V)
 STILL_AT = {1: 0.9, 2: 0.85, 3: 0.5, 6: 0.85, 7: 0.6, 10: 0.8, 11: 0.35, 13: 0.6, 14: 0.6, 17: 0.7, 19: 0.6,
             20: 0.85, 23: 0.8, 26: 0.7, 29: 0.7}
 CHECK_OK = {1: ["NO_FACE"],                         # the globe
+            2: ["NO_FACE"],                         # the fall from the sky onto Menlo Park (the face comes at the end)
             3: ["BACK"],                            # the reporters seen from behind (they face Edison)
             17: ["BACK"],                           # the front rows of the audience seen from behind (wanted)
             23: ["BACK"]}                           # the two workers on the ladders face the shop wall
@@ -280,8 +281,10 @@ def handed(b, f_off):
 
 # ============================================================================== shots
 def s01(x):  # Die Glühbirne hat nicht Thomas Edison erfunden. Obwohl ihn dafür alle feiern. — globe hook
-    G.hook(x, lon=-88.0, lat=39.0, view_deg=34, label_txt="USA", patch="edison",
-           wrong=[dict(text="EDISON", word="Edison", lon=-74.34, lat=40.56)])
+    # USA as a pin on the land itself (the default label sits 0.52 frame widths north = in Canada)
+    G.hook(x, lon=-90.0, lat=38.0, view_deg=22, label_txt="", patch="edison",
+           wrong=[dict(text="EDISON", word="Edison", lon=-74.34, lat=40.56)],
+           pins=[dict(text="USA", lon=-87.0, lat=38.6, dot=False, off=(0.0, 0.0), size=0.11)])
 
 
 def s02(x):  # Denn Edison ist damals der berühmteste — falling onto Menlo Park, Edison steps out of his lab
@@ -321,7 +324,7 @@ def s03(x):  # Erfinder Amerikas. — reporters with a box camera, the magnesium
     n = x.n
     pe = (0.3, 8.3, GZ)
     r0p, r1p = (-1.5, 5.3, GZ), (1.5, 5.6, GZ)
-    c0, c1 = (2.9, 3.8, 2.05), (2.5, 4.2, 2.0)
+    c0, c1 = (-0.45, 3.2, 2.1), (-0.3, 3.6, 2.05)
     ed = EP.make_edison(pe, toward(pe, mid(r0p, r1p, c0), 0), face="smile")
     ff = x.f(0.42)
     EP.act(ed, 1, n, seed=5, look=False, changes=[(ff + 3, "proud")])
@@ -366,7 +369,7 @@ def s04(x):  # Achtzehnhundertachtundsiebzig verspricht er — "1878": Edison ta
     pad = EP.notepad("Pad4")
     hold(r0, pad, "L", loc=(0.0, -0.12, -0.84), rot=(D(62), 0, D(-10)))
     EP.write_pad(r0, 1, n, pad_side="L")
-    FX.say(None, "1878", 3, anchor=(pe[0] + 0.7, pe[1] - 0.2, 3.0), size=0.42, hold=n, tilt=-6, col="#E8A020")
+    FX.say(None, "1878", 3, anchor=(pe[0] + 0.45, pe[1] - 0.2, 2.72), size=0.36, hold=n, tilt=-6, col="#E8A020")
     lens = 32
     keys = [ck(1, c0, face(pe, SE), lens, yf=0.6), ck(n, c1, face(pe, SE), lens, yf=0.6)]
     clear(keys, pe, keep=("ed_porch_post-1", "ed_porch_post1"))
@@ -493,12 +496,12 @@ def s09(x):  # dünnen Faden in der Birne aus, — Edison holds the bulb up besi
     lab_set(x)
     n = x.n
     pe = (LX - 0.2, 2.05, GZ)
-    c0, c1 = (LX - 0.75, 0.1, 1.95), (LX - 0.6, 0.35, 1.93)
+    c0, c1 = (LX - 0.95, -0.45, 1.95), (LX - 0.8, -0.2, 1.93)
     ed = EP.make_edison(pe, toward(pe, c0, 10), face="curious")
     fd = x.fw("dünnen", d=0.15)
     EP.act(ed, 1, n, seed=16, look=False, changes=[(x.f(0.55), "determined")])
     b = EP.bulb("Bulb9", s=1.0)
-    EP.hold_bulb(ed, b, "R", [(1, -86, 22), (x.f(0.5), -92, 24), (n, -94, 26)])
+    EP.hold_bulb(ed, b, "R", [(1, -84, 46), (x.f(0.5), -90, 48), (n, -92, 50)])
     ed.pose(1, neck=(4, 0, -22))                                       # studies the filament
     ed.pose(n, neck=(6, 0, -26))
     EP.bulb_glow(b, 1, 0.3)
@@ -510,11 +513,11 @@ def s09(x):  # dünnen Faden in der Birne aus, — Edison holds the bulb up besi
     a2 = EP.make_assistant("A2", 2, a2p, toward(a2p, pe, -30), face="curious")
     EP.act(a2, 1, n, seed=17, look=False)
     EP.ponder(a2, 4, tilt=8, hold_to=n)
-    lens = 40
+    lens = 34
     keys = [ck(1, c0, face(pe, SE), lens, yf=0.62), ck(n, c1, face(pe, SE), lens, yf=0.62)]
     clear(keys, pe)
     cam(x, keys)
-    fill("S9fill", (LX - 0.6, 0.8, 2.4), (LX - 0.2, 2.0, 1.9), power=170)
+    fill("S9fill", (LX - 0.6, 0.8, 2.4), (LX - 0.2, 2.0, 1.9), power=90)
     FX.aim_all()
 
 
@@ -652,7 +655,7 @@ def s13(x):  # einen halben Tag lang. — time lapse: the clock races, the assis
     lens = 28
     fc = face_sit(sp, a1.s, W.STOOL_H)
     look = (LX - 2.3, 3.0)
-    keys = [ck(1, c0, fc, lens, yf=0.55, look=look), ck(n, c1, fc, lens, yf=0.55, look=look)]
+    keys = [ck(1, c0, fc, lens, yf=0.65, look=look), ck(n, c1, fc, lens, yf=0.65, look=look)]
     clear(keys, sp)
     cam(x, keys)
     fill("S13fill", (LX - 1.8, -0.4, 2.4), (sp[0], sp[1], 1.8), power=180)
@@ -812,7 +815,7 @@ def s19(x):  # siebenhundert Leuten gezeigt. — the audience gasps, "700"
     c0, c1 = (HX + 0.8, 3.7, 2.55), (HX + 0.6, 3.9, 2.6)
     lens = 24
     fc = face_sit(mp, main.s, W.ROW_SEAT)
-    keys = [ck(1, c0, fc, lens, yf=0.5, look=(HX + 0.3, -1.0)), ck(n, c1, fc, lens, yf=0.5, look=(HX + 0.2, -1.0))]
+    keys = [ck(1, c0, fc, lens, yf=0.6, look=(HX + 0.3, -1.0)), ck(n, c1, fc, lens, yf=0.6, look=(HX + 0.2, -1.0))]
     cam(x, keys)
     fill("S19fill", (HX + 0.6, 3.2, 3.4), (HX, 0.0, 1.8), power=260)
     FX.aim_all()
@@ -830,8 +833,8 @@ def s20(x):  # Die beiden streiten vor Gericht, — the courtroom: they argue, t
     EP.gavel_hit(ju, fgv, side="L")
     pe, ps = (CX - 1.15, 1.75, GZ), (CX + 1.15, 1.75, GZ)
     c0, c1 = (CX + 0.5, -2.0, 2.6), (CX + 0.3, -1.6, 2.6)
-    ed = EP.make_edison(pe, toward(pe, ps, 40), face="angry")
-    sw = EP.make_swan(ps, toward(ps, pe, -40), face="angry")
+    ed = EP.make_edison(pe, toward(pe, ps, -40), face="angry")
+    sw = EP.make_swan(ps, toward(ps, pe, 40), face="angry")
     EP.act(ed, 1, n, seed=61, look=False, changes=[(fgv + 1, "shock"), (fgv + 6, "worried")])
     EP.act(sw, 1, n, seed=62, look=False, changes=[(fgv + 2, "shock"), (fgv + 7, "worried")])
     K.talk(ed, 2, fgv - 4, faces=("angry", "talk"), every=6, amp=6, seed=3)
@@ -854,8 +857,8 @@ def s21(x):  # wem die Erfindung gehört. — close: each taps his own chest: mi
     n = x.n
     pe, ps = (CX - 0.85, 1.7, GZ), (CX + 0.85, 1.7, GZ)
     c0, c1 = (CX - 0.55, 3.45, 2.05), (CX + 0.4, 3.45, 2.05)
-    ed = EP.make_edison(pe, toward(pe, ps, -40), face="angry")
-    sw = EP.make_swan(ps, toward(ps, pe, 40), face="angry")
+    ed = EP.make_edison(pe, toward(pe, ps, 40), face="angry")
+    sw = EP.make_swan(ps, toward(ps, pe, -40), face="angry")
     fe = x.fw("Erfindung", d=0.4)
     fg = x.fw("gehört", d=0.75)
     EP.act(ed, 1, n, seed=63, look=False, changes=[(fe - 2, "determined"), (fg, "angry")])
@@ -942,7 +945,7 @@ def s23(x):  # Gründen sie zusammen eine Firma. — the handshake while the EDI
     shop_scene(n, sign_lift=(f0, f1))
     sx, sy, sz = W.SIGN_SPOT
     pe, ps = (sx - 0.62, 2.6, GZ), (sx + 0.62, 2.65, GZ)
-    c0, c1 = (sx + 0.2, -2.3, 1.7), (sx + 0.1, -1.9, 1.72)
+    c0, c1 = (sx + 0.2, -2.3, 2.25), (sx + 0.1, -1.9, 2.25)
     ed = EP.make_edison(pe, toward(pe, ps, -24), face="smile")
     sw = EP.make_swan(ps, toward(ps, pe, 24), face="smile", hat=True)
     EP.act(ed, 1, n, seed=74, look=False, changes=[(f1, "laugh")])
@@ -955,6 +958,7 @@ def s23(x):  # Gründen sie zusammen eine Firma. — the handshake while the EDI
     head = mid(face(pe, SE), face(ps, SS))
     keys = [ck(1, c0, head, lens, yf=0.55), ck(n, c1, head, lens, yf=0.55)]
     clear(keys, head)
+    clear(keys, (sx, sy), margin=0.9)                                   # nothing in front of the sign
     cam(x, keys)
     fill("S23fill", (sx, 0.0, 2.4), (sx, 2.6, 1.9), power=180)
     FX.aim_all()
@@ -1009,13 +1013,13 @@ def s25(x):  # Er hat sie haltbar und — Edison proudly holds up a glowing bulb
     EP.act(ed, 1, n, seed=84, look=False, changes=[(fh + 4, "smile")])
     b = EP.bulb("Bulb25", s=1.0)
     EP.hold_bulb(ed, b, "R", [(1, -70, 16), (fh - 6, -104, 20), (n, -108, 20)])
-    EP.bulb_glow(b, 1, 6.0)
+    EP.bulb_glow(b, 1, 3.0)
     FX.say(None, "HALTBAR", fh, anchor=(pe[0] + 0.6, pe[1] - 0.3, 2.95), size=0.24, hold=n, tilt=-5, col="#18B060")
     lens = 34
     keys = [ck(1, c0, face(pe, SE), lens, yf=0.58), ck(n, c1, face(pe, SE), lens, yf=0.58)]
     clear(keys, pe)
     cam(x, keys)
-    fill("S25fill", (FXX - 2.0, 2.6, 2.6), (pe[0], pe[1], 1.9), power=200)
+    fill("S25fill", (FXX - 2.0, 2.6, 2.6), (pe[0], pe[1], 1.9), power=110)
     FX.aim_all()
 
 
@@ -1023,7 +1027,7 @@ def s26(x):  # billig gemacht. — the packing table: a worker packs a bulb, the
     indoor(W.LOC_FACTORY, "factory")
     n = x.n
     pw = (FXX + 0.55, 1.75, GZ)
-    c0, c1 = (FXX + 0.45, -1.35, 1.8), (FXX + 0.35, -1.1, 1.8)
+    c0, c1 = (FXX + 0.3, -1.85, 1.8), (FXX + 0.2, -1.6, 1.8)
     wo = EP.make_local("Fw26", 4, pw, toward(pw, c0, 0), face="smile")
     fb = x.fw("billig", d=0.12)
     EP.act(wo, 1, n, seed=86, look=False, changes=[(fb + 10, "laugh")])
@@ -1050,11 +1054,11 @@ def s26(x):  # billig gemacht. — the packing table: a worker packs a bulb, the
     wo.pose(fb + 8, neck=(-6, 0, 24))                                   # glances at the tag
     wo.pose(fb + 18, neck=(0, 0, 2))
     lens = 30
-    keys = [ck(1, c0, face(pw, wo.s), lens, yf=0.6, look=(FXX + 0.2, 1.4)),
-            ck(n, c1, face(pw, wo.s), lens, yf=0.6, look=(FXX + 0.2, 1.4))]
+    keys = [ck(1, c0, face(pw, wo.s), lens, yf=0.6, look=(FXX + 0.1, 1.4)),
+            ck(n, c1, face(pw, wo.s), lens, yf=0.6, look=(FXX + 0.1, 1.4))]
     clear(keys, pw)
     cam(x, keys)
-    fill("S26fill", (FXX + 0.4, -0.4, 2.6), (pw[0], pw[1], 1.8), power=200)
+    fill("S26fill", (FXX + 0.4, -0.4, 2.6), (pw[0], pw[1], 1.8), power=110)
     FX.aim_all()
 
 
