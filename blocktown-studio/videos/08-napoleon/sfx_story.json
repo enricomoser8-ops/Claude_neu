@@ -43,14 +43,14 @@
   "kind": "file",
   "file": "sfx/press.wav",
   "t": "Immer",
-  "db": -22,
+  "db": -26,
   "off": -0.06
  },
  {
   "kind": "file",
   "file": "sfx/press.wav",
   "t": "wieder",
-  "db": -22,
+  "db": -26,
   "off": 0.2
  },
  {
@@ -72,21 +72,22 @@
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
   "t": "kleinen",
-  "db": -20
+  "db": -20,
+  "off": 0.25
  },
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
   "t": "Kosename",
   "db": -25,
-  "off": -0.06
+  "off": 0.39
  },
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
   "t": "nichts",
   "db": -20,
-  "off": -0.05
+  "off": 0.2
  },
  {
   "kind": "file",
@@ -97,57 +98,24 @@
  },
  {
   "kind": "file",
-  "file": "sfx/knock.wav",
-  "t": "hängen",
-  "db": -22,
-  "off": -0.02
- },
- {
-  "kind": "file",
-  "file": "sfx/knock.wav",
-  "t": "misst",
-  "db": -24,
-  "off": 0.06
- },
- {
-  "kind": "file",
   "file": "sfx/scratch.wav",
   "t": "Fünf",
-  "db": -26,
+  "db": -29,
   "off": -0.22
  },
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
   "t": "Fünf",
-  "db": -20
- },
- {
-  "kind": "file",
-  "file": "sfx/knock.wav",
-  "t": "wären",
-  "db": -22,
-  "off": -0.36
- },
- {
-  "kind": "file",
-  "file": "assets/sounds/pop_real.wav",
-  "t": "siebenundfünfzig",
-  "db": -20
+  "db": -20,
+  "off": 0.25
  },
  {
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
   "t": "Winzig",
-  "db": -18
- },
- {
-  "kind": "file",
-  "file": "sfx/knock.wav",
-  "t": "sind",
-  "db": -22,
-  "off": 0.0,
-  "occ": 2
+  "db": -18,
+  "off": 0.25
  },
  {
   "kind": "file",
@@ -174,6 +142,7 @@
   "kind": "file",
   "file": "assets/sounds/pop_real.wav",
   "t": "Kaiser",
-  "db": -20
+  "db": -20,
+  "off": 0.25
  }
 ]

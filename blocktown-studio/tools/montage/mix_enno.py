@@ -229,7 +229,7 @@ def main():
         m = fit(m[:, m0:])
         m[:, :ns(0.01)] *= np.linspace(0, 1, ns(0.01))[None, :]
         fo = ns(min(1.5, dur / 3))
-        m[:, -fo:] *= (np.linspace(1, 0, fo) ** 2)[None, :]
+        m[:, -fo:] *= np.linspace(1, 0, fo)[None, :]           # linear (squared sounded like the music stopped 0.7 s early)
         m = np.vstack([peq(m[0], 1900, -8.0, 0.3), peq(m[1], 1900, -8.0, 0.3)])
         m = m * (10 ** (-3.0 * envN / 20))[None, :]
         mus = m * 10 ** ((lv - a.mu - integrated(m)) / 20)
