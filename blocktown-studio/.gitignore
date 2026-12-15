@@ -6,3 +6,4 @@ __pycache__/
 voice_final.wav
 mix.wav
 *.mp3
+videos/*/*.mp4
