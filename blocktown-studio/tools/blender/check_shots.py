@@ -421,7 +421,10 @@ def main():
         handles, extra = (getattr(mod, "load_handles", None) or load_handles)()
         ctx = mod.Ctx(handles, extra, n)
         mod.SHOTS[i - 1](ctx)
+        expo = sc.view_settings.exposure           # the mood's exposure (kit.mood): set_engine resets it to 0
         C.set_engine(sc, quality, engine=engine)
+        if os.environ.get("KEEP_MOOD_EXPOSURE", "1") != "0":
+            sc.view_settings.exposure = expo
         if getattr(mod, "POST_ENGINE", None):
             mod.POST_ENGINE(sc, quality)
         sc.frame_start, sc.frame_end = 1, n

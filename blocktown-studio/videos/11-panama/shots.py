@@ -420,10 +420,12 @@ def s05(x):  # In der Hitze kaufen sie — the digger sweats at the hat stall an
     sp = W.SELLER
     p = W.BUYER
     c0, c1 = (-2.9, -7.0, 1.9), (-2.6, -6.5, 1.92)
-    d0 = PP.make_digger("D0", 0, p, toward(p, c0, 34), face="worried")
+    # (PC 15.12.: body 34 deg + head 26 deg away from the lens showed the brown side of the head next to the face
+    #  like a box over the eye: body and head turned less)
+    d0 = PP.make_digger("D0", 0, p, toward(p, c0, 12), face="worried")
     PP.act(d0, 1, n, seed=30, look=False, changes=[(x.f(0.55), "curious")])
     PP.fan_face(d0, 2, n, side="L")
-    d0.pose(x.f(0.5), neck=(4, 0, 26))                                   # looks at the hats
+    d0.pose(x.f(0.5), neck=(4, 0, 18))                                   # looks at the hats
     FX.sweat(d0, 1, n, seed=3)
     se = seller(n, "smile", seed=31)
     hat = PP.straw_hat("Hat5", se.s)
@@ -990,7 +992,8 @@ def s25(x):  # ein Ecuadorhut. — the tag ECUADORHUT on the hat pops, villagers
     fe = x.fw("Ecuadorhut", d=0.3)
     pulse(tg, max(3, fe), k=1.25)
     FX.sparkles((p[0] - 0.75, p[1] - 0.5, 1.55), max(3, fe), n=8, spread=0.3, seed=25, dur=16, size=0.04)
-    for k, (px, py, kk) in enumerate(((EX + 1.4, 2.6, 0), (EX - 2.2, 2.8, 1))):
+    # (PC 15.12.: at EX-2.2 the second villager stood right behind the raised hat, his face hidden all shot long)
+    for k, (px, py, kk) in enumerate(((EX + 1.4, 2.6, 0), (EX + 0.1, 3.6, 1))):
         q = (px, py, GZ)
         v = PP.make_villager(f"V25_{k}", kk, q, toward(q, c0, -20 if k == 0 else 20), face="excited")
         PP.act(v, 1, n, seed=251 + k, look=False, blink=False, changes=[(fe + 2, "laugh")])

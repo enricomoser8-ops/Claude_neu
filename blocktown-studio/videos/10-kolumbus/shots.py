@@ -418,9 +418,8 @@ def s03(x):  # halten ihn die Gelehrten in Spanien — the book close: the pictu
     st = KP.make_student(stp, rz, face="smile")
     KP.act(st, 1, n, seed=6, look=False, idle=False, changes=[(x.f(0.35), "laugh")])
     KP.laugh_back(st, x.f(0.35), n + 20, amp=5, arms=False)
-    point_to(st, stp, rz, "L", pic, x.f(0.25))
-    a, b = arm_to(stp, rz, st.s, "L", (pic[0] + 0.04, pic[1], pic[2] + 0.03))
-    st.pose(n, armL=(a, 0, b))
+    # (PC 15.12.: the pointing arm lay between the lens and the picture and hid it all shot long; the student now
+    #  only looks down at the picture and laughs, the arm stays down)
     st.pose(x.f(0.3), neck=(14, 0, 30))                                # looks down at the picture
     st.pose(n, neck=(10, 0, 26))
     fs = face(stp, st.s)
@@ -1093,7 +1092,8 @@ def s25(x):  # Amerika. — the caravel sails towards the coast, the crew cheers
         KP.act(sa, 1, n, seed=80 + k, look=False)
         KP.cheer_arm(sa, x.f(0.2 + 0.12 * k), side="R" if k % 2 else "L", n=3)
     fa = x.fw("Amerika", d=0.25)
-    say_pop("AMERIKA", fa, (IX - 6.0, -22.0, 21.0), 3.4, col="#2E8A4A", tilt=-4)
+    # (PC 15.12.: at IX-6 the sail of the caravel hid "AME": the pop moved right, clear of the sail)
+    say_pop("AMERIKA", fa, (IX + 6.0, -22.0, 22.0), 3.4, col="#2E8A4A", tilt=-4)
     c0, c1 = (IX - 1.0, -94.0, 4.8), (IX - 2.0, -86.0, 5.4)
     t0, t1 = (IX - 8.0, -40.0, 7.5), (IX - 7.5, -34.0, 8.5)
     cam(x, [(1, c0, t0, 26), (n, c1, t1, 26)], hh=0.03)

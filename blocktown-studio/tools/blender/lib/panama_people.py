@@ -276,6 +276,12 @@ def make_digger(name, k, loc=(0, 0, 0), rot_z=0.0, coll=None, face="smile", hat=
         bedroll(ch, ["#7A6A4A", "#8A3A2A", "#4A5A7A", "#6A6A5A"][k])
     if hat:
         hat_on(ch)
+        # (PC 15.12.: the messy hair tufts stuck out through the crown (shots 6, 7): under the hat they are hidden;
+        #  put_on_hat shows them again until the hat lands)
+        for i in range(7):
+            tf = bpy.data.objects.get(f"{ch.name}_tuft{i}")
+            if tf is not None:
+                key_visible(tf, 0, False)
     shoes(ch, upper="#3A2A1A", sole="#1E140C", lace="#3A2A1A", toe="#4A3420", boot=True)
     finger(ch, "R")
     finger(ch, "L")
@@ -730,6 +736,11 @@ def put_on_hat(ch, hand_hat, side, f0, f1, ax0=-60):
         key(piv, max(1, f1 - 1), loc=(sg * 0.42 * S, -0.1 * S, 0.66 * S), rot=(0, D(sg * 18), 0))
         key(piv, f1, loc=(sg * 0.4 * S, -0.1 * S, 0.66 * S), rot=(0, D(sg * 18), 0))
         key(piv, f1 + 7, loc=(0, 0.02 * S, 0.47 * S), rot=(0, 0, 0))
+        for i in range(7):                          # messy hair tufts: seen until the hat lands, then under it
+            tf = bpy.data.objects.get(f"{ch.name}_tuft{i}")
+            if tf is not None:
+                key_visible(tf, 0, True)
+                key_visible(tf, f1, False)
 
 
 def dig(ch, tool, f0, f1, period=24, seed=1):

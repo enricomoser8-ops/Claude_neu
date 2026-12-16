@@ -97,7 +97,7 @@ MOODS = {
                  sun_rot=(42, -20), fill=0.85, fill_col="#A4C2FF", haze=(130.0, 1100.0, 0.28, "#DCE4EC"),
                  clouds=("#FFFFFF", 0.45)),
     # the scholars' hall: daylight through the tall windows, warm candles
-    "hall": dict(exposure=-0.3, ground="#6A6A5A", horizon="#E2E8EE", zenith="#2A6CD0", strength=0.9, sun=1.4,
+    "hall": dict(exposure=-0.5, ground="#6A6A5A", horizon="#E2E8EE", zenith="#2A6CD0", strength=0.9, sun=1.4,
                  sun_col="#FFE8C8", sun_rot=(34, -60), fill=0.9, fill_col="#C8C4FF", haze=(150.0, 1000.0, 0.12,
                                                                                         "#DCE4EC"),
                  clouds=("#FFFFFF", 0.45)),
@@ -107,7 +107,7 @@ MOODS = {
                                                                                          "#8A8AAE"),
                   clouds=("#C8C8E0", 0.2)),
     # the Greek terrace: bright Mediterranean light (white togas and marble: keep exposure a little low)
-    "greek": dict(exposure=-0.2, ground="#5A6E8A", horizon="#DCEAF4", zenith="#2466C8", strength=1.05, sun=3.0,
+    "greek": dict(exposure=-0.6, ground="#5A6E8A", horizon="#DCEAF4", zenith="#2466C8", strength=1.05, sun=3.0,
                   sun_col="#FFF0DA", sun_rot=(44, -24), fill=0.85, fill_col="#A0C0FF",
                   haze=(160.0, 1400.0, 0.26, "#D8E6F0"), clouds=("#FFFFFF", 0.45)),
     # the hold: dim, warm lantern, a shaft of daylight from the hatch
