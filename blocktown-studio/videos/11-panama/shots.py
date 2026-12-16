@@ -316,7 +316,7 @@ FORM_Z = 0.98
 
 # ============================================================================== shots
 def s01(x):  # Der Panamahut kommt gar nicht aus Panama. Obwohl er genau so heißt. — globe hook
-    G.hook(x, lon=-79.0, lat=6.0, view_deg=18, label_txt="", patch="panama",
+    G.hook(x, lon=-80.0, lat=8.4, view_deg=12, label_txt="", patch="panama",      # 16.12.: closer, the map fills
            wrong=[dict(text="PANAMA", word="Panama", lon=-79.52, lat=8.98)])
 
 

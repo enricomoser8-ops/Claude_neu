@@ -197,6 +197,9 @@ def _earth_mat(patch):
         L.new(base.outputs["Color"], _sock(mix.inputs, "A_Color"))
         L.new(pt.outputs["Color"], _sock(mix.inputs, "B_Color"))
         col = _sock(mix.outputs, "Result_Color")
+        mj = os.path.join(TEX, f"map_{patch}.json")
+        if os.path.exists(mj):
+            col = _map_look(N, L, uv, col, patch, json.load(open(mj)))
     dif = N.new("ShaderNodeBsdfDiffuse")
     em = N.new("ShaderNodeEmission")
     sh = N.new("ShaderNodeMixShader")
@@ -207,6 +210,70 @@ def _earth_mat(patch):
     L.new(em.outputs[0], sh.inputs[2])
     L.new(sh.outputs[0], out.inputs["Surface"])
     return m
+
+
+MAP = {}          # the keyable map-look values of the current globe: {"on": socket, "fill": socket}
+
+
+def _map_look(N, L, uv, col, patch, mb):
+    """The Canberra map look (enno 16.12.): from the snap on, the country turns into a map, the sea and the
+    neighbours go dark, white outline and state borders lie on top and the states fill with sand one after the
+    other. Textures from tools/textures/make_map.py: map_<patch>_fill.png (RGB sand, alpha = the reveal order of
+    each state, 0 outside the country) and map_<patch>_lines.png (white, alpha = lines). Two values are keyed by
+    hook(): MAP["on"] 0 -> 1 (the jump at the snap) and MAP["fill"] 0 -> 1 (states appear while it rises)."""
+    def math(op, a, b):
+        n = N.new("ShaderNodeMath")
+        n.operation = op
+        for i, v in enumerate((a, b)):
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = float(v)
+            else:
+                L.new(v, n.inputs[i])
+        return n.outputs[0]
+
+    def mixc(fac, a, b):
+        n = N.new("ShaderNodeMix")
+        n.data_type = "RGBA"
+        for ident, v in (("Factor_Float", fac), ("A_Color", a), ("B_Color", b)):
+            if isinstance(v, tuple):
+                _sock(n.inputs, ident).default_value = v
+            elif isinstance(v, (int, float)):
+                _sock(n.inputs, ident).default_value = float(v)
+            else:
+                L.new(v, _sock(n.inputs, ident))
+        return _sock(n.outputs, "Result_Color")
+
+    def tex(name, interp):
+        t = N.new("ShaderNodeTexImage")
+        t.image = bpy.data.images.load(os.path.join(TEX, name), check_existing=True)
+        t.interpolation = interp
+        t.extension = "CLIP"
+        L.new(uv(mb["lon0"], mb["lon1"], mb["lat0"], mb["lat1"]).outputs[0], t.inputs[0])
+        return t
+
+    on = N.new("ShaderNodeValue")
+    on.outputs[0].default_value = 0.0
+    fill = N.new("ShaderNodeValue")
+    fill.outputs[0].default_value = 0.0
+    MAP["on"], MAP["fill"] = on.outputs[0], fill.outputs[0]
+    fc = tex(f"map_{patch}_fill.png", "Cubic")               # sand colour with a little relief
+    fa = tex(f"map_{patch}_fill.png", "Closest")             # exact state ids (no blending across borders)
+    ln = tex(f"map_{patch}_lines.png", "Linear")
+    inside = math("GREATER_THAN", fa.outputs["Alpha"], 0.004)
+    outside_on = math("MULTIPLY", math("SUBTRACT", 1.0, inside), on.outputs[0])
+    dark = mixc(outside_on, (1.0, 1.0, 1.0, 1.0), (0.36, 0.46, 0.5, 1.0))   # dark petrol sea, dark neighbours
+    mul = N.new("ShaderNodeMix")
+    mul.data_type = "RGBA"
+    mul.blend_type = "MULTIPLY"
+    _sock(mul.inputs, "Factor_Float").default_value = 1.0
+    L.new(col, _sock(mul.inputs, "A_Color"))
+    L.new(dark, _sock(mul.inputs, "B_Color"))
+    col = _sock(mul.outputs, "Result_Color")
+    shown = math("MULTIPLY", math("MULTIPLY", inside, math("LESS_THAN", fa.outputs["Alpha"], fill.outputs[0])),
+                 on.outputs[0])
+    col = mixc(shown, col, fc.outputs["Color"])
+    col = mixc(math("MULTIPLY", ln.outputs["Alpha"], on.outputs[0]), col, (1.0, 1.0, 1.0, 1.0))
+    return col
 
 
 def _atmo_mat():
@@ -298,6 +365,7 @@ def space_world(sc):
 def build_globe(patch=None):
     """Globe root (at G0), earth, atmosphere rim and the starry space around it. Returns the root."""
     root = C.empty("GL_root", tuple(G0))
+    MAP.clear()
     _uv_sphere("GL_earth", R, 192, _earth_mat(patch), root)
     _uv_sphere("GL_atmo", R * 1.022, 96, _atmo_mat(), root)
     _uv_sphere("GL_space", R * 40, 48, _space_mat(), None, flip=True).location = tuple(G0)
@@ -379,6 +447,24 @@ def dot(name, p, cam_pos, size, f, col=WHITE, out=None):
 
 
 # ------------------------------------------------------------------------------ the shot
+def _key_value(sock, v, f, interp):
+    """Keys a Value node's output at frame f (interp: how it leaves this key)."""
+    sock.default_value = v
+    sock.keyframe_insert("default_value", frame=f)
+    tree = getattr(sock, "id_data", None)
+    ad = getattr(tree, "animation_data", None)
+    try:
+        path = sock.path_from_id("default_value")
+    except Exception:
+        path = None
+    for fc in (C._fcurves(ad.action) if ad is not None and getattr(ad, "action", None) else []):
+        if path and getattr(fc, "data_path", path) != path:
+            continue
+        for kp in fc.keyframe_points:
+            if abs(kp.co[0] - f) < 0.5:
+                kp.interpolation = interp
+
+
 def hook(x, lon, lat, view_deg, label_txt, wrong=(), pins=(), patch=None, spin=12.0, dive=12, f_zoom=None,
          label_word=None, place_dot=False):
     """The globe hook shot (see the module doc). view_deg: how many degrees of longitude the frame shows after the
@@ -459,6 +545,11 @@ def hook(x, lon, lat, view_deg, label_txt, wrong=(), pins=(), patch=None, spin=1
                 kp.easing = "EASE_OUT"
             else:
                 kp.interpolation = "LINEAR"         # accelerating punch, even push, accelerating dive
+    if MAP.get("on") is not None:                   # Canberra: the snap lands on a MAP, the states fill one by one
+        _key_value(MAP["on"], 0.0, fz - 1, "CONSTANT")
+        _key_value(MAP["on"], 1.0, fz, "CONSTANT")
+        _key_value(MAP["fill"], 0.0, fz, "LINEAR")
+        _key_value(MAP["fill"], 1.0, fz + 14, "LINEAR")
     C.key(tgt, 1, loc=tuple(G0))
     C.key(tgt, n + 3, loc=tuple(G0))
     hold_cam = pos(h1 * 0.9)
