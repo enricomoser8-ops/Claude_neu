@@ -204,6 +204,13 @@ def _earth_mat(patch):
     em = N.new("ShaderNodeEmission")
     sh = N.new("ShaderNodeMixShader")
     sh.inputs[0].default_value = 0.78                      # mostly self-lit: the same look in every mood
+    if MAP.get("on") is not None:                          # the map is flat and fully self-lit (no sun gradient)
+        lit = N.new("ShaderNodeMath")
+        lit.operation = "MULTIPLY_ADD"
+        L.new(MAP["on"], lit.inputs[0])
+        lit.inputs[1].default_value = 0.22
+        lit.inputs[2].default_value = 0.78
+        L.new(lit.outputs[0], sh.inputs[0])
     L.new(col, dif.inputs[0])
     L.new(col, em.inputs[0])
     L.new(dif.outputs[0], sh.inputs[1])
