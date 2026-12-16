@@ -264,6 +264,7 @@ def _map_look(N, L, uv, col, patch, mb):
     fill.outputs[0].default_value = 0.0
     MAP["on"], MAP["fill"] = on.outputs[0], fill.outputs[0]
     fc = tex(f"map_{patch}_fill.png", "Cubic")               # sand colour with a little relief
+    fc.image.alpha_mode = "CHANNEL_PACKED"                   # alpha = reveal order, not transparency: no premultiply
     fa = tex(f"map_{patch}_fill.png", "Closest")             # exact state ids (no blending across borders)
     ln = tex(f"map_{patch}_lines.png", "Linear")
     inside = math("GREATER_THAN", fa.outputs["Alpha"], 0.004)
